@@ -11,7 +11,6 @@
     
     
     
-    
     .terminal {
       color: white;
       background: #254525;
@@ -80,7 +79,8 @@
     That did happen: in 2025 the W3C organized the W3C Workshop on Smart Voice Agents.
     One of the authoring companies behind a lot of this work (Educational Testing Service or ETS) actually implements stuff like this proposal for embedding SSML in HTML in an extension - and I don't think they're alone. I think this work has continued to be developed by 1EdTech Consortium (formerly IMS).
     ETS gave a decent presentation that I attended at that workshop of cases where just text and &quot;probably good enough&quot;, probably isn't actually good enough. The most convincing need of these, to me, have to deal with pronunciation. 
-    Similarities
+    
+      Similarities
     Many (though not all) of the use cases provided in that talk are similar to those in my post Enhanced Spell Checking on the Web: Domain specific terms, for example - or teaching regional pronunciations, or really a whole myriad of places where it is unlikely or even impossible for something to read the intended pronunciation without more guidance. 
     For example, &quot;tomato / tomato&quot; might be a single document fragment which wants to be pronounced two commonly different ways, as in the famous song &quot;Let's call the whole thing off&quot;. However, without additional information, that's not really possible to know.
     The similarities weren't lost on me, and we had a number of discussions about if and how they might be related. 
@@ -111,6 +111,8 @@ a-term::part(term) {
 }
     There is a corresponding &amp;lt;a-term-toggle&amp;gt;element which you can use to toggle the pronunciation (IPA) on and off with a checkbox or (customizable) keyboard commands.Finally, if you include the audio file, the IPA is linked to play the audio. Pretty straightforward.I did also create a pronunciation server which helps me connect to various voice services and provides a single form interface to allow me to save, browse and collect a dictionary of MP3s and pronunciations and easy copy/paste use, but really, any way you can create the audio works just as well.
     Again, this approach is progressively enhanced - it provides a lot of options for readers about how they prefer to consume information right now. Often you don't want those pronunciations in your visual reading order, similar for screen readers. But if you do, we can provide it with a way to play the audio. However, screen readers can also receive the corresponding SSML (or IPA) and we can hope that it helps. If it doesn't, there is always again the ability to toggle an audio file. Seems pretty good to me?
+  
+  
     One list, two jobs
     Remember where this started: The Pronunciation Task Force looking for pronunciation help. This came up again in the wide review of work on the spellcheck custom dictionary proposal. So I designed &amp;lt;a-term&amp;gt; to work alongside it. This shows how we propose to approach the issue - the API shapes are similar and parallel, but they are actually different methods. 
     That means the simplest thing is just to hand both the same list:
@@ -125,6 +127,7 @@ document.spellCheckCustomDictionary?.addWords(entries.map(e =&amp;gt; e.word));
 pronunciations.addWords(entries.filter(e =&amp;gt; e.pronunciation)););
     They’re still separate lists, and they could differ. A page might accept spellings it doesn’t need to pronounce, or want to pronounce words that are already spelled correctly. But the overlap is large, and it costs nothing to share.
     Whether that eventually suggests something more unified at the platform level, I don’t know yet, but it seems like a much easier place to start than SSML in attributes, with far fewer variables that need solving before it can actually deliver a lot of interesting value.
+  
 ">
     <meta name="twitter:description" content="Years ago, starting in 2017, I wrote a whole series on Web Speech.  In it I talked about the many weird twists and turns and attempts in the W3C. I've been trying to poke at gettin">
     
@@ -133,7 +136,6 @@ pronunciations.addWords(entries.filter(e =&amp;gt; e.pronunciation)););
     <link rel="alternate" type="application/rss+xml" href="https://bkardell.com/blog/feed.rss" title="bkardell.com/blog rss feed">
     <title>Pronunciation
     Years ago, starting in 2017, I wrote a whole series on Web Speech.  In it I talked about the many weird twists and turns and attempts in the W3C. I've been trying to poke at getting efforts there restarted for some time. People's interest and needs never really stopped as much as they've shifted: Back in the late 90's and early 2000's, computer speech was still pretty wonky and we imagined that we'd have to give them a lot more help than it turns out we do. SSML was a proposed answer.
-    
     
     
     
@@ -205,7 +207,8 @@ pronunciations.addWords(entries.filter(e =&amp;gt; e.pronunciation)););
     That did happen: in 2025 the W3C organized the W3C Workshop on Smart Voice Agents.
     One of the authoring companies behind a lot of this work (Educational Testing Service or ETS) actually implements stuff like this proposal for embedding SSML in HTML in an extension - and I don't think they're alone. I think this work has continued to be developed by 1EdTech Consortium (formerly IMS).
     ETS gave a decent presentation that I attended at that workshop of cases where just text and "probably good enough", probably isn't actually good enough. The most convincing need of these, to me, have to deal with pronunciation. 
-    Similarities
+    
+      Similarities
     Many (though not all) of the use cases provided in that talk are similar to those in my post Enhanced Spell Checking on the Web: Domain specific terms, for example - or teaching regional pronunciations, or really a whole myriad of places where it is unlikely or even impossible for something to read the intended pronunciation without more guidance. 
     For example, "tomato / tomato" might be a single document fragment which wants to be pronounced two commonly different ways, as in the famous song "Let's call the whole thing off". However, without additional information, that's not really possible to know.
     The similarities weren't lost on me, and we had a number of discussions about if and how they might be related. 
@@ -236,6 +239,8 @@ a-term::part(term) {
 }
     There is a corresponding &lt;a-term-toggle&gt;element which you can use to toggle the pronunciation (IPA) on and off with a checkbox or (customizable) keyboard commands.Finally, if you include the audio file, the IPA is linked to play the audio. Pretty straightforward.I did also create a pronunciation server which helps me connect to various voice services and provides a single form interface to allow me to save, browse and collect a dictionary of MP3s and pronunciations and easy copy/paste use, but really, any way you can create the audio works just as well.
     Again, this approach is progressively enhanced - it provides a lot of options for readers about how they prefer to consume information right now. Often you don't want those pronunciations in your visual reading order, similar for screen readers. But if you do, we can provide it with a way to play the audio. However, screen readers can also receive the corresponding SSML (or IPA) and we can hope that it helps. If it doesn't, there is always again the ability to toggle an audio file. Seems pretty good to me?
+  
+  
     One list, two jobs
     Remember where this started: The Pronunciation Task Force looking for pronunciation help. This came up again in the wide review of work on the spellcheck custom dictionary proposal. So I designed &lt;a-term&gt; to work alongside it. This shows how we propose to approach the issue - the API shapes are similar and parallel, but they are actually different methods. 
     That means the simplest thing is just to hand both the same list:
@@ -250,6 +255,7 @@ document.spellCheckCustomDictionary?.addWords(entries.map(e =&gt; e.word));// 
 pronunciations.addWords(entries.filter(e =&gt; e.pronunciation)););
     They’re still separate lists, and they could differ. A page might accept spellings it doesn’t need to pronounce, or want to pronounce words that are already spelled correctly. But the overlap is large, and it costs nothing to share.
     Whether that eventually suggests something more unified at the platform level, I don’t know yet, but it seems like a much easier place to start than SSML in attributes, with far fewer variables that need solving before it can actually deliver a lot of interesting value.
+  
 </title> 
     <style>/*!
  * Web Fonts from Fontspring.com
@@ -709,7 +715,6 @@ America (art for sale)</a></li>
     <p class="segue">Years ago, starting in <a href="https://bkardell.com/blog/The-History-Of-Speech.html">2017</a>, I wrote a whole series on Web Speech.  In it I talked about the many weird twists and turns and attempts in the W3C. I've been trying to poke at getting efforts there restarted for some time. People's interest and needs never really stopped as much as they've shifted: Back in the late 90's and early 2000's, computer speech was still pretty wonky and we <em>imagined</em> that we'd have to give them a lot more help than it turns out we do. <a href="https://en.wikipedia.org/wiki/Speech_Synthesis_Markup_Language">SSML was a proposed answer</a>.</p>
     <script src="../prism.js"></script>
     <link rel="stylesheet" href="../prism.css">
-    
     <style>
     .terminal {
       color: white;
@@ -779,7 +784,8 @@ America (art for sale)</a></li>
     <p>That <em>did</em> happen: in 2025 the W3C organized the <a href="https://www.w3.org/2025/10/smartagents-workshop/report.html">W3C Workshop on Smart Voice Agents</a>.</p>
     <p>One of the authoring companies behind a lot of this work (Educational Testing Service or ETS) actually implements stuff like this proposal for embedding SSML in HTML in an extension - and I don't think they're alone. I think this work has <a href="https://www.1edtech.org/standards/data-ssml">continued to be developed by 1EdTech Consortium</a> (formerly IMS).</p>
     <p>ETS gave a decent presentation that I attended at that workshop of cases where just text and "probably good enough", probably <em>isn't</em> actually good enough. The most convincing need of these, to me, have to deal with pronunciation. </p>
-    <h2>Similarities</h2>
+    <section class="sectioning">
+      <contextual-heading>Similarities</contextual-heading>
     <p>Many (though not all) of the use cases provided in that talk are similar to those in my post <a href="https://bkardell.com/blog/EnhancedSpellchecking.html">Enhanced Spell Checking on the Web</a>: Domain specific terms, for example - or teaching regional pronunciations, or really a whole myriad of places where it is unlikely or even impossible for something to read the intended pronunciation without more guidance. </p>
     <p>For example, "tomato / tomato" might be a single document fragment which wants to be pronounced two commonly different ways, as in the famous song "Let's call the whole thing off". However, without additional information, that's not really possible to know.</p>
     <p>The similarities weren't lost on me, and we had a number of discussions about if and how they might be related. </p>
@@ -810,7 +816,9 @@ a-term::part(term) {
 }</code></pre>
     <p>There is a corresponding &lt;a-term-toggle&gt;element which you can use to toggle the pronunciation (IPA) on and off with a checkbox or (customizable) keyboard commands.<br>Finally, if you include the audio file, the IPA is linked to play the audio. Pretty straightforward.<br>I did also create a <a href="https://github.com/bkardell/pronunciation-server">pronunciation server</a> which helps me connect to various voice services and provides a single form interface to allow me to save, browse and collect a dictionary of MP3s and pronunciations and easy copy/paste use, but really, any way you can create the audio works just as well.</p>
     <p>Again, this approach is progressively enhanced - it provides a lot of options for readers about how they prefer to consume information right now. Often you don't want those pronunciations in your visual reading order, similar for screen readers. But if you do, we can provide it with a way to play the audio. However, screen readers can also receive the corresponding SSML (or IPA) and we can hope that it helps. If it doesn't, there is always again the ability to toggle an audio file. Seems pretty good to me?</p>
-    <h2>One list, two jobs</h2>
+  </section>
+  <section class="sectioning">
+    <contextual-heading>One list, two jobs</contextual-heading>
     <p>Remember where this started: The Pronunciation Task Force looking for pronunciation help. This came up again in the wide review of work on the <a href="https://github.com/whatwg/html#12590">spellcheck custom dictionary proposal</a>. So I designed &lt;a-term&gt; to work alongside it. This shows how we propose to approach the issue - the API shapes are similar and parallel, but they are actually different methods. </p>
     <p>That means the simplest thing is just to hand both the same list:</p>
     <pre><code class="language-javascript">import { pronunciations } from './a-term.js';
@@ -824,6 +832,7 @@ document.spellCheckCustomDictionary?.addWords(entries.map(e =&gt; e.word));// 
 pronunciations.addWords(entries.filter(e =&gt; e.pronunciation)););</code></pre>
     <p>They’re still separate lists, and they could differ. A page might accept spellings it doesn’t need to pronounce, or want to pronounce words that are already spelled correctly. But the overlap is large, and it costs nothing to share.</p>
     <p>Whether that eventually suggests something more unified at the platform level, I don’t know yet, but it seems like a much easier place to start than SSML in attributes, with far fewer variables that need solving before it can actually deliver a lot of interesting value.</p>
+  </section>
 </h1></article></main>
  
    
