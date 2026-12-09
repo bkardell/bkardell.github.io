@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://bkardell.com/</id>
     <title>bkardell.com rss feed</title>
-    <updated>2026-09-28T19:18:13.547Z</updated>
+    <updated>2026-12-09T14:42:59.852Z</updated>
     <generator>awesome mix</generator>
     <author>
         <name>Brian Kardell</name>
@@ -14,6 +14,39 @@
     <subtitle>Just the bkardell.com rss feed</subtitle>
     <logo>http://bkardell.com/profile.jpg</logo>
     <rights>All rights reserved 2018, Brian Kardell</rights>
+    <entry>
+        <title type="html"><![CDATA[Design and History]]></title>
+        <id>https://bkardell.com/blog/InputAndHistory.html</id>
+        <link href="https://bkardell.com/blog/InputAndHistory.html">
+        </link>
+        <updated>2026-12-09T05:00:00.000Z</updated>
+        <summary type="html"><![CDATA[One of my favorite things to mention to people is all of the problems with the design of <input>. People seem drawn to propose things like that, with a type attribute (or something similar) as if it is a pattern that we should follow; however, it's largely agreed among browser folk today that it isn't.]]></summary>
+        <content type="html"><![CDATA[
+  <h1 class="contextual-heading" style="font-size: 2rem;">Design and History</h1>
+  <p class="segue">One of my favorite things to mention to people is all of the problems with the design of <code>&lt;input&gt;</code>. People seem drawn to propose things <em>like</em> that, with a <code>type</code> attribute (or something similar) as if it is a pattern that we should follow; however, it's largely agreed among browser folk today that it isn't.</p>
+
+  <p>I've mentioned it several times here and elsewhere, but Monica Dinculescu's talk from 2016 <a href="https://www.youtube.com/watch?v=CG8hbhiSSbc&amp;list=PLjnstNlepBvPwPa9cihpq5Tz5eqpsS659&amp;index=8">Input I &lt;3 You But You're Bringing Me Down</a> is one of the most enjoyable ways to see a lot of the problems that the design of <code>&lt;input&gt;</code> with its significantly different <code>type</code>s caused. Basically, <code>type</code> is too overloaded, and it’s not a great design pattern. Apple rejected the <code>is</code> attribute for not entirely disimilar reasons (see my post <a href="https://bkardell.com/blog/TheWalrus.html"><code>&lt;i is="the walrus&gt;"</code></a>).</p>
+  <p>In 2022 the <a href="https://github.com/w3ctag/design-principles/issues/370">W3C TAG decided to write this down in the Design Principles</a>. I'm glad, it should be documented. Fast forward to today, it's my turn to be on the W3C's Technical Architecture Group (TAG). I know I've not metioned it here before because it feels strange to say, but I've recently been nominated to help work on the <a href="https://w3ctag.github.io/design-principles/">Design Principles</a> document. </p>
+  <p>Where to start? There are, as I sit to write this post, <a href="https://github.com/w3ctag/design-principles/issues/https://github.com/w3ctag/design-principles/issues/">123 open isssues</a>. That means that about 61% of all issues opened on this repo since it was moved here in 2015 are currently unresolved - so I'd like to improve that. And, in the process I've been looking at a lot of them including some followups on the 2022 issue mentioned above..</p>
+  <p>Those linked issues got me thinking and, as often happens with me, I wondered "how exactly did this happen?" (I like history, but also am keen on a <a href="https://www.chesterton.org/taking-a-fence-down/">Chesterton's Fence</a>-inspired approach to looking at things like this). I had a vague recollection that I'd learned way back that this was a kind of a progressive enhancement design, because HTTP dealt in text,  better ways to just type text input is <en>helpful, but not strictly necessary. But then I started to think about it more - when we did get all of the form stuff?  Does that idea even hold up?  Did we ship a plain <code>&lt;input&gt;</code> type before others?  Why did we wind up with the various <code>&lt;input type=?&gt;</code> values and yet specifically we wound up with <code>&lt;textarea&gt;</code>, but not elements for the other possible type values? Surely there were reasons! What was the debate?</en></p>
+  <p>Now, it's a little hard to parse the history that exists, but keep in mind that the original HTTP only had <code>GET</code> and there were no forms in HTML at all. Tim's notes from CERN in 1992 for HTTP include the idea of <a href="https://www.w3.org/Protocols/HTTP/Methods.html">different methods</a>, so there were already discussions. On Dec 18th 1992 Lou Montulli effectively described the need in terms of "searching" but was describing forms, and 3 days later Tim Berners-Lee replied and used the words "a forms interface" and linked to an already written <a href="http://info.cern.ch/hypertext/WWW/Provider/RadioButtons.html">set of design thoughts</a> which describes more a way to build the URLs, again, for searching. About a month later, Jan 19, 1993, Dave Raggett proposed <code>&lt;queryform&gt;</code> and <code>&lt;input&gt;</code>. <a href="https://lists.w3.org/Archives/Public/www-talk/1993Oct/0154.html">https://lists.w3.org/Archives/Public/www-talk/1993Oct/0154.html</a> On October 11th Marc Andreesen said:</p>
+  <blockquote>
+    <p>I'd like to suggest that multiline text fields have a different type (e.g. "textarea") than single-line fields ("text"), as they really are different types of things, and imply different issues (semantics) for client-side handling.</p>
+  </blockquote>
+  <p>This discussion went on a bit, with some arguing that <code>&lt;input&gt;</code> was just fine for this. But, by the time we got to the HTMLPlus proposal, there were <a href="https://www.w3.org/MarkUp/HTMLPlus/htmlplus_41.html">lots of input types envisioned</a>: <code>text</code>, <code>int</code>, <code>float</code>, <code>date</code>, <code>URL</code>, <code>checkbox</code>, <code>range</code>, <code>image</code>, <code>scribble</code>, <code>audio</code>, <code>submit</code> and <code>reset</code> (except all of them were uppercase, which was the style at the time). Some of these we still don't have today! But... note that that same page in HTMLPlus also contains <code>&lt;textarea&gt;</code> as well as a design note:</p>
+  <blockquote>
+    <p>In the initial design for forms, multi-line text fields were supported by the INPUT element with TYPE=TEXT. Unfortunately, this causes problems for fields with long text values as SGML limits the length of attribute literals. The HTML+ DTD allows for up to 1024 characters (the SGML default is only 240 characters!).</p>
+  </blockquote>
+  <p>It's just a fun little bit of history to share, and to think about. What do you think? Do you wish we didn't have a separate <code>&lt;textarea&gt;</code>? I don't think I do, personally. I'm fine with them being separate, because I see them as very similar, but not the same. Even without the SGML limits that they faced at the time, as an author, I think that embedding lots of text (with newlines) into an attribute would be painful. There are also some difference, as noted, in client side handling between them. For example, the fact that pressing return on an <code>&lt;input&gt;</code> submits the form, but in <code>&lt;textarea&gt;</code> it creates a newline. It seems to me that trying even more complex ways for <code>&lt;input&gt;</code> types to work wouldn't be better.</p>
+  <p>Some of the types are relatively easy to squint at and see why text is attractive - <code>email</code> for example - because a user still inputs the same kind of text regardless, and your server needs to check the input anyway, so this can be a kind of progressive enhancement, as I said. That really helps with the rollout story for new kinds of input. But once you start squinting at it, where do you stop?</p>
+  <p>Imagine that we'd just kept going with <code>&lt;input&gt;</code> types. What if we'd done <code>&lt;select&gt;</code> with <code>&lt;input type="options"&gt;</code> too? In fact, Andreeson <a href="https://lists.w3.org/Archives/Public/www-talk/1993Oct/0140.html">originally tried to put options into an input</a> ala <code>&lt;INPUT TYPE="options" OPTIONS="option1,option2,option3" VALUE="option2" NAME="myoptions"&gt;</code>. I'm glad that we got <code>&lt;select&gt;</code> and <code>&lt;option&gt;</code> instead. But we also could have had <code>&lt;checkbox&gt;</code> and <code>&lt;radio&gt;</code>. In the long run, I think those feel much more desirable to me. </p>
+  <p>I mention all of this to mainly to say that this is a case where there wasn't a perfectly "correct" answer and reasonable people can disagree. The separate <code>&lt;input&gt;</code> and <code>&lt;textarea&gt;</code> elements that we wound up with today can (and do) share a lot of code and specification without literally being the same thing. It also made me realize that it might be handy to add some nuance to the design principles about the fact that it is a living document, and whenever it uses negative examples from the existing platform, it isn't necessarily saying that they are <em>wrong</em> and also to acknowledge that they were often made under vastly different constraints.</p>
+ 
+  <p>Good to keep in mind.</p>
+
+  <p class="note">Looking up this stuff used to be harder, if you can believe it. Thanks to the W3C noting that the archives of the <a href="https://www.w3.org/blog/2026/historical-www-talk-archives-made-complete/">www-talk mailing list have been made fully available</a>.</p>
+]]></content>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Ideals]]></title>
         <id>https://bkardell.com/blog/Ideals.html</id>
@@ -405,248 +438,6 @@ A lot of my city's physical infrastructure is aging and some of it has been negl
 <h2 class="contextual-heading" style="font-size: 2.5rem;">More Public Funding</h2>
 <p>I'd really love for societies around the world to come to the realization that a lot of the online things we've built are, like roads and bridges, now <em>necessary</em> - and figure out how we can publicly fund enough of them that important things without an obvious and direct profit motive can get done. MathML and SVG are two easy examples of this, but there are plenty more. Maybe XSLT is another example.  Perhaps if we had good funding for those things, their ongoing survival wouldn't be questioned.</p>
 <p>I feel like there is a lot of room here for improvement from the status quo.  It doesn't even have to start with governments. Any ways that we expand the pool of funding avilable and diversifying, it helps.</p>
-</section>
-]]></content>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[The Secret Life of Custom Elements]]></title>
-        <id>https://bkardell.com/blog/SecretLifeOfCustomElements.html</id>
-        <link href="https://bkardell.com/blog/SecretLifeOfCustomElements.html">
-        </link>
-        <updated>2026-01-06T05:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Twenty years ago last month, Google published an analysis of "slightly over a billion documents," a snapshot of the web that helped shape the early direction of HTML5. It followed a lineage of smaller, more personal studies — individuals poking at the web to answer some narrow question, often with datasets that would easily fit on a thumb drive today. For about half those two decades, I’ve been arguing that we need more study of the web, not less. The platform evolves faster than our understanding of it, and the only way to know what the web actually is — not what we imagine it to be — is to look.]]></summary>
-        <content type="html"><![CDATA[
-	<h1 class="contextual-heading" style="font-size: 2rem;">The Secret Life of Custom Elements</h1>
-
-<p class="segue">Twenty years ago last month, Google published <a href="https://web.archive.org/web/20060203035414/http://code.google.com/webstats/index.html">an analysis of "slightly over a billion documents,"</a> a snapshot of the web that helped shape the early direction of HTML5. It followed a lineage of smaller, more personal studies — individuals poking at the web to answer some narrow question, often with datasets that would easily fit on a thumb drive today. For about half those two decades, I’ve been arguing that we need <strong>more</strong> study of the web, not less. The platform evolves faster than our understanding of it, and the only way to know what the web actually is — not what we imagine it to be — is to look.</p>
-<p>Every month the <a href="https://en.wikipedia.org/wiki/Internet_Archive">HTTP Archive</a> quietly captures a snapshot of the web as it actually exists—not the idealized web that we hope for, but the messy, improvised, duct‑taped reality of millions of sites in the wild.  I’ve been collecting and studying these elements for the last six years. </p>
-<p>This new dataset is the largest I’ve ever worked with: Billions of pages, hundreds of thousands of distinct non-standard element names, and a long tail that stretches into places no standards body has ever seriously examined. And unlike the Google study, which looked for patterns in class names, this dataset captures the long tail of non‑standard elements — the names people invent for actual elements when the platform doesn’t give them what they need.</p>
-<p>What emerges is a portrait of the web as it is lived: messy, inventive, repetitive, global, and full of reinvention. It’s also a mirror held up to the platform itself.</p>
-<p>But, it's also much more complex to study than I could have imagined a decade ago, and I really wish that the W3C (and member orgs which include academia) had taken up the charge to begin to figure out how to really study the web and use that information to inform standards work.</p>
-<section class="sectioning">
-<h2 class="contextual-heading" style="font-size: 2.5rem;">What's difficult about it...</h2>
-<p>One problem is that the dataset itself has some fairly extreme bias.  The crawl doesn't hit anything that isn't on the public internet - that means it excludes intranets which are <em>massive</em>.  In fact, most of my career was spent working on intranets.  The crawl captures only home pages, plus the target of whatever it interprets as the largest link on that page.  It also can't get to anything that requires login - which means that for a site like twitter or bluesky or mastodon, you're going to get something very unrepresentative of any of those.  So, one challenge I'd love to see us trying to tackle is how to get even better data representation.  It's hard to "pave cowpaths" if they're in a country we can't even see into.</p>
-<p>Initially I had this idea that we could watch for the adoption of tags - imagining that we'd get some that would become <em>very</em> popular, just like we did with JavaScript libraries and frameworks.  However, it turns out that this is not the signal it might first appear to be.  An element appearing in tens of thousands or even hundreds of thousands of pages is often simply because they are part of a larger successful system.  If Wix or Shopify create some custom elements that work behind the WYSIWYG tooling, and lots of people use it to create their pages - then suddenly that element gets very very popular - even if it isn't actually particularly good.  In fact, we can see shifts in the data where the teams themselves changed their minds and another version supplants the first very quickly because it's simply internal.</p>
-<p>Then, I thought that perhaps what we can do with the dataset instead, is to squint at it and look a little more abstractly at what people are naming their elements and see if people are re-solving similar problems.  Do we find, for example, multiple non-standard element names that appear to be about tabs?  Yes! Clearly that is indicative that we need a native element, right?  <em>Maybe</em>.  It's a bit more nuanced than that.  Here are the most commonly re-created/repeated non-standard element themes:</p>
-<ul>
-<li>Navigation  </li>
-<li>Headers and footers  </li>
-<li>Carousels and sliders</li>
-<li>Modals  </li>
-<li>Search bars  </li>
-<li>Product cards  </li>
-<li>Login forms  </li>
-<li>Cookie banners  </li>
-<li>Accordions  </li>
-<li>Tabs   </li>
-<li>Toasts  </li>
-<li>Breadcrumbs</li>
-</ul>
-<p>While we don't have several of these in standard HTML, we <em>do</em> have native <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;dialog&gt;</code>, and <code>&lt;search&gt;</code> elements, and even accordions via the <code>name</code> attribute of <code>&lt;details&gt;</code>.  And yet, the wild still contains hundreds or thousands of custom elements with names like <code>&lt;app-header&gt;</code>, <code>&lt;site-footer&gt;</code>, <code>&lt;main-nav&gt;</code>, <code>&lt;modal-dialog&gt;</code>, <code>&lt;search-box&gt;</code>, and <code>&lt;accordion-panel&gt;</code>.</p>
-<p>Native primitives may exist, but not at the same level of abstraction as these.  <code>&lt;header&gt;</code> and <code>&lt;footer&gt;</code> in HTML are structural, not behavioral.  <code>&lt;dialog&gt;</code> is behavioral, but not styled.  <code>&lt;search&gt;</code> exists, but doesn’t solve autocomplete, filtering, or results.</p>
-<p>So developers build those - and, if you stop and think about it, not all non-standard elements are equally as undesirable.  Many of them will be simple decorations or thin wrappers that <em>do</em> use their native counterparts.  Where there is definitely some interesting thing to study is where there is clear generic need where the platform doesn't provide anything close.  Above, tabs, for example.</p>
-</section>
-<section class="sectioning">
-	<h2 class="contextual-heading" style="font-size: 2.5rem;">Observations..</h2>
-<p>Here are many observations from the data, in no real particular order of importance.</p>
-	<section class="sectioning">
-		<h3 class="contextual-heading" style="font-size: 3rem;">Forms and Inputs: Tweaked, Wrapped, and Re‑Wrapped</h3>
-<p>Forms and inputs are a great example of the constant re-invention I just described.  Sometimes it's because the native element is insufficient, but that's not <em>necessarily</em> the case.  In some cases they're just slight wrappers.  Among them are lots and lots of "pickers" and "selecters" that show up...</p>
-<ul>
-<li><code>&lt;custom-select&gt;</code></li>
-<li><code>&lt;date-picker&gt;</code></li>
-<li><code>&lt;variant-picker&gt;</code></li>
-<li><code>&lt;quantity-selector&gt;</code></li>
-</ul>
-<p>There is already a lot of ongoing work to make native form elements (including selects) require less code and just be more stylable and flexible, and the data at least suggests that such efforts will be very welcome.</p>
-</section>
-<section class="sectioning">
-<h3 class="contextual-heading" style="font-size: 3rem;">Hidden Machinery</h3>
-<p>A surprising number of elements aren’t UI components at all. They’re runtime markers:</p>
-<ul>
-<li><code>&lt;ng-container&gt;</code></li>
-<li><code>&lt;router-outlet&gt;</code></li>
-<li><code>&lt;astro-island&gt;</code></li>
-<li><code>&lt;ion-router-outlet&gt;</code></li>
-<li><code>&lt;next-route-announcer&gt;</code></li>
-</ul>
-<p>These exist because frameworks need declarative boundaries for hydration, routing, rendering or template expansion. I suppose it is debatable wither these are an indicator of “missing HTML features”, or just how much.  </p>
-</section>
-<section class="sectioning">
-
-<h3 class="contextual-heading" style="font-size: 3rem;">Carousels (and sliders... and toasts)</h3>
-<p>I don't love carousels, but it's hard to deny that they are popular.  There are <em>dozens</em> of distinct and identifiable carousel/slider elements in the dataset and they appear <em>a lot</em>.  I really dislike a few bits of Google's attempt to make CSS-only carousels possible, but it's pretty clear why they chose to tackle that problem. I guess it is worth stressing again the bias in the dataset here - if there is a page I most expect to see a carousel, it is exactly the primary one the archive crawls.  So, while it is the most popular in the dataset, I don't know that it is the most popular all-around. You can see why Google winds up with their proposals though, toasts are on that top list too.</p>
-</section>
-
-<section class="sectioning">
-<h3 class="contextual-heading" style="font-size: 3rem;">Structural semantics?</h3>
-<p>There are a few broad categories where the main point seems to be "semantics". That is, very often many of these don't actually <em>do</em> anything, beyond provide some hooks, mainly for styling.  They aren't actually even custom elements sometimes (or maybe even often) - just non-standard elements. </p>
-<section class="sectioning">
-<h4 class="contextual-heading" style="font-size: 3.5rem;">e-commerce</h4>
-<p>Dozens of these surround e-commerce.  There are tens of thousands of sites that use elements with names (and variants).</p>
-<details>
-<summary>Product &amp; merchandising</summary>
-<ul>
-<li><code>&lt;product-card&gt;</code></li>
-<li><code>&lt;product-title&gt;</code></li>
-<li><code>&lt;product-price&gt;</code></li>
-<li><code>&lt;product-rating&gt;</code></li>
-<li><code>&lt;product-variant&gt;</code></li>
-<li><code>&lt;product-gallery&gt;</code></li>
-<li><code>&lt;product-description&gt;</code></li>
-<li><code>&lt;product-badge&gt;</code></li>
-</ul>
-</details>
-<details>
-<summary>Pricing &amp; money</summary>
-<ul>
-<li><code>&lt;price-money&gt;</code></li>
-<li><code>&lt;sale-price&gt;</code></li>
-<li><code>&lt;compare-at-price&gt;</code></li>
-<li><code>&lt;discount-amount&gt;</code></li>
-<li><code>&lt;currency-display&gt;</code></li>
-</ul>
-</details>
-<details>
-<summary>Inventory &amp; availability</summary>
-<ul>
-<li><code>&lt;stock-status&gt;</code></li>
-<li><code>&lt;pickup-availability&gt;</code></li>
-<li><code>&lt;delivery-estimate&gt;</code></li>
-<li><code>&lt;inventory-level&gt;</code></li>
-</ul>
-</details>
-
-<details>
-<summary>Cart &amp; checkout</summary>
-<ul>
-<li><code>&lt;cart-items&gt;</code></li>
-<li><code>&lt;cart-count&gt;</code></li>
-<li><code>&lt;checkout-button&gt;</code></li>
-<li><code>&lt;order-summary&gt;</code></li>
-</ul>
-</details>
-
-<p>Very interestingly they are often used alongside actual machine readable semantics via jsonLD in the same markup.  </p>
-<p>While the vast majority of these elements appear because of common tooling, the fact that there are dozens of variants of similar names appearing on smaller numbers of sites indicates there is something widely interesting here. It's hard to say what it is other than that it would be nice to have a common structural semantic that would work for both purposes.</p>
-<p>I guess the biggest surprise here is that if it's true, why hasn't such a thing arisen already? It is entirely within the community's power to develop such a thing.  Perhaps the answer is that there is just so much variance it isn't easily plausible.  Maybe templating would somehow allow us to achieve a common pattern which achieved this based on the shared jsonLD semantics.</p>
-</section>
-<section class="sectioning">
-<h4 class="contextual-heading" style="font-size: 3.5rem;">Publishing &amp; Editorial Semantics</h4>
-<p>CMSes and news sites often invent tags for editorial structure, and many of these are sticking around.</p>
-<details>
-<summary>Content structure</summary>
-<ul>
-<li><code>&lt;article-header&gt;</code></li>
-<li><code>&lt;article-summary&gt;</code></li>
-<li><code>&lt;article-author&gt;</code></li>
-<li><code>&lt;article-date&gt;</code></li>
-<li><code>&lt;article-tags&gt;</code></li>
-<li><code>&lt;article-tag&gt;</code></li>
-<li><code>&lt;article-category&gt;</code></li>
-<li><code>&lt;byline&gt;</code></li>
-<li><code>&lt;dateline&gt;</code></li>
-<li><code>&lt;pullquote&gt;</code></li>
-<li><code>&lt;footnote&gt;</code></li>
-</ul>
-</details>
-<details>
-<summary>Taxonomy</summary>
-<ul>
-<li><code>&lt;tag-list&gt;</code></li>
-<li><code>&lt;category-label&gt;</code></li>
-<li><code>&lt;topic-header&gt;</code></li>
-</ul>
-</details>
-<p>These reflect the needs of journalism and long‑form content.</p>
-</section>
-<section class="sectioning">
-	<h4 class="contextual-heading" style="font-size: 3.5rem;">Social &amp; Community Semantics</h4>
-<p>These show up in comment systems, forums, and social platforms.</p>
-	
-<details>
-	<summary>User‑generated content</summary>
-<ul>
-<li><code>&lt;comment&gt;</code></li>
-<li><code>&lt;comment-list&gt;</code></li>
-<li><code>&lt;comment-item&gt;</code></li>
-<li><code>&lt;comment-author&gt;</code></li>
-<li><code>&lt;comment-content&gt;</code></li>
-<li><code>&lt;comment-date&gt;</code></li>
-<li><code>&lt;comment-form&gt;</code></li>
-</ul>
-</details>
-
-<details>
-<summary>Identity</summary>
-<ul>
-<li><code>&lt;user-avatar&gt;</code></li>
-<li><code>&lt;user-name&gt;</code></li>
-<li><code>&lt;profile-card&gt;</code></li>
-</ul>
-<p>These encode relationships and interactions, not UI patterns.</p>
-</details>
-
-<details>
-<summary>Events</summary>
-<ul>
-<li><code>&lt;event-date&gt;</code></li>
-<li><code>&lt;event-location&gt;</code></li>
-<li><code>&lt;event-schedule&gt;</code></li>
-<li><code>&lt;event-details&gt;</code></li>
-</ul>
-<p>Again, these are domain objects, not widgets - and they have well established schema.org or microformats as well. </p>
-</details>
-
-<details>
-<summary>Invoicing</summary>
-<ul>
-<li><code>&lt;invoice&gt;</code></li>
-<li><code>&lt;invoice-line&gt;</code></li>
-<li><code>&lt;invoice-total&gt;</code></li>
-<li><code>&lt;invoice-summary&gt;</code></li>
-</ul>
-</details>
-
-<p>Before the web came along, there were already national and international standards around electronically trading informtation like invoices - and when XML was sold, invoices were a common example.  Here we are again.</p>
-</section>
-
-</section>
-
-<section class="sectioning">
-	<h3 class="contextual-heading" style="font-size: 3rem;">"Namespaced" Elements</h3>
-
-<p>Several elements like `o:p`, `rdf:rdf`, `dc:format`, `cc:work`, `fb:like`, `g:plusone` appear in the top 100.  These basically were thinking of an XHTML future (namespacing) that never really arrived.  However, HTML has always allowed it - so that's just the tag name.  In many ways, it's just as good.  Interestingly, these may be some of the better examples of what I'd like to see happen - they are widely understood.</p>
-
-<p>Conversely, while hugely successful, the share buttons are more an indication of a desire than something we could actually standardize in precisely that way.  They also point to a desire _in time_.  Google Plus doesn't even exist anymore, `fb:like` is from a time when Facebook was at the top of the most interesting places to be.  Maybe one of the things we've learned is that this is way handier to do at the browser/OS levels?  I suppose the Web Share API was a part of thinking how we'd deal with this.</p>
-
-<p>The fact that they both still appear so much is also kind of an indication of age of the page and slow replacement of underlying tools.</p>
-
-</section>
-
-<section class="sectioning">
-	<h3 class="contextual-heading" style="font-size: 3rem;">Typos, Encoding Errors, and the Weird Stuff</h3>
-<p>One of the most delightful parts of the dataset is the long tail of what are almost certainly just typos:</p>
-<ul>
-<li><code>&lt;prodcut-card&gt;</code></li>
-<li><code>&lt;navgation&gt;</code></li>
-<li><code>&lt;contianer&gt;</code></li>
-</ul>
-<p>The fact that these can appear on tens of thousands of sites because they are part of common tooling helps re-enforce that not every non-standard element is a signal. :)</p>
-</section>
-<section class="sectioning">
-<h3 class="contextual-heading" style="font-size: 3rem;">In conclusion...</h3>
-<p>I wish that I could say "Ah ha - the data says very clearly that <em>these</em> are the specific things we should definitely 'just write down' now" in the way that I imagined a decade ago, but I don't think we're there yet.  I guess if I had to give three things I'd like to see happen from here they'd be:</p>
-<ol>
-<li><p>We need lots more effort in thinking about how to study these things.  I would love to see real investment in this space.  This year, at last, the W3C is hiring someone to study the web.  I'm not yet sure what that looks like but I look forward to trying to discuss more with them.</p>
-</li>
-<li><p>We need a real community effort - an <a href="https://ul.org/about/our-history/">Underwriters Labs</a> for custom elements, with participation and funding from orgs with money.  We don't necessarily need "the one true tabs" as much as we need a place to find what I expect will be a very few sets of tabs as custom elements which we can trust like we trust native elements.  Given a little bit of time, I have faith that this will naturally sort itself into a few 'winners'.  </p>
-</li>
-<li><p>That community effort might also include things which won't ever have native implmentations, but which lay down some kind of light semantic meaning or compound styling structure that we all begin to agree on - like product cards or breadcrumbs.</p>
-</li>
-</ol>
-<p>A lot of this is pretty adjacent/close to the ideas behind OpenUI and it's possible some of this could just happen there.  However, due mainly to limits and participation, OpenUI has really not really produced custom elements or worked to somehow list or grade and promote them (though we did study them quite a bit in the tabs research).  The effort led by Brad Frost to think about a "global design system" in particular might be closer to some of these ideas.</p>
-</section>
 </section>
 ]]></content>
     </entry>
