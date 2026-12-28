@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="The Blessing of the Strings">
-    <meta name="twitter:description" content="Trusted Types have been a proposal by Google for quite some time at this point, but it's currently getting a lot of attention and work in all browsers (Igalia is working on impleme">
+    <meta name="twitter:description" content="Trusted Types have been a proposal by Google for quite some time at this point, but it&#39;s currently getting a lot of attention and work in all browsers (Igalia is working on impleme">
     <meta name="twitter:image" content="https://bkardell.com/media/2024/holy.gif">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,7 +503,113 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
+    <link rel="stylesheet" href="/code.css">
+    <script type="module" src="/microlighter/microlighter.min.js"></script>
     <style> 
       .captioned-image { font-size: 0.9rem; }
       .thanksTo { font-style: italic; font-size: 0.8rem; }
@@ -406,8 +646,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +688,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,45 +718,20 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 04/03/2024</div><article posted-on="04/03/2024" class="sectioning">
-    <h1 class="contextual-heading">The Blessing of the Strings</h1>
-    <p class="segue">Trusted Types have been a proposal by Google for quite some time at this point, but it's currently getting a lot of attention and work in all browsers (Igalia is working on implementations in WebKit and Gecko, sponsored by Salesforce and Google, respectively). I've been looking at it a lot and thought it's probably something worth writing about.</p>
-    <script src="../prism.js"></script>
-    <link rel="stylesheet" href="../prism.css">
-    <style>
-    	code {
-    		color: #013866;
-    	}
-
-    	h2 {     
-    		background: linear-gradient(55deg, transparent, #e5eef9);
-    	}
-
-    	article th, article tr:nth-child(2n) {
-		    background: #daedf8;
-		}
- 
-    	article table {
-		    font-size: 1.2rem;
-		}
-		article th:first-child,
-		article td:first-child {
-			font-size: 1rem;
-			text-wrap: none;
-		}
-    </style>
-    <p>The Trusted Types proposal is about preventing Cross-site scripting (XSS), and rides atop Content Security Policy (CSP) and allows website maintainers to say "require trusted-types". Once required, lots of the Web Platform's dangerous API surfaces ("sinks") which currently require a string will now require... well, a <em>different</em> type.</p>
-    <p><code>myElement.innerHTML</code> (and a whole lot of other APIs) for example, would now require a <code>TrustedHTML</code> object instead of just a string.</p>
-    <p>You can think of <code>TrustedHTML</code> as an interface indicating that a string has been somehow specially "blessed" as safe... Sanitized.</p>
-    <figure class="captioned-image">
-    	<img src="/media/2024/holy.gif" style="width:100%;max-width:800px;" alt="the Holy Hand grenade scene from Monty Python's Holy Grail">
-    	<figcaption>And Saint Attila raised the string up on high, saying, 'O Lord, bless this thy string, that with it we may trust that it is free of XSS...' <a href="https://www.youtube.com/watch?v=xOrgLj9lOwk">[ref]</a>.</figcaption>
-    </figure>
-    <section class="sectioning">
-        <h2 class="contextual-heading" id="blessing-strings">Granting Blessings</h2>
-        <p>The interesting thing about this is how one goes about blessing strings, and how this changes the dynamics of development and safety to protect from XSS.</p>
-        <p>To start with, there is a new global <code>trustedTypes</code> object (available in both window and workers) with a method called <code>.createPolicy</code> which can be used to create "policies" for blessing various kinds of input (<code>createHTML</code>, <code>createScript</code>, and <code>createScriptURL</code>). Trusted Types comes with the concept of a <em>default</em> policy, and the ability for you to register a specially named "default"...</p>
-        <pre><code class="language-javascript">//returns a policy, but you 
+    <main><div class="posted-on">Posted on 04/03/2024</div><article posted-on="04/03/2024" class="sectioning"><h1 class="h-">The Blessing of the Strings</h1>
+<p class="segue">Trusted Types have been a proposal by Google for quite some time at this point, but it's currently getting a lot of attention and work in all browsers (Igalia is working on implementations in WebKit and Gecko, sponsored by Salesforce and Google, respectively). I've been looking at it a lot and thought it's probably something worth writing about.</p>
+<p>The Trusted Types proposal is about preventing Cross-site scripting (XSS), and rides atop Content Security Policy (CSP) and allows website maintainers to say "require trusted-types". Once required, lots of the Web Platform's dangerous API surfaces ("sinks") which currently require a string will now require... well, a <em>different</em> type.</p>
+<p><code>myElement.innerHTML</code> (and a whole lot of other APIs) for example, would now require a <code>TrustedHTML</code> object instead of just a string.</p>
+<p>You can think of <code>TrustedHTML</code> as an interface indicating that a string has been somehow specially "blessed" as safe... Sanitized.</p>
+<figure class="captioned-image">
+  <img src="/media/2024/holy.gif" style="width:100%;max-width:800px;" alt="the Holy Hand grenade scene from Monty Python's Holy Grail">
+  <figcaption>And Saint Attila raised the string up on high, saying, 'O Lord, bless this thy string, that with it we may trust that it is free of XSS...' <a href="https://www.youtube.com/watch?v=xOrgLj9lOwk">[ref]</a>.</figcaption>
+</figure>
+<section class="sectioning">
+  <h2 class="h-" id="blessing-strings">Granting Blessings</h2>
+<p>The interesting thing about this is how one goes about blessing strings, and how this changes the dynamics of development and safety to protect from XSS.</p>
+<p>To start with, there is a new global <code>trustedTypes</code> object (available in both window and workers) with a method called <code>.createPolicy</code> which can be used to create "policies" for blessing various kinds of input (<code>createHTML</code>, <code>createScript</code>, and <code>createScriptURL</code>). Trusted Types comes with the concept of a <em>default</em> policy, and the ability for you to register a specially named "default"...</p>
+<pre><code class="language-javascript">//returns a policy, but you 
 // don't really need to do anything 
 // with the default one
 trustedTypes.createPolicy(
@@ -514,31 +741,26 @@ trustedTypes.createPolicy(
           return DOMPurify.sanitize(s) 
       } 
     }
-);</code></pre>
-        <p>And now, the practical upshot is that <em>all attempts to set HTML will be sanitized</em>... So if there's some code that tries to do:</p>
-        <pre><code class="language-javascript">// if str contains
+);
+</code></pre>
+<p>And now, the practical upshot is that <em>all attempts to set HTML will be sanitized</em>... So if there's some code that tries to do:</p>
+<pre><code class="language-javascript">// if str contains
 // `&amp;lt;img src="no" onerror="&lt;em&gt;dangerous code&lt;/em&gt;" &amp;gt;`;
-target.innerHTML =  str;</code></pre>
-        <p>Then the <code>onerror</code> attribute will be <em>automatically</em> stripped (sanitized) before <code>.innerHTML</code> gets it.</p>
-        
-        <p><strong><em>Hey that's pretty cool!</em></strong></p>
-
-        <figure class="captioned-image">
-    		<img src="/media/2024/monty.gif" style="width:100%;max-width:400px;" alt="one of the scenes where the castle guard is mocking arthur and his men">
-    		<figcaption>It's almost like you just put defenses around all that stuff and can just peer over the wall at would be attackers and make faces at them....</figcaption>
-    	</figure>
-
-        <p>But wait... can't someone come along then and just create a more lenient policy called default?</p>
-        
-        <p>No! That will throw an exception!</p>
-
-        <p>Also, you don't <em>have</em> to create a default. If you don't, and someone tries to use one of those methods to assign a string, it will throw.</p>
-
-        <p>The only thing this enforcement cares about is that it is one of these "blessed" types. Website administrators can also provide (in the header) the name of 1 or more policies which should be created. </p>
-
-        <p>Any attempts to define a policy not in that list will throw (it's a bit more complicated than that, see <a href="#name-your-policy">Name your Policy</a> below). Let's imagine that in the header we specified that a policy named "sanitize" is allowed to be created. </p>
-        <p>Maybe you can see some of why that starts to get really interesting. In order to use any of those APIs (at all), you'd need access to a policy in order to bless the string. But because the policy which can do that blessing is a handle, it's up to you what code you give it to... </p>
-        <pre><code class="language-javascript">{
+target.innerHTML =  str;
+</code></pre>
+<p>Then the <code>onerror</code> attribute will be <em>automatically</em> stripped (sanitized) before <code>.innerHTML</code> gets it.</p>
+<p><strong><em>Hey that's pretty cool!</em></strong></p>
+<figure class="captioned-image">
+  <img src="/media/2024/monty.gif" style="width:100%;max-width:400px;" alt="one of the scenes where the castle guard is mocking arthur and his men">
+  <figcaption>It's almost like you just put defenses around all that stuff and can just peer over the wall at would be attackers and make faces at them....</figcaption>
+</figure>
+<p>But wait... can't someone come along then and just create a more lenient policy called default?</p>
+<p>No! That will throw an exception!</p>
+<p>Also, you don't <em>have</em> to create a default. If you don't, and someone tries to use one of those methods to assign a string, it will throw.</p>
+<p>The only thing this enforcement cares about is that it is one of these "blessed" types. Website administrators can also provide (in the header) the name of 1 or more policies which should be created.</p>
+<p>Any attempts to define a policy not in that list will throw (it's a bit more complicated than that, see <a href="#name-your-policy">Name your Policy</a> below). Let's imagine that in the header we specified that a policy named "sanitize" is allowed to be created.</p>
+<p>Maybe you can see some of why that starts to get really interesting. In order to use any of those APIs (at all), you'd need access to a policy in order to bless the string. But because the policy which can do that blessing is a handle, it's up to you what code you give it to...</p>
+<pre><code class="language-javascript">{
   const sanitizerPolicy = 
       trustedTypes.createPolicy(
         "sanitize",
@@ -547,7 +769,6 @@ target.innerHTML =  str;</code></pre>
             return DOMPurify.sanitize(s) 
         } 
   );
-
 
     // give someOtherModule access to a sanitization policy
     someOtherModule.init(sanitizerPolicy)
@@ -560,68 +781,68 @@ target.innerHTML =  str;</code></pre>
 // Anything out here also doesn't have 
 // access to a sanitization policy
 </code></pre>
-        <p>What's interesting about this is that the thing doing the trusting on the client, is actually <em>on</em> the client as well - but the pattern ensures that this becomes a considerably more finite problem. It is much easier to audit whether the "trust" is warranted. That is, we can look at the above to see that there is only one policy and it only supports creating HTML. We can see that the trust there is placed in DOMPurify, and even that amount of trust is only provided to select modules.</p>
-        <p>Finally, most importantly: It is a pattern that is machine enforceable. Anything that tries to use any of those APIs without a blessed string (a Trusted Type) will fail... Unless you ask it not to.</p>
-    </section>
-    <section class="sectioning">
-        <h2 class="contextual-heading" id="dont-throw-just-help">Don't Throw, Just Help?</h2>
-        <p>Shutting down all of those APIs after the fact is hard because all of those dangerous APIs are also really useful and therefore widely used. As I said earlier, auditing to find and understand all uses of them all is pretty difficult. Chances are pretty good that there might just be a lot more unsafe stuff floating around in your site than you expected.</p>
-        <p>Instead of <code>Content-Security-Policy</code> CSP headers, you can send <code>Content-Security-Policy-Report-Only</code> and include a directive that includes <code>report-to /csp-violation-report-endpoint/</code> where <code>/csp-violation-report-endpoint/</code> is an endpoint path (on the same origin). If set, whenever violations occur, browsers should send a request to <a href="https://w3c.github.io/webappsec-csp/#report-violation">report a violation</a> to that endpoint (JSON formatted with lots of data). </p>
-        <p>The general idea is that it is then pretty easy to turn this on and monitor your site to discover where you might have some problems, and begin to work through them. This should be especially good for your QA environment. Just keep in mind that the report doesn't actually prevent the potentially bad things from happening, it just lets you know they exist.</p>
-    </section>
-    <section class="sectioning">
-        <h2 class="contextual-heading" id="shouldnt-there-just-be-a-standard-santizer-too">Shouldn't there just <em>be</em> a standard santizer too?</h2>
-        <p><a href="https://github.com/WICG/sanitizer-api">Yes!! That is also a thing that is being worked on</a>.</p>
-    </section>
-    <section class="sectioning">
-        <h2 class="contextual-heading" id="name-your-policy">Name Your Policy</h2>
-        <p>I'm not going to lie, I found CSP/headers to be both a little confusing to read and to figure out their relationships. You might see a header set up to report only....</p>
-        <p><code>Content-Security-Policy-Report-Only: report-uri /csp-violation-report-endpoint; default-src 'self'; require-trusted-types-for 'script'; trusted-types one two;</code></p>
-        <p>Believe it or not that's a fairly simple one. Basically though, you split it up on semi-colons and each of those is a directive. The directive has a name like "report-uri" followed by whitespace and then a list of values (potentially containing only 1) which are whitespace separated. There are also keyword values which are quoted.</p>
-        <p>So, the last two parts of this are about Trusted Types. The first, <code>require-trusted-types-for</code> is about what gets some kind of enforcement and really the only thing you can put there currently is the keyword <code>'script'</code>. The second, <code>trusted-types</code> is about what policies can be created.</p>
-        <p>Note that I said "some kind of enforcement" because the above is "report only" which means those things will report, but not actually throw, while if we just change the name of the header from <code>Content-Security-Policy-Report-Only</code> to <code>Content-Security-Policy</code> lots of things might start throwing - which didn't greatly help my exploration. So, here's a little table that might help..</p>
-        <table>
-            <thead>
-                <tr>
-                    <th>If the directives are...</th>
-                    <th>then...</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><em>(missing)</em></td>
-                    <td>You can create whatever policies you want (except duplicates), but they aren't enforced in any way.</td>
-                </tr>
-                <tr>
-                    <td><code>require-trusted-types-for 'script';</code></td>
-                    <td>You can create whatever policies you want (except duplicates), and they are enforced. All attempts to assign strings to those sinks will throw. This means if you create a policy named default, it will 'bless' strings through that automatically, but it also means anyone can create any policy to 'bless' strings too.</td>
-                </tr>
-                <tr>
-                    <td><code>trusted-types</code></td>
-                    <td>You cannot create any policies whatsoever. Attempts to will throw.</td>
-                </tr>
-                <tr>
-                    <td><code>trusted-types 'none'</code></td>
-                    <td>Same as with no value.</td>
-                </tr>
-                <tr>
-                    <td><code>trusted-types a b</code></td>
-                    <td>You can call <code>createPolicy</code> with names 'a' and 'b' exactly once. Attempts to call with other names (including 'default'), or repeatedly will throw.</td>
-                </tr>
-                <tr>
-                    <td><code>trusted-types default</code></td>
-                    <td>You can call <code>createPolicy</code> with names 'default' exactly once. Attempts to call with other names, or repeatedly will throw.</td>
-                </tr>
-                <tr>
-                    <td><code>require-trusted-types-for 'script'; trusted-types a</code></td>
-                    <td>You can call <code>createPolicy</code> with names 'a' exactly once. Attempts to call with other names (including default), or repeatedly will throw. All attempts to assign strings to those sinks will throw unless they are 'blessed' from a function in a policy named 'a'</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
+<p>What's interesting about this is that the thing doing the trusting on the client, is actually <em>on</em> the client as well - but the pattern ensures that this becomes a considerably more finite problem. It is much easier to audit whether the "trust" is warranted. That is, we can look at the above to see that there is only one policy and it only supports creating HTML. We can see that the trust there is placed in DOMPurify, and even that amount of trust is only provided to select modules.</p>
+<p>Finally, most importantly: It is a pattern that is machine enforceable. Anything that tries to use any of those APIs without a blessed string (a Trusted Type) will fail... Unless you ask it not to.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-" id="dont-throw-just-help">Don't Throw, Just Help?</h2>
+<p>Shutting down all of those APIs after the fact is hard because all of those dangerous APIs are also really useful and therefore widely used. As I said earlier, auditing to find and understand all uses of them all is pretty difficult. Chances are pretty good that there might just be a lot more unsafe stuff floating around in your site than you expected.</p>
+<p>Instead of <code>Content-Security-Policy</code> CSP headers, you can send <code>Content-Security-Policy-Report-Only</code> and include a directive that includes <code>report-to /csp-violation-report-endpoint/</code> where <code>/csp-violation-report-endpoint/</code> is an endpoint path (on the same origin). If set, whenever violations occur, browsers should send a request to <a href="https://w3c.github.io/webappsec-csp/#report-violation">report a violation</a> to that endpoint (JSON formatted with lots of data).</p>
+<p>The general idea is that it is then pretty easy to turn this on and monitor your site to discover where you might have some problems, and begin to work through them. This should be especially good for your QA environment. Just keep in mind that the report doesn't actually prevent the potentially bad things from happening, it just lets you know they exist.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-" id="shouldnt-there-just-be-a-standard-santizer-too">Shouldn't there just <em>be</em> a standard santizer too?</h2>
+<p><a href="https://github.com/WICG/sanitizer-api">Yes!! That is also a thing that is being worked on</a>.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-" id="name-your-policy">Name Your Policy</h2>
+<p>I'm not going to lie, I found CSP/headers to be both a little confusing to read and to figure out their relationships. You might see a header set up to report only....</p>
+<p><code>Content-Security-Policy-Report-Only: report-uri /csp-violation-report-endpoint; default-src 'self'; require-trusted-types-for 'script'; trusted-types one two;</code></p>
+<p>Believe it or not that's a fairly simple one. Basically though, you split it up on semi-colons and each of those is a directive. The directive has a name like "report-uri" followed by whitespace and then a list of values (potentially containing only 1) which are whitespace separated. There are also keyword values which are quoted.</p>
+<p>So, the last two parts of this are about Trusted Types. The first, <code>require-trusted-types-for</code> is about what gets some kind of enforcement and really the only thing you can put there currently is the keyword <code>'script'</code>. The second, <code>trusted-types</code> is about what policies can be created.</p>
+<p>Note that I said "some kind of enforcement" because the above is "report only" which means those things will report, but not actually throw, while if we just change the name of the header from <code>Content-Security-Policy-Report-Only</code> to <code>Content-Security-Policy</code> lots of things might start throwing - which didn't greatly help my exploration. So, here's a little table that might help..</p>
+<table>
+  <thead>
+    <tr>
+      <th>If the directives are...</th>
+      <th>then...</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><em>(missing)</em></td>
+      <td>You can create whatever policies you want (except duplicates), but they aren't enforced in any way.</td>
+    </tr>
+    <tr>
+      <td><code>require-trusted-types-for 'script';</code></td>
+      <td>You can create whatever policies you want (except duplicates), and they are enforced. All attempts to assign strings to those sinks will throw. This means if you create a policy named default, it will 'bless' strings through that automatically, but it also means anyone can create any policy to 'bless' strings too.</td>
+    </tr>
+    <tr>
+      <td><code>trusted-types</code></td>
+      <td>You cannot create any policies whatsoever. Attempts to will throw.</td>
+    </tr>
+    <tr>
+      <td><code>trusted-types 'none'</code></td>
+      <td>Same as with no value.</td>
+    </tr>
+    <tr>
+      <td><code>trusted-types a b</code></td>
+      <td>You can call <code>createPolicy</code> with names 'a' and 'b' exactly once. Attempts to call with other names (including 'default'), or repeatedly will throw.</td>
+    </tr>
+    <tr>
+      <td><code>trusted-types default</code></td>
+      <td>You can call <code>createPolicy</code> with names 'default' exactly once. Attempts to call with other names, or repeatedly will throw.</td>
+    </tr>
+    <tr>
+      <td><code>require-trusted-types-for 'script'; trusted-types a</code></td>
+      <td>You can call <code>createPolicy</code> with names 'a' exactly once. Attempts to call with other names (including default), or repeatedly will throw. All attempts to assign strings to those sinks will throw unless they are 'blessed' from a function in a policy named 'a'</td>
+    </tr>
+  </tbody>
+</table>
+</section>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1133,5 +1354,4 @@ target.innerHTML =  str;</code></pre>
 
     })
   </script>
-
-</body></html>
+</html>

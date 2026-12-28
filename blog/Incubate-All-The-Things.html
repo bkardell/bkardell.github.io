@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Incubate All the Things">
-    <meta name="twitter:description" content="There's a conversation going on right now on the mailing list public-w3process, it's exceptionally long and twisty at this point, it took me a few hours to get caught up and... Wai">
+    <meta name="twitter:description" content="There&#39;s a conversation going on right now on the mailing list public-w3process, it&#39;s exceptionally long and twisty at this point, it took me a few hours to get caught up and... Wai">
     <meta name="twitter:image" content="https://bkardell.com/media/incubate_the_things.jpg?a=1">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,91 +716,51 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 12/26/2016</div><article posted-on="12/26/2016" class="sectioning">
-	<h1 class="contextual-heading">Incubate All the Things</h1>
-	<p class="segue">There's a conversation going on right now on the mailing list public-w3process, it's exceptionally long and twisty at this point, it took me a few hours to get caught up and... Wait, what's that? You've never even heard of this mailing list? No worries, I'll fill you in and tell you why this is important...</p>
-
-	<p>Chances are pretty good that you've never even heard of the <a href="https://lists.w3.org/Archives/Public/public-w3process/">public-w3process</a> group, but it's dedicated toward discussion of, effectively, process changes at the W3C.</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">The Process</h2>
-		<p>Everything about how the W3C works is codified in a document called "The Process".  It's a really important document, but a <em>very</em> dull one.  However, if you want to change the way that the W3C actually <em>works</em>, then ultimately, you have to modify it, which must be done in accordance with... surprise: The Process.</p>
-
-		<p>Generally speaking, the Terrible, Awful, Horrible, No Good, Very Bad Job of maintaining this document is the domain of the Advisory Board (AB).  It takes a long time and it is painful process that involves lots of debate with lots of people about all sorts of arcane silliness.</p>
-
-		<p>Traditionally, these changes and discussion about them had happened more or less behind closed doors until this list was started in 2011.  Kudos to the W3C for opening it up.  Now, pretty much anyone in the whole world can follow, read, join or participate in the discussion, etc.</p>
-
-		<p>If a process change occurs in the forrest... Well, you might see where I'm going with this: In the ~5 years that it's been open, only 43 brave souls on the entire planet have signed up.  Far fewer have actually participated at all and only a tiny few are involved more than a few times.  You might wonder why that is, because it sounds kind of crazy.  Let me answer by way of analogy:  If someone forced you to choose between following W3C process changes and eating drywall, I'd recommend getting a bib and a whole lot of your favorite condoment. It is that boring and arcane.</p>
-
-		<p>Right now there is a conversation happening there which is 50+ replies deep and spans several different email threads.  Most of the posts are about this size of this article and the topic is incubation.</p>
-	</section>
-
-	<p><em>Zzzz... ok, wake up, this is where the real important stuff enters.</em></p>
-
-	<p>As you may or may not know, there is a movement in the W3C to embrace incubation as a part of the process.  I've mentioned aspects of this in blog posts since before there was an thing with a name we could point to, but I don't know that I've ever written about it and explained why I think it is so important on it's own, so here it is....</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Old Fiction: Why we need incubation</h2>
-		<p>If you ask "who writes the specs" the answer is inevitably "some standard development organization".  This often leads to the wrong mental image.  To paraphrase a friend who will remain nameless just incase they regret their particularly colorful choice of words:</p>
-
-		<blockquote>So many people come to standards work with stars in their eyes and say, "Well, I just have to get it in the standard and it will be real" and "we're doing R&amp;D here" and... I just want to find ways to kill those people [because] this is really about consolidation and building a platform that we can agree upon and then building value on top of that [and markets in which they can fail].</blockquote>
-
-		<p>That's a big problem historically with no easy seeming answers deployed so far.  Or, rather, it's <em>several</em> big problems.  Let me explain...</p>
-
-		<p>Once you're on a working group you can propose anything and very frequently it is difficult for the average developer to tell the difference between "Just some shit than Brian wants to do" and "Something that has a really good shot at being widely implemented soon". There's also no formal recognition of some very real realities.</p>
-
-		<p>First, that they operate generally by willing cooperation of interested parties and very few actually fund development of the software or control the codebases required to make these things a reality. We can say "that sucks" or "it shouldn't be that way" but, we're  lying if we simply continue to pretend that that "isn't so".  It is.  Second, each of those organizations that do fund or control a codebase have different interests and priorites.</p>
-
-		<p>This mix of things leads to, as you might imagine, a lot of contention in the working groups themselves between all parties.</p>
-
-		<p>Worse still was the idea that browsers would ship "experimental" support by simply prefixing it.  Developers didn't understand that these were experimental and that their intent was to have <em>some</em> way for people to actually use it and give feedback about how to make it better and then kill it off in favor of the "real" thing - so that actually couldn't happen.  Instead, this led to even more contention - accusations that vendors were trying to create a scenario where the only viable option was to use precisely what they'd proposed.</p>
-
-		<p>All of this, as you can probably guess, leads to it taking a very long time to get both concensus and interoperable implementations widely deployed to where the average developer can actually try to use them, because there is some promise of actually getting some work done with it.  That is, after all, the point.  It is also, all too often the case that very frequently initial enthusiasm is quickly dampened as developers come to find that it isn't quite what they were hoping for and a number of things that they wanted aren't there, and that getting that means going back to the drawing board.</p>
-
-		<p>This is frequently the stage where a number of people attempt to enter the process, now that we have mostly open mailing lists.  To do so, they have to find which arcane list to join and figure that out.  Once joining they are often met with a number of unfortunate side-effects - the realization that this is noisy and complicated and takes a really long time."Super-groups" like CSS have tons of proposals at various stages and covering a staggering variety of concerns.  It is nearly economically impossible for a developer to be involved in the real formation of a spec.  These incentives mean that an awful lot of conversation that happens in the working groups surrounds trying to "get it right" for developers: What will they prefer, what will they understand, what use cases will they have.  Which, of course, everyone has an opinion on.  As you may predict, this makes things take even longer.</p>
-
-		<p>If all of this sounds kind of deeply intertwined and seems like it creates a kind of self-magnifying cascade of poo, I agree.  Thus, the desire to change it and the proposal for ways we might do better.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Incubation: Useful speculation</h2>
-		<p>Put very simply, incubation is based on the idea that until a certain point, things are really just useful speculation and that finding better ways to identify it as such and work within that idea may be very advantageous.  If we're really fortunate, instead of the cascade of bad, we can build a virtuous cycle of good. This is the aim of the Web Incubator Community Group (<a href="https://wicg.io">WICG</a>).</p>
-
-		<p>Instead of entering the conversation as a something that looks like more than it is in a working group then, ideas begin in incubation.  Incubation happens out in the open, and not on a mailing list where you have to subscribe to everything but in a forum where you can choose smaller, more focused topics to participate in and engage in those.  They don't just come from working group members either because they are, just that: Ideas.</p>
-
-		<p>No more vendors shipping with a prefix - experiments are experimental, they can't leak out into the open by being confused with more than they are.</p>
-
-		<p>This lowers the barrier to entry and focuses the discussion.  Working group members too can benefit from this as it turns out that not even all members are really interested in all things.  Let's just move the noise in to an appropriately noisy place and be clear about what it is until we're reasonably certain that it stands a really good chance of becomming more.</p>
-
-		<p>Incubation goes hand in hand with the <a href="https://extensiblewebmanifesto.org">Extensible Web Manifesto</a>.  For a lot of things, we can build <em>prollyfills</em>.  If you're unfamilliar with that term, there are some new efforts to re-brand those "speculative polyfills" - that is, something experimental which is intended to give you a very good idea what working with that standard will be like, but actually works today in all browers.  The idea here is to short-circut the conversation allowing developers to weigh in themselves at a far earlier stage and with a better value proposition.</p>
-
-		<p>How much earlier?  Well, the "real lifetime" of a lot of ideas that have made it to "widely deployed standard" status is a decade or more.  People were talking about what would become flexbox, for example, in at least 2004 (very possibly earlier).  <em>Most</em> of the things in Selectors Level 4 (and some still not in 4) were already in a draft in 1998.  But you couldn't <em>use</em> any of them.  This meant that taking the time to follow the conversations and understand them and comment on them along the way was impractical - very impractical.  It was intimidating too for anyone who wanted to discuss, and frustrating because chances are very good that there were long conversations and topics years ago that you really should have a look at before commenting, but how would you even know that.  The mailing lists make this hard.</p>
-		<p>By comparison, I have seen people turn around a functional approximation in incubation upon request in just a day or two.  Not all of them, of course, but it is frequently faster, the number of people who can contribute is much greater, and it is clearly nothing more than "potentially useful speculation" on a particular/limited topic.  Generally speaking, topics are much easier to deal with as topics than a collection of searchable emails.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Fears</h2>
-		<p>Change is difficult and make no mistake, including incubation as an even relatively formal concept in W3C is a change.  It's natural then that some people have fears. Working groups have been the exclusive way to work for a really long time. Why should something not happen in a working group if members of the working group think it should start there and most mailiing lists, like www-style, are technically forums open to the public?  How doesn't this hollow out working groups and make them nothing more than paper-pushers as things move through the process?</p>
-
-		<p>The interesting thing is, it's actually a smaller change in practice than you might think.  Currently, the vast majority of specs have a single primary editor and sometimes two or three collaborators.  They work outside of any working group and answer most of the questions, and have deep discussion and come back with an answer.  It's only at this point that the rest of the working group often talks about it much at all.  There are also exceptionally noisy conversations along the way between other folks on IRC or slack or lots of other venues to help them hammer out ideas which they then bring back to wider audiences.  They move the noise, because that's just how information works.  In many cases then, what incubation provides is, realistically, mostly a move of the venue and the admission of how serious/likely it is to become a standard.</p>
-		<p>Working Groups and Incubation are not mutually exclusive ideas, they are complimentary ideas. The aim of incubation is not to replace working groups, as much as to simply to help setup healthier scenarios that provide checks and balances earlier on and allow ideas to succeed or to improve or fork in ways that working groups currently make confusing and difficult.  It's to help balance out the idea of 'powers' and recognize realities.  It's even to just let ideas fail and move on.</p>
-
-		<p>Is it the only way to achieve these goals?  Probably not, and it's not fully fleshed out or perfect - but I think it's the best start on an answer that we have so far.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Cool Story Bro</h2>
-		<p>So why do you care, and what am I asking of you?  Well, it's my opinion that this is your Web, as much as it is any W3C member orgs Web.  Ultimately, it is developers who have to live with this stuff.  It's developers who advocate and adopt and occasionally complain about or even occasionally outright reject standards.  You are, in the end, a very important piece of the puzzle and I don't know that anyone is really specifically asking you what you think.  I don't think that you should have to wade through all of the discussions but, somehow, you should be heard.  Your voice matters, if you want it to.  But noone <em>else</em> is gonna do it, if we want to be involved, we've got to be involved.  I think that incubation is an important part of that, but I'm just one guy.  So I'm asking you to start a public discussion, share your perspective - tweet, blog, share. Or, if you're uninterested with changing anything, feel free to ignore.  Here's my own perspective:</p>
-
-
-		<div class="captioned-image">
-			<img src="/media/incubate_the_things.jpg?a=1" alt="Incubate All the Things">
-		</div>
-	</section>
-
-</article></main>
+    <main><div class="posted-on">Posted on 12/26/2016</div><article posted-on="12/26/2016" class="sectioning"><h1 class="h-">Incubate All the Things</h1>
+<p class="segue">There's a conversation going on right now on the mailing list public-w3process, it's exceptionally long and twisty at this point, it took me a few hours to get caught up and... Wait, what's that? You've never even heard of this mailing list? No worries, I'll fill you in and tell you why this is important...</p>
+<p>Chances are pretty good that you've never even heard of the <a href="https://lists.w3.org/Archives/Public/public-w3process/">public-w3process</a> group, but it's dedicated toward discussion of, effectively, process changes at the W3C.</p>
+<section class="sectioning">
+  <h2 class="h-">The Process</h2>
+<p>Everything about how the W3C works is codified in a document called "The Process". It's a really important document, but a <em>very</em> dull one. However, if you want to change the way that the W3C actually <em>works</em>, then ultimately, you have to modify it, which must be done in accordance with... surprise: The Process.</p>
+<p>Generally speaking, the Terrible, Awful, Horrible, No Good, Very Bad Job of maintaining this document is the domain of the Advisory Board (AB). It takes a long time and it is painful process that involves lots of debate with lots of people about all sorts of arcane silliness.</p>
+<p>Traditionally, these changes and discussion about them had happened more or less behind closed doors until this list was started in 2011. Kudos to the W3C for opening it up. Now, pretty much anyone in the whole world can follow, read, join or participate in the discussion, etc.</p>
+<p>If a process change occurs in the forrest... Well, you might see where I'm going with this: In the ~5 years that it's been open, only 43 brave souls on the entire planet have signed up. Far fewer have actually participated at all and only a tiny few are involved more than a few times. You might wonder why that is, because it sounds kind of crazy. Let me answer by way of analogy: If someone forced you to choose between following W3C process changes and eating drywall, I'd recommend getting a bib and a whole lot of your favorite condoment. It is that boring and arcane.</p>
+<p>Right now there is a conversation happening there which is 50+ replies deep and spans several different email threads. Most of the posts are about this size of this article and the topic is incubation.</p>
+</section>
+<p><em>Zzzz... ok, wake up, this is where the real important stuff enters.</em></p>
+<p>As you may or may not know, there is a movement in the W3C to embrace incubation as a part of the process. I've mentioned aspects of this in blog posts since before there was an thing with a name we could point to, but I don't know that I've ever written about it and explained why I think it is so important on it's own, so here it is....</p>
+<section class="sectioning"><h2 class="h-">Old Fiction: Why we need incubation</h2>
+<p>If you ask "who writes the specs" the answer is inevitably "some standard development organization". This often leads to the wrong mental image. To paraphrase a friend who will remain nameless just incase they regret their particularly colorful choice of words:</p>
+<blockquote>So many people come to standards work with stars in their eyes and say, "Well, I just have to get it in the standard and it will be real" and "we're doing R&amp;D here" and... I just want to find ways to kill those people [because] this is really about consolidation and building a platform that we can agree upon and then building value on top of that [and markets in which they can fail].</blockquote>
+<p>That's a big problem historically with no easy seeming answers deployed so far. Or, rather, it's <em>several</em> big problems. Let me explain...</p>
+<p>Once you're on a working group you can propose anything and very frequently it is difficult for the average developer to tell the difference between "Just some shit than Brian wants to do" and "Something that has a really good shot at being widely implemented soon". There's also no formal recognition of some very real realities.</p>
+<p>First, that they operate generally by willing cooperation of interested parties and very few actually fund development of the software or control the codebases required to make these things a reality. We can say "that sucks" or "it shouldn't be that way" but, we're lying if we simply continue to pretend that that "isn't so". It is. Second, each of those organizations that do fund or control a codebase have different interests and priorites.</p>
+<p>This mix of things leads to, as you might imagine, a lot of contention in the working groups themselves between all parties.</p>
+<p>Worse still was the idea that browsers would ship "experimental" support by simply prefixing it. Developers didn't understand that these were experimental and that their intent was to have <em>some</em> way for people to actually use it and give feedback about how to make it better and then kill it off in favor of the "real" thing - so that actually couldn't happen. Instead, this led to even more contention - accusations that vendors were trying to create a scenario where the only viable option was to use precisely what they'd proposed.</p>
+<p>All of this, as you can probably guess, leads to it taking a very long time to get both concensus and interoperable implementations widely deployed to where the average developer can actually try to use them, because there is some promise of actually getting some work done with it. That is, after all, the point. It is also, all too often the case that very frequently initial enthusiasm is quickly dampened as developers come to find that it isn't quite what they were hoping for and a number of things that they wanted aren't there, and that getting that means going back to the drawing board.</p>
+<p>This is frequently the stage where a number of people attempt to enter the process, now that we have mostly open mailing lists. To do so, they have to find which arcane list to join and figure that out. Once joining they are often met with a number of unfortunate side-effects - the realization that this is noisy and complicated and takes a really long time."Super-groups" like CSS have tons of proposals at various stages and covering a staggering variety of concerns. It is nearly economically impossible for a developer to be involved in the real formation of a spec. These incentives mean that an awful lot of conversation that happens in the working groups surrounds trying to "get it right" for developers: What will they prefer, what will they understand, what use cases will they have. Which, of course, everyone has an opinion on. As you may predict, this makes things take even longer.</p>
+<p>If all of this sounds kind of deeply intertwined and seems like it creates a kind of self-magnifying cascade of poo, I agree. Thus, the desire to change it and the proposal for ways we might do better.</p>
+</section><section class="sectioning"><h2 class="h-">Incubation: Useful speculation</h2>
+<p>Put very simply, incubation is based on the idea that until a certain point, things are really just useful speculation and that finding better ways to identify it as such and work within that idea may be very advantageous. If we're really fortunate, instead of the cascade of bad, we can build a virtuous cycle of good. This is the aim of the Web Incubator Community Group (<a href="https://wicg.io">WICG</a>).</p>
+<p>Instead of entering the conversation as a something that looks like more than it is in a working group then, ideas begin in incubation. Incubation happens out in the open, and not on a mailing list where you have to subscribe to everything but in a forum where you can choose smaller, more focused topics to participate in and engage in those. They don't just come from working group members either because they are, just that: Ideas.</p>
+<p>No more vendors shipping with a prefix - experiments are experimental, they can't leak out into the open by being confused with more than they are.</p>
+<p>This lowers the barrier to entry and focuses the discussion. Working group members too can benefit from this as it turns out that not even all members are really interested in all things. Let's just move the noise in to an appropriately noisy place and be clear about what it is until we're reasonably certain that it stands a really good chance of becomming more.</p>
+<p>Incubation goes hand in hand with the <a href="https://extensiblewebmanifesto.org">Extensible Web Manifesto</a>. For a lot of things, we can build <em>prollyfills</em>. If you're unfamilliar with that term, there are some new efforts to re-brand those "speculative polyfills" - that is, something experimental which is intended to give you a very good idea what working with that standard will be like, but actually works today in all browers. The idea here is to short-circut the conversation allowing developers to weigh in themselves at a far earlier stage and with a better value proposition.</p>
+<p>How much earlier? Well, the "real lifetime" of a lot of ideas that have made it to "widely deployed standard" status is a decade or more. People were talking about what would become flexbox, for example, in at least 2004 (very possibly earlier). <em>Most</em> of the things in Selectors Level 4 (and some still not in 4) were already in a draft in 1998. But you couldn't <em>use</em> any of them. This meant that taking the time to follow the conversations and understand them and comment on them along the way was impractical - very impractical. It was intimidating too for anyone who wanted to discuss, and frustrating because chances are very good that there were long conversations and topics years ago that you really should have a look at before commenting, but how would you even know that. The mailing lists make this hard.</p>
+<p>By comparison, I have seen people turn around a functional approximation in incubation upon request in just a day or two. Not all of them, of course, but it is frequently faster, the number of people who can contribute is much greater, and it is clearly nothing more than "potentially useful speculation" on a particular/limited topic. Generally speaking, topics are much easier to deal with as topics than a collection of searchable emails.</p>
+</section><section class="sectioning"><h2 class="h-">Fears</h2>
+<p>Change is difficult and make no mistake, including incubation as an even relatively formal concept in W3C is a change. It's natural then that some people have fears. Working groups have been the exclusive way to work for a really long time. Why should something not happen in a working group if members of the working group think it should start there and most mailiing lists, like www-style, are technically forums open to the public? How doesn't this hollow out working groups and make them nothing more than paper-pushers as things move through the process?</p>
+<p>The interesting thing is, it's actually a smaller change in practice than you might think. Currently, the vast majority of specs have a single primary editor and sometimes two or three collaborators. They work outside of any working group and answer most of the questions, and have deep discussion and come back with an answer. It's only at this point that the rest of the working group often talks about it much at all. There are also exceptionally noisy conversations along the way between other folks on IRC or slack or lots of other venues to help them hammer out ideas which they then bring back to wider audiences. They move the noise, because that's just how information works. In many cases then, what incubation provides is, realistically, mostly a move of the venue and the admission of how serious/likely it is to become a standard.</p>
+<p>Working Groups and Incubation are not mutually exclusive ideas, they are complimentary ideas. The aim of incubation is not to replace working groups, as much as to simply to help setup healthier scenarios that provide checks and balances earlier on and allow ideas to succeed or to improve or fork in ways that working groups currently make confusing and difficult. It's to help balance out the idea of 'powers' and recognize realities. It's even to just let ideas fail and move on.</p>
+<p>Is it the only way to achieve these goals? Probably not, and it's not fully fleshed out or perfect - but I think it's the best start on an answer that we have so far.</p>
+</section><section class="sectioning"><h2 class="h-">Cool Story Bro</h2>
+<p>So why do you care, and what am I asking of you? Well, it's my opinion that this is your Web, as much as it is any W3C member orgs Web. Ultimately, it is developers who have to live with this stuff. It's developers who advocate and adopt and occasionally complain about or even occasionally outright reject standards. You are, in the end, a very important piece of the puzzle and I don't know that anyone is really specifically asking you what you think. I don't think that you should have to wade through all of the discussions but, somehow, you should be heard. Your voice matters, if you want it to. But noone <em>else</em> is gonna do it, if we want to be involved, we've got to be involved. I think that incubation is an important part of that, but I'm just one guy. So I'm asking you to start a public discussion, share your perspective - tweet, blog, share. Or, if you're uninterested with changing anything, feel free to ignore. Here's my own perspective:</p>
+<div class="captioned-image">
+  <img src="/media/incubate_the_things.jpg?a=1" alt="Incubate All the Things">
+</div>
+</section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1062,5 +1272,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

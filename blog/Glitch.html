@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="I Heart Glitch">
-    <meta name="twitter:description" content="Today marks exactly one month since I started playing with Glitch, and I'd like to tell you about why I love it and can't stop playing with it.">
+    <meta name="twitter:description" content="Today marks exactly one month since I started playing with Glitch, and I&#39;d like to tell you about why I love it and can&#39;t stop playing with it.">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,86 +716,45 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 01/02/2019</div><article posted-on="01/02/2019" class="sectioning">
-	<h1 class="contextual-heading">I Heart Glitch</h1>
-	<p class="segue">
-		Today marks exactly one month since I started playing with Glitch, and I'd like to tell you about why I love it and can't stop playing with it.
-	</p>
-
-	<p>I want to say up front that this piece isn't about <a href="https://bkardell.com/blog/The-Glory-Days-Of-The-Web.html" rel="nofollow">pining for glory days that I don't actally remember existing</a> when all you needed to know was HTML and CSS.  If that was all you needed then, it's all you need now too.  The truth though is that even in the early days of the Web, it often wasn't: We wanted to do things  with the Web that would have made hand-authoring pages an untenable solution.  In fact, the first real, practical use of HTML at CERN by Sir Tim-Berners Lee and team generated that HTML by way of C and database services.  Perhaps there has been a decrease in the number of sites that could even be realistically hand authored without more than that because of increased expectations or something, but by and large, it seems to me that complexity in delievering a website isn't so much "new" as it is "shifted".</p>
-
-	<p>Along the way there were a ton of complex things, and each was rooted in whole different languages:  Java frameworks and .NET frameworks and PHP and so on.  Because of that, each of those had their own build systems (sometimes a few), application servers, package managers and so on.  So, the idea that we could do these things in the same language (JavaScript) and protocols seems like actually a really good thing to me.</p>
-
-	<p>So... This isn't just "Things sure have gotten complicated.  Remember when they were simpler?  Pepperidge Farm Remembers."  What it is about may, at times, read a little like that, but the point I am trying to make is subtler - it is about how we <em>manage</em> that, and how it makes us feel.</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Time for play</h2>
-
-		<p>I don't really know how to describe the period from about 1994-1998 other than to say that it kind of felt like play.  Occasionally frustrating and confusing play to be sure, but each challenge was semi-contained and full of exicting little rewards that drove you on.  It was like climbing a series of hills to find inceasingly beautiful views from the top of each one, pressing you on to tackle the next.  There was something so engaging about it that I, and many others, spent <em>way</em> too much time just playing with it.</p>
-
-		<p>If there is a thing that I feel a loss of, it's kind of that.</p>
-
-		<p>A lot of information flows past our eyeballs - far faster than we have time to actually learn about.  That's ok.  It's natural to have a spectrum of knowledge about things that can range from "I've kind of heard about it and sort of vaguely understand the concept", all the way to "I really understand this thing, very well, and can really use it".  The further you want to move something along that spectrum, the more time investment it takes.</p>
-
-		<p>For me, often this means that allocating time to sit down and actually try to get to know something remotely significant in practice, needs to align with some a real-life need, at least vaguely.  However, sometimes, by the time you get there, you can find that there are a whole bunch of <em>dependent</em> things that you also haven't learned yet, in the way obscuring your ability to actually do so.</p>
-
-		<p>I have occasionally spent hours shaving not one, but several yacks... with a spoon... only to eventually not get to spend much time with the thing I sat down to try in the first place. That can feel really bad and kind of overwhelming, and it really can kind of pile up on you.</p>
-
-	</section>
-	<section class="sectioning">
-		<h2 class="contextual-heading">Tools</h2>
-		<p>Perhaps because of this, I love tools like CodePen for their simple ability to get out of my way and let me focus on something.  They are where I have 'played' the most for the last couple of years.  I don't generally make things there to show off, rather, they're where I think and explore. There, I can very easily use the most basic/common sorts of tools to focus on HTML, CSS and JavaScript - including preprocessors without worrying about all the rest of it.  You don't need to know how to setup Webpack or Babel, or organize your project, or setup a server or a bunch of other things to use tools like those, and that's all  great.</p>
-
-		<p>On the other hand, looking back, I've probably occasionally used these great tools poorly, making <em>that</em> particular problem a little worse.  My 'playground' was pretty far removed from my 'real' space and managing both ends of that requires some careful planning and extra hoop jumping.  Eventually the time always comes when I need something those tools don't have, or have to take those nice little experiments from their playground and send them into the real world and figure all of that stuff out - and then, sometimes, the things I haven't learned are all piled up.  Again, that's not on the tools, that's on me.</p>
-	</section>
-	<section class="sectioning">
-		<h2 class="contextual-heading">Then, Glitch</h2>
-		<p>When I first heard about Glitch, I kind of thought it was a REPL kind of tool, or something along the lines of a CodePen or many other things "in that vein".  I sort of chalked it up as "like other stuff I already am familliar with and probably not that exciting".  I poked the site briefly and, I'm sad to say, didn't "get it".  It didn't look as slick as some of the things I was already familliar with and, after just a few minutes, I just made a mental note to "maybe look at it again someday" and moved on to invest my time elsewhere.</p>
-
-		<p>But then, suddenly, I expectedly had some free time to catch up and decided to go back and look again. One month later I can honestly say:</p>
-
-		<p><em>I don't think that I have ever loved a bit of tech as much as this.</em></p>
-
-		<p>For the first time in a long time, I feel like this is something really different and exciting.</p>
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">So many things I love</h3>
-
-			<p>I guess I can see how it is potentially easy to miss just how great it is the first time around.  Click the 'remix' button and think "well... I guess that's cool?" The editor doesn't look like much at first.  Is it kind of like CodePen, I guess?  But social somehow? Don't we already have tools and archetypes and templates and things that help you get started? </p>
-
-			<p>If this is your initial take -- give it a minute:  It is full of so many nice surprises.  With Glitch, the more I use it, the more I dicover, and the more I discover, the more I love it.   Some of them are small and just 'pleasant' and others are shockingly great.  I'll start with the former...</p>
-
-			<section class="sectioning">
-				<h4 class="contextual-heading">Small, but enjoyable surprises</h4>
-			
-				<p>First, the editor has more than you think at first glance. It's actually pretty nice.  You can move, copy and rename files pretty easily.  It has code collapsing and 'as you type' linting and inline error reporting, and it has a dark mode that is actually pretty easy on the eyes.  It's also 'type aware' and has diffrent integrations.  Images and media, for example have a little asset management thing and get hosted on a CDN without you having to deal with that - and your package.json, if that's your thing, has an NPM integration that let's you just search for packages and click 'add'.  So nice.</p>
-			</section>
-			<section class="sectioning">
-				<h4 class="contextual-heading">More importantly: It's all real.</h4>
-
-				<p>Remixing is fun, and actualy surpsingly helpful as a way to learn and get started and begin to explore.  That is considerably more valuable than I realied and helps a ton with the problem I described above about there being so many things.  But it's also only part of the allure for me.  Another part is that it isn't <em>separate</em>, it's <em>real</em>, and there is so much <em>there</em>. Together, these feel like a powerful combination that re-ignites a spark for me.  It's been so delightful to increasingly realize.</p>
-
-				<p> 
-					Every time I think that's as far as this is going to go and I'm going to have to get into 'the real thing', it just keeps giving because it <em>is all real</em>.  It's not just 'here is a local server and project layout that you can start with in a semi-fake way', it's <em>real stuff</em>.  You can tackle real things, and just keep growing it.</p>
-
-				<p>For example, that's not just some things that kind of look like files on the left - those are <em>actual files</em> that exist on an <em>actual</em> container - and you didn't have to learn how to use docker or something, it just is.</p>
-				<p>You can access a terminal window by simply clicking a button.  You don't have to ssh into it or something, you just click.  It's almost just like it exists right there on your computer -- but it is real.  You can click the 'log' button and see the server logs.</p>
-				<p>Your server will have HTTPS and be in a legit subdomain, right away, where you can get started with lots of powerful features.  Service Workers work here, right away, in exactly the way they will in real life.  Your site's local storage is your local storage, not everyone elses.  Your site's permissions are your permissions, not someone else's.  It's all 'real'.</p>
-				<p>Further, it's yours - you can just say "give me the git" and you've got it. But you don't even have to in order to use some of the features you'd love.  There is a <em>rewind</em> button that you can use to undo time.  Wow.  So great!  You can also use a .gitignore to hide files from the editor, and store secrets with things like service account information in a place that only you can see.</p> 
-
-				<p>You can <em>lock</em> your project and then it's kind of private, people won't stumble across it and be able to remix it....You can feel safe exploring all over the place - this is where I've spent most of my time - just having fun and growing ideas that I'm not sure I want to share yet...</p>
-				<p>
-				But you can also <em>invite</em> people, even to the locked projects.  You can create <em>teams</em> and even collaboratively edit as if it were Google docs or a shared etherpad or something.  So. Great.</p>
-
-				<p>Oh hey, are you having a problem with your server - click 'debug' and you can connect a debugger right to it... Waaat?</p>
-				<p>Need more help?  There is community support where people can help you get unstuck.</p>
-				<p>Really, I started playing with some personal projects.mostly not public yet a month ago and just exploring.  I haven't been able to put it down since.  I just want to keep playing.  Really, it's the most fun I have had in so long, and because of that I have probably learned and accomplished more in that time than any time in recent memory.  Give it a try.  It's <em>so great.</em></p>
-			</section>
-		</section>
-	</section>
-</article></main>
+    <main><div class="posted-on">Posted on 01/02/2019</div><article posted-on="01/02/2019" class="sectioning"><h1 class="h-">I Heart Glitch</h1>
+<p class="segue">Today marks exactly one month since I started playing with Glitch, and I'd like to tell you about why I love it and can't stop playing with it.</p>
+<p>I want to say up front that this piece isn't about <a href="/blog/The-Glory-Days-Of-The-Web.html" rel="nofollow">pining for glory days that I don't actally remember existing</a> when all you needed to know was HTML and CSS. If that was all you needed then, it's all you need now too. The truth though is that even in the early days of the Web, it often wasn't: We wanted to do things with the Web that would have made hand-authoring pages an untenable solution. In fact, the first real, practical use of HTML at CERN by Sir Tim-Berners Lee and team generated that HTML by way of C and database services. Perhaps there has been a decrease in the number of sites that could even be realistically hand authored without more than that because of increased expectations or something, but by and large, it seems to me that complexity in delievering a website isn't so much "new" as it is "shifted".</p>
+<p>Along the way there were a ton of complex things, and each was rooted in whole different languages: Java frameworks and .NET frameworks and PHP and so on. Because of that, each of those had their own build systems (sometimes a few), application servers, package managers and so on. So, the idea that we could do these things in the same language (JavaScript) and protocols seems like actually a really good thing to me.</p>
+<p>So... This isn't just "Things sure have gotten complicated. Remember when they were simpler? Pepperidge Farm Remembers." What it is about may, at times, read a little like that, but the point I am trying to make is subtler - it is about how we <em>manage</em> that, and how it makes us feel.</p>
+<section class="sectioning"><h2 class="h-">Time for play</h2>
+<p>I don't really know how to describe the period from about 1994-1998 other than to say that it kind of felt like play. Occasionally frustrating and confusing play to be sure, but each challenge was semi-contained and full of exicting little rewards that drove you on. It was like climbing a series of hills to find inceasingly beautiful views from the top of each one, pressing you on to tackle the next. There was something so engaging about it that I, and many others, spent <em>way</em> too much time just playing with it.</p>
+<p>If there is a thing that I feel a loss of, it's kind of that.</p>
+<p>A lot of information flows past our eyeballs - far faster than we have time to actually learn about. That's ok. It's natural to have a spectrum of knowledge about things that can range from "I've kind of heard about it and sort of vaguely understand the concept", all the way to "I really understand this thing, very well, and can really use it". The further you want to move something along that spectrum, the more time investment it takes.</p>
+<p>For me, often this means that allocating time to sit down and actually try to get to know something remotely significant in practice, needs to align with some a real-life need, at least vaguely. However, sometimes, by the time you get there, you can find that there are a whole bunch of <em>dependent</em> things that you also haven't learned yet, in the way obscuring your ability to actually do so.</p>
+<p>I have occasionally spent hours shaving not one, but several yacks... with a spoon... only to eventually not get to spend much time with the thing I sat down to try in the first place. That can feel really bad and kind of overwhelming, and it really can kind of pile up on you.</p>
+</section><section class="sectioning"><h2 class="h-">Tools</h2>
+<p>Perhaps because of this, I love tools like CodePen for their simple ability to get out of my way and let me focus on something. They are where I have 'played' the most for the last couple of years. I don't generally make things there to show off, rather, they're where I think and explore. There, I can very easily use the most basic/common sorts of tools to focus on HTML, CSS and JavaScript - including preprocessors without worrying about all the rest of it. You don't need to know how to setup Webpack or Babel, or organize your project, or setup a server or a bunch of other things to use tools like those, and that's all great.</p>
+<p>On the other hand, looking back, I've probably occasionally used these great tools poorly, making <em>that</em> particular problem a little worse. My 'playground' was pretty far removed from my 'real' space and managing both ends of that requires some careful planning and extra hoop jumping. Eventually the time always comes when I need something those tools don't have, or have to take those nice little experiments from their playground and send them into the real world and figure all of that stuff out - and then, sometimes, the things I haven't learned are all piled up. Again, that's not on the tools, that's on me.</p>
+</section><section class="sectioning"><h2 class="h-">Then, Glitch</h2>
+<p>When I first heard about Glitch, I kind of thought it was a REPL kind of tool, or something along the lines of a CodePen or many other things "in that vein". I sort of chalked it up as "like other stuff I already am familliar with and probably not that exciting". I poked the site briefly and, I'm sad to say, didn't "get it". It didn't look as slick as some of the things I was already familliar with and, after just a few minutes, I just made a mental note to "maybe look at it again someday" and moved on to invest my time elsewhere.</p>
+<p>But then, suddenly, I expectedly had some free time to catch up and decided to go back and look again. One month later I can honestly say:</p>
+<p><em>I don't think that I have ever loved a bit of tech as much as this.</em></p>
+<p>For the first time in a long time, I feel like this is something really different and exciting.</p>
+<section class="sectioning"><h3 class="h-">So many things I love</h3>
+<p>I guess I can see how it is potentially easy to miss just how great it is the first time around. Click the 'remix' button and think "well... I guess that's cool?" The editor doesn't look like much at first. Is it kind of like CodePen, I guess? But social somehow? Don't we already have tools and archetypes and templates and things that help you get started?</p>
+<p>If this is your initial take -- give it a minute: It is full of so many nice surprises. With Glitch, the more I use it, the more I dicover, and the more I discover, the more I love it. Some of them are small and just 'pleasant' and others are shockingly great. I'll start with the former...</p>
+<section class="sectioning"><h4 class="h-">Small, but enjoyable surprises</h4>
+<p>First, the editor has more than you think at first glance. It's actually pretty nice. You can move, copy and rename files pretty easily. It has code collapsing and 'as you type' linting and inline error reporting, and it has a dark mode that is actually pretty easy on the eyes. It's also 'type aware' and has diffrent integrations. Images and media, for example have a little asset management thing and get hosted on a CDN without you having to deal with that - and your package.json, if that's your thing, has an NPM integration that let's you just search for packages and click 'add'. So nice.</p>
+</section><section class="sectioning"><h4 class="h-">More importantly: It's all real.</h4>
+<p>Remixing is fun, and actualy surpsingly helpful as a way to learn and get started and begin to explore. That is considerably more valuable than I realied and helps a ton with the problem I described above about there being so many things. But it's also only part of the allure for me. Another part is that it isn't <em>separate</em>, it's <em>real</em>, and there is so much <em>there</em>. Together, these feel like a powerful combination that re-ignites a spark for me. It's been so delightful to increasingly realize.</p>
+<p>Every time I think that's as far as this is going to go and I'm going to have to get into 'the real thing', it just keeps giving because it <em>is all real</em>. It's not just 'here is a local server and project layout that you can start with in a semi-fake way', it's <em>real stuff</em>. You can tackle real things, and just keep growing it.</p>
+<p>For example, that's not just some things that kind of look like files on the left - those are <em>actual files</em> that exist on an <em>actual</em> container - and you didn't have to learn how to use docker or something, it just is.</p>
+<p>You can access a terminal window by simply clicking a button. You don't have to ssh into it or something, you just click. It's almost just like it exists right there on your computer -- but it is real. You can click the 'log' button and see the server logs.</p>
+<p>Your server will have HTTPS and be in a legit subdomain, right away, where you can get started with lots of powerful features. Service Workers work here, right away, in exactly the way they will in real life. Your site's local storage is your local storage, not everyone elses. Your site's permissions are your permissions, not someone else's. It's all 'real'.</p>
+<p>Further, it's yours - you can just say "give me the git" and you've got it. But you don't even have to in order to use some of the features you'd love. There is a <em>rewind</em> button that you can use to undo time. Wow. So great! You can also use a .gitignore to hide files from the editor, and store secrets with things like service account information in a place that only you can see.</p>
+<p>You can <em>lock</em> your project and then it's kind of private, people won't stumble across it and be able to remix it....You can feel safe exploring all over the place - this is where I've spent most of my time - just having fun and growing ideas that I'm not sure I want to share yet...</p>
+<p>But you can also <em>invite</em> people, even to the locked projects. You can create <em>teams</em> and even collaboratively edit as if it were Google docs or a shared etherpad or something. So. Great.</p>
+<p>Oh hey, are you having a problem with your server - click 'debug' and you can connect a debugger right to it... Waaat?</p>
+<p>Need more help? There is community support where people can help you get unstuck.</p>
+<p>Really, I started playing with some personal projects.mostly not public yet a month ago and just exploring. I haven't been able to put it down since. I just want to keep playing. Really, it's the most fun I have had in so long, and because of that I have probably learned and accomplished more in that time than any time in recent memory. Give it a try. It's <em>so great.</em></p>
+</section></section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1057,5 +1266,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

@@ -1,7 +1,9 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,8 +716,7 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 8/18/2017</div><article posted-on="8/18/2017" class="sectioning">
-	<style>
+    <main><div class="posted-on">Posted on 8/18/2017</div><article posted-on="8/18/2017" class="sectioning"><style>
 		/*body:not(.preferences-set) > :not(main) { display: none; }
 		body:not(.preferences-set) {
 			background-color: #444;
@@ -478,7 +727,7 @@ America (art for sale)</a></li>
 
 		#downloadsPrefs {
 			font-size: 0.8rem;
-			background-color: #fcfcfc;
+			background-color: light-dark(#fcfcfc, #2a292e);
 			border: 1px dotted gray;
 			margin-bottom: 1rem;
 		}
@@ -537,174 +786,115 @@ America (art for sale)</a></li>
 			}
 		}())
 	</script>
-	<h1 class="contextual-heading">The History and State of Speech</h1>
-	<p class="segue">One apocryphal legend says that when the great sculptor Michelangelo carved his statue of Moses, it was so life-like that as he struck his final blow to the left knee he demanded "Now, speak".  Sadly, it wasn't that easy.  But we've been working hard to figure it out pretty much ever since and, ultimately bring speech to the Web.  As often happens, I find myself so interested in understanding how we got here and where we are that it winds up being a whole piece on it's own.  So, in this piece I'll tell you about the history and at a high level current state of affairs of Speech on the Web, subsequent posts in this series will be more technical...</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">The History of Speech Machines</h2>
-		<div class="captioned-image optional share-image p-attached p-attached-right" style="margin-top:0">
-			<img data-src="https://bkardell.com/media/VODER.jpg">
-			The Voder machine at the 1939 Worlds fair.
-		</div>
-
-		<p>At the 1939 World's Fair in New York Bell Labs presented "The Voder" developed by an accoustics engineer named Homer Dudley.  It allowed a (very skilled) operator to create human-like voice with inflection. It was pretty impressive and demonstrated that we'd gotten our heads around a lot about generating human voice-like sounds with electronics.  <a href="https://youtu.be/0rAyrmm7vv0?t=26s" target="_blank">It sounded like this</a></p>
-
-		<p style="clear:none">This work continued to evolve  and by the early 1960s, Bell Labs was synthesizing speech on an IBM 704 and were able to demo it singing the song <a href="https://youtu.be/41U78QP8nBk?t=1m4s" target="_blank">Daisy Bell</a>, which inspired Arthur C Clarke's HAL in <em>2001 A Space Odyssey</em>.</p>
-
-		<p>But, like a lot of things at Bell Labs, this was just way way ahead of it's time.  The rest of the world just needed to really catch up.</p>
-
-
-		<p>When I was born, to most people, computers were mostly the realm of seemingly far-future science fiction movies.  Actual life was pretty analog.</p>
-
-		<div class="captioned-image" style="margin-top:0; clear: both;">
-			<img data-src="http://www.boxcarcabin.com/rca-xl100-console-tv.jpg">
-			Here's what my television looked like when I was 4
-		</div>
-
-		<p>Back then, you had to get up and walk across the room to change the channel, and you'd do it by physically turning a dial or two and maybe manually moving around an antenna. The year I was born they started selling consoles like Atari Pong. But those were still weird clunky things that you controlled with dials and analog buttons, just like the television.</p>
-
-		<div class="captioned-image optional p-attached p-attached-right" style="margin-top:0">
-			<img data-src="../media/TeleGames-Atari-Pong.jpg">
-		</div>
-
-		<p>By the time I was old enough to remember anything, a number of 'toys' were beginning to put together some really interesting things: Texas Instruments had the <a href="https://www.youtube.com/watch?v=GvPAS6W3q78">Speak And Spell</a> released in 1978.  The same year, Mego Toy Corp released the <a href="https://www.youtube.com/watch?v=icqHuRDjGRU">2-XL</a>.</p>
-
-		<p style="clear:none">Note all the differences in those two.  The 2-XL sounded human, because it was. The Speak and Spell sounded digitized, because it was.  Lots of ideas were developing and merging and crashing into one another.</p>
-
-		<p style="clear:none">The movie "War Games" introduced me to modems, AI and Text-to-Speech. <a href="https://www.youtube.com/watch?v=D-9l5jSDL50&amp;feature=youtu.be&amp;t=19s" target="blank">YEs, <em>his computer... spoke</em></a>.  The idea of networked computers which could actually sort of 'converse' made my head swim.  It's probably what ultimately drove me to ask for a computer.  Sadly, it didn't talk.</p>
-
-		<p>What did get better and better at talking though was games.  I won't go through them all, but in 1991 two things occurred. Sega introduced <a href="https://www.youtube.com/watch?v=nnvs5B_8ISo">Joe Montana Sports Talk Football</a> which spoke full sentences and announced the game as played.  Wow.  Also, the Web was born, without much fanfare as a very simple, linkable text thing (and I mean very simple - no styles, no images, forms or buttons, no scripting, no tables even).</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Since the Web...</h2>
-		<p style="clear: none;">As time went by and computers and software got more and more powerful we continued to chase the dream of making them speak and able to be spoken to.</p>
-
-
-		<p>Dragon Naturally speaking let you 'talk to your computer' in the form of dictation.  I was excited enough about this possibility to spend a signifcant fraction of my money buy it in the mid/late 1990s. My limited experience with it went something like this:</p>
-
-		<div style="white-space: pre; margin: 1rem 20%; width: 55%">
-me
-(speaking)
-It was the best of times, it was the worst of times.
-
-dragon
-(types on the screen)
-It was abreast of time. Bratwursts in time.
-
-me
-Hmmm, no.
-
-dragon
-(types on the screen)
-Hymnal.
-
-me
-(getting frustrated)
-Ugh..No, how do I delete that?
-
-dragon
-(types on the screen)
-Bug. No, how do I eat fat?
-
-me
-(speaking slowly, clearly, enunciating as best I can
-No, delete that.
-
-dragon
-(deletes everything typed so far)
-
-me
-(blinking at a white screen)
-
-random co-worker
-(walking into the room)
-Hey did you get those TPS reports done?
-
-dragon
-(types on screen)
-Hay true bet EMS ports fun.
-
-me
-(gesturing, pointing at mic and screen)
-shhhhh
-
-dragon
-(types on screen)
-Fish.
-
-me
-Oh, fuck you.
-
-dragon
-(types on screen)
-No, Fuck you.
-
-
-		</div>
-
-		<p>This is, of course, a dramatization but it was hillariously short of my dreams - so much so that I pretty much just forgot about speech recognition for a long time after that and threw myself in the Web.</p>
-
-
-		<p>The Web was really taking off and around the time the W3C was formed, plugins like Flash were born and serious standards work began on things like <em>Synchronized Multimedia Integration Language</em> (SMIL) and <em>Virtual Reality Modeling Language</em>.</p>
-
-		<p>In 1997, Microsoft introduced Microsoft Agent which would 'read' to you via Text-To-Speech.  They even <em>exposed it in their web browser via embeddable objects that you could control with vbScript</em> (as long as you used Microsoft).</p>
-
-		<p>With Microsoft having demonstrated it, it seemed very plausbile we might get speech in the browser 'for real' very soon.</p>
-
-		<p>In 1998 <em>CSS 2</em> included Aural Stylesheets. Ever heard of them?  They don't work.</p>
-
-
-		<p>In March 1999 AT&amp;T, IBM, Lucent, and Motorola formed the VoiceXML Forum to create a kind of 'HTML, but for speech'.  One year later they took VoiceXML to the W3C and a whole bunch of other organizations got involved.  Most of them did not make a Web browser.</p>
-
-		<div class="captioned-image" style="margin-top:0">
-			<img data-src="https://www.w3.org/TR/voice-intro/voice-intro-fig1.gif" alt="">
-		</div>
-
-		<p>What resulted was not just a codified VoiceXML, but the W3C Speech Interface Framework composed of: Voice XML 2.0, Natural Language Semantics Markup Language, Speech Synthesis Markup Language, Speech Recognition Grammar Markup Language, and N-gram Grammar Markup Language.  Ever heard of any of them?</p>
-
-		<p><em>I will pause here while you continue blinking at the screen for a moment</em>.</p>
-
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">"The Modern Era"</h2>
-		<div class="captioned-image optional p-attached p-attached-left">
-			<img data-src="https://upload.wikimedia.org/wikipedia/en/d/dc/Applessiri.jpg" alt="">
-		</div>
-		<p>So, we still didn't have a way in the browser to do this.  Then, one day in 2010, a W3C Community Group called the "Speech XG Incubator Group" was started with a developer from Google saying "some of us at google have been working on extending HTML elements for speech".  It was right around this time that Siri was introduced to the wider world and a new era of digital assistants began to flourish and evolve. </p>
-
-		<p>But, what followed was... mostly boring.  It was requirements gathering.  Lots of people saying "I think it should X" or "It has to Y" and "No, I disagree because Z".  That's... unfortunately how standards in committees work.  ,</p>
-
-		<p>But quickly, and I mean <em>very</em> quickly Google submitted a <a href="https://lists.w3.org/Archives/Public/public-xg-htmlspeech/2011Feb/att-0020/api-draft.html">proposed draft</a>.  Through all of the discussion, they also got <a href="https://lists.w3.org/Archives/Public/public-xg-htmlspeech/2011Feb/att-0023/speechrequest.xml.html">a proposal from Mozilla</a>, <a href="https://lists.w3.org/Archives/Public/public-xg-htmlspeech/2011Mar/att-0003/htmlspeech_tropo.html">another from a company called Voxeo</a> and, finally <a href="https://lists.w3.org/Archives/Public/www-archive/2011Mar/att-0001/microsoft-api-draft-final.html">one from Microsoft</a>.  It's worth noting that none of these is 'an official proposal' by W3C terms.  But, in the end, the result of this Community Group was a <a href="https://www.w3.org/2005/Incubator/htmlspeech/live/NOTE-htmlspeech.html#proposals">Note</a>, effectively, "Here's what we found and what we recommend developing".</p>
-
-		<p>The final step here involved <a href="https://lists.w3.org/Archives/Public/public-xg-htmlspeech/2012Apr/0010.html ">whether this work should move now into a real Working Group</a>.  But that didn't happen.</p>
-
-		<p>What did happen, was the creation of another Community Group led by Google and the statement on April 3, 2012, "<a href="http://www.w3.org/community/groups/proposed/#speech-api">Google plans to supply an implementation</a>" of a limited subset of the recommendations of the first group.  You see, the requirements and proposals were, like other standards predecessors, very involved and complicated.</p>
-
-		<p>Google <em>did</em>, in fact, supply an implementation and wrote an article talking about "HTML5 Speech APIs".  This raised some ire because, in fact, it is not part of HTML5, nor was it even on a standards track, it was technically still "just some stuff people were discussing very seriously" in the Community Group.</p>
-
-		<p>There were people from smaller orgs, and just general folk -  at least one or two people from Microsoft and Mozilla, but the conversation on the mailing-list was really mostly dominated by people working at Google.</p>
-
-		<p>In the end though, the product was a <a href="https://dvcs.w3.org/hg/speech-api/raw-file/9a0075d25326/speechapi.html">Final Report which laid out another API, which is, again not on any standards track.</a></p>
-		<p>One might think that the rise in popularity and utility of digital assistants would really spurn the interest in standards bodies to move this forward, but instead it seems to have largely "stalled", which is kind of a shame because the web <em>kind of is</em> the ultimate digital assistant in many respects already... We just have to get it there.</p>
-
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">What even is a standard?</h2>
-
-		<p>Now, when I said it stalled - that doesn't mean nothing has happened.  Despite all this history, there are nevertheless, bits of implementation of the unofficial proposal in <em>every modern browser</em> and much of it isn't even behind a flag or prefix!!  In fairness, none of them follow it exactly, and to an extent it's hard to say what "it" even is since the spec, out of band errata and implementation shipped by Google don't entirely match.  Further, it's kind of wonky even across different OSes for the same browser and whether you're connected to the interwebs or not.  It's very much like DOM/CSS support in 1998 or 1999.  But, because it's unofficial, addressing issues is typically pretty low priority.</p>
-
-		<p>In some sense though, which is the more valuable 'standard' - the unofficial stuff everyone has implemented or the official ones written down that aren't?</p>
-
-		<p>I'll explain a lot more details, including gotchas and bits I find problematic in the <a href="https://bkardell.com/blog/bkardell.com/blog/Greetings-Professor-Falken.html">pieces I set out to write initially</a>.  I feel like it is very much in the interest of the Web to work together to drive "this" forward, and by "this" I mean simply let's experiment and figure out what's missing and work get speech into the Web "offically".</p>
-	</section>
-
-	<p class="thanksTo">Special thanks to my friend, the great Chris Wilson for proofing/commenting on pieces in this series.</p>
+<h1 class="h-">The History and State of Speech</h1>
+<p class="segue">One apocryphal legend says that when the great sculptor Michelangelo carved his statue of Moses, it was so life-like that as he struck his final blow to the left knee he demanded "Now, speak". Sadly, it wasn't that easy. But we've been working hard to figure it out pretty much ever since and, ultimately bring speech to the Web. As often happens, I find myself so interested in understanding how we got here and where we are that it winds up being a whole piece on it's own. So, in this piece I'll tell you about the history and at a high level current state of affairs of Speech on the Web, subsequent posts in this series will be more technical...</p>
+<section class="sectioning">
+  <h2 class="h-">The History of Speech Machines</h2>
+<div class="captioned-image optional share-image p-attached p-attached-right" style="margin-top:0">
+  <img data-src="https://bkardell.com/media/VODER.jpg">
+  The Voder machine at the 1939 Worlds fair.
+</div>
+<p>At the 1939 World's Fair in New York Bell Labs presented "The Voder" developed by an accoustics engineer named Homer Dudley. It allowed a (very skilled) operator to create human-like voice with inflection. It was pretty impressive and demonstrated that we'd gotten our heads around a lot about generating human voice-like sounds with electronics. <a href="https://youtu.be/0rAyrmm7vv0?t=26s" target="_blank">It sounded like this</a></p>
+<p style="clear:none">This work continued to evolve  and by the early 1960s, Bell Labs was synthesizing speech on an IBM 704 and were able to demo it singing the song <a href="https://youtu.be/41U78QP8nBk?t=1m4s" target="_blank">Daisy Bell</a>, which inspired Arthur C Clarke's HAL in <em>2001 A Space Odyssey</em>.</p>
+<p>But, like a lot of things at Bell Labs, this was just way way ahead of it's time. The rest of the world just needed to really catch up.</p>
+<p>When I was born, to most people, computers were mostly the realm of seemingly far-future science fiction movies. Actual life was pretty analog.</p>
+<div class="captioned-image" style="margin-top:0; clear: both;">
+  <img data-src="/media/rca-xl100-console-tv.jpg">
+  Here's what my television looked like when I was 4
+</div>
+<p>Back then, you had to get up and walk across the room to change the channel, and you'd do it by physically turning a dial or two and maybe manually moving around an antenna. The year I was born they started selling consoles like Atari Pong. But those were still weird clunky things that you controlled with dials and analog buttons, just like the television.</p>
+<div class="captioned-image optional p-attached p-attached-right" style="margin-top:0">
+  <img data-src="../media/TeleGames-Atari-Pong.jpg">
+</div>
+<p>By the time I was old enough to remember anything, a number of 'toys' were beginning to put together some really interesting things: Texas Instruments had the <a href="https://www.youtube.com/watch?v=GvPAS6W3q78">Speak And Spell</a> released in 1978. The same year, Mego Toy Corp released the <a href="https://www.youtube.com/watch?v=icqHuRDjGRU">2-XL</a>.</p>
+<p style="clear:none">Note all the differences in those two.  The 2-XL sounded human, because it was. The Speak and Spell sounded digitized, because it was.  Lots of ideas were developing and merging and crashing into one another.</p>
+<p style="clear:none">The movie "War Games" introduced me to modems, AI and Text-to-Speech. <a href="https://www.youtube.com/watch?v=D-9l5jSDL50&amp;feature=youtu.be&amp;t=19s" target="blank">YEs, <em>his computer... spoke</em></a>.  The idea of networked computers which could actually sort of 'converse' made my head swim.  It's probably what ultimately drove me to ask for a computer.  Sadly, it didn't talk.</p>
+<p>What did get better and better at talking though was games. I won't go through them all, but in 1991 two things occurred. Sega introduced <a href="https://www.youtube.com/watch?v=nnvs5B_8ISo">Joe Montana Sports Talk Football</a> which spoke full sentences and announced the game as played. Wow. Also, the Web was born, without much fanfare as a very simple, linkable text thing (and I mean very simple - no styles, no images, forms or buttons, no scripting, no tables even).</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">Since the Web...</h2>
+<p style="clear: none;">As time went by and computers and software got more and more powerful we continued to chase the dream of making them speak and able to be spoken to.</p>
+<p>Dragon Naturally speaking let you 'talk to your computer' in the form of dictation. I was excited enough about this possibility to spend a signifcant fraction of my money buy it in the mid/late 1990s. My limited experience with it went something like this:</p>
+<div style="white-space: pre; margin: 1rem 20%; width: 55%">
+  me
+  (speaking)
+  It was the best of times, it was the worst of times.
+  dragon
+  (types on the screen)
+  It was abreast of time. Bratwursts in time.
+  me
+  Hmmm, no.
+  dragon
+  (types on the screen)
+  Hymnal.
+  me
+  (getting frustrated)
+  Ugh..No, how do I delete that?
+  dragon
+  (types on the screen)
+  Bug. No, how do I eat fat?
+  me
+  (speaking slowly, clearly, enunciating as best I can
+  No, delete that.
+  dragon
+  (deletes everything typed so far)
+  me
+  (blinking at a white screen)
+  random co-worker
+  (walking into the room)
+  Hey did you get those TPS reports done?
+  dragon
+  (types on screen)
+  Hay true bet EMS ports fun.
+  me
+  (gesturing, pointing at mic and screen)
+  shhhhh
+  dragon
+  (types on screen)
+  Fish.
+  me
+  Oh, fuck you.
+  dragon
+  (types on screen)
+  No, Fuck you.
+</div>
+<p>This is, of course, a dramatization but it was hillariously short of my dreams - so much so that I pretty much just forgot about speech recognition for a long time after that and threw myself in the Web.</p>
+<p>The Web was really taking off and around the time the W3C was formed, plugins like Flash were born and serious standards work began on things like <em>Synchronized Multimedia Integration Language</em> (SMIL) and <em>Virtual Reality Modeling Language</em>.</p>
+<p>In 1997, Microsoft introduced Microsoft Agent which would 'read' to you via Text-To-Speech. They even <em>exposed it in their web browser via embeddable objects that you could control with vbScript</em> (as long as you used Microsoft).</p>
+<p>With Microsoft having demonstrated it, it seemed very plausbile we might get speech in the browser 'for real' very soon.</p>
+<p>In 1998 <em>CSS 2</em> included Aural Stylesheets. Ever heard of them? They don't work.</p>
+<p>In March 1999 AT&amp;T, IBM, Lucent, and Motorola formed the VoiceXML Forum to create a kind of 'HTML, but for speech'. One year later they took VoiceXML to the W3C and a whole bunch of other organizations got involved. Most of them did not make a Web browser.</p>
+<div class="captioned-image" style="margin-top:0">
+  <img data-src="https://www.w3.org/TR/voice-intro/voice-intro-fig1.gif" alt="">
+</div>
+<p>What resulted was not just a codified VoiceXML, but the W3C Speech Interface Framework composed of: Voice XML 2.0, Natural Language Semantics Markup Language, Speech Synthesis Markup Language, Speech Recognition Grammar Markup Language, and N-gram Grammar Markup Language. Ever heard of any of them?</p>
+<p><em>I will pause here while you continue blinking at the screen for a moment</em>.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">"The Modern Era"</h2>
+<div class="captioned-image optional p-attached p-attached-left">
+  <img data-src="/media/apple-siri.jpg" alt="">
+</div>
+<p>So, we still didn't have a way in the browser to do this. Then, one day in 2010, a W3C Community Group called the "Speech XG Incubator Group" was started with a developer from Google saying "some of us at google have been working on extending HTML elements for speech". It was right around this time that Siri was introduced to the wider world and a new era of digital assistants began to flourish and evolve.</p>
+<p>But, what followed was... mostly boring. It was requirements gathering. Lots of people saying "I think it should X" or "It has to Y" and "No, I disagree because Z". That's... unfortunately how standards in committees work. ,</p>
+<p>But quickly, and I mean <em>very</em> quickly Google submitted a <a href="https://lists.w3.org/Archives/Public/public-xg-htmlspeech/2011Feb/att-0020/api-draft.html">proposed draft</a>. Through all of the discussion, they also got <a href="https://lists.w3.org/Archives/Public/public-xg-htmlspeech/2011Feb/att-0023/speechrequest.xml.html">a proposal from Mozilla</a>, <a href="https://lists.w3.org/Archives/Public/public-xg-htmlspeech/2011Mar/att-0003/htmlspeech_tropo.html">another from a company called Voxeo</a> and, finally <a href="https://lists.w3.org/Archives/Public/www-archive/2011Mar/att-0001/microsoft-api-draft-final.html">one from Microsoft</a>. It's worth noting that none of these is 'an official proposal' by W3C terms. But, in the end, the result of this Community Group was a <a href="https://www.w3.org/2005/Incubator/htmlspeech/live/NOTE-htmlspeech.html#proposals">Note</a>, effectively, "Here's what we found and what we recommend developing".</p>
+<p>The final step here involved <a href="https://lists.w3.org/Archives/Public/public-xg-htmlspeech/2012Apr/0010.html ">whether this work should move now into a real Working Group</a>. But that didn't happen.</p>
+<p>What did happen, was the creation of another Community Group led by Google and the statement on April 3, 2012, "<a href="http://www.w3.org/community/groups/proposed/#speech-api">Google plans to supply an implementation</a>" of a limited subset of the recommendations of the first group. You see, the requirements and proposals were, like other standards predecessors, very involved and complicated.</p>
+<p>Google <em>did</em>, in fact, supply an implementation and wrote an article talking about "HTML5 Speech APIs". This raised some ire because, in fact, it is not part of HTML5, nor was it even on a standards track, it was technically still "just some stuff people were discussing very seriously" in the Community Group.</p>
+<p>There were people from smaller orgs, and just general folk - at least one or two people from Microsoft and Mozilla, but the conversation on the mailing-list was really mostly dominated by people working at Google.</p>
+<p>In the end though, the product was a <a href="https://dvcs.w3.org/hg/speech-api/raw-file/9a0075d25326/speechapi.html">Final Report which laid out another API, which is, again not on any standards track.</a></p>
+<p>One might think that the rise in popularity and utility of digital assistants would really spurn the interest in standards bodies to move this forward, but instead it seems to have largely "stalled", which is kind of a shame because the web <em>kind of is</em> the ultimate digital assistant in many respects already... We just have to get it there.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">What even is a standard?</h2>
+<p>Now, when I said it stalled - that doesn't mean nothing has happened. Despite all this history, there are nevertheless, bits of implementation of the unofficial proposal in <em>every modern browser</em> and much of it isn't even behind a flag or prefix!! In fairness, none of them follow it exactly, and to an extent it's hard to say what "it" even is since the spec, out of band errata and implementation shipped by Google don't entirely match. Further, it's kind of wonky even across different OSes for the same browser and whether you're connected to the interwebs or not. It's very much like DOM/CSS support in 1998 or 1999. But, because it's unofficial, addressing issues is typically pretty low priority.</p>
+<p>In some sense though, which is the more valuable 'standard' - the unofficial stuff everyone has implemented or the official ones written down that aren't?</p>
+<p>I'll explain a lot more details, including gotchas and bits I find problematic in the <a href="/blog/bkardell.com/blog/Greetings-Professor-Falken.html">pieces I set out to write initially</a>. I feel like it is very much in the interest of the Web to work together to drive "this" forward, and by "this" I mean simply let's experiment and figure out what's missing and work get speech into the Web "offically".</p>
+</section>
+<p class="thanksTo">Special thanks to my friend, the great Chris Wilson for proofing/commenting on pieces in this series.</p>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1216,5 +1406,4 @@ No, Fuck you.
 
     })
   </script>
-
-</body></html>
+</html>

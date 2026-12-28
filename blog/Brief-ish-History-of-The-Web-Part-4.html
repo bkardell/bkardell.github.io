@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="A Brief(ish) History of the Web Universe - Part IV: New Hope(s)">
-    <meta name="twitter:description" content="It's early 1994. AT&amp;T has purchased Go and PenOS (see&nbsp;Part I: The Pre-Web) and now they are pulling the plug. &nbsp;SmartSketch FutureSplash (again, Part I) won't be released. Its maker">
+    <meta name="twitter:description" content="It&#39;s early 1994. AT&amp;T has purchased Go and PenOS (see Part I: The Pre-Web) and now they are pulling the plug. SmartSketch FutureSplash (again, Part I) won&#39;t be released. Its makers">
     <meta name="twitter:image" content="https://briankardell.files.wordpress.com/2017/04/first-ever-banner-ad.gif">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,129 +716,71 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 4/10/2016</div><article posted-on="4/10/2016" class="sectioning">
-	<h1 class="contextual-heading">A Brief(ish) History of the Web Universe - Part IV: New Hope(s)</h1>
-	<p class="segue">
-		It's early 1994. AT&amp;T has purchased Go and PenOS (see&nbsp;<a href="/blog/Brief-ish-History-of-The-Web-Part-1.html">Part I: The Pre-Web</a>) and now they are pulling the plug. &nbsp;SmartSketch FutureSplash (again, Part I) won't be released. Its makers Jonathan Gay and Charlie Jackson briefly try porting to the desktop, but there they would have to compete with well-funded and mature products and that isn't practical. &nbsp;Keep them in the back of your mind, we'll come back to them.
-	</p>
-
-	<p>For the past few years, Tim Berners-Lee's "Web" concept has experienced increasing growth month over month thanks to a number of large number of contributing factors (see <a href="/blog/Brief-ish-History-of-The-Web-Part-3.html">Part III: The Early Web</a>). Still, its&nbsp;audience is comparatively almost microscopic by 2016 standards and mainly composed of academics and hard-core internet and markup enthusiasts. But, to put this into perspective: Just having a computer at home remains a pretty novel concept, even in America. Studies reveal that where they do exist they are frequently underused. While it's true that from 1984 to 1994 the percentage of homes with a PC tripled, it is still only 1 in 4 &nbsp;US homes that has a computer. Of those, many don't have modems or any kind of internet access. Only about 2% of Americans have access to the internet from home. Of this, only a small fraction are using the Web.</p>
-
-
-	<div class="captioned-image" style="margin-top:0">
-		<img src="/media/early-households-with-internet-chart.gif" alt="">
-	</div>
-
-	<p>Note carefully&nbsp;that that 2% represents <em>all internet access - not just the Web. &nbsp;</em>Very many people are getting on the "internet" through an online service. &nbsp;&nbsp;Just a few months ago, America Online began direct mailing disks to people encouraging them to get online. It now has advertisers and 1 million members, many of whom are not the same crowd as the Web right now. The world is confused about the Internet, online services like AOL and the Web, but this isn't all bad news for the Web. It introduces a whole lot of people to the idea of getting "online" and Moore's law continues to lessen the price of computers and more and more of them are coming with increasingly capable modems. &nbsp;Even now, however,&nbsp;t<em>he Web itself (including work and home) only accounts for only about 2.5% of Internet traffic.&nbsp;</em></p>
-
-
-	<p>Given the small size, the number of browsers that have sprung up is truly astonishing, and each has extended Tim's original definition of HTML with their own ideas. A few people, like Dan Connolly, have been actively working on trying to hammer down agreements and a base standard. Over the past year however a new dominant factor has emerged: <em>Mosaic</em>.</p>
-
-	<p>Of those that are using the Web at this point, estimates are as high as 97% of them are now using the Mosaic browser (see <a href="/blog/Brief-ish-History-of-The-Web-Part-3.html">Part III: The Early Web</a>) which is available on many platforms and comparatively easy to install thanks to the hard work of folks like Marc Andreessen, Eric Bina, Chris Wilson, Jon Mittelhauser and Aleks Totic. It's name has become so synonymous with using the Web that the line between the two has become blurred: Even people who are interested in the Web begin to ask if you're "on Mosaic" instead of "on the Web".</p>
-
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">"Web Time..."</h2>
-		<p>The next few months is almost a blur, so much happened so fast. This pace would become known to some as "Web time".</p>
-
-		<div class="captioned-image p-attached p-attached-left" style="margin-top:0">
-			<img src="/media/netscape1994.jpg" alt="">
-			A screenshot of the Netscape home page from 1994 featuring an early "Mozilla" monster
-		</div>
-
-		<p>In March 1994, Silicon Graphics, Inc. (SGI) founder Jim Clark &nbsp;begins&nbsp;working on a business venture with Mosaic creator Marc Andreessen. They'll hire up a lot of talent from both SGI and NCSA and they're working on some server products and, more importantly a commercial browser built to kill Mosaic. &nbsp;Initially it is called "MCOM" (Mosaic Communications). &nbsp;Internally, the browser project is&nbsp;called "Mozilla" (a name given to it by another co-founder, Jamie Zawinski, who would go on to write much of the Unix version of their 1.0 browser) or "Mosaic-killer". &nbsp;As you might imagine, the MCOM name was a problem and so "Netscape" was born. &nbsp;Very early Netscape website (while still in the mcom.com domain) even featured a "Mozilla" character originally created by employee Dave Titus.</p>
-
-		<p>Two months later in May, NCSA hands off licensing of&nbsp;Mosaic to Spyglass, Inc. - a commercial offshoot of University of Illinois at Urbana-Champaign built to monetize research there. Spyglass would license the Mosaic product for modification and distribution. &nbsp;At least one of those licenses will come back and change things again very soon...</p>
-
-		<p>That same month, the first World Wide Web Conference is held. Attended by 380 people from around the world. &nbsp;Unsurprisingly, overwhelmingly made-up of technically enthusiastic academics. Thanks in large part to Dan Connolly's presentation entitled "Interoperability: Why Everyone Wins" it launched the first very serious efforts behind creating an HTML standard. However, by this point, just what the baseline should be is very fuzzy: Almost no-one stuck&nbsp;to Tim's original specifications to begin with and some aspects of it already seem defunct. &nbsp; HTML has been re-spec'ed into an actual implementation of SGML, except still not quite really... Some browsers (even Tim's now) have inline images thanks to hard-pulling/pioneering work by Marc Andreessen. Some have tables, some had forms. &nbsp;Dave Raggett has a proposal called HTML+ which contains a lot of this. &nbsp;Further adding to the challenge, Tim Berners-Lee has also begun talks of starting a consortium modeled after the x-consortium designed to help the Web remain open, competitive and interoperable.</p>
-
-		<p>Meanwhile, Sun Microsystem's Green Team (see <a href="/blog/Brief-ish-History-of-The-Web-Part-2.html">Part II: Time</a> and <a href="/blog/Brief-ish-History-of-The-Web-Part-3.html">Part III: The Early Web</a>) has been given a new lease on life by the success of Mosaic. They imagine a Web in which "write once, run anywhere" applications could be delivered regardless of the user's operating system because of their Oak VM (later "Java") - and their foot in the door will also be a Mosaic competitor: "WebRunner" (soon "HotJava") which the team is getting increasingly excited about.</p>
-
-		<p>The summer was abuzz with talks of styling too. &nbsp;With more authors creating content and finding new uses, a typewritten page seemed pretty insufficient. &nbsp;SGML didn't really have a single standard but it had helped create a small group of what appeared to be reasonably successful ideas and from these discussions there came&nbsp;<a href="https://www.w3.org/Style/History/Overview.html" target="_blank">a myriad of proposals</a>.</p>
-
-		<p>Two months later, in July 1994, Dan Connolly presents HTML 2.0 at an IETF meeting in Toronto, an IETF Working group is formed. &nbsp;But in October, two key factors emerged: First, an agreement to start the World Wide Web Consortium (W3C) is signed setting up the eventual future question of where the HTML standard will live and what the relevant roles will be. &nbsp;Second, <a href="https://www.w3.org/People/howcome/p/cascade.html" target="_blank">Hakon W Lie proposes "CSS"</a> which will become one of the first targets of the new W3C.</p>
-
-		<p>In November 1994, HTML finally received an IETF identifier: <a href="https://tools.ietf.org/html/rfc1866" target="_blank">RFC-1866</a>.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Money</h2>
-		<p>There was a lot of speculation about how one might make money with the Web, but 1994 put some real ideas to the test.</p>
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">Ads</h3>
-			<p>On&nbsp;October 27, 1994, HotWired.com launched the first major banner ads, including a campaign that looked like this:</p>
-
-			<div class="captioned-image share-image" style="margin-top:0">
-				<img src="https://briankardell.files.wordpress.com/2017/04/first-ever-banner-ad.gif" alt="The first ever banner ad saying 'Have you ever clicked your mouse right here? You will.">
-				The first ever banner ad
-			</div>
-
-			<p>It was the first real, modern(ish) attempt to apply the advertising model that had worked for TV, newspapers, magazines, etc - to&nbsp;the Web. If you're using the Web in 2016 as you're reading this, you're probably aware that this is how the vast majority of Web content is funded, and it's pretty debatable whether the Web would still exist in anything remotely resembling its current form without ads. &nbsp;Why? &nbsp;Because the Web had no payment or compensation model. &nbsp;In fact, not only did it have&nbsp;no concept of how you could monetize, the insecure nature of HTTP, the protocol that made it possible, effectively made things like privacy, which are necessary for transactions,&nbsp;nearly impossible.</p>
-		</section>
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">Licensing, Commerce and the Netscape Factor</h3>
-			<p>One&nbsp;could reasonably make the case that Netscape changed everything. &nbsp;It was about this same time (late 1994)&nbsp;that&nbsp;Netscape began&nbsp;releasing beta versions of Netscape Navigator. Within just a few months it overtook&nbsp;Mosaic as the dominant browser in 1.0. Very much like all browsers before it, Netscape innovated and added its own tags to HTML which are part of neither HTML 2.0 nor the new HTML 3.0 specifications (notably <code tag-esc="">font</code> and <code tag-esc="">center</code>). "What's that" you say, "3.0?! Where did that come from?!". As you might expect, history doesn't stand still - things that weren't included in the pending HTML 2.0 standard are being collated into a possible HTML 3.0 standard. As the now dominant force, however, and with the increasing growth of the community being introduced to HTML without past knowledge and theory - and this is critical: It actually&nbsp;made&nbsp;it possible to do things that everyone actually wanted. &nbsp;Regardless of how it accomplished it, these things made the Web a <em>lot</em> more interesting. &nbsp;<em>A hack that works and can get used, as it turns out, is of&nbsp;considerably more practical value than theoretical purity that doesn't. &nbsp;</em></p>
-
-			<p>As a commercial endeavor, Netscape realizes that they need to make e-commerce possible and the Web commercially viable. As plain-text, HTTP wasn't going to cut it. Netscape/Dr. Taher Elgamal's SSL is the result, but before version 1.0 can ship it's realized that there are serious concerns and so, a lot like it was with HTML, SSL 2.0 is the first one most people hear about. It is released in February 1995 and if you were there, it might have looked something like this:</p>
-
-			<div class="captioned-image optional" style="margin-top:0">
-				<iframe width="560" height="315" data-src="https://www.youtube.com/embed/Ojmng198Ni0" frameborder="0" allowfullscreen=""></iframe>
-				<div>A video of early Netscape in action</div>
-			</div>
-
-			<p>That same month the HTML 2.0 specifications are revised at IETF in hopes of actually getting something passed. Changes are mostly around MIME, encoding an improved DTD and simple formatting.</p>
-
-			<div class="captioned-image" style="margin-top:0">
-				<img src="https://briankardell.files.wordpress.com/2017/04/ae02.jpg" alt="">
-			</div>
-
-			<p>By March 1995 Sun was giving some demos to people outside and "Java" was&nbsp;starting to make news. &nbsp;The San Jose Mercury News ran a front-page piece entitled "<a href="https://web.archive.org/web/19961220215426/http://www.sjmercury.com/archives/hotjava.htm" target="_blank">Why Sun thinks Hot Java will give you a lift</a>". &nbsp;Sun released Java for public download&nbsp;and in short order Sun's T1 line were&nbsp;so saturated that developers weren't able to download. The piece explains that browsers are dumb (not to have, just not especially capable) and in the piece, Marc Andreessen is quoted giving it praise.</p>
-
-			<p>Thinking that a browser that viewed HTML was "dumb" wasn't new. &nbsp;As explained in <a href="/blog/Brief-ish-History-of-The-Web-Part-1.html">Part I: The Pre-Web</a>, there were plenty of more capable hypermedia systems <em>before</em> HTML. &nbsp;As explained in <a href="/blog/Brief-ish-History-of-The-Web-Part-2.html">Part II: Time</a>, Tim didn't <em>expect</em> HTML to be the whole thing he just thought that the "dumb" parts would be&nbsp;the ones that connected everything. &nbsp;As explained in <a href="/blog/Brief-ish-History-of-The-Web-Part-3.html">Part III: The Early Web</a>, others like Pei Wei had already shipped a browser capable of doing embedded programs very much like applets. And Midas, developed at Stanford, had sort of pioneered the idea of plugins (it could display postscript). &nbsp;Again, this wasn't shocking, but rather seemed exciting to Tim. &nbsp;So, unbeknownst to developers at Sun, but certainly unsurprisingly: &nbsp;Certain players at Netscape have <em>also</em> been thinking about the need for a&nbsp;less-dumb&nbsp;imperative language in the browser.</p>
-
-			<p>Netscape folks from SGI like Jim Clark and Kipp Hickman&nbsp;have been courting an enterprising engineer named Brendan Eich (also an SGI alumnus) with the lure of doing "Scheme in the browser". You might think that this means that Brendan was an advanced Scheme developer, but that's not the case at all. In fact, he had no practical professional experience with Scheme at all. Instead, Brendan was something of a language nerd and saw a lot of promising things in Scheme that were&nbsp;lacking in other languages and he was interested in seeing what he could do. Quietly, and without fanfare, he left&nbsp;MicroUnity for Netscape in April 1995. &nbsp;Netscape who was just releasing Navigator&nbsp;1.1 which, as noted in&nbsp;<em>Information&nbsp;Today,&nbsp;</em>contained what would be a new bit of DNA:</p>
-
-			<blockquote>Netscape Navigator 1.1 includes sophisticated new features such as the Netscape Client Application Programming Interface (NCAPI) for easy integration with third party applications, advanced layout capabilities for more visually compelling pages, dynamic document updating for changing information and enhanced security features.
-				<div> - <a href="https://www.questia.com/read/1G1-16926084/netscape-unveils-netscape-navigator-1-1" target="_blank">Information Today, April 1995</a></div>
-			</blockquote>
-
-			<p>The plugin architecture, developed in large part&nbsp;by John Giannandrea (now working on Search / Deep AI at Google) spurred&nbsp;a lot of excitement: A number of companies quickly got to work, including Macromedia - the maker of the popular Director software (see <a href="/blog/Brief-ish-History-of-The-Web-Part-I.html">Part I: The Pre-Web</a>), Real Networks and Sun.</p>
-
-			<p>Unfortunately, by the time Brendan started, Marc Andreessen has also begun talks with Sun to license their Java Virtual Machine (VM) for redistribution within the Navigator browser, for embedding applications. Given this and some unfortunate headcount issues, Brendan is initially placed on the <em>server</em> team.</p>
-
-			<p>It's May 1995 before Brendan is moved to the client team and begins work on a project code-named "Mocha". Certain factions within Netscape are scheming for a possible alternative to Java. If your first reaction is "why?" let me explain: People like Brendan and Andreessen realize Java is rather close to C++ and this is very unlike the Web so far which is pretty easy for amateurs and beginners to get started with. Writing code in Java requires a developer with an understanding of compilation, classes, data types, a main method, packages and so on. Microsoft is making a lot of headway in expanding the number of people who can program, by contrast with Visual Basic. "The Web needs something like that", they argued. For that kind of idea to really work, they decided that it would be necessary to be able to code right there in the page. It would have to be interpreted, not compiled. It would have to have simpler qualities. &nbsp;In order to keep the project alive, get funding and not destroy other potentially lucrative avenues with the Sun agreement, they realize that he will have to pretty quickly show that it is possible to do a language in the browser, show that it isn't redundant with Java.</p>
-
-			<p>While he hasn't started anything, Brendan has been quietly thinking about this since before he came on: What kind of language would work? &nbsp;Being a language buff, he knows the history of languages and bits about their theory. &nbsp;He is drawn particularly to languages like Self. &nbsp;Most programmers have heard references to Xerox-PARC's Smalltalk as being way ahead of its time and elegant, but certain people at Xerox-PARC went on to work on better&nbsp;models, among them,&nbsp;Self. &nbsp;David Ungar pioneered the idea of reducing the number of concepts and maximizing their utility. &nbsp;Self was prototypal and that was appealing. &nbsp;Brendan was also drawn to aspects of HyperTalk, the programming language available for the wildly successful HyperCard (see&nbsp;<a href="/blog/Brief-ish-History-of-The-Web-Part-I.html">Part I: The Pre-Web</a>) for inspiration on&nbsp;how you could put these things together in a way that amateurs could glue things together.</p>
-
-			<p>And so, in 10 days in May 1995, Brendan put together <em>just enough:</em> &nbsp;The core language parser, interpreter, decompiler, and minimal standard library core language. &nbsp;He integrated it via Lou Montulli's protocol handler (Lou Montelli was another Netscape founder who also co-authored the Lynx browser). &nbsp;Using these , Brendan created a demo in which you could use it&nbsp;as a protocol in the browser's URL bar. &nbsp;If you've ever done <code>javascript:alert('hello world')</code> or something you're using a similar idea. Here, however, typing the protocol <code>mocha:</code> would launch a primitive frameset based console.&nbsp; Using this Brendan was able to give a demo that would&nbsp;both generate&nbsp;enough interest and allay concerns of redundancy with Java. &nbsp;It wouldn't officially become "JavaScript" until Bill Joy of Sun signed the trademark license with Marc, Brendan and Rick Schell (Netscape VP of Engineering) later on December 4, 1995. &nbsp;For convenience, we'll still refer to it as JavaScript.</p>
-
-			<p>A few more challenges for JavaScript: &nbsp;First, the Netscape browser (nor really any browser save perhaps Viola) had been written to have an embedded scripting language intertwined in the mix. As a result, Brendan compared trying to shoehorn this in in a rush to juggling with chainsaws. &nbsp;Why the rush? &nbsp;well, that's the second challenge: &nbsp;It would have to ship in the same release as Java (Netscape 2). &nbsp; Here's why:&nbsp; Because while&nbsp;the tech world is abuzz about both Netscape and Sun,&nbsp;yesterday's talk about the rising power that was Microsoft has turned into speculation that Bill Gates has missed the boat. &nbsp;Everyone knows that it's just a matter of time before Microsoft leans in and attempts to stake claim, and the best way to prevent that is to be too good and too well entrenched by the time it arrives. &nbsp;People at&nbsp;Netscape realize that if they can't get a firm grasp on the market, Microsoft will just eat them up. &nbsp; That same month, Bill Gates&nbsp;sends a lengthy internal Memo titled "<a href="http://www.lettersofnote.com/2011/07/internet-tidal-wave.html" target="_blank">The Internet Tidal&nbsp;Wave</a>" setting precisely those priorities - and Microsoft licenses Mosaic from SpyGlass and "Internet Explorer" is conceived.</p>
-
-			<p>Netscape 2 also shipped with NPAPI - a plugin architecture that used the protocol handler to associate another, helper program for understanding, handling and (potentially) rendering other kinds of non-HTML content.</p>
-
-			<p>At the August SIGGRAPH (Special Interest Group on GRAPHics and Interactive Techniques) conference that year Steve Jobs gave the keynote. &nbsp;He&nbsp;had bought Pixar and they were&nbsp;doing incredibly interesting things - including working with Disney to produce the first full-length computer animated feature: Toy Story. &nbsp;But a lot of the talk was about the internet and the Web. &nbsp;James Gosling of Java fame sat on a panel called&nbsp;Set-Top Boxes - The Next Platform" in which he said:</p>
-
-			<blockquote>It's madness out there... My personal guess is that there will never be 'intelligent set top boxes'.
-			<div>-<a href="http://www.siggraph.org/s95/PANELS.PDF" target="_blank"> James Gosling SIGGRAPH 1995 (page 5)</a></div>
-			</blockquote>
-
-			<p>Another panel was called "Visualizing the Internet: Putting the User in the Driver’s Seat" and it really centered a lot on "Wow, this WWW thing is really taking off and it kind of looks like shit." &nbsp;Jonathan Gay who opened our piece was there too and heard a lot of people saying that the internet needed a really good vector based animation product. &nbsp;Netscape's NPAPI gave him the tool that he needed and his product was rebranded as "FutureSplash Animator" and the "FutureSplash plugin". &nbsp;Just start removing letters and you might sense where this is evolving before we get there in Part V. &nbsp;<em>Note: If you want to get a jump on it, it turns out that after posting I discovered that my friend Rick Waldron wrote<a href="http://www.flashmagazine.com/news/detail/the_flash_history/" target="_blank"> a whole piece on exactly this subject </a>about 16 years ago.</em></p>
-
-			<p>On August 9, 1995, Netscape made an initial public offering and the world, to put it mildly,<em> went nuts.</em></p>
-
-			<p><em>Special thanks to friends like Brendan Eich, Chris Wilson and Simon St Laurent for helping fill gaps, stay honest and fix typos. &nbsp;Especially Brendan, without whom this post would not have been possible on many levels.</em>
-
-		</p></section>
-
-
-	</section>
-
-
-</article></main>
+    <main><div class="posted-on">Posted on 4/10/2016</div><article posted-on="4/10/2016" class="sectioning"><h1 class="h-">A Brief(ish) History of the Web Universe - Part IV: New Hope(s)</h1>
+<p class="segue">It's early 1994. AT&amp;T has purchased Go and PenOS (see&nbsp;<a href="/blog/Brief-ish-History-of-The-Web-Part-1.html">Part I: The Pre-Web</a>) and now they are pulling the plug. &nbsp;SmartSketch FutureSplash (again, Part I) won't be released. Its makers Jonathan Gay and Charlie Jackson briefly try porting to the desktop, but there they would have to compete with well-funded and mature products and that isn't practical. &nbsp;Keep them in the back of your mind, we'll come back to them.</p>
+<p>For the past few years, Tim Berners-Lee's "Web" concept has experienced increasing growth month over month thanks to a number of large number of contributing factors (see <a href="/blog/Brief-ish-History-of-The-Web-Part-3.html">Part III: The Early Web</a>). Still, its&nbsp;audience is comparatively almost microscopic by 2016 standards and mainly composed of academics and hard-core internet and markup enthusiasts. But, to put this into perspective: Just having a computer at home remains a pretty novel concept, even in America. Studies reveal that where they do exist they are frequently underused. While it's true that from 1984 to 1994 the percentage of homes with a PC tripled, it is still only 1 in 4 &nbsp;US homes that has a computer. Of those, many don't have modems or any kind of internet access. Only about 2% of Americans have access to the internet from home. Of this, only a small fraction are using the Web.</p>
+<div class="captioned-image" style="margin-top:0">
+  <img src="/media/early-households-with-internet-chart.gif" alt="">
+</div>
+<p>Note carefully&nbsp;that that 2% represents <em>all internet access - not just the Web. &nbsp;</em>Very many people are getting on the "internet" through an online service. &nbsp;&nbsp;Just a few months ago, America Online began direct mailing disks to people encouraging them to get online. It now has advertisers and 1 million members, many of whom are not the same crowd as the Web right now. The world is confused about the Internet, online services like AOL and the Web, but this isn't all bad news for the Web. It introduces a whole lot of people to the idea of getting "online" and Moore's law continues to lessen the price of computers and more and more of them are coming with increasingly capable modems. &nbsp;Even now, however,&nbsp;t<em>he Web itself (including work and home) only accounts for only about 2.5% of Internet traffic.&nbsp;</em></p>
+<p>Given the small size, the number of browsers that have sprung up is truly astonishing, and each has extended Tim's original definition of HTML with their own ideas. A few people, like Dan Connolly, have been actively working on trying to hammer down agreements and a base standard. Over the past year however a new dominant factor has emerged: <em>Mosaic</em>.</p>
+<p>Of those that are using the Web at this point, estimates are as high as 97% of them are now using the Mosaic browser (see <a href="/blog/Brief-ish-History-of-The-Web-Part-3.html">Part III: The Early Web</a>) which is available on many platforms and comparatively easy to install thanks to the hard work of folks like Marc Andreessen, Eric Bina, Chris Wilson, Jon Mittelhauser and Aleks Totic. It's name has become so synonymous with using the Web that the line between the two has become blurred: Even people who are interested in the Web begin to ask if you're "on Mosaic" instead of "on the Web".</p>
+<section class="sectioning"><h2 class="h-">"Web Time..."</h2>
+<p>The next few months is almost a blur, so much happened so fast. This pace would become known to some as "Web time".</p>
+<div class="captioned-image p-attached p-attached-left" style="margin-top:0">
+  <img src="/media/netscape1994.jpg" alt="">
+  A screenshot of the Netscape home page from 1994 featuring an early "Mozilla" monster
+</div>
+<p>In March 1994, Silicon Graphics, Inc. (SGI) founder Jim Clark &nbsp;begins&nbsp;working on a business venture with Mosaic creator Marc Andreessen. They'll hire up a lot of talent from both SGI and NCSA and they're working on some server products and, more importantly a commercial browser built to kill Mosaic. &nbsp;Initially it is called "MCOM" (Mosaic Communications). &nbsp;Internally, the browser project is&nbsp;called "Mozilla" (a name given to it by another co-founder, Jamie Zawinski, who would go on to write much of the Unix version of their 1.0 browser) or "Mosaic-killer". &nbsp;As you might imagine, the MCOM name was a problem and so "Netscape" was born. &nbsp;Very early Netscape website (while still in the mcom.com domain) even featured a "Mozilla" character originally created by employee Dave Titus.</p>
+<p>Two months later in May, NCSA hands off licensing of&nbsp;Mosaic to Spyglass, Inc. - a commercial offshoot of University of Illinois at Urbana-Champaign built to monetize research there. Spyglass would license the Mosaic product for modification and distribution. &nbsp;At least one of those licenses will come back and change things again very soon...</p>
+<p>That same month, the first World Wide Web Conference is held. Attended by 380 people from around the world. &nbsp;Unsurprisingly, overwhelmingly made-up of technically enthusiastic academics. Thanks in large part to Dan Connolly's presentation entitled "Interoperability: Why Everyone Wins" it launched the first very serious efforts behind creating an HTML standard. However, by this point, just what the baseline should be is very fuzzy: Almost no-one stuck&nbsp;to Tim's original specifications to begin with and some aspects of it already seem defunct. &nbsp; HTML has been re-spec'ed into an actual implementation of SGML, except still not quite really... Some browsers (even Tim's now) have inline images thanks to hard-pulling/pioneering work by Marc Andreessen. Some have tables, some had forms. &nbsp;Dave Raggett has a proposal called HTML+ which contains a lot of this. &nbsp;Further adding to the challenge, Tim Berners-Lee has also begun talks of starting a consortium modeled after the x-consortium designed to help the Web remain open, competitive and interoperable.</p>
+<p>Meanwhile, Sun Microsystem's Green Team (see <a href="/blog/Brief-ish-History-of-The-Web-Part-2.html">Part II: Time</a> and <a href="/blog/Brief-ish-History-of-The-Web-Part-3.html">Part III: The Early Web</a>) has been given a new lease on life by the success of Mosaic. They imagine a Web in which "write once, run anywhere" applications could be delivered regardless of the user's operating system because of their Oak VM (later "Java") - and their foot in the door will also be a Mosaic competitor: "WebRunner" (soon "HotJava") which the team is getting increasingly excited about.</p>
+<p>The summer was abuzz with talks of styling too. &nbsp;With more authors creating content and finding new uses, a typewritten page seemed pretty insufficient. &nbsp;SGML didn't really have a single standard but it had helped create a small group of what appeared to be reasonably successful ideas and from these discussions there came&nbsp;<a href="https://www.w3.org/Style/History/Overview.html" target="_blank">a myriad of proposals</a>.</p>
+<p>Two months later, in July 1994, Dan Connolly presents HTML 2.0 at an IETF meeting in Toronto, an IETF Working group is formed. &nbsp;But in October, two key factors emerged: First, an agreement to start the World Wide Web Consortium (W3C) is signed setting up the eventual future question of where the HTML standard will live and what the relevant roles will be. &nbsp;Second, <a href="https://www.w3.org/People/howcome/p/cascade.html" target="_blank">Hakon W Lie proposes "CSS"</a> which will become one of the first targets of the new W3C.</p>
+<p>In November 1994, HTML finally received an IETF identifier: <a href="https://tools.ietf.org/html/rfc1866" target="_blank">RFC-1866</a>.</p>
+</section><section class="sectioning"><h2 class="h-">Money</h2>
+<p>There was a lot of speculation about how one might make money with the Web, but 1994 put some real ideas to the test.</p>
+<section class="sectioning"><h3 class="h-">Ads</h3>
+<p>On&nbsp;October 27, 1994, HotWired.com launched the first major banner ads, including a campaign that looked like this:</p>
+<div class="captioned-image share-image" style="margin-top:0">
+  <img src="https://briankardell.files.wordpress.com/2017/04/first-ever-banner-ad.gif" alt="The first ever banner ad saying 'Have you ever clicked your mouse right here? You will.">
+  The first ever banner ad
+</div>
+<p>It was the first real, modern(ish) attempt to apply the advertising model that had worked for TV, newspapers, magazines, etc - to&nbsp;the Web. If you're using the Web in 2016 as you're reading this, you're probably aware that this is how the vast majority of Web content is funded, and it's pretty debatable whether the Web would still exist in anything remotely resembling its current form without ads. &nbsp;Why? &nbsp;Because the Web had no payment or compensation model. &nbsp;In fact, not only did it have&nbsp;no concept of how you could monetize, the insecure nature of HTTP, the protocol that made it possible, effectively made things like privacy, which are necessary for transactions,&nbsp;nearly impossible.</p>
+</section><section class="sectioning"><h3 class="h-">Licensing, Commerce and the Netscape Factor</h3>
+<p>One&nbsp;could reasonably make the case that Netscape changed everything. &nbsp;It was about this same time (late 1994)&nbsp;that&nbsp;Netscape began&nbsp;releasing beta versions of Netscape Navigator. Within just a few months it overtook&nbsp;Mosaic as the dominant browser in 1.0. Very much like all browsers before it, Netscape innovated and added its own tags to HTML which are part of neither HTML 2.0 nor the new HTML 3.0 specifications (notably <code tag-esc="">font</code> and <code tag-esc="">center</code>). "What's that" you say, "3.0?! Where did that come from?!". As you might expect, history doesn't stand still - things that weren't included in the pending HTML 2.0 standard are being collated into a possible HTML 3.0 standard. As the now dominant force, however, and with the increasing growth of the community being introduced to HTML without past knowledge and theory - and this is critical: It actually&nbsp;made&nbsp;it possible to do things that everyone actually wanted. &nbsp;Regardless of how it accomplished it, these things made the Web a <em>lot</em> more interesting. &nbsp;<em>A hack that works and can get used, as it turns out, is of&nbsp;considerably more practical value than theoretical purity that doesn't. &nbsp;</em></p>
+<p>As a commercial endeavor, Netscape realizes that they need to make e-commerce possible and the Web commercially viable. As plain-text, HTTP wasn't going to cut it. Netscape/Dr. Taher Elgamal's SSL is the result, but before version 1.0 can ship it's realized that there are serious concerns and so, a lot like it was with HTML, SSL 2.0 is the first one most people hear about. It is released in February 1995 and if you were there, it might have looked something like this:</p>
+<div class="captioned-image optional" style="margin-top:0">
+  <iframe width="560" height="315" data-src="https://www.youtube.com/embed/Ojmng198Ni0" frameborder="0" allowfullscreen=""></iframe>
+  <div>A video of early Netscape in action</div>
+</div>
+<p>That same month the HTML 2.0 specifications are revised at IETF in hopes of actually getting something passed. Changes are mostly around MIME, encoding an improved DTD and simple formatting.</p>
+<div class="captioned-image" style="margin-top:0">
+  <img src="https://briankardell.files.wordpress.com/2017/04/ae02.jpg" alt="">
+</div>
+<p>By March 1995 Sun was giving some demos to people outside and "Java" was&nbsp;starting to make news. &nbsp;The San Jose Mercury News ran a front-page piece entitled "<a href="https://web.archive.org/web/19961220215426/http://www.sjmercury.com/archives/hotjava.htm" target="_blank">Why Sun thinks Hot Java will give you a lift</a>". &nbsp;Sun released Java for public download&nbsp;and in short order Sun's T1 line were&nbsp;so saturated that developers weren't able to download. The piece explains that browsers are dumb (not to have, just not especially capable) and in the piece, Marc Andreessen is quoted giving it praise.</p>
+<p>Thinking that a browser that viewed HTML was "dumb" wasn't new. &nbsp;As explained in <a href="/blog/Brief-ish-History-of-The-Web-Part-1.html">Part I: The Pre-Web</a>, there were plenty of more capable hypermedia systems <em>before</em> HTML. &nbsp;As explained in <a href="/blog/Brief-ish-History-of-The-Web-Part-2.html">Part II: Time</a>, Tim didn't <em>expect</em> HTML to be the whole thing he just thought that the "dumb" parts would be&nbsp;the ones that connected everything. &nbsp;As explained in <a href="/blog/Brief-ish-History-of-The-Web-Part-3.html">Part III: The Early Web</a>, others like Pei Wei had already shipped a browser capable of doing embedded programs very much like applets. And Midas, developed at Stanford, had sort of pioneered the idea of plugins (it could display postscript). &nbsp;Again, this wasn't shocking, but rather seemed exciting to Tim. &nbsp;So, unbeknownst to developers at Sun, but certainly unsurprisingly: &nbsp;Certain players at Netscape have <em>also</em> been thinking about the need for a&nbsp;less-dumb&nbsp;imperative language in the browser.</p>
+<p>Netscape folks from SGI like Jim Clark and Kipp Hickman&nbsp;have been courting an enterprising engineer named Brendan Eich (also an SGI alumnus) with the lure of doing "Scheme in the browser". You might think that this means that Brendan was an advanced Scheme developer, but that's not the case at all. In fact, he had no practical professional experience with Scheme at all. Instead, Brendan was something of a language nerd and saw a lot of promising things in Scheme that were&nbsp;lacking in other languages and he was interested in seeing what he could do. Quietly, and without fanfare, he left&nbsp;MicroUnity for Netscape in April 1995. &nbsp;Netscape who was just releasing Navigator&nbsp;1.1 which, as noted in&nbsp;<em>Information&nbsp;Today,&nbsp;</em>contained what would be a new bit of DNA:</p>
+<blockquote>Netscape Navigator 1.1 includes sophisticated new features such as the Netscape Client Application Programming Interface (NCAPI) for easy integration with third party applications, advanced layout capabilities for more visually compelling pages, dynamic document updating for changing information and enhanced security features.
+  <div> - <a href="https://www.questia.com/read/1G1-16926084/netscape-unveils-netscape-navigator-1-1" target="_blank">Information Today, April 1995</a></div>
+</blockquote>
+<p>The plugin architecture, developed in large part&nbsp;by John Giannandrea (now working on Search / Deep AI at Google) spurred&nbsp;a lot of excitement: A number of companies quickly got to work, including Macromedia - the maker of the popular Director software (see <a href="/blog/Brief-ish-History-of-The-Web-Part-I.html">Part I: The Pre-Web</a>), Real Networks and Sun.</p>
+<p>Unfortunately, by the time Brendan started, Marc Andreessen has also begun talks with Sun to license their Java Virtual Machine (VM) for redistribution within the Navigator browser, for embedding applications. Given this and some unfortunate headcount issues, Brendan is initially placed on the <em>server</em> team.</p>
+<p>It's May 1995 before Brendan is moved to the client team and begins work on a project code-named "Mocha". Certain factions within Netscape are scheming for a possible alternative to Java. If your first reaction is "why?" let me explain: People like Brendan and Andreessen realize Java is rather close to C++ and this is very unlike the Web so far which is pretty easy for amateurs and beginners to get started with. Writing code in Java requires a developer with an understanding of compilation, classes, data types, a main method, packages and so on. Microsoft is making a lot of headway in expanding the number of people who can program, by contrast with Visual Basic. "The Web needs something like that", they argued. For that kind of idea to really work, they decided that it would be necessary to be able to code right there in the page. It would have to be interpreted, not compiled. It would have to have simpler qualities. &nbsp;In order to keep the project alive, get funding and not destroy other potentially lucrative avenues with the Sun agreement, they realize that he will have to pretty quickly show that it is possible to do a language in the browser, show that it isn't redundant with Java.</p>
+<p>While he hasn't started anything, Brendan has been quietly thinking about this since before he came on: What kind of language would work? &nbsp;Being a language buff, he knows the history of languages and bits about their theory. &nbsp;He is drawn particularly to languages like Self. &nbsp;Most programmers have heard references to Xerox-PARC's Smalltalk as being way ahead of its time and elegant, but certain people at Xerox-PARC went on to work on better&nbsp;models, among them,&nbsp;Self. &nbsp;David Ungar pioneered the idea of reducing the number of concepts and maximizing their utility. &nbsp;Self was prototypal and that was appealing. &nbsp;Brendan was also drawn to aspects of HyperTalk, the programming language available for the wildly successful HyperCard (see&nbsp;<a href="/blog/Brief-ish-History-of-The-Web-Part-I.html">Part I: The Pre-Web</a>) for inspiration on&nbsp;how you could put these things together in a way that amateurs could glue things together.</p>
+<p>And so, in 10 days in May 1995, Brendan put together <em>just enough:</em> &nbsp;The core language parser, interpreter, decompiler, and minimal standard library core language. &nbsp;He integrated it via Lou Montulli's protocol handler (Lou Montelli was another Netscape founder who also co-authored the Lynx browser). &nbsp;Using these , Brendan created a demo in which you could use it&nbsp;as a protocol in the browser's URL bar. &nbsp;If you've ever done <code>javascript:alert('hello world')</code> or something you're using a similar idea. Here, however, typing the protocol <code>mocha:</code> would launch a primitive frameset based console.&nbsp; Using this Brendan was able to give a demo that would&nbsp;both generate&nbsp;enough interest and allay concerns of redundancy with Java. &nbsp;It wouldn't officially become "JavaScript" until Bill Joy of Sun signed the trademark license with Marc, Brendan and Rick Schell (Netscape VP of Engineering) later on December 4, 1995. &nbsp;For convenience, we'll still refer to it as JavaScript.</p>
+<p>A few more challenges for JavaScript: &nbsp;First, the Netscape browser (nor really any browser save perhaps Viola) had been written to have an embedded scripting language intertwined in the mix. As a result, Brendan compared trying to shoehorn this in in a rush to juggling with chainsaws. &nbsp;Why the rush? &nbsp;well, that's the second challenge: &nbsp;It would have to ship in the same release as Java (Netscape 2). &nbsp; Here's why:&nbsp; Because while&nbsp;the tech world is abuzz about both Netscape and Sun,&nbsp;yesterday's talk about the rising power that was Microsoft has turned into speculation that Bill Gates has missed the boat. &nbsp;Everyone knows that it's just a matter of time before Microsoft leans in and attempts to stake claim, and the best way to prevent that is to be too good and too well entrenched by the time it arrives. &nbsp;People at&nbsp;Netscape realize that if they can't get a firm grasp on the market, Microsoft will just eat them up. &nbsp; That same month, Bill Gates&nbsp;sends a lengthy internal Memo titled "<a href="http://www.lettersofnote.com/2011/07/internet-tidal-wave.html" target="_blank">The Internet Tidal&nbsp;Wave</a>" setting precisely those priorities - and Microsoft licenses Mosaic from SpyGlass and "Internet Explorer" is conceived.</p>
+<p>Netscape 2 also shipped with NPAPI - a plugin architecture that used the protocol handler to associate another, helper program for understanding, handling and (potentially) rendering other kinds of non-HTML content.</p>
+<p>At the August SIGGRAPH (Special Interest Group on GRAPHics and Interactive Techniques) conference that year Steve Jobs gave the keynote. &nbsp;He&nbsp;had bought Pixar and they were&nbsp;doing incredibly interesting things - including working with Disney to produce the first full-length computer animated feature: Toy Story. &nbsp;But a lot of the talk was about the internet and the Web. &nbsp;James Gosling of Java fame sat on a panel called&nbsp;Set-Top Boxes - The Next Platform" in which he said:</p>
+<blockquote>It's madness out there... My personal guess is that there will never be 'intelligent set top boxes'.
+  <div>-<a href="http://www.siggraph.org/s95/PANELS.PDF" target="_blank"> James Gosling SIGGRAPH 1995 (page 5)</a></div>
+</blockquote>
+<p>Another panel was called "Visualizing the Internet: Putting the User in the Driver’s Seat" and it really centered a lot on "Wow, this WWW thing is really taking off and it kind of looks like shit." &nbsp;Jonathan Gay who opened our piece was there too and heard a lot of people saying that the internet needed a really good vector based animation product. &nbsp;Netscape's NPAPI gave him the tool that he needed and his product was rebranded as "FutureSplash Animator" and the "FutureSplash plugin". &nbsp;Just start removing letters and you might sense where this is evolving before we get there in Part V. &nbsp;<em>Note: If you want to get a jump on it, it turns out that after posting I discovered that my friend Rick Waldron wrote<a href="http://www.flashmagazine.com/news/detail/the_flash_history/" target="_blank"> a whole piece on exactly this subject </a>about 16 years ago.</em></p>
+<p>On August 9, 1995, Netscape made an initial public offering and the world, to put it mildly,<em> went nuts.</em></p>
+<p><em>Special thanks to friends like Brendan Eich, Chris Wilson and Simon St Laurent for helping fill gaps, stay honest and fix typos. &nbsp;Especially Brendan, without whom this post would not have been possible on many levels.</em></p>
+</section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1100,5 +1292,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

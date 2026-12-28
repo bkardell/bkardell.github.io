@@ -1,262 +1,20 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
-    <meta name="twitter:title" content="Pronunciation
-    Years ago, starting in 2017, I wrote a whole series on Web Speech.  In it I talked about the many weird twists and turns and attempts in the W3C. I've been trying to poke at getting efforts there restarted for some time. People's interest and needs never really stopped as much as they've shifted: Back in the late 90's and early 2000's, computer speech was still pretty wonky and we imagined that we'd have to give them a lot more help than it turns out we do. SSML was a proposed answer.
-    
-    
-    
-    .terminal {
-      color: white;
-      background: #254525;
-      display: block;
-      padding: 1rem;
-      min-width: fit-content;
-    }
-
-    .note {
-      background-color: rgba(255, 255, 0, 0.24);
-      padding: 1rem;
-      font-style: italic;
-    }
-
-    .note::before {
-      content: 'Note';
-      font-size: 0.8rem;
-      background-color: black;
-      color: white;
-      padding: 0.25rem;
-      margin-right: 0.5rem;
-    }
-
-    .output {
-      margin-left: 1rem;
-      font-family: &quot;Courier New&quot;, Courier, monospace
-    }
-
-    .spec-quote {
-      display: block;
-      margin: 1rem;
-    }
-
-    :where(pre:has(code[class^=&quot;language&quot;])) {
-      display: block;
-      background-color: black;
-      padding: 0.5rem;
-    }
-
-    code[class^=&quot;language&quot;] {
-      min-width: fit-content;
-    }
-    
-    However, speech engines have gotten &quot;smart&quot; enough that you can often just hand them text and get something reasonable back (I even showed a number of examples of this in my 2017 series). With enough context, some might even manage to pronounce “Saoirse Ronan” correctly. But what if you have to know that it’s said correctly? What if the whole point is to teach people how she says her name? And what if all you have is the name? Saoirse Ronan says it one way, but other people named Saoirse also say their own name differently - and they’re all correct. No amount of model quality can recover information that simply isn’t in the text.
-    Today, most service providers (Google, Amazon, Microsoft, etc) still have some kind of SSML support which should help with this. So, it's unsurprising that several members of the W3C's Pronunciation Task Force produced a lot of research, thoughts and ideas pointing again to reusing SSML somehow as a potential answer for many use cases.
-    There are a couple of ways this was suggested, but one was to encode SSML in attributes, as JSON. From the above:
-    &amp;lt;p data-ssml='{&quot;prosody&quot;:{&quot;rate&quot;:&quot;slow&quot;,&quot;pitch&quot;:&quot;low&quot;}}'&amp;gt;
-  Once upon a midnight
-  &amp;lt;span data-ssml='{&quot;phoneme&quot;:{&quot;alphabet&quot;:&quot;ipa&quot;,&quot;ph&quot;:&quot;ˈdrɪəri&quot;}}'&amp;gt;dreary&amp;lt;/span&amp;gt;
-  &amp;lt;span data-ssml='{&quot;break&quot;:{&quot;time&quot;:&quot;500ms&quot;}'&amp;gt;&amp;lt;/span&amp;gt;,
-  while I pondered, weak
-  &amp;lt;span data-ssml='{&quot;break&quot;:{&quot;time&quot;:&quot;150ms&quot;}'&amp;gt;&amp;lt;/span&amp;gt; and 
-  weary,
-   ...
-&amp;lt;/p&amp;gt;
-    As an idea, I'm honestly not really sure how seriously this was considered by WHATWG. Safe to say it hasn't yet gotten a lot of traction and gone on to inform the HTML standard. I had thoughts at the time (largely that I didn't particularly like this solution but was keen to do something). The W3C Technical Architecture Group (before I was on it) had a joint meeting at TPAC in 2020 and commented. A summary is: 
-    
-      Janina: what might our next steps be?
-    
-    
-      Rossen: One clear action is to engage with the community that works on digital assistants and similar devices and guage [sic] their interest in the space. This should provide a lot of additional prior art and/or opinions, and could generate a lot of interest.
-    
-    
-      Janina: Sounds good ... summary: there are challenges but also opportunities; important to bring the wider community along.
-    
-    That did happen: in 2025 the W3C organized the W3C Workshop on Smart Voice Agents.
-    One of the authoring companies behind a lot of this work (Educational Testing Service or ETS) actually implements stuff like this proposal for embedding SSML in HTML in an extension - and I don't think they're alone. I think this work has continued to be developed by 1EdTech Consortium (formerly IMS).
-    ETS gave a decent presentation that I attended at that workshop of cases where just text and &quot;probably good enough&quot;, probably isn't actually good enough. The most convincing need of these, to me, have to deal with pronunciation. 
-    
-      Similarities
-    Many (though not all) of the use cases provided in that talk are similar to those in my post Enhanced Spell Checking on the Web: Domain specific terms, for example - or teaching regional pronunciations, or really a whole myriad of places where it is unlikely or even impossible for something to read the intended pronunciation without more guidance. 
-    For example, &quot;tomato / tomato&quot; might be a single document fragment which wants to be pronounced two commonly different ways, as in the famous song &quot;Let's call the whole thing off&quot;. However, without additional information, that's not really possible to know.
-    The similarities weren't lost on me, and we had a number of discussions about if and how they might be related. 
-    So, earlier this year I started looking at whether these should be related in terms of their APIs with an eye toward building a prototype to play with. I thought it should be simple enough to prototype it with existing SSML support in some browsers, and so many available supporting speech engines. However, I very quickly ran into all sorts of complications.
-    First, all of the examples say something like this (IPA is the International Phonetic Alphabet):
-    
-&amp;lt;phoneme alphabet=&quot;ipa&quot; ph=&quot;ˌmænɪˈtoʊbə&quot;&amp;gt;manitoba&amp;lt;/phoneme&amp;gt;
-
-    …but what actually happened in some of the engines is different. In some cases the speech engine still read the SSML itself (as in, spoke the code). In other cases it seemed to ignore the phoneme entirely and read the content. In other cases it didn't seem to like it if you left the content out. Some phonemes didn't seem to produce meaningful pronunciations without also selecting a language where they more naturally occur. For example, attempting to correctly pronounce &quot;Saoirse Ronan&quot; as the actress pronounces her name almost never worked, and this meant that you might be confidently telling people that it is pronounced in exactly the wrong way. Not great.
-    Perhaps you could make a case that you should use respellings somehow, but respellings are even worse in the sense that they aren't a standard and they vary regionally as well. So, IPA it is.
-    Finally, I hit something that made me think again: If we already know the answer, why are we requiring everyone to regenerate it on their end? It's not very efficient at all; even locally, I only want to turn it into sound once, not over and over. Plus, doing it locally is just riddled with additional variables and complications. I'm pretty certain that it's got its own issues, but a far simpler thing is to solve the problem at authoring time and just provide audio files. To this end, I created &amp;lt;a-term&amp;gt; as a custom element, which can map your terms to their pronunciation visibly and optionally also wire it to an audio source which can be clicked. Thus you can just write something as simple as &amp;lt;a-term lang=&quot;ga&quot;&amp;gt;Saoirse&amp;lt;/a-term&amp;gt;and we can progressively enhance it.
-    You can include the module from a-term.js...
-    &amp;lt;script type=&quot;module&quot;&amp;gt;
-  import { pronunciations } from './a-term.js';
-
-  pronunciations.add([
-    { word: 'Saoirse',    pronunciation: { ipa: 'ˈsɜːrʃə',    audio: 'audio/ga/saoirse-ˈsɜːrʃə.mp3' } }
-  ]);
-&amp;lt;/script&amp;gt;
-    If you include the pronunciation.ipa it will be projected into Shadow DOM, the visibility of which can be controlled with CSS - it exposes a ::part(term) as well as custom properties for colors.
-    a-term {
-  --a-term-ipa-color: #a6e3a1;
-  --a-term-ipa-bg: #313244;
-  --a-term-ipa-bg-hover: #a6e3a1;
-}
-a-term::part(term) {
-  text-decoration: underline dotted #6c7086;
-}
-    There is a corresponding &amp;lt;a-term-toggle&amp;gt;element which you can use to toggle the pronunciation (IPA) on and off with a checkbox or (customizable) keyboard commands.Finally, if you include the audio file, the IPA is linked to play the audio. Pretty straightforward.I did also create a pronunciation server which helps me connect to various voice services and provides a single form interface to allow me to save, browse and collect a dictionary of MP3s and pronunciations and easy copy/paste use, but really, any way you can create the audio works just as well.
-    Again, this approach is progressively enhanced - it provides a lot of options for readers about how they prefer to consume information right now. Often you don't want those pronunciations in your visual reading order, similar for screen readers. But if you do, we can provide it with a way to play the audio. However, screen readers can also receive the corresponding SSML (or IPA) and we can hope that it helps. If it doesn't, there is always again the ability to toggle an audio file. Seems pretty good to me?
-  
-  
-    One list, two jobs
-    Remember where this started: The Pronunciation Task Force looking for pronunciation help. This came up again in the wide review of work on the spellcheck custom dictionary proposal. So I designed &amp;lt;a-term&amp;gt; to work alongside it. This shows how we propose to approach the issue - the API shapes are similar and parallel, but they are actually different methods. 
-    That means the simplest thing is just to hand both the same list:
-    import { pronunciations } from './a-term.js';
-
-const entries = [
-  { word: 'Saoirse', pronunciation: { ipa: 'ˈsɜːrʃə', audio: 'audio/ga/saoirse.mp3' } },  { word: 'Gandalf' },   { word: '' }
-  // …
-];
-// Use the spellCheckCustomDictionary to stop these as being flagged as misspelled
-document.spellCheckCustomDictionary?.addWords(entries.map(e =&amp;gt; e.word));// provide pronunciations that exist in the list, they don't have to be the same
-pronunciations.addWords(entries.filter(e =&amp;gt; e.pronunciation)););
-    They’re still separate lists, and they could differ. A page might accept spellings it doesn’t need to pronounce, or want to pronounce words that are already spelled correctly. But the overlap is large, and it costs nothing to share.
-    Whether that eventually suggests something more unified at the platform level, I don’t know yet, but it seems like a much easier place to start than SSML in attributes, with far fewer variables that need solving before it can actually deliver a lot of interesting value.
-  
-">
-    <meta name="twitter:description" content="Years ago, starting in 2017, I wrote a whole series on Web Speech.  In it I talked about the many weird twists and turns and attempts in the W3C. I've been trying to poke at gettin">
+    <meta name="twitter:title" content="Pronunciation">
+    <meta name="twitter:description" content="Years ago, starting in 2017, I wrote a whole series on Web Speech. In it I talked about the many weird twists and turns and attempts in the W3C. I&#39;ve been trying to poke at getting">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
     <link rel="alternate" type="application/rss+xml" href="https://bkardell.com/blog/feed.rss" title="bkardell.com/blog rss feed">
-    <title>Pronunciation
-    Years ago, starting in 2017, I wrote a whole series on Web Speech.  In it I talked about the many weird twists and turns and attempts in the W3C. I've been trying to poke at getting efforts there restarted for some time. People's interest and needs never really stopped as much as they've shifted: Back in the late 90's and early 2000's, computer speech was still pretty wonky and we imagined that we'd have to give them a lot more help than it turns out we do. SSML was a proposed answer.
-    
-    
-    
-    .terminal {
-      color: white;
-      background: #254525;
-      display: block;
-      padding: 1rem;
-      min-width: fit-content;
-    }
-
-    .note {
-      background-color: rgba(255, 255, 0, 0.24);
-      padding: 1rem;
-      font-style: italic;
-    }
-
-    .note::before {
-      content: 'Note';
-      font-size: 0.8rem;
-      background-color: black;
-      color: white;
-      padding: 0.25rem;
-      margin-right: 0.5rem;
-    }
-
-    .output {
-      margin-left: 1rem;
-      font-family: "Courier New", Courier, monospace
-    }
-
-    .spec-quote {
-      display: block;
-      margin: 1rem;
-    }
-
-    :where(pre:has(code[class^="language"])) {
-      display: block;
-      background-color: black;
-      padding: 0.5rem;
-    }
-
-    code[class^="language"] {
-      min-width: fit-content;
-    }
-    
-    However, speech engines have gotten "smart" enough that you can often just hand them text and get something reasonable back (I even showed a number of examples of this in my 2017 series). With enough context, some might even manage to pronounce “Saoirse Ronan” correctly. But what if you have to know that it’s said correctly? What if the whole point is to teach people how she says her name? And what if all you have is the name? Saoirse Ronan says it one way, but other people named Saoirse also say their own name differently - and they’re all correct. No amount of model quality can recover information that simply isn’t in the text.
-    Today, most service providers (Google, Amazon, Microsoft, etc) still have some kind of SSML support which should help with this. So, it's unsurprising that several members of the W3C's Pronunciation Task Force produced a lot of research, thoughts and ideas pointing again to reusing SSML somehow as a potential answer for many use cases.
-    There are a couple of ways this was suggested, but one was to encode SSML in attributes, as JSON. From the above:
-    &lt;p data-ssml='{"prosody":{"rate":"slow","pitch":"low"}}'&gt;
-  Once upon a midnight
-  &lt;span data-ssml='{"phoneme":{"alphabet":"ipa","ph":"ˈdrɪəri"}}'&gt;dreary&lt;/span&gt;
-  &lt;span data-ssml='{"break":{"time":"500ms"}'&gt;&lt;/span&gt;,
-  while I pondered, weak
-  &lt;span data-ssml='{"break":{"time":"150ms"}'&gt;&lt;/span&gt; and 
-  weary,
-   ...
-&lt;/p&gt;
-    As an idea, I'm honestly not really sure how seriously this was considered by WHATWG. Safe to say it hasn't yet gotten a lot of traction and gone on to inform the HTML standard. I had thoughts at the time (largely that I didn't particularly like this solution but was keen to do something). The W3C Technical Architecture Group (before I was on it) had a joint meeting at TPAC in 2020 and commented. A summary is: 
-    
-      Janina: what might our next steps be?
-    
-    
-      Rossen: One clear action is to engage with the community that works on digital assistants and similar devices and guage [sic] their interest in the space. This should provide a lot of additional prior art and/or opinions, and could generate a lot of interest.
-    
-    
-      Janina: Sounds good ... summary: there are challenges but also opportunities; important to bring the wider community along.
-    
-    That did happen: in 2025 the W3C organized the W3C Workshop on Smart Voice Agents.
-    One of the authoring companies behind a lot of this work (Educational Testing Service or ETS) actually implements stuff like this proposal for embedding SSML in HTML in an extension - and I don't think they're alone. I think this work has continued to be developed by 1EdTech Consortium (formerly IMS).
-    ETS gave a decent presentation that I attended at that workshop of cases where just text and "probably good enough", probably isn't actually good enough. The most convincing need of these, to me, have to deal with pronunciation. 
-    
-      Similarities
-    Many (though not all) of the use cases provided in that talk are similar to those in my post Enhanced Spell Checking on the Web: Domain specific terms, for example - or teaching regional pronunciations, or really a whole myriad of places where it is unlikely or even impossible for something to read the intended pronunciation without more guidance. 
-    For example, "tomato / tomato" might be a single document fragment which wants to be pronounced two commonly different ways, as in the famous song "Let's call the whole thing off". However, without additional information, that's not really possible to know.
-    The similarities weren't lost on me, and we had a number of discussions about if and how they might be related. 
-    So, earlier this year I started looking at whether these should be related in terms of their APIs with an eye toward building a prototype to play with. I thought it should be simple enough to prototype it with existing SSML support in some browsers, and so many available supporting speech engines. However, I very quickly ran into all sorts of complications.
-    First, all of the examples say something like this (IPA is the International Phonetic Alphabet):
-    
-&lt;phoneme alphabet="ipa" ph="ˌmænɪˈtoʊbə"&gt;manitoba&lt;/phoneme&gt;
-
-    …but what actually happened in some of the engines is different. In some cases the speech engine still read the SSML itself (as in, spoke the code). In other cases it seemed to ignore the phoneme entirely and read the content. In other cases it didn't seem to like it if you left the content out. Some phonemes didn't seem to produce meaningful pronunciations without also selecting a language where they more naturally occur. For example, attempting to correctly pronounce "Saoirse Ronan" as the actress pronounces her name almost never worked, and this meant that you might be confidently telling people that it is pronounced in exactly the wrong way. Not great.
-    Perhaps you could make a case that you should use respellings somehow, but respellings are even worse in the sense that they aren't a standard and they vary regionally as well. So, IPA it is.
-    Finally, I hit something that made me think again: If we already know the answer, why are we requiring everyone to regenerate it on their end? It's not very efficient at all; even locally, I only want to turn it into sound once, not over and over. Plus, doing it locally is just riddled with additional variables and complications. I'm pretty certain that it's got its own issues, but a far simpler thing is to solve the problem at authoring time and just provide audio files. To this end, I created &lt;a-term&gt; as a custom element, which can map your terms to their pronunciation visibly and optionally also wire it to an audio source which can be clicked. Thus you can just write something as simple as &lt;a-term lang="ga"&gt;Saoirse&lt;/a-term&gt;and we can progressively enhance it.
-    You can include the module from a-term.js...
-    &lt;script type="module"&gt;
-  import { pronunciations } from './a-term.js';
-
-  pronunciations.add([
-    { word: 'Saoirse',    pronunciation: { ipa: 'ˈsɜːrʃə',    audio: 'audio/ga/saoirse-ˈsɜːrʃə.mp3' } }
-  ]);
-&lt;/script&gt;
-    If you include the pronunciation.ipa it will be projected into Shadow DOM, the visibility of which can be controlled with CSS - it exposes a ::part(term) as well as custom properties for colors.
-    a-term {
-  --a-term-ipa-color: #a6e3a1;
-  --a-term-ipa-bg: #313244;
-  --a-term-ipa-bg-hover: #a6e3a1;
-}
-a-term::part(term) {
-  text-decoration: underline dotted #6c7086;
-}
-    There is a corresponding &lt;a-term-toggle&gt;element which you can use to toggle the pronunciation (IPA) on and off with a checkbox or (customizable) keyboard commands.Finally, if you include the audio file, the IPA is linked to play the audio. Pretty straightforward.I did also create a pronunciation server which helps me connect to various voice services and provides a single form interface to allow me to save, browse and collect a dictionary of MP3s and pronunciations and easy copy/paste use, but really, any way you can create the audio works just as well.
-    Again, this approach is progressively enhanced - it provides a lot of options for readers about how they prefer to consume information right now. Often you don't want those pronunciations in your visual reading order, similar for screen readers. But if you do, we can provide it with a way to play the audio. However, screen readers can also receive the corresponding SSML (or IPA) and we can hope that it helps. If it doesn't, there is always again the ability to toggle an audio file. Seems pretty good to me?
-  
-  
-    One list, two jobs
-    Remember where this started: The Pronunciation Task Force looking for pronunciation help. This came up again in the wide review of work on the spellcheck custom dictionary proposal. So I designed &lt;a-term&gt; to work alongside it. This shows how we propose to approach the issue - the API shapes are similar and parallel, but they are actually different methods. 
-    That means the simplest thing is just to hand both the same list:
-    import { pronunciations } from './a-term.js';
-
-const entries = [
-  { word: 'Saoirse', pronunciation: { ipa: 'ˈsɜːrʃə', audio: 'audio/ga/saoirse.mp3' } },  { word: 'Gandalf' },   { word: '' }
-  // …
-];
-// Use the spellCheckCustomDictionary to stop these as being flagged as misspelled
-document.spellCheckCustomDictionary?.addWords(entries.map(e =&gt; e.word));// provide pronunciations that exist in the list, they don't have to be the same
-pronunciations.addWords(entries.filter(e =&gt; e.pronunciation)););
-    They’re still separate lists, and they could differ. A page might accept spellings it doesn’t need to pronounce, or want to pronounce words that are already spelled correctly. But the overlap is large, and it costs nothing to share.
-    Whether that eventually suggests something more unified at the platform level, I don’t know yet, but it seems like a much easier place to start than SSML in attributes, with far fewer variables that need solving before it can actually deliver a lot of interesting value.
-  
-</title> 
+    <title>Pronunciation</title> 
     <style>/*!
  * Web Fonts from Fontspring.com
  *
@@ -281,6 +39,36 @@ pronunciations.addWords(entries.filter(e =&gt; e.pronunciation)););
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -292,7 +80,7 @@ pronunciations.addWords(entries.filter(e =&gt; e.pronunciation)););
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -344,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -402,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -415,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -433,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -472,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -499,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -520,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -552,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -570,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -582,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -600,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -613,7 +503,113 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
+    <link rel="stylesheet" href="/code.css">
+    <script type="module" src="/microlighter/microlighter.min.js"></script>
     <style> 
       .captioned-image { font-size: 0.9rem; }
       .thanksTo { font-style: italic; font-size: 0.8rem; }
@@ -650,8 +646,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -689,7 +688,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -710,59 +718,12 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on null</div><article class="sectioning">
-  <h1 class="contextual-heading">Pronunciation
-    <p class="segue">Years ago, starting in <a href="https://bkardell.com/blog/The-History-Of-Speech.html">2017</a>, I wrote a whole series on Web Speech.  In it I talked about the many weird twists and turns and attempts in the W3C. I've been trying to poke at getting efforts there restarted for some time. People's interest and needs never really stopped as much as they've shifted: Back in the late 90's and early 2000's, computer speech was still pretty wonky and we <em>imagined</em> that we'd have to give them a lot more help than it turns out we do. <a href="https://en.wikipedia.org/wiki/Speech_Synthesis_Markup_Language">SSML was a proposed answer</a>.</p>
-    <script src="../prism.js"></script>
-    <link rel="stylesheet" href="../prism.css">
-    <style>
-    .terminal {
-      color: white;
-      background: #254525;
-      display: block;
-      padding: 1rem;
-      min-width: fit-content;
-    }
-
-    .note {
-      background-color: rgba(255, 255, 0, 0.24);
-      padding: 1rem;
-      font-style: italic;
-    }
-
-    .note::before {
-      content: 'Note';
-      font-size: 0.8rem;
-      background-color: black;
-      color: white;
-      padding: 0.25rem;
-      margin-right: 0.5rem;
-    }
-
-    .output {
-      margin-left: 1rem;
-      font-family: "Courier New", Courier, monospace
-    }
-
-    .spec-quote {
-      display: block;
-      margin: 1rem;
-    }
-
-    :where(pre:has(code[class^="language"])) {
-      display: block;
-      background-color: black;
-      padding: 0.5rem;
-    }
-
-    code[class^="language"] {
-      min-width: fit-content;
-    }
-    </style>
-    <p>However, speech engines have gotten "smart" enough that you can often just hand them text and get something reasonable back (I even showed a number of examples of this in my 2017 series). With enough context, some might even manage to pronounce “<a href="https://en.wikipedia.org/wiki/Saoirse_Ronan">Saoirse Ronan</a>” correctly. But what if you have to <em>know</em> that it’s said correctly? What if the whole <em>point</em> is to teach people how she says her name? And what if all you have is the name? Saoirse Ronan says it one way, but other people named Saoirse also say their own name differently - and they’re all correct. No amount of model quality can recover information that simply isn’t in the text.</p>
-    <p>Today, most service providers (Google, Amazon, Microsoft, etc) still have some kind of SSML support which should help with this. So, it's unsurprising that several members of the W3C's Pronunciation Task Force produced <a href="https://github.com/w3c/pronunciation#spoken-presentation-task-force-current-work">a lot of research, thoughts and ideas</a> pointing again to reusing SSML somehow as a potential answer for many use cases.</p>
-    <p>There are a couple of ways this was suggested, but one was to encode SSML in attributes, as JSON. From the above:</p>
-    <pre><code class="language-html">&lt;p data-ssml='{"prosody":{"rate":"slow","pitch":"low"}}'&gt;
+    <main><div class="posted-on">Posted on null</div><article class="sectioning"><h1 class="h-">Pronunciation</h1>
+<p class="segue">Years ago, starting in <a href="/blog/The-History-Of-Speech.html">2017</a>, I wrote a whole series on Web Speech. In it I talked about the many weird twists and turns and attempts in the W3C. I've been trying to poke at getting efforts there restarted for some time. People's interest and needs never really stopped as much as they've shifted: Back in the late 90's and early 2000's, computer speech was still pretty wonky and we <em>imagined</em> that we'd have to give them a lot more help than it turns out we do. <a href="https://en.wikipedia.org/wiki/Speech_Synthesis_Markup_Language">SSML was a proposed answer</a>.</p>
+<p>However, speech engines have gotten "smart" enough that you can often just hand them text and get something reasonable back (I even showed a number of examples of this in my 2017 series). With enough context, some might even manage to pronounce “<a href="https://en.wikipedia.org/wiki/Saoirse_Ronan">Saoirse Ronan</a>” correctly. But what if you have to <em>know</em> that it’s said correctly? What if the whole <em>point</em> is to teach people how she says her name? And what if all you have is the name? Saoirse Ronan says it one way, but other people named Saoirse also say their own name differently - and they’re all correct. No amount of model quality can recover information that simply isn’t in the text.</p>
+<p>Today, most service providers (Google, Amazon, Microsoft, etc) still have some kind of SSML support which should help with this. So, it's unsurprising that several members of the W3C's Pronunciation Task Force produced <a href="https://github.com/w3c/pronunciation#spoken-presentation-task-force-current-work">a lot of research, thoughts and ideas</a> pointing again to reusing SSML somehow as a potential answer for many use cases.</p>
+<p>There are a couple of ways this was suggested, but one was to encode SSML in attributes, as JSON. From the above:</p>
+<pre><code class="language-html">&lt;p data-ssml='{"prosody":{"rate":"slow","pitch":"low"}}'&gt;
   Once upon a midnight
   &lt;span data-ssml='{"phoneme":{"alphabet":"ipa","ph":"ˈdrɪəri"}}'&gt;dreary&lt;/span&gt;
   &lt;span data-ssml='{"break":{"time":"500ms"}'&gt;&lt;/span&gt;,
@@ -770,58 +731,58 @@ America (art for sale)</a></li>
   &lt;span data-ssml='{"break":{"time":"150ms"}'&gt;&lt;/span&gt; and 
   weary,
    ...
-&lt;/p&gt;</code></pre>
-    <p>As an idea, I'm honestly not really sure how seriously this was considered by WHATWG. Safe to say it hasn't yet gotten a lot of traction and gone on to inform the HTML standard. I had thoughts at the time (largely that I didn't particularly like this solution but was keen to do something). The W3C Technical Architecture Group (before I was on it) had a joint meeting at TPAC in 2020 and <a href="https://github.com/w3ctag/design-reviews/issues/561">commented</a>. A summary is: </p>
-    <blockquote>
-      <p>Janina: what might our next steps be?</p>
-    </blockquote>
-    <blockquote>
-      <p>Rossen: One clear action is to engage with the community that works on digital assistants and similar devices and guage <em>[sic]</em> their interest in the space. This should provide a lot of additional prior art and/or opinions, and could generate a lot of interest.</p>
-    </blockquote>
-    <blockquote>
-      <p>Janina: Sounds good ... summary: there are challenges but also opportunities; important to bring the wider community along.</p>
-    </blockquote>
-    <p>That <em>did</em> happen: in 2025 the W3C organized the <a href="https://www.w3.org/2025/10/smartagents-workshop/report.html">W3C Workshop on Smart Voice Agents</a>.</p>
-    <p>One of the authoring companies behind a lot of this work (Educational Testing Service or ETS) actually implements stuff like this proposal for embedding SSML in HTML in an extension - and I don't think they're alone. I think this work has <a href="https://www.1edtech.org/standards/data-ssml">continued to be developed by 1EdTech Consortium</a> (formerly IMS).</p>
-    <p>ETS gave a decent presentation that I attended at that workshop of cases where just text and "probably good enough", probably <em>isn't</em> actually good enough. The most convincing need of these, to me, have to deal with pronunciation. </p>
-    <section class="sectioning">
-      <contextual-heading>Similarities</contextual-heading>
-    <p>Many (though not all) of the use cases provided in that talk are similar to those in my post <a href="https://bkardell.com/blog/EnhancedSpellchecking.html">Enhanced Spell Checking on the Web</a>: Domain specific terms, for example - or teaching regional pronunciations, or really a whole myriad of places where it is unlikely or even impossible for something to read the intended pronunciation without more guidance. </p>
-    <p>For example, "tomato / tomato" might be a single document fragment which wants to be pronounced two commonly different ways, as in the famous song "Let's call the whole thing off". However, without additional information, that's not really possible to know.</p>
-    <p>The similarities weren't lost on me, and we had a number of discussions about if and how they might be related. </p>
-    <p>So, earlier this year I started looking at whether these should be related in terms of their APIs with an eye toward building a prototype to play with. I thought it should be simple enough to prototype it with existing SSML support in some browsers, and so many available supporting speech engines. However, I very quickly ran into all sorts of complications.</p>
-    <p>First, all of the examples say something like this (IPA is the <a href="https://en.wikipedia.org/wiki/International_Phonetic_Alphabet">International Phonetic Alphabet</a>):</p>
-    <pre><code class="language-html">
+&lt;/p&gt;
+</code></pre>
+<p>As an idea, I'm honestly not really sure how seriously this was considered by WHATWG. Safe to say it hasn't yet gotten a lot of traction and gone on to inform the HTML standard. I had thoughts at the time (largely that I didn't particularly like this solution but was keen to do something). The W3C Technical Architecture Group (before I was on it) had a joint meeting at TPAC in 2020 and <a href="https://github.com/w3ctag/design-reviews/issues/561">commented</a>. A summary is:</p>
+<blockquote>
+<p>Janina: what might our next steps be?</p>
+</blockquote>
+<blockquote>
+<p>Rossen: One clear action is to engage with the community that works on digital assistants and similar devices and guage <em>[sic]</em> their interest in the space. This should provide a lot of additional prior art and/or opinions, and could generate a lot of interest.</p>
+</blockquote>
+<blockquote>
+<p>Janina: Sounds good ... summary: there are challenges but also opportunities; important to bring the wider community along.</p>
+</blockquote>
+<p>That <em>did</em> happen: in 2025 the W3C organized the <a href="https://www.w3.org/2025/10/smartagents-workshop/report.html">W3C Workshop on Smart Voice Agents</a>.</p>
+<p>One of the authoring companies behind a lot of this work (Educational Testing Service or ETS) actually implements stuff like this proposal for embedding SSML in HTML in an extension - and I don't think they're alone. I think this work has <a href="https://www.1edtech.org/standards/data-ssml">continued to be developed by 1EdTech Consortium</a> (formerly IMS).</p>
+<p>ETS gave a decent presentation that I attended at that workshop of cases where just text and "probably good enough", probably <em>isn't</em> actually good enough. The most convincing need of these, to me, have to deal with pronunciation.</p>
+<section class="sectioning"><h2 class="h-">Similarities</h2>
+<p>Many (though not all) of the use cases provided in that talk are similar to those in my post <a href="/blog/EnhancedSpellchecking.html">Enhanced Spell Checking on the Web</a>: Domain specific terms, for example - or teaching regional pronunciations, or really a whole myriad of places where it is unlikely or even impossible for something to read the intended pronunciation without more guidance.</p>
+<p>For example, "tomato / tomato" might be a single document fragment which wants to be pronounced two commonly different ways, as in the famous song "Let's call the whole thing off". However, without additional information, that's not really possible to know.</p>
+<p>The similarities weren't lost on me, and we had a number of discussions about if and how they might be related.</p>
+<p>So, earlier this year I started looking at whether these should be related in terms of their APIs with an eye toward building a prototype to play with. I thought it should be simple enough to prototype it with existing SSML support in some browsers, and so many available supporting speech engines. However, I very quickly ran into all sorts of complications.</p>
+<p>First, all of the examples say something like this (IPA is the <a href="https://en.wikipedia.org/wiki/International_Phonetic_Alphabet">International Phonetic Alphabet</a>):</p>
+<pre><code class="language-html">
 &lt;phoneme alphabet="ipa" ph="ˌmænɪˈtoʊbə"&gt;manitoba&lt;/phoneme&gt;
 </code></pre>
-    <p>…but what actually happened in some of the engines is different. In some cases the speech engine still read the SSML itself (as in, spoke the code). In other cases it seemed to ignore the phoneme entirely and read the content. In other cases it didn't seem to like it if you left the content out. Some phonemes didn't seem to produce meaningful pronunciations without also selecting a language where they more naturally occur. For example, attempting to correctly pronounce "Saoirse Ronan" as the actress pronounces her name almost never worked, and this meant that you might be confidently telling people that it is pronounced in exactly the wrong way. Not great.</p>
-    <p>Perhaps you could make a case that you should use respellings somehow, but respellings are even worse in the sense that they aren't a standard and they vary regionally as well. So, IPA it is.</p>
-    <p>Finally, I hit something that made me think again: If we already know the answer, why are we requiring everyone to regenerate it on their end? It's not very efficient at all; even locally, I only want to turn it into sound once, not over and over. Plus, doing it locally is just riddled with additional variables and complications. I'm pretty certain that it's got its own issues, but a far simpler thing is to solve the problem at authoring time and just provide audio files. To this end, I created &lt;a-term&gt; as a <a href="https://bkardell.com/a-term/">custom element</a>, which can map your terms to their pronunciation visibly and optionally also wire it to an audio source which can be clicked. Thus you can just write something as simple as &lt;a-term lang="ga"&gt;Saoirse&lt;/a-term&gt;and we can progressively enhance it.</p>
-    <p>You can include the module from a-term.js...</p>
-    <pre><code class="language-html">&lt;script type="module"&gt;
+<p>…but what actually happened in some of the engines is different. In some cases the speech engine still read the SSML itself (as in, spoke the code). In other cases it seemed to ignore the phoneme entirely and read the content. In other cases it didn't seem to like it if you left the content out. Some phonemes didn't seem to produce meaningful pronunciations without also selecting a language where they more naturally occur. For example, attempting to correctly pronounce "Saoirse Ronan" as the actress pronounces her name almost never worked, and this meant that you might be confidently telling people that it is pronounced in exactly the wrong way. Not great.</p>
+<p>Perhaps you could make a case that you should use respellings somehow, but respellings are even worse in the sense that they aren't a standard and they vary regionally as well. So, IPA it is.</p>
+<p>Finally, I hit something that made me think again: If we already know the answer, why are we requiring everyone to regenerate it on their end? It's not very efficient at all; even locally, I only want to turn it into sound once, not over and over. Plus, doing it locally is just riddled with additional variables and complications. I'm pretty certain that it's got its own issues, but a far simpler thing is to solve the problem at authoring time and just provide audio files. To this end, I created &lt;a-term&gt; as a <a href="/a-term/">custom element</a>, which can map your terms to their pronunciation visibly and optionally also wire it to an audio source which can be clicked. Thus you can just write something as simple as &lt;a-term lang="ga"&gt;Saoirse&lt;/a-term&gt;and we can progressively enhance it.</p>
+<p>You can include the module from a-term.js...</p>
+<pre><code class="language-html">&lt;script type="module"&gt;
   import { pronunciations } from './a-term.js';
 
   pronunciations.add([
     { word: 'Saoirse',    pronunciation: { ipa: 'ˈsɜːrʃə',    audio: 'audio/ga/saoirse-ˈsɜːrʃə.mp3' } }
   ]);
-&lt;/script&gt;</code></pre>
-    <p>If you include the pronunciation.ipa it will be projected into Shadow DOM, the visibility of which can be controlled with CSS - it exposes a ::part(term) as well as custom properties for colors.</p>
-    <pre><code class="language-css">a-term {
+&lt;/script&gt;
+</code></pre>
+<p>If you include the pronunciation.ipa it will be projected into Shadow DOM, the visibility of which can be controlled with CSS - it exposes a ::part(term) as well as custom properties for colors.</p>
+<pre><code class="language-css">a-term {
   --a-term-ipa-color: #a6e3a1;
   --a-term-ipa-bg: #313244;
   --a-term-ipa-bg-hover: #a6e3a1;
 }
 a-term::part(term) {
   text-decoration: underline dotted #6c7086;
-}</code></pre>
-    <p>There is a corresponding &lt;a-term-toggle&gt;element which you can use to toggle the pronunciation (IPA) on and off with a checkbox or (customizable) keyboard commands.<br>Finally, if you include the audio file, the IPA is linked to play the audio. Pretty straightforward.<br>I did also create a <a href="https://github.com/bkardell/pronunciation-server">pronunciation server</a> which helps me connect to various voice services and provides a single form interface to allow me to save, browse and collect a dictionary of MP3s and pronunciations and easy copy/paste use, but really, any way you can create the audio works just as well.</p>
-    <p>Again, this approach is progressively enhanced - it provides a lot of options for readers about how they prefer to consume information right now. Often you don't want those pronunciations in your visual reading order, similar for screen readers. But if you do, we can provide it with a way to play the audio. However, screen readers can also receive the corresponding SSML (or IPA) and we can hope that it helps. If it doesn't, there is always again the ability to toggle an audio file. Seems pretty good to me?</p>
-  </section>
-  <section class="sectioning">
-    <contextual-heading>One list, two jobs</contextual-heading>
-    <p>Remember where this started: The Pronunciation Task Force looking for pronunciation help. This came up again in the wide review of work on the <a href="https://github.com/whatwg/html#12590">spellcheck custom dictionary proposal</a>. So I designed &lt;a-term&gt; to work alongside it. This shows how we propose to approach the issue - the API shapes are similar and parallel, but they are actually different methods. </p>
-    <p>That means the simplest thing is just to hand both the same list:</p>
-    <pre><code class="language-javascript">import { pronunciations } from './a-term.js';
+}
+</code></pre>
+<p>There is a corresponding &lt;a-term-toggle&gt;element which you can use to toggle the pronunciation (IPA) on and off with a checkbox or (customizable) keyboard commands.<br>Finally, if you include the audio file, the IPA is linked to play the audio. Pretty straightforward.<br>I did also create a <a href="https://github.com/bkardell/pronunciation-server">pronunciation server</a> which helps me connect to various voice services and provides a single form interface to allow me to save, browse and collect a dictionary of MP3s and pronunciations and easy copy/paste use, but really, any way you can create the audio works just as well.</p>
+<p>Again, this approach is progressively enhanced - it provides a lot of options for readers about how they prefer to consume information right now. Often you don't want those pronunciations in your visual reading order, similar for screen readers. But if you do, we can provide it with a way to play the audio. However, screen readers can also receive the corresponding SSML (or IPA) and we can hope that it helps. If it doesn't, there is always again the ability to toggle an audio file. Seems pretty good to me?</p>
+</section><section class="sectioning"><h2 class="h-">One list, two jobs</h2>
+<p>Remember where this started: The Pronunciation Task Force looking for pronunciation help. This came up again in the wide review of work on the <a href="https://github.com/whatwg/html#12590">spellcheck custom dictionary proposal</a>. So I designed &lt;a-term&gt; to work alongside it. This shows how we propose to approach the issue - the API shapes are similar and parallel, but they are actually different methods.</p>
+<p>That means the simplest thing is just to hand both the same list:</p>
+<pre><code class="language-javascript">import { pronunciations } from './a-term.js';
 
 const entries = [
   { word: 'Saoirse', pronunciation: { ipa: 'ˈsɜːrʃə', audio: 'audio/ga/saoirse.mp3' } },  { word: 'Gandalf' },   { word: '' }
@@ -829,13 +790,13 @@ const entries = [
 ];
 // Use the spellCheckCustomDictionary to stop these as being flagged as misspelled
 document.spellCheckCustomDictionary?.addWords(entries.map(e =&gt; e.word));// provide pronunciations that exist in the list, they don't have to be the same
-pronunciations.addWords(entries.filter(e =&gt; e.pronunciation)););</code></pre>
-    <p>They’re still separate lists, and they could differ. A page might accept spellings it doesn’t need to pronounce, or want to pronounce words that are already spelled correctly. But the overlap is large, and it costs nothing to share.</p>
-    <p>Whether that eventually suggests something more unified at the platform level, I don’t know yet, but it seems like a much easier place to start than SSML in attributes, with far fewer variables that need solving before it can actually deliver a lot of interesting value.</p>
-  </section>
-</h1></article></main>
+pronunciations.addWords(entries.filter(e =&gt; e.pronunciation)););
+</code></pre>
+<p>They’re still separate lists, and they could differ. A page might accept spellings it doesn’t need to pronounce, or want to pronounce words that are already spelled correctly. But the overlap is large, and it costs nothing to share.</p>
+<p>Whether that eventually suggests something more unified at the platform level, I don’t know yet, but it seems like a much easier place to start than SSML in attributes, with far fewer variables that need solving before it can actually deliver a lot of interesting value.</p>
+</section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1347,5 +1308,4 @@ pronunciations.addWords(entries.filter(e =&gt; e.pronunciation)););</code></pre>
 
     })
   </script>
-
-</body></html>
+</html>

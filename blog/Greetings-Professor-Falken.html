@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Greetings, Professor Falken: Web Speech APIs Part I">
-    <meta name="twitter:description" content="There's a long, rich history of humans figuring out how to make machines talk and listen, and nearly as long as there has been a W3C there have been efforts to get these features i">
+    <meta name="twitter:description" content="There&#39;s a long, rich history of humans figuring out how to make machines talk and listen, and nearly as long as there has been a W3C there have been efforts to get these features i">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,7 +503,113 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
+    <link rel="stylesheet" href="/code.css">
+    <script type="module" src="/microlighter/microlighter.min.js"></script>
     <style> 
       .captioned-image { font-size: 0.9rem; }
       .thanksTo { font-style: italic; font-size: 0.8rem; }
@@ -406,8 +646,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +688,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -467,98 +719,75 @@ America (art for sale)</a></li>
   }, 1000);
 </script>
     <main><div class="posted-on">Posted on 08/23/2017</div><article posted-on="08/23/2017" class="sectioning">
-    <h1 class="contextual-heading">Greetings, Professor Falken: Web Speech APIs Part I</h1>
-    <p class="segue">There's a long, rich history of humans figuring out how to make machines talk and listen, and nearly as long as there has been a W3C there have been efforts to get these features into the browser.  It's too complicated to recount here, that's <a href="http://bkardell.com/blog/The-History-Of-Speech.html">a whole post of it's own</a>.  Suffice it to say that it's been fits and starts, steps forward and back and where we are right now is... muddy, but it works... sort of.  In this series of posts, I'll tell you all about it...</p>
-    <script src="../prism.js"></script>
-    <link rel="stylesheet" href="../prism.css">
-    <style>
-    .note {
-        background-color: rgba(255,255,0,0.24);
-        padding: 1rem;
-        font-style: italic;
-    }
-    .note::before {
-        content: 'Note';
-        font-size: 0.8rem;
-        background-color: black;
-        color: white;
-        padding: 0.25rem;
-        margin-right: 0.5rem;
-    }
-    .output {
-        margin-left: 1rem;
-        font-family: "Courier New", Courier, monospace
-    }
-    .spec-quote {
-        display: block;
-        margin: 1rem;
-    }
-    </style>
-    <script>
-        document.body.addEventListener('click', function (evt) {
-            if (evt.target.classList.contains('run')) {
-                let clone = document.importNode(evt.target.previousElementSibling.content, true)
-                document.body.appendChild(clone)
-            } else if (evt.target.classList.contains('cancel')) {
-                speechSynthesis.cancel()
-                speechSynthesis.speak(new SpeechSynthesisUtterance('normalcy should be restored'))
-            }
-        })
-    </script>
-    <section class="sectioning">
-        <h2 class="contextual-heading">The Current State of things</h2>
-        <p>The bad news first:  There <em>have</em> been several "official standards" that aren't ultimately giving us speech in browsers.  There is no Speech API for the browser currently on any standards track.</p>
+  <h1 class="h-">Greetings, Professor Falken: Web Speech APIs Part I</h1>
+  <p class="segue">There's a long, rich history of humans figuring out how to make machines talk and listen, and nearly as long as there has been a W3C there have been efforts to get these features into the browser.  It's too complicated to recount here, that's <a href="/blog/The-History-Of-Speech.html">a whole post of it's own</a>.  Suffice it to say that it's been fits and starts, steps forward and back and where we are right now is... muddy, but it works... sort of.  In this series of posts, I'll tell you all about it...</p>
+  
+  
+  
 
-        <p>The good news: There have been unofficial proposals and experiments that give us some (not insignifiant) degree of speech in all modern browsers and <em>together, we can change the 'unofficial' part if we want that</em>. </p>
+  <script>
+    document.body.addEventListener("click", function (evt) {
+      if (evt.target.classList.contains("run")) {
+        let clone = document.importNode(evt.target.previousElementSibling.content, true);
+        document.body.appendChild(clone);
+      } else if (evt.target.classList.contains("cancel")) {
+        speechSynthesis.cancel();
+        speechSynthesis.speak(new SpeechSynthesisUtterance("normalcy should be restored"));
+      }
+    });
+  </script>
+  <section class="sectioning">
+    <h2 class="h-">The Current State of things</h2>
+    <p>The bad news first:  There <em>have</em> been several "official standards" that aren't ultimately giving us speech in browsers.  There is no Speech API for the browser currently on any standards track.</p>
 
-        <p>In 2012, Google shipped an implementation of an <a href="https://dvcs.w3.org/hg/speech-api/raw-file/tip/speechapi.html">unofficial API proposal</a> developed in a community group.  Other vendors have since shipped parts of mostly the same API despite it not being on a formal standards track.</p>
+    <p>The good news: There have been unofficial proposals and experiments that give us some (not insignifiant) degree of speech in all modern browsers and <em>together, we can change the 'unofficial' part if we want that</em>. </p>
 
-        <p>The draft contains a number of errata and the implementations don't all agree entirely.  Since it's unofficial and a Note, they aren't really updating the draft and making it better isn't exactly the highest priority.</p>
+    <p>In 2012, Google shipped an implementation of an <a href="https://dvcs.w3.org/hg/speech-api/raw-file/tip/speechapi.html">unofficial API proposal</a> developed in a community group.  Other vendors have since shipped parts of mostly the same API despite it not being on a formal standards track.</p>
 
-        <p>There's some more good news in that this is a fairly low-level interface, allowing us to experiment atop it and inform standards, <a href="https://extensiblewebmanifesto.org/">The Extensible Web Manifesto</a> style.  If we can renew interest, perhaps we can get it on a legitimate a standards track and work out the kinks.</p>
-    </section>
+    <p>The draft contains a number of errata and the implementations don't all agree entirely.  Since it's unofficial and a Note, they aren't really updating the draft and making it better isn't exactly the highest priority.</p>
 
-    <section class="sectioning">
-        <h2 class="contextual-heading">Utterly Basic</h2>
-        <p>Probably the simplest thing you might want to do is have your page say something.  You do this by creating a <code>SpeechSynthesisUtterance</code> for those words and handing that to the <code>speechSynthesis.speak(...)</code> method.</p>
+    <p>There's some more good news in that this is a fairly low-level interface, allowing us to experiment atop it and inform standards, <a href="https://extensiblewebmanifesto.org/">The Extensible Web Manifesto</a> style.  If we can renew interest, perhaps we can get it on a legitimate a standards track and work out the kinks.</p>
+  </section>
 
-        <pre><code class="language-javascript">// I'll explain later why I'm misspelling Falken
+  <section class="sectioning">
+    <h2 class="h-">Utterly Basic</h2>
+    <p>Probably the simplest thing you might want to do is have your page say something.  You do this by creating a <code>SpeechSynthesisUtterance</code> for those words and handing that to the <code>speechSynthesis.speak(...)</code> method.</p>
+
+    <pre><code class="language-javascript">// I'll explain later why I'm misspelling Falken
 speechSynthesis.speak(
   new SpeechSynthesisUtterance(
     'Greetings, Professor Faulken'
   )
 )</code></pre>
-        <template><script>
-            (function () {
-                speechSynthesis.speak(
-                  new SpeechSynthesisUtterance(
-                    'Greetings, Professor Faulken'
-                  )
-                )
-            }())
-        </script></template>
-        <button class="run">Run this</button>
+    <template>
+      <script>
+        (function () {
+          speechSynthesis.speak(new SpeechSynthesisUtterance("Greetings, Professor Faulken"));
+        })();
+      </script>
+    </template>
+    <button class="run">Run this</button>
 
-        <p>On this, everyone agrees and yay that is pretty easy! Congraulations, we have easily achieved 1983 <em>War Games</em> speech technology!</p>
+    <p>On this, everyone agrees and yay that is pretty easy! Congraulations, we have easily achieved 1983 <em>War Games</em> speech technology!</p>
 
-        <p class="note">From here on, I'll just refer to <code>SpeechSynthesisUtterance</code> as an 'utterance', because that is a lot easier on the eyeballs.</p>
+    <p class="note">From here on, I'll just refer to <code>SpeechSynthesisUtterance</code> as an 'utterance', because that is a lot easier on the eyeballs.</p>
 
-        <p>Once you have constructed an utterance, you can mess with several properties before passing it off to be spoken.  What we've seen here is just using defaults, and the defaults will vary from machine to machine.  All you can <em>really</em> say for sure is that that will be said (well... almost for sure, but we'll come back to that).</p>
+    <p>Once you have constructed an utterance, you can mess with several properties before passing it off to be spoken.  What we've seen here is just using defaults, and the defaults will vary from machine to machine.  All you can <em>really</em> say for sure is that that will be said (well... almost for sure, but we'll come back to that).</p>
 
-        <section class="sectioning">
-            <h3 class="contextual-heading">Pitch, rate and volume</h3>
-            <p>The most basic properties are:</p>
-                <ul>
-                    <li><code>.pitch</code> (a float from 0 to 2, defaults to 1)</li>
-                    <li><code>.rate</code>  (a float from 0.1 to 10, defaults to 1)</li>
-                    <li><code>.volume</code> (a float from 0 to 1, defaults to 1).</li>
-                </ul>
+    <section class="sectioning">
+      <h3 class="h-">Pitch, rate and volume</h3>
+      <p>The most basic properties are:</p>
+      <ul>
+        <li><code>.pitch</code> (a float from 0 to 2, defaults to 1)</li>
+        <li><code>.rate</code>  (a float from 0.1 to 10, defaults to 1)</li>
+        <li><code>.volume</code> (a float from 0 to 1, defaults to 1).</li>
+      </ul>
 
-            <p class="note">If these ranges seem unnecessarily arbitrary and confusing to you, all I can say is: same.</p>
+      <p class="note">If these ranges seem unnecessarily arbitrary and confusing to you, all I can say is: same.</p>
 
-            <p>Let's try varying it a little and pay tribute to Freddie Mercury...</p>
+      <p>Let's try varying it a little and pay tribute to Freddie Mercury...</p>
 
-            <pre><code class="language-javascript">let one = new SpeechSynthesisUtterance(
+      <pre><code class="language-javascript">let one = new SpeechSynthesisUtterance(
     `My money, that's all you wanna talk about.`
 )
 one.pitch = 2
@@ -578,48 +807,42 @@ three.pitch = 0.25
 three.rate = 0.5
 speechSynthesis.speak(three)
             </code></pre>
-            <template>
-                <script>
-                    (function () {
-                        let one = new SpeechSynthesisUtterance(
-                            `My money, that's all you wanna talk about.`
-                        )
-                        one.pitch = 2
-                        speechSynthesis.speak(one)
+      <template>
+        <script>
+(function () {
+  let one = new SpeechSynthesisUtterance(`My money, that's all you wanna talk about.`);
+  one.pitch = 2;
+  speechSynthesis.speak(one);
 
-                        let two = new SpeechSynthesisUtterance(`
-                            But I'm no fool`
-                        )
-                        two.pitch = 1.5
-                        speechSynthesis.speak(two)
+  let two = new SpeechSynthesisUtterance(`
+                            But I'm no fool`);
+  two.pitch = 1.5;
+  speechSynthesis.speak(two);
 
+  let three = new SpeechSynthesisUtterance(`It's in the lap of the Gods`);
+  three.pitch = 0.25;
+  three.rate = 0.5;
+  speechSynthesis.speak(three);
+})();
+        </script>
+      </template>
+      <button class="run">Run this</button>
 
-                        let three = new SpeechSynthesisUtterance(
-                            `It's in the lap of the Gods`
-                        )
-                        three.pitch = 0.25
-                        three.rate = 0.5
-                        speechSynthesis.speak(three)
-                    }())
-                </script>
-            </template>
-            <button class="run">Run this</button>
+      <section class="sectioning">
+        <h4 class="h-">Queueing</h4>
 
-        <section class="sectioning">
-            <h4 class="contextual-heading">Queueing</h4>
-
-            The <code>speak(...)</code> method is asynchronous.  It returns immediately and <code>speechSynthesis</code> manages a queue of utterances that are intended to be spoken.<p></p>
+        The <code>speak(...)</code> method is asynchronous.  It returns immediately and <code>speechSynthesis</code> manages a queue of utterances that are intended to be spoken.<p></p>
 
 
         <p><code>speechSynthesis</code> is responsible for the queue and exposes some queue related methods (like <code>.pause()</code> <code>.resume()</code> and <code>.cancel()</code> (which clears the queue), all of which are async.  Now, this can get a little confusing if you don't understand what's happening, especially since it's a little buggy (a lot in some cases).</p>
 
         <p>According to the draft:
 
-        <span class="spec-quote">
+          <span class="spec-quote">
             [on .speak()'ing an utterance] The SpeechSynthesis object takes exclusive ownership of the SpeechSynthesisUtterance object. Passing it as a speak() argument to another SpeechSynthesis object should throw an exception.
-        </span>
+          </span>
 
-         In practice though, no one seems to have implemented this, and it doesn't throw.  What this means is that at until <em>some point</em>  you can still modify (certain) properties of the utterance in the queue as long as you have a reference to it, but what happens depends on whether it's been processed at all yet.
+          In practice though, no one seems to have implemented this, and it doesn't throw.  What this means is that at until <em>some point</em>  you can still modify (certain) properties of the utterance in the queue as long as you have a reference to it, but what happens depends on whether it's been processed at all yet.
         </p>
 
         <p>Let's look at at a kind of circuitous example with some Neil Young lyrics that illustrates how this can get confusing...</p>
@@ -672,53 +895,48 @@ setTimeout(() =&gt; {
 }, 2000)
         </code></pre>
         <template>
-            <script>(function () {
-                let utteranceOne = new SpeechSynthesisUtterance(
-                      `My My, Hey Hey`
-                    ),
-                    utteranceTwo = new SpeechSynthesisUtterance(
-                      `Rock and Roll is here to stay`
-                    ),
-                    utteranceThree = new SpeechSynthesisUtterance(
-                      `It's better to burn out`
-                    ),
-                    utteranceFour = new SpeechSynthesisUtterance(
-                      `Than to fade away`
-                    )
+          <script>
+(function () {
+  let utteranceOne = new SpeechSynthesisUtterance(`My My, Hey Hey`),
+    utteranceTwo = new SpeechSynthesisUtterance(`Rock and Roll is here to stay`),
+    utteranceThree = new SpeechSynthesisUtterance(`It's better to burn out`),
+    utteranceFour = new SpeechSynthesisUtterance(`Than to fade away`);
 
-                speechSynthesis.speak(utteranceOne)
+  speechSynthesis.speak(utteranceOne);
 
-                /* Changing what we've asked to be
+  /* Changing what we've asked to be
                   spoken after queueing.. It should
                   throw, but it doesn't.  Will
                   it be higher pitched? */
-                utteranceOne.pitch = 2
+  utteranceOne.pitch = 2;
 
-                speechSynthesis.speak(utteranceTwo)
+  speechSynthesis.speak(utteranceTwo);
 
-                /* Changing this one too, will it? */
-                utteranceTwo.pitch = 2
+  /* Changing this one too, will it? */
+  utteranceTwo.pitch = 2;
 
-                speechSynthesis.speak(utteranceThree)
-                speechSynthesis.speak(utteranceFour)
+  speechSynthesis.speak(utteranceThree);
+  speechSynthesis.speak(utteranceFour);
 
-                console.log(
-                  `this will log immediately
+  console.log(
+    `this will log immediately
                    before anything is spoken
-                   because it's async`)
+                   because it's async`,
+  );
 
-                /* pause will actually happen before
+  /* pause will actually happen before
                   anything can be spoken */
-                speechSynthesis.pause()
+  speechSynthesis.pause();
 
-                setTimeout(() => {
-                    // this will begin processing again
-                    // in ~ 2 secons..
-                    // but what will the rate of each be?
-                    console.log(`resuming...`)
-                    speechSynthesis.resume()
-                }, 2000)
-            }())</script>
+  setTimeout(() => {
+    // this will begin processing again
+    // in ~ 2 secons..
+    // but what will the rate of each be?
+    console.log(`resuming...`);
+    speechSynthesis.resume();
+  }, 2000);
+})();
+          </script>
         </template>
         <button class="run">Run this (it will take time to speak)</button>
         <p>Did it work? Hard to say, see the notes below. Don't let any of this confuse you into trying to change an utterance once you've sent it to speak, just consider it immutable from your perspective and your life will be a lot happier.</p>
@@ -728,21 +946,21 @@ setTimeout(() =&gt; {
         <p class="note" id="pause-on-android">If you're on Chrome on Android, this probably didn't work, worse - if you go back, run the first example, it won't work either.  <code>.resume()</code> doesn't actually seem to work.  Don't panic, just click this button to <button class="cancel">restore normalcy</button>.  How did I do this?  <code>speechSynthesis.cancel()</code> to clear the queue.  Unfortunately, I swear I have seen cancel actually resume and speak out stuff that was queued, but I can't find a case that illustrates it.</p>
 
         <section class="sectioning">
-            <h5 class="contextual-heading">Utterance Events</h5>
-            <p>
-                Because everything is async, if you wanted to do something like sync up some UI
-                with spoken text, you'll need to know when things happen by watching for events
-                on the utterance.  Utterances have several events: The ones you probably most care
-                about are:
-                </p><ul>
-                    <li><code>onstart</code> "Fired when this utterance has begun to be spoken"</li>
-                    <li><code>onend</code> "Fired when this utterance has completed being spoken.  If this event fires, the error event must not be fired for this utterance."</li>
-                    <li><code>onerror</code> "Fired if there was an error that prevented successful speaking of this utterance. If this event fires, the end event must not be fired for this utterance" We'll come back to this one...</li>
-                </ul>
-            <p></p>
+          <h5 class="h-">Utterance Events</h5>
+          <p>
+            Because everything is async, if you wanted to do something like sync up some UI
+            with spoken text, you'll need to know when things happen by watching for events
+            on the utterance.  Utterances have several events: The ones you probably most care
+            about are:
+          </p><ul>
+            <li><code>onstart</code> "Fired when this utterance has begun to be spoken"</li>
+            <li><code>onend</code> "Fired when this utterance has completed being spoken.  If this event fires, the error event must not be fired for this utterance."</li>
+            <li><code>onerror</code> "Fired if there was an error that prevented successful speaking of this utterance. If this event fires, the end event must not be fired for this utterance" We'll come back to this one...</li>
+          </ul>
+          <p></p>
 
-            <p>Let's try it out...</p>
-            <pre><code class="language-javascript">
+          <p>Let's try it out...</p>
+          <pre><code class="language-javascript">
 let utteranceOne = new SpeechSynthesisUtterance(
       `We come from the land of the ice and snow`
   ),
@@ -767,37 +985,35 @@ let utteranceOne = new SpeechSynthesisUtterance(
 speechSynthesis.speak(utteranceOne)
 speechSynthesis.speak(utteranceTwo)
         </code></pre>
-        <template><script>
-            (function () {
-                let utteranceOne = new SpeechSynthesisUtterance(
-                      `We come from the land of the ice and snow`
-                  ),
-                  utteranceTwo = new SpeechSynthesisUtterance(
-                      `From the midnight sun where the hot springs flow`
-                  ),
-                  syncUIHandler = (event) => {
-                    // event.utterance in chrome, event.target
-                    document.querySelector('#zepplin-out').innerText = event.target.text
-                  }
+          <template>
+            <script>
+(function () {
+  let utteranceOne = new SpeechSynthesisUtterance(`We come from the land of the ice and snow`),
+    utteranceTwo = new SpeechSynthesisUtterance(`From the midnight sun where the hot springs flow`),
+    syncUIHandler = (event) => {
+      // event.utterance in chrome, event.target
+      document.querySelector("#zepplin-out").innerText = event.target.text;
+    };
 
-                  utteranceOne.onstart = syncUIHandler
-                  utteranceTwo.onstart = syncUIHandler
+  utteranceOne.onstart = syncUIHandler;
+  utteranceTwo.onstart = syncUIHandler;
 
-                  utteranceTwo.onend = () => {
-                    console.log('done')
-                  }
+  utteranceTwo.onend = () => {
+    console.log("done");
+  };
 
-                speechSynthesis.speak(utteranceOne)
-                speechSynthesis.speak(utteranceTwo)
-            }())
-        </script></template>
-        <button class="run">Run this</button><span class="output" id="zepplin-out">You'll see some output here</span>
+  speechSynthesis.speak(utteranceOne);
+  speechSynthesis.speak(utteranceTwo);
+})();
+            </script>
+          </template>
+          <button class="run">Run this</button><span class="output" id="zepplin-out">You'll see some output here</span>
 
-        <p>Assuming that that worked for you:  Yay!  Couldn't be simpler, right?  Got your head well around that?  Good... Ok, now let me explain why you probably don't.</p>
+          <p>Assuming that that worked for you:  Yay!  Couldn't be simpler, right?  Got your head well around that?  Good... Ok, now let me explain why you probably don't.</p>
 
-        <p>I think that most people would associate the words "when this utterance has begun to be spoken" with "some kind of sound has begun to flow out of the speakers" but this isn't the case.  If we added a <code>speechSynthesis.pause()</code> to the end of that code sample, the first utterance's <code>.onstart</code> would be called, and the words would appear on the screen, but no sound would play.  This is universal in all the browsers.  Luckily, there ares are also <code>.onpause</code> and <code>.onresume</code> events (but recall, if <code>pause</code> didn't work for you above, this one won't either).  Let's see...</p>
+          <p>I think that most people would associate the words "when this utterance has begun to be spoken" with "some kind of sound has begun to flow out of the speakers" but this isn't the case.  If we added a <code>speechSynthesis.pause()</code> to the end of that code sample, the first utterance's <code>.onstart</code> would be called, and the words would appear on the screen, but no sound would play.  This is universal in all the browsers.  Luckily, there ares are also <code>.onpause</code> and <code>.onresume</code> events (but recall, if <code>pause</code> didn't work for you above, this one won't either).  Let's see...</p>
 
-        <pre><code class="language-javascript">
+          <pre><code class="language-javascript">
 let utteranceOne = new SpeechSynthesisUtterance(
       `Maybe it's not too late`
   ),
@@ -831,56 +1047,54 @@ setTimeout(() =&gt; {
     speechSynthesis.resume()
 }, 2000)
         </code></pre>
-        <template><script>
-            (function () {
-                let utteranceOne = new SpeechSynthesisUtterance(
-                          `Maybe it's not too late`
-                      ),
-                      utteranceTwo = new SpeechSynthesisUtterance(
-                          `To learn how to love, and forget how to hate`
-                      ),
-                      syncUIHandler = (event) => {
-                        let el = document.querySelector('#ozzy-out')
-                        if (event.type == 'pause') {
-                            el.innerText = 'Paused'
-                        } else {
-                            // Chrome has an event.utterance object,
-                            // but other browsers don't
-                            el.innerText = event.target.text
-                        }
-                      }
+          <template>
+            <script>
+(function () {
+  let utteranceOne = new SpeechSynthesisUtterance(`Maybe it's not too late`),
+    utteranceTwo = new SpeechSynthesisUtterance(`To learn how to love, and forget how to hate`),
+    syncUIHandler = (event) => {
+      let el = document.querySelector("#ozzy-out");
+      if (event.type == "pause") {
+        el.innerText = "Paused";
+      } else {
+        // Chrome has an event.utterance object,
+        // but other browsers don't
+        el.innerText = event.target.text;
+      }
+    };
 
-                      utteranceOne.onpause = syncUIHandler
-                      utteranceOne.onstart = syncUIHandler
-                      utteranceOne.onresume = syncUIHandler
-                      utteranceTwo.onstart = syncUIHandler
-                      utteranceTwo.onpause = syncUIHandler
-                      utteranceTwo.onresume = syncUIHandler
+  utteranceOne.onpause = syncUIHandler;
+  utteranceOne.onstart = syncUIHandler;
+  utteranceOne.onresume = syncUIHandler;
+  utteranceTwo.onstart = syncUIHandler;
+  utteranceTwo.onpause = syncUIHandler;
+  utteranceTwo.onresume = syncUIHandler;
 
-                    speechSynthesis.speak(utteranceOne)
-                    speechSynthesis.speak(utteranceTwo)
-                    speechSynthesis.pause()
+  speechSynthesis.speak(utteranceOne);
+  speechSynthesis.speak(utteranceTwo);
+  speechSynthesis.pause();
 
-                    setTimeout(() => {
-                        speechSynthesis.resume()
-                    }, 2000)
-                }())
-        </script></template>
-        <button class="run">Run this (it will take time to speak, if it does)</button><span class="output" id="ozzy-out">You'll see some output here</span>
-        <p>Did it work?  Here's some bad news... there are a lot of notes here:</p>
-        <p class="note">If you're on Android and nothing is happening, you might have missed <a href="#pause-on-android">the note about <code>.pause</code> not working right there.</a> and you should click this button to clear the queue and <button class="cancel">restore normalcy</button> (don't you wish that button worked on the whole world).</p>
-        <p class="note">At least in Chrome (that's just the one I use most) it appears to be very easy to create situations where callbacks are not called, despite it being blatantly obvious that they happened. There have been a couple of bugs opened about this.  In my experience, this seems to be closely related to either the 'shared queue' note above or garbage collection causing utterance objects to be cleaned up before they are really fired because of longer text, so you've got to deal with all that yourself.</p>
-        <p class="note">One more thing... If <code>.onError</code> is called, the event it raises will have an <code>.error</code> attribute (or, it's supposed to) which should be an error code indicating why.  The draft lists <a href="https://dvcs.w3.org/hg/speech-api/raw-file/tip/webspeechapi.html#speechsynthesiserrorevent">11 'kinds' of problems</a> and they are both informatice to the kinds of things you should be thinking about, but some of these don't seem to happen IRL and leave undefined spec behavior gaps.</p>
+  setTimeout(() => {
+    speechSynthesis.resume();
+  }, 2000);
+})();
+            </script>
+          </template>
+          <button class="run">Run this (it will take time to speak, if it does)</button><span class="output" id="ozzy-out">You'll see some output here</span>
+          <p>Did it work?  Here's some bad news... there are a lot of notes here:</p>
+          <p class="note">If you're on Android and nothing is happening, you might have missed <a href="#pause-on-android">the note about <code>.pause</code> not working right there.</a> and you should click this button to clear the queue and <button class="cancel">restore normalcy</button> (don't you wish that button worked on the whole world).</p>
+          <p class="note">At least in Chrome (that's just the one I use most) it appears to be very easy to create situations where callbacks are not called, despite it being blatantly obvious that they happened. There have been a couple of bugs opened about this.  In my experience, this seems to be closely related to either the 'shared queue' note above or garbage collection causing utterance objects to be cleaned up before they are really fired because of longer text, so you've got to deal with all that yourself.</p>
+          <p class="note">One more thing... If <code>.onError</code> is called, the event it raises will have an <code>.error</code> attribute (or, it's supposed to) which should be an error code indicating why.  The draft lists <a href="https://dvcs.w3.org/hg/speech-api/raw-file/tip/webspeechapi.html#speechsynthesiserrorevent">11 'kinds' of problems</a> and they are both informatice to the kinds of things you should be thinking about, but some of these don't seem to happen IRL and leave undefined spec behavior gaps.</p>
         </section>
 
 
         <section class="sectioning">
-            <h5 class="contextual-heading">Expressiveness</h5>
-            <p>Speech is complicated if you want it to seem natural. In my <a href="https://bkardell.com/blog/The-History-Of-Speech.html">History of Speech</a> I link to a recording of Bell Lab's Voder in the 1940s demonstrating the many ways one might intone the phrase "she saw me".  Similarly, since we're just using strings of text, we're theoretically subject to all of the sorts of potential problems about ambigious strings. For example given the string "12/4 = 3" we'd probably like that to be pronounced "twelve divided by four equals three" whereas we might like "12/12/2012" to be pronounced like "December twelfth, twenty twelve".</p>
+          <h5 class="h-">Expressiveness</h5>
+          <p>Speech is complicated if you want it to seem natural. In my <a href="/blog/The-History-Of-Speech.html">History of Speech</a> I link to a recording of Bell Lab's Voder in the 1940s demonstrating the many ways one might intone the phrase "she saw me".  Similarly, since we're just using strings of text, we're theoretically subject to all of the sorts of potential problems about ambigious strings. For example given the string "12/4 = 3" we'd probably like that to be pronounced "twelve divided by four equals three" whereas we might like "12/12/2012" to be pronounced like "December twelfth, twenty twelve".</p>
 
-            <p>The first bit of good news is that all of the speech synthesis implementations I've tried actually do a <em>pretty good job</em> using punctuation to inflect and pause and frequently can deal with a lot of those problems automatically... For example, all of the below pronouce sensibly for me without further effort:
+          <p>The first bit of good news is that all of the speech synthesis implementations I've tried actually do a <em>pretty good job</em> using punctuation to inflect and pause and frequently can deal with a lot of those problems automatically... For example, all of the below pronouce sensibly for me without further effort:
 
-                        </p><pre><code class="language-javascript">speechSynthesis.speak(
+            </p><pre><code class="language-javascript">speechSynthesis.speak(
   new SpeechSynthesisUtterance(`
     1. Pi is about 3.14
     2. We loaded the 4x4
@@ -889,31 +1103,33 @@ setTimeout(() =&gt; {
   `)
 )
             </code></pre>
-            <template><script>
-                (function () {
-                    speechSynthesis.speak(
-                      new SpeechSynthesisUtterance(`
+          <template>
+            <script>
+(function () {
+  speechSynthesis.speak(
+    new SpeechSynthesisUtterance(`
                         1. Pi is about 3.14
                         2. We loaded the 4x4
                         3. Please meet me at 3.14pm EST
                         4. My birthday is 2/17/1974
-                      `)
-                    )
-                }())
-            </script></template>
-            <button class="run">Run this</button>
+                      `),
+  );
+})();
+            </script>
+          </template>
+          <button class="run">Run this</button>
 
-            <p>But it's not bullet proof and it's automatic, not consistent.  To some, this is unacceptable.  The first example in this document purposely misspelled the name of Professor <em>Falken</em> from <em>War Games</em> because the best guess sounds like an expletive.  To wit, in my history article I also point to several "official" standards that were developed in the W3C to deal with just these sorts of problems.  I'm mentioning this here because the Speech API says that the text provided to an utterance can be one of these: A well-formed <a href="https://www.w3.org/TR/speech-synthesis/">SSML (Speech Synthesis Markup Language) document</a>.  SSML lets you express all kinds of stuff.  This would allow you to create a single utterance which varied all sorts of things throughout and let you express how you wanted each bit to be said.  The spec gives implementations a way out saying that if the implementation doesn't support SSML, they have to just take the text content.  That's a pretty elegant, progressive compromise I suppose.  <em>Well done standards!</em></p>
+          <p>But it's not bullet proof and it's automatic, not consistent.  To some, this is unacceptable.  The first example in this document purposely misspelled the name of Professor <em>Falken</em> from <em>War Games</em> because the best guess sounds like an expletive.  To wit, in my history article I also point to several "official" standards that were developed in the W3C to deal with just these sorts of problems.  I'm mentioning this here because the Speech API says that the text provided to an utterance can be one of these: A well-formed <a href="https://www.w3.org/TR/speech-synthesis/">SSML (Speech Synthesis Markup Language) document</a>.  SSML lets you express all kinds of stuff.  This would allow you to create a single utterance which varied all sorts of things throughout and let you express how you wanted each bit to be said.  The spec gives implementations a way out saying that if the implementation doesn't support SSML, they have to just take the text content.  That's a pretty elegant, progressive compromise I suppose.  <em>Well done standards!</em></p>
 
-            <p>It also completely doesn't work that way.  All the implementations I've looked at will actually try to pronounce all the markup.  That's bad.  I suggest you just avoid that.</p>
+          <p>It also completely doesn't work that way.  All the implementations I've looked at will actually try to pronounce all the markup.  That's bad.  I suggest you just avoid that.</p>
 
-            <p>The really good news though is that you can actually achieve a lot of the same amount of control by doing your own processing/creation of utterances.</p>
+          <p>The really good news though is that you can actually achieve a lot of the same amount of control by doing your own processing/creation of utterances.</p>
         </section>
 
         <section class="sectioning">
-            <h5 class="contextual-heading">Language</h5>
-            <p>Utterances also have a <code>.lang</code> property which you can set.  It has to be a string representing a <a href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47 language tag</a> (like en-US). If you don't set it, it will by default be the language of the document.  This can give hints to pronounciation. Let's try an example from <em>The Godfather</em>:</p>
-            <pre><code class="language-javascript">let apollonia = new SpeechSynthesisUtterance(
+          <h5 class="h-">Language</h5>
+          <p>Utterances also have a <code>.lang</code> property which you can set.  It has to be a string representing a <a href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47 language tag</a> (like en-US). If you don't set it, it will by default be the language of the document.  This can give hints to pronounciation. Let's try an example from <em>The Godfather</em>:</p>
+          <pre><code class="language-javascript">let apollonia = new SpeechSynthesisUtterance(
    `io so l'inglese:
       Monday Tuesday Thursday Wednesday
       Friday Sunday Saturday
@@ -922,41 +1138,43 @@ setTimeout(() =&gt; {
 apollonia.pitch = 1.1
 apollonia.lang = 'it-US'
 speechSynthesis.speak(apollonia)</code></pre>
-            <template id="apollonia"><script>
-                (function () {
-                    let apollonia = new SpeechSynthesisUtterance(
-                          `io so l'inglese:
+          <template id="apollonia">
+            <script>
+(function () {
+  let apollonia = new SpeechSynthesisUtterance(
+    `io so l'inglese:
                           Monday Tuesday Thursday
-                          Wednesday Friday Sunday Saturday`
-                      )
-                    apollonia.pitch = 1.1
-                    apollonia.lang = 'it-US'
-                    speechSynthesis.speak(apollonia)
-                }())
-            </script></template>
-            <button class="run">Run this</button>
-            <p class="note">If you set the <code>.lang</code> to an invalid language, say, for example "Hobbit"
+                          Wednesday Friday Sunday Saturday`,
+  );
+  apollonia.pitch = 1.1;
+  apollonia.lang = "it-US";
+  speechSynthesis.speak(apollonia);
+})();
+            </script>
+          </template>
+          <button class="run">Run this</button>
+          <p class="note">If you set the <code>.lang</code> to an invalid language, say, for example "Hobbit"
             or "Vulcan" it will simply use the default. I couldn't find that in the spec somewhere, but that seems to be the behavior in Chrome.</p>
         </section>
 
         <section class="sectioning">
-            <h5 class="contextual-heading">A million voices cried out</h5>
-            <p>Let's talk about the most painful part of this: voices. You might have noticed that the example above from <em>The Godfather</em> sounded quite a lot different - it was using a different <code>SpeechSynthesisVoice</code>, automatically.</p>
-            <p class="note">From here out, I'm going to refer to <code>SpeechSynthesisVoice</code> as simply "voice" because, well, that's a mouthful.</p>
-            <p>You can also set the voice yourself, but there are a number of gotchas here...</p>
-            <section class="sectioning">
-                <h6 class="contextual-heading">.getVoices(...)</h6>
-                <p>You have to get the list of voices supported by your particular
-                <code>speechSyntheis</code> by calling <code>speechSynthesis.getVoices()</code>.  The bad news is that as this page was loaded I detected the length of the array returned from <code>speechSynthesis.getVoices()</code> and placed it here -&gt; <span id="immediate-voices" style="border: 1px dotted gray;"></span>.</p>
+          <h5 class="h-">A million voices cried out</h5>
+          <p>Let's talk about the most painful part of this: voices. You might have noticed that the example above from <em>The Godfather</em> sounded quite a lot different - it was using a different <code>SpeechSynthesisVoice</code>, automatically.</p>
+          <p class="note">From here out, I'm going to refer to <code>SpeechSynthesisVoice</code> as simply "voice" because, well, that's a mouthful.</p>
+          <p>You can also set the voice yourself, but there are a number of gotchas here...</p>
+          <section class="sectioning">
+            <h6 class="h-">.getVoices(...)</h6>
+            <p>You have to get the list of voices supported by your particular
+              <code>speechSyntheis</code> by calling <code>speechSynthesis.getVoices()</code>.  The bad news is that as this page was loaded I detected the length of the array returned from <code>speechSynthesis.getVoices()</code> and placed it here -&gt; <span id="immediate-voices" style="border: 1px dotted gray;"></span>.</p>
 
 
-                <script>
-                    document.querySelector('#immediate-voices').innerText = speechSynthesis.getVoices().length
-                </script>
+            <script>
+              document.querySelector("#immediate-voices").innerText = speechSynthesis.getVoices().length;
+            </script>
 
-                <p>Odds are that you see a <span style="border: 1px dotted gray;">0</span> above.  That's because it's populated asynchronously and you have to wait for the <code>voiceschanged</code> event to ask for the list of voices.  Here's a contrived example that <em>should</em> set the content of an element next to the Run button below to the name of each voice (the result you'd see would be the last one in the <code>Array</code>.</p>
+            <p>Odds are that you see a <span style="border: 1px dotted gray;">0</span> above.  That's because it's populated asynchronously and you have to wait for the <code>voiceschanged</code> event to ask for the list of voices.  Here's a contrived example that <em>should</em> set the content of an element next to the Run button below to the name of each voice (the result you'd see would be the last one in the <code>Array</code>.</p>
 
-                <pre><code class="language-javascript">
+            <pre><code class="language-javascript">
 (function () {
     speechSynthesis.onvoiceschanged = function () {
        let el = document.querySelector('#voices-changed-1')
@@ -967,35 +1185,35 @@ speechSynthesis.speak(apollonia)</code></pre>
     }
 }())
                 </code></pre>
-                <template>
-                    <script>
-                        (function () {
-                            speechSynthesis.onvoiceschanged = function () {
-                               let el = document.querySelector('#voices-changed-1')
-                               // Hey, at least it's a real Array! (despite the spec)
-                               speechSynthesis.getVoices().forEach((voice) => {
-                                  el.innerHTML = voice.name
-                               })
-                            }
-                        }())
-                    </script>
-                </template>
-                <button class="run">Run me, I'll wait...</button><span class="output" id="voices-changed-1">Output will come here if that method is called</span>
+            <template>
+              <script>
+                (function () {
+                  speechSynthesis.onvoiceschanged = function () {
+                    let el = document.querySelector("#voices-changed-1");
+                    // Hey, at least it's a real Array! (despite the spec)
+                    speechSynthesis.getVoices().forEach((voice) => {
+                      el.innerHTML = voice.name;
+                    });
+                  };
+                })();
+              </script>
+            </template>
+            <button class="run">Run me, I'll wait...</button><span class="output" id="voices-changed-1">Output will come here if that method is called</span>
 
-                <p>Very, very likely nothing is happening for you no matter how many times you click that.  Why? Because it's a race, as near as I can tell: The voices are already loaded by the time you ran that, so you missed the event - so it's up to you to manage that.</p>
-            </section>
-            <section class="sectioning">
-                <h6 class="contextual-heading"><code>SpeechSynthesisVoice</code> objects</h6>
-                <p>Assuming that you manage to get the array of voice objects, each has several properties:</p>
-                <ul>
-                    <li><code>.default</code> (a boolean indicating if this is the default voice currently being used)</li>
-                    <li><code>.localService </code> (a boolean indicating basically whether this uses the network to produce speech or works locally)</li>
-                    <li><code>.name</code> (a humanly readable string name identifier)</li>
-                    <li><code>.voiceURI</code> (a URI reference string)</li>
-                </ul>
-                <p>According to the draft, you can set the <code>.voice</code> attribute of an utterance to any of these voices and that should cause the utterance to be spoken in that voice.  The idea is that you could find a voice in the set and use it to make it sound nifty.. Let's look at an example using a voice called "Bubbles" to speak the lyrics of a song by Jack Johnson:</p>
+            <p>Very, very likely nothing is happening for you no matter how many times you click that.  Why? Because it's a race, as near as I can tell: The voices are already loaded by the time you ran that, so you missed the event - so it's up to you to manage that.</p>
+          </section>
+          <section class="sectioning">
+            <h6 class="h-"><code>SpeechSynthesisVoice</code> objects</h6>
+            <p>Assuming that you manage to get the array of voice objects, each has several properties:</p>
+            <ul>
+              <li><code>.default</code> (a boolean indicating if this is the default voice currently being used)</li>
+              <li><code>.localService </code> (a boolean indicating basically whether this uses the network to produce speech or works locally)</li>
+              <li><code>.name</code> (a humanly readable string name identifier)</li>
+              <li><code>.voiceURI</code> (a URI reference string)</li>
+            </ul>
+            <p>According to the draft, you can set the <code>.voice</code> attribute of an utterance to any of these voices and that should cause the utterance to be spoken in that voice.  The idea is that you could find a voice in the set and use it to make it sound nifty.. Let's look at an example using a voice called "Bubbles" to speak the lyrics of a song by Jack Johnson:</p>
 
-                <pre><code class="language-javascript">
+            <pre><code class="language-javascript">
 let voice = speechSynthesis.getVoices().find((voice) =&gt; {
     return voice.name == 'Bubbles'
   }),
@@ -1006,40 +1224,42 @@ let voice = speechSynthesis.getVoices().find((voice) =&gt; {
   lyrics.voice = voice
   speechSynthesis.speak(lyrics)
                 </code></pre>
-                <template><script>
+            <template>
+              <script>
 let voice = speechSynthesis.getVoices().find((voice) => {
-    return voice.name == 'Bubbles'
+    return voice.name == "Bubbles";
   }),
   lyrics = new SpeechSynthesisUtterance(
-      `It's as simple as something that nobody knows
-       That her eyes are as big as her bubbly toes`
-  )
-  lyrics.voice = voice
-  speechSynthesis.speak(lyrics)
-                </script></template>
-                <button class="run">Run this</button>
+    `It's as simple as something that nobody knows
+       That her eyes are as big as her bubbly toes`,
+  );
+lyrics.voice = voice;
+speechSynthesis.speak(lyrics);
+              </script>
+            </template>
+            <button class="run">Run this</button>
 
-                <p>Did it work for you?  Hard to know because, here's the bad news: The list of voices you get back will vary depending on the browser and OS pretty wildly.  On my mac I get a list of 60 voices in Safari v7 (don't ask), 43 voices in Chrome v60, and 24 voices in my Firefox Developer Edition.  This voice doesn't exist on my current Chrome on Android.</p>
+            <p>Did it work for you?  Hard to know because, here's the bad news: The list of voices you get back will vary depending on the browser and OS pretty wildly.  On my mac I get a list of 60 voices in Safari v7 (don't ask), 43 voices in Chrome v60, and 24 voices in my Firefox Developer Edition.  This voice doesn't exist on my current Chrome on Android.</p>
 
-                <p class="note"><em>Worse still though</em> the shared <code>speechSynthesis</code> on Android means that
-                it's going to speak in whatever voice was last chosen - pretty much anywhere.  If you ran <em>The Godfather</em> example just before this on Android, it probably just spoke those lyrics in an Italian accent.  Sweet.  Just kidding, this is terrible and caused me many many problems.</p>
+            <p class="note"><em>Worse still though</em> the shared <code>speechSynthesis</code> on Android means that
+              it's going to speak in whatever voice was last chosen - pretty much anywhere.  If you ran <em>The Godfather</em> example just before this on Android, it probably just spoke those lyrics in an Italian accent.  Sweet.  Just kidding, this is terrible and caused me many many problems.</p>
 
-                <p class="note">Setting the <code>.voice</code> attribute on the utterance might be what's documented, and it might even be what we just (probably?) successfully ran, but what you've got to set if you want it to work in Android  is the <code>voiceURI</code> attribute on the utterance, which isn't even listed in the list of attributes in the draft or most documentation I've read.  Sadly, neither seems to work for me univerally, so set both if you're choosing a voice... And... good luck finding a way to select a good voice. Finally, not all voices support modification of things like rate and pitch.
-                </p>
+            <p class="note">Setting the <code>.voice</code> attribute on the utterance might be what's documented, and it might even be what we just (probably?) successfully ran, but what you've got to set if you want it to work in Android  is the <code>voiceURI</code> attribute on the utterance, which isn't even listed in the list of attributes in the draft or most documentation I've read.  Sadly, neither seems to work for me univerally, so set both if you're choosing a voice... And... good luck finding a way to select a good voice. Finally, not all voices support modification of things like rate and pitch.
+            </p>
 
-                <p class="note">Another quick note about the <code>.voiceURI</code>: "Bob" is a valid <code>URI</code> reference. So is the empty string.  A <code>URL</code> is a kind of <code>URI</code>.  So, basically what I am saying is: It could be pretty wildly variant, and it is, even for voices with the same name.</p>
+            <p class="note">Another quick note about the <code>.voiceURI</code>: "Bob" is a valid <code>URI</code> reference. So is the empty string.  A <code>URL</code> is a kind of <code>URI</code>.  So, basically what I am saying is: It could be pretty wildly variant, and it is, even for voices with the same name.</p>
 
-            </section>
+          </section>
         </section>
-    </section>
-    <section class="sectioning">
-        <h4 class="contextual-heading">Wrapping up</h4>
-        <p>So... It's pretty cool stuff, but it's a little like writing anything during the browser wars.  You'll want abstractions to paper over the warts and help you deal with all the quirks, and probably just to make it not hellish to write with.  There's a bunch of stuff I didn't cover, for example, there are 'boundary' callbacks and a few other things, but I think this gives you a lot.  In <a href="https://bkardell.com/blog/Basic-Voice-Speaker.html">my next piece</a> I'll talk a little about papering over some of the warts, and then we will get into <em>listening</em> to speech.</p>
-    </section>
-    <p class="thanksTo">Special thanks to my friend, the great Chris Wilson for proofing/commenting on pieces in this series.</p>
+      </section>
+      <section class="sectioning">
+        <h4 class="h-">Wrapping up</h4>
+        <p>So... It's pretty cool stuff, but it's a little like writing anything during the browser wars.  You'll want abstractions to paper over the warts and help you deal with all the quirks, and probably just to make it not hellish to write with.  There's a bunch of stuff I didn't cover, for example, there are 'boundary' callbacks and a few other things, but I think this gives you a lot.  In <a href="/blog/Basic-Voice-Speaker.html">my next piece</a> I'll talk a little about papering over some of the warts, and then we will get into <em>listening</em> to speech.</p>
+      </section>
+      <p class="thanksTo">Special thanks to my friend, the great Chris Wilson for proofing/commenting on pieces in this series.</p>
 </section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1551,5 +1771,4 @@ let voice = speechSynthesis.getVoices().find((voice) => {
 
     })
   </script>
-
-</body></html>
+</html>

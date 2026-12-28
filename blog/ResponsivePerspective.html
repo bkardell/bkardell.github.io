@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Responsive Perspective">
-    <meta name="twitter:description" content="If you've ever made anything resposive, you probably experienced something like this:  You learn about Media Queries.  You try them.  Ah beautiful.  But very quickly, you wonder &quot;o">
+    <meta name="twitter:description" content="If you&#39;ve ever made anything resposive, you probably experienced something like this: You learn about Media Queries. You try them. Ah beautiful. But very quickly, you wonder &quot;ok, b">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,171 +716,69 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on null</div><article class="sectioning">
-    <h1 class="contextual-heading">Responsive Perspective</h1>
-    <p class="segue">
-        If you've ever made anything resposive, you probably experienced something like this:  You learn about Media Queries.  You try them.  Ah beautiful.  But very quickly, you wonder "ok, but I don't really care about the <em>viewport</em> here:  How can I make the breakpoint be <em>based on available space?</em>  You discover that you can't.  You write a couple extra media queries that reason about this very specific case we see on the screen and, you're done.  This problem isn't new.  Efforts to standardize some kind of solution to it continue under the banner of "Container Queries" (previously "Element Queries"), and much has been written about it. But... I have some thoughts.
-    </p>
-    <section class="sectioning">
-        <h2 class="contextual-heading">Bias</h2>
-        <p>
-            For a lot of us, writing CSS is not a primary part of our day to day job.  We learn it, perhaps simply to understand the technology, or to make a site for our blog or OSS project, or some side consulting work, but it's not our core concern.
-        </p>
-        <p>
-            When that's the case, it's pretty temping to think "<em>Well... that was less pleasant than I would have liked</em>" but ultimately, just move on.  After all, it wasn't really <strong>that</strong> big of a deal... You made it work with just a couple of extra lines of code.  For many of us, it seems, we think that we just have much bigger and more complex fish to fry than worrying about saving a few lines of code.
-        </p>
-        <p>
-            For the last few years, that's been my bias.  I've been hard at work on other things.  More core problems whose solutions lift many boats.  The 'Container Queries' problem, I thought, seemed like more of a minor nuisance.
-        </p>
-        <p>
-            My bias has been formed, in part, because I'm not in charge of the CSS for my company's hundred or so sites, and the person who is is generally pretty stoic about it and keeps me insulated.
-        </p>
-        <p>
-           Very recently, however, this person became unexpectedly temporarily unavailable for an extended period of time and I would have step into their world for a bit. Hey... no problem.
-        </p>
-    </section>
-
-    <section class="sectioning">
-        <h2 class="contextual-heading">What fresh hell?</h2>
-        <p>
-            I'm given a demo showing a new design element that will be used in several systems and how it should respond.  Luckily, this one is pretty simple, it's not even interactive.  I have no accessibility concerns.  We devise a simple receipe of HTML.  I don't really even need to make a component out of this.  Really, all that falls to me is to write somce CSS for its inclusion in our many systems.
-        </p>
-
-        <p>
-            Now... We don't control the layouts or main CSS of any of those systems - and they run the gambit of variance: Some of them have core HTML and CSS that is a decade old while others are modern and in active development now.
-        </p>
-        <p>
-            Of course, this isn't a new problem - as I said, we deliver shared stuff all the time.  So I turn to look at how they have solved similar problems.
-        </p>
-        <p>
-            And... As I do, all I can think is "<em>What fresh hell is this?</em>"  I am suddenly struck with a new appreciation of the scale of problem.  Each site has to re-figure out the responsive breakpoints for this element with regard to all possible layouts that it can occur in!
-        </p>
-        <p>
-            Wow... They shouldn't even have to <em>know</em> that, in fact, it's one of the reasons for centralizing design elements.  Worse, once it is done, neither side can really change anything without causing a domino effect in which all the things need to be recalculated.
-        </p>
-
-        <p>
-            So... realistically, this isn't some minor inconveience at all - <em>it's precisely the kind of problem I should've been wanting to solve</em>.  Solving this lifts all boats.
-        </p>
-    </section>
-
-    <section class="sectioning">
-        <h2 class="contextual-heading">So...Where do we stand?</h2>
-        <p>
-            Given my new perspective, I was thankful that other people have been working on this problem.  Perhaps there's something there that could help us.  I knew we've got <code>ResizeObserver</code> coming, and that it's even shipping in Chrome. Perhaps I could use that to help make things better!  So, I spend the afternoon reading.  Very quickly, I realize that.. <em>Wow, there's still way too many things to solve here</em>.
-        </p>
-
-        <p>
-            See... Very, very efficiently observing the resizing of a particular element is only a small part of the actual challenges facing designers here.  If I'm honest, I'd probably even settle for something slightly less than ideal right now in terms of efficiency if it dealt with all of the other problems too.
-        </p>
-
-        <p>
-            Don't get me wrong, ResizeObservers are excellent.  They will be an important aspect of whatever the ultimate solution:  They will explain the observation magic so that the platform itself makes sense.  That's wonderful.
-        </p>
-        <p>
-            Sadly though, even if we had them everywhere today, they don't do anything to help with the other very hard problems.  <em>How do you express and collect which breakpoints apply to which things?  How do you know which elements to watch?  How do you keep stylistic things in actual CSS?</em>.
-        </p>
-        <p>
-            Fixing these problems involves a lot more primitives, or a lot more tooling, or both.  Further, in some ways, <em>those</em> might actually be harder problems.
-        </p>
-        <p></p>
-    </section>
-    <section class="sectioning">
-        <h2 class="contextual-heading">But... I need an answer <em>now</em></h2>
-
-        <p>
-            So, I'm faced with two choices: Perpetuate this madness, or find something <em>good enough</em> for now and, hopefully, lift all boats.   Given this, I sat down to think about what a decent answer would even look like.
-        </p>
-
-
-        <p>
-           One thing I noted pretty quickly is that where and how to express them seemed like one of the biggest problems.  How do you even begin to resolve this?  Of course, you want to express it in CSS, but without clever coordination, tooling, and lots of complexity - you just can't.  Someday, perhaps we will be able to, but for today, we can't.
-        </p>
-
-
-        <p>
-
-            But all of those seem far less than ideal in the tradeoffs they make. I already have a place where I put my CSS, and a host of problems solved around that.  That's where it should be, really.
-        </p>
-
-        <section class="sectioning">
-            <h3 class="contextual-heading">A subtle, but important shift in thinking</h3>
-            <p>
-               But, the more I thought about it, the more I thought "<em>Wait... do I really even need that?</em>".
-            </p>
-            <p>
-                Here's what I mean:  Media Queries are powerful, but they're also kind of a pain in the ass because of that power.  In theory while anyone could lay out an infinite number of breakpoints by any arbitrary criteria, most people, I think, don't. Instead, they use a few standard, predefined breakpoints, frequently systems just expose them as kind of t-shirt sizes (small, medium, large, etc) and, surprisingly, that's enough.
-            </p>
-            <p>
-                This kind of makes sense if you think about it because while viewports could, in theory, be any possible size, we don't create an infinite number of design variants that change display at every pixel.
-            </p>
-            <p>
-                <em>That seemed like a really interesting observation, because that one simple shift in perspective <em>entirely</em> changes the space of the problem.</em>
-            </p>
-            <section class="sectioning">
-                <h4 class="contextual-heading">Revised Perspective #1: Expression</h4>
-                <p>
-                    Let's talk about why this shifts the perspective in a big way.  First, if I no longer need to figure out <em>how</em> to express arbitary breakpoints, I don't have to figure out where to put them and how to get them out and interpret them and so on.
-                </p>
-                <p>
-                    This alone creates a <strong>much</strong> easier problem to solve.  All we have to do is reflect some kind of t-shirt size attribute on the element itself based on its available size - for example in a <code>[container-size]</code> attribute.  Using this, we could just write plain old CSS.
-                </p>
-                <p>
-                    If we made a good set of predefined sizes and named them well, then we could also approximate math using nothing more than attribute selectors.  For example <code>[container-size*="large"]</code> could match <code>large</code>, <code>x-large</code> and <code>medium-large</code>, while  <code>[container-size="large"]</code> could express something very specific.  This seemed quite expressive enough to try.
-                </p>
-        </section>
-        <section class="sectioning">
-            <h4 class="contextual-heading">Revised Perspective #2: What to monitor?</h4>
-            <p>
-                All of the current proposals do this in CSS, as such, tying an arbitrary selector to the arbitrary breakpoint.  Even in those proposals, authors would still want to be very careful about what elements they attach size monitoring to.
-            </p>
-            <p>
-                However, I'd like to suggest that, again, this shift changes the space of the problem:  As we no longer need to tie elements to arbitrary breakpoints, we really only need one hook: The one that says "<em>This is a resposive container</em>".
-            </p>
-
-            <p>
-                Now, we could use <code>MutationObserver</code> to watch all of the things that are added to or removed from the DOM that match this class, but that introduces kind of a lot of challeges: Most of the checks are just cost with no value.  We don't know when the MutationObserver got added, so we have to write extra code to deal with that, etc.
-            </p>
-            <p>
-                That's kind of frustrating.  But, there is a perfect plugin entry point for knowing when a thing has been added or removed from the DOM which already deals with all of these issues: Custom Elements.
-            </p>
-            <p>
-                If we created a <code>&lt;responsive-container&gt;</code> we would have all of the hooks.  We're almost there.
-            </p>
-            <p>
-                Now, some of you will think "that has no business being in my HTML".  To which I have a few counterpoints:  First, as I said, you would have likely added some hook.  Why <em>can't</em> that hook be an element?  Like a class with no definition, an unknown tag with no definition is similarly benign.  It fact, it seems like this is kind of an ideal use of a Custom Element as Progressive Enhancement.
-            </p>
-            <p>
-                One final point here: Sometimes, you wouldn't even see this.  Why?  Well, in addition to being usable in this simple form, other Custom Elements can simply <em>extend</em> this class and just gain these magical powers.  If someone makes a <code>&lt;x-card&gt;</code>, and <code>class XCardElement extends XResponsiveContainerElement</code>, then it just <em>is</em> a responsive container and no one even has to be the wiser.
-            </p>
-
-        </section>
-        <section class="sectioning">
-            <h4 class="contextual-heading">This is all very doable today</h4>
-            <p>
-                So... This is all very doable today, and it seems to me like strikes a lot of good chords.  To be honest, it even makes me wonder if we actually need so much 'more' in the design of a final solution other than better implementations and underlying primitives.
-            </p>
-            <p>
-                I hacked up a version of this and used it in my use cases at work and the results were better than I could have imagined.  Things got <em>so much simpler</em>.
-            </p>
-            <p>
-                I shared these thoughts with a friend because I thought that surely I am missing something critical and there has to be a really significant flaw that I'm just not seeing.  I was happily surprized when they sent me a link to Philip Walton's <a href="https://philipwalton.com/articles/responsive-components-a-solution-to-the-container-queries-problem/">Responsive Components: a Solution to the Container Queries Problem</a>, in which he landed at a shockingly similar approximation.
-            </p>
-            <p>
-                Philip made some different implmentation choices that trade a few different things than mine, and he used classes rather than an attribute.  Nevertheless, we landed in remarkably similar places.  I was very tempted to simply promote his piece, but I thought I had a little more to say - so here are the points I want to highlight.
-            </p>
-            <ul>
-                <li>Maybe there's a chance that, like me, you might not have a true appreciation for the scale and impact of this problem.  If you're more likely to think about 'components' - just think of it like that: At the end of the day, this is a component problem. It's like giving someone a markup receipe for tabs, and then asking each of them to implement the interactivity, and do it accessibly, please.  This shouldn't be different.  The ability to design a responsive 'thing' isn't at all an unreasonable request, it's fundamental.</li>
-                <li>Maybe there's a chance that you've been thinking about Container Queries for a long time.  Note how much of the complexity involved with proposed solutions have to do with so much being potentially arbitrary.  Perhaps reading my thoughts as I thought through it myself this can help you look at the problem with different eyes.  Maybe that's useful.</li>
-                <li>Finally, I just want to say "Hey... Here's a thing that could make your life easier... Maybe it's worth trying!"  I think this is a fundamentally important extensible web concept.  The technically 'best' solution hardly ever wins, and at the end of the day, we can't know precisely what is the fitness function here... We have to try things and see what it is.  Maybe this is something worth trying as a community.</li>
-            </ul>
-
-
-        </section>
-    <!-- p class="thanksTo"></p -->
+    <main><div class="posted-on">Posted on null</div><article class="sectioning"><h1 class="h-">Responsive Perspective</h1>
+<p class="segue">If you've ever made anything resposive, you probably experienced something like this: You learn about Media Queries. You try them. Ah beautiful. But very quickly, you wonder "ok, but I don't really care about the <em>viewport</em> here: How can I make the breakpoint be <em>based on available space?</em> You discover that you can't. You write a couple extra media queries that reason about this very specific case we see on the screen and, you're done. This problem isn't new. Efforts to standardize some kind of solution to it continue under the banner of "Container Queries" (previously "Element Queries"), and much has been written about it. But... I have some thoughts.</p>
+<section class="sectioning"><h2 class="h-">Bias</h2>
+<p>For a lot of us, writing CSS is not a primary part of our day to day job. We learn it, perhaps simply to understand the technology, or to make a site for our blog or OSS project, or some side consulting work, but it's not our core concern.</p>
+<p>When that's the case, it's pretty temping to think "<em>Well... that was less pleasant than I would have liked</em>" but ultimately, just move on. After all, it wasn't really <strong>that</strong> big of a deal... You made it work with just a couple of extra lines of code. For many of us, it seems, we think that we just have much bigger and more complex fish to fry than worrying about saving a few lines of code.</p>
+<p>For the last few years, that's been my bias. I've been hard at work on other things. More core problems whose solutions lift many boats. The 'Container Queries' problem, I thought, seemed like more of a minor nuisance.</p>
+<p>My bias has been formed, in part, because I'm not in charge of the CSS for my company's hundred or so sites, and the person who is is generally pretty stoic about it and keeps me insulated.</p>
+<p>Very recently, however, this person became unexpectedly temporarily unavailable for an extended period of time and I would have step into their world for a bit. Hey... no problem.</p>
+</section><section class="sectioning"><h2 class="h-">What fresh hell?</h2>
+<p>I'm given a demo showing a new design element that will be used in several systems and how it should respond. Luckily, this one is pretty simple, it's not even interactive. I have no accessibility concerns. We devise a simple receipe of HTML. I don't really even need to make a component out of this. Really, all that falls to me is to write somce CSS for its inclusion in our many systems.</p>
+<p>Now... We don't control the layouts or main CSS of any of those systems - and they run the gambit of variance: Some of them have core HTML and CSS that is a decade old while others are modern and in active development now.</p>
+<p>Of course, this isn't a new problem - as I said, we deliver shared stuff all the time. So I turn to look at how they have solved similar problems.</p>
+<p>And... As I do, all I can think is "<em>What fresh hell is this?</em>" I am suddenly struck with a new appreciation of the scale of problem. Each site has to re-figure out the responsive breakpoints for this element with regard to all possible layouts that it can occur in!</p>
+<p>Wow... They shouldn't even have to <em>know</em> that, in fact, it's one of the reasons for centralizing design elements. Worse, once it is done, neither side can really change anything without causing a domino effect in which all the things need to be recalculated.</p>
+<p>So... realistically, this isn't some minor inconveience at all - <em>it's precisely the kind of problem I should've been wanting to solve</em>. Solving this lifts all boats.</p>
+</section><section class="sectioning"><h2 class="h-">So...Where do we stand?</h2>
+<p>Given my new perspective, I was thankful that other people have been working on this problem. Perhaps there's something there that could help us. I knew we've got <code>ResizeObserver</code> coming, and that it's even shipping in Chrome. Perhaps I could use that to help make things better! So, I spend the afternoon reading. Very quickly, I realize that.. <em>Wow, there's still way too many things to solve here</em>.</p>
+<p>See... Very, very efficiently observing the resizing of a particular element is only a small part of the actual challenges facing designers here. If I'm honest, I'd probably even settle for something slightly less than ideal right now in terms of efficiency if it dealt with all of the other problems too.</p>
+<p>Don't get me wrong, ResizeObservers are excellent. They will be an important aspect of whatever the ultimate solution: They will explain the observation magic so that the platform itself makes sense. That's wonderful.</p>
+<p>Sadly though, even if we had them everywhere today, they don't do anything to help with the other very hard problems. <em>How do you express and collect which breakpoints apply to which things? How do you know which elements to watch? How do you keep stylistic things in actual CSS?</em>.</p>
+<p>Fixing these problems involves a lot more primitives, or a lot more tooling, or both. Further, in some ways, <em>those</em> might actually be harder problems.</p>
+<p></p>
+</section><section class="sectioning"><h2 class="h-">But... I need an answer <em>now</em></h2>
+<p>So, I'm faced with two choices: Perpetuate this madness, or find something <em>good enough</em> for now and, hopefully, lift all boats. Given this, I sat down to think about what a decent answer would even look like.</p>
+<p>One thing I noted pretty quickly is that where and how to express them seemed like one of the biggest problems. How do you even begin to resolve this? Of course, you want to express it in CSS, but without clever coordination, tooling, and lots of complexity - you just can't. Someday, perhaps we will be able to, but for today, we can't.</p>
+<p>But all of those seem far less than ideal in the tradeoffs they make. I already have a place where I put my CSS, and a host of problems solved around that. That's where it should be, really.</p>
+<section class="sectioning"><h3 class="h-">A subtle, but important shift in thinking</h3>
+<p>But, the more I thought about it, the more I thought "<em>Wait... do I really even need that?</em>".</p>
+<p>Here's what I mean: Media Queries are powerful, but they're also kind of a pain in the ass because of that power. In theory while anyone could lay out an infinite number of breakpoints by any arbitrary criteria, most people, I think, don't. Instead, they use a few standard, predefined breakpoints, frequently systems just expose them as kind of t-shirt sizes (small, medium, large, etc) and, surprisingly, that's enough.</p>
+<p>This kind of makes sense if you think about it because while viewports could, in theory, be any possible size, we don't create an infinite number of design variants that change display at every pixel.</p>
+<p><em>That seemed like a really interesting observation, because that one simple shift in perspective <em>entirely</em> changes the space of the problem.</em></p>
+<section class="sectioning">
+  <h4 class="h-">Revised Perspective #1: Expression</h4>
+<p>Let's talk about why this shifts the perspective in a big way. First, if I no longer need to figure out <em>how</em> to express arbitary breakpoints, I don't have to figure out where to put them and how to get them out and interpret them and so on.</p>
+<p>This alone creates a <strong>much</strong> easier problem to solve. All we have to do is reflect some kind of t-shirt size attribute on the element itself based on its available size - for example in a <code>[container-size]</code> attribute. Using this, we could just write plain old CSS.</p>
+<p>If we made a good set of predefined sizes and named them well, then we could also approximate math using nothing more than attribute selectors. For example <code>[container-size*="large"]</code> could match <code>large</code>, <code>x-large</code> and <code>medium-large</code>, while <code>[container-size="large"]</code> could express something very specific. This seemed quite expressive enough to try.</p>
+</section>
+<section class="sectioning">
+  <h4 class="h-">Revised Perspective #2: What to monitor?</h4>
+<p>All of the current proposals do this in CSS, as such, tying an arbitrary selector to the arbitrary breakpoint. Even in those proposals, authors would still want to be very careful about what elements they attach size monitoring to.</p>
+<p>However, I'd like to suggest that, again, this shift changes the space of the problem: As we no longer need to tie elements to arbitrary breakpoints, we really only need one hook: The one that says "<em>This is a resposive container</em>".</p>
+<p>Now, we could use <code>MutationObserver</code> to watch all of the things that are added to or removed from the DOM that match this class, but that introduces kind of a lot of challeges: Most of the checks are just cost with no value. We don't know when the MutationObserver got added, so we have to write extra code to deal with that, etc.</p>
+<p>That's kind of frustrating. But, there is a perfect plugin entry point for knowing when a thing has been added or removed from the DOM which already deals with all of these issues: Custom Elements.</p>
+<p>If we created a <code>&lt;responsive-container&gt;</code> we would have all of the hooks. We're almost there.</p>
+<p>Now, some of you will think "that has no business being in my HTML". To which I have a few counterpoints: First, as I said, you would have likely added some hook. Why <em>can't</em> that hook be an element? Like a class with no definition, an unknown tag with no definition is similarly benign. It fact, it seems like this is kind of an ideal use of a Custom Element as Progressive Enhancement.</p>
+<p>One final point here: Sometimes, you wouldn't even see this. Why? Well, in addition to being usable in this simple form, other Custom Elements can simply <em>extend</em> this class and just gain these magical powers. If someone makes a <code>&lt;x-card&gt;</code>, and <code>class XCardElement extends XResponsiveContainerElement</code>, then it just <em>is</em> a responsive container and no one even has to be the wiser.</p>
+</section>
+<section class="sectioning">
+  <h4 class="h-">This is all very doable today</h4>
+<p>So... This is all very doable today, and it seems to me like strikes a lot of good chords. To be honest, it even makes me wonder if we actually need so much 'more' in the design of a final solution other than better implementations and underlying primitives.</p>
+<p>I hacked up a version of this and used it in my use cases at work and the results were better than I could have imagined. Things got <em>so much simpler</em>.</p>
+<p>I shared these thoughts with a friend because I thought that surely I am missing something critical and there has to be a really significant flaw that I'm just not seeing. I was happily surprized when they sent me a link to Philip Walton's <a href="https://philipwalton.com/articles/responsive-components-a-solution-to-the-container-queries-problem/">Responsive Components: a Solution to the Container Queries Problem</a>, in which he landed at a shockingly similar approximation.</p>
+<p>Philip made some different implmentation choices that trade a few different things than mine, and he used classes rather than an attribute. Nevertheless, we landed in remarkably similar places. I was very tempted to simply promote his piece, but I thought I had a little more to say - so here are the points I want to highlight.</p>
+<ul>
+<li>Maybe there's a chance that, like me, you might not have a true appreciation for the scale and impact of this problem. If you're more likely to think about 'components' - just think of it like that: At the end of the day, this is a component problem. It's like giving someone a markup receipe for tabs, and then asking each of them to implement the interactivity, and do it accessibly, please. This shouldn't be different. The ability to design a responsive 'thing' isn't at all an unreasonable request, it's fundamental.</li>
+<li>Maybe there's a chance that you've been thinking about Container Queries for a long time. Note how much of the complexity involved with proposed solutions have to do with so much being potentially arbitrary. Perhaps reading my thoughts as I thought through it myself this can help you look at the problem with different eyes. Maybe that's useful.</li>
+<li>Finally, I just want to say "Hey... Here's a thing that could make your life easier... Maybe it's worth trying!" I think this is a fundamentally important extensible web concept. The technically 'best' solution hardly ever wins, and at the end of the day, we can't know precisely what is the fitness function here... We have to try things and see what it is. Maybe this is something worth trying as a community.</li>
+</ul>
+</section>
+<!-- p class="thanksTo"></p -->
 </section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1142,5 +1290,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

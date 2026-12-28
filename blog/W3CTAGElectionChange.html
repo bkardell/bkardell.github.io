@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="W3C Elections Just Got A Whole Lot Harder">
-    <meta name="twitter:description" content="There's a new element to W3C politics and... it kind of worries me.  I'd like to make sure that people understand it and talk about what we can do about it.">
+    <meta name="twitter:description" content="There&#39;s a new element to W3C politics and... it kind of worries me. I&#39;d like to make sure that people understand it and talk about what we can do about it.">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,129 +716,59 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 12/11/2017</div><article posted-on="12/11/2017" class="sectioning">
-    <h1 class="contextual-heading">W3C Elections Just Got A Whole Lot Harder</h1>
-    <p class="segue">
-        There's a new element to W3C politics and... it kind of worries me.  I'd like to make sure that people understand it and talk about what we can do about it.
-    </p>
-    <section class="sectioning">
-        <h2 class="contextual-heading">Some basics...</h2>
-        <p>
-            So, let's just get the simple stuff out of the way:  There are 2 seats up for reelction in the W3C TAG.  If you're not familliar with how the W3C Works or what the TAG is or why it matters, fear not, there's a ~400 word <a href="https://bkardell.com/blog/W3CPrimer.html">Primer for Busy People</a>.  There are 4 nominations for these seats, 2 of them are incumbents.  You can read <a href="https://www.w3.org/2017/12/01-tag-nominations">their statements</a> for yourself if you like.
-        </p>
-
-        <p>
-            In this election, I have a very strong preference for both Andrew and David.  If you asked me "how much do you support them in this particular election" the answer is "I support them both fully and enthusiastically".  I thought they were good candidates when they ran the first time, neither of been there particularly long and the record shows that they're both doing good work.
-        </p>
-        <p>
-            Another candidate's (Reto) statement makes me actively worry that adding them to the TAG would potentially undo some of what I see as valuable progress.  I'm sure his work is excellent, but for this reason, if you asked how much I support him in this particular election, the answer is "I think that would the <em>least desirable</em> outcome" because actually, I think that the work we've seen TAG doing in the last few years is on a really <em>good</em> track.
-        </p>
-        <p>
-            The fourth candidate (Lukasz) is somewhere in between those two postions:  While I would be sad to see either David or Andrew not be reelected, nothing in his statement leads me to believe he wants to change what the TAG has been doing and his experience is broader.  In truth, I just don't know a lot about Lukasz compared to current, sitting members.  They are "proven" and "known".  But there are things I like about this candidate's statement.  So in this particular election, all I can say really is I support them "considerably less than fully, but more than 0".
-        </p>
-    </section>
-
-    <section class="sectioning">
-        <h2 class="contextual-heading">The Old Ways</h2>
-        <p>
-            Until recently, the W3C used a simple plurality voting system to elect for TAG and AB.  In the old model, each member could cast <em>one vote per available open seat</em>: They'd simply, for example, vote for Andrew and David.  When voting closed, they'd simply count up the votes for each candidate and the ones with the highest totals win the seats.  Simple enough.
-        </p>
-
-        <p>
-            Plurality systems are not without well known flaws.  They aren't expressive.  Given an election with 3 candidates (A, B and C).  You might really, really like Candidate A, and might you really, really <em>dislike</em> the idea of Candidate C being elected, and your feelings about Candidate B could be anywhere in between the two extremes.  Plurality elections are, ultimately, won by the difference.  This means that in a 3 way race you have to guess whether your preferred candidate is actually "electable" becauseby not increasing the competitive count of Candidate B (as you would have if Candidate A weren't an option), Candidate C gains.  This is unfortunate.  It is, however, at least very easy to understand.
-        </p>
-
-        <p>
-            One of the key problems with plurality voting is that it just isn't very expressive and also therefore encourages less than perfectly "honest" voting.  It doesn't capture the true intents of the voter.  Perhaps a lot of "spoilers" are actually far more widely acceptable than we think, for example, and if people could safely just express that then maybe we'd have outcomes that more people were more happy with.
-        </p>
-
-        <p>
-            To this end, there are <em>lots</em> of other forms of voting that aim to do better and, recently, the W3C has switched the one they use.  <em>Who</em> to for vote for isn't the only question anymore - it's now also <em>how</em> to vote and <em>what does my vote mean?</em>  This is new and, I am worried likely to confuse.  In fact, I am not at all confident that W3C membership at large actually understood the implications when this was approved, so, let me explain the implications...
-        </p>
-    </section>
-    <section class="sectioning">
-        <h2 class="contextual-heading">Implications</h2>
-        <p>
-            I want to state very clearly that I am generally supportive of a more expressive voting system that allows true intents to be recorded and considered more accurately.  What's important to realize, however, is that given the same pool of voters, the same information, and the same candidates - different systems will have different outcomes.  There is no inherently "right" answer, there are simply outcomes and the ability for us to judge collectively whether those are good or bad.  So, let's do that...
-        </p>
-
-        <p>
-            Let's imagine, hypothetically, that 65% of people felt approximately the way that I do: The <em>least desirable outcome</em> is to give Reto one of the available seats.  All of those people agree that both seats should go to either David, Andrew or Lukasz.  What we disagree on, to lesser degrees is how strongly we feel about each one.  But 35% of people feel precisely the opposite: Reto is their first choice.  They think that the TAG has taken a wrong turn in recent years.  Perhaps they read his statement and they think he'll bring more semantic web stuff and more 'conceptual innovation' back to TAG.  The least desirable outcome to <em>them</em> is that both incumbents get relected.
-        </p>
-
-        <p>
-            So, given this information: What should happen?  Well, here are my own feelings:
-        </p>
-            <ul>
-                <li>Ideally the candidate who is least acceptable to 65% of people would not be elected, and it wouldn't require strategy to acheive that aim.</li>
-                <li>Ideally, the 2 candidates with the widest support should get the seats.</li>
-                <li>Ideally the system helps deal with the "but they probably can't win" bias by letting people accuratey express their honest preferences, thereby giving candidates with actual potential (instead of just perceived potential) a real shot.</li>
-            </ul>
-        <p></p>
-
-        <p>
-            However, given this hyptothetical scenario, this is not actually what happens with the system recently adopted.  What would happen in that system is that the candidate who is the least acceptable to 65% of people is interpreted as the best choice and is pretty much guaranteed a seat.
-        </p>
-
-        <p>
-            To me, this feels like a bug - but it is actually a design <em>feature</em> of the system that's been chosen.  As I said, there isn't a right or wrong answer to "how should it work". There are only inputs and outputs that we can discuss and weigh.  There are reasons that it is designed this way and proponents view this as precisely what should happen.  But this particular implication seems less than ideal to me.
-        </p>
-    </section>
-    <section class="sectioning">
-        <h2 class="contextual-heading">Wait... How can that be?</h2>
-
-        <p>Well, this system is pretty complicated but below is a video summary of how it "works"...</p>
-
-
-        <div class="captioned-image">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/Ac9070OIMUg" frameborder="0" gesture="media" allow="encrypted-media" allowfullscreen=""></iframe>
-        </div>
-
-        <p>
-            The key point to "realize" is that in the old, plurality model, you cast <em>one vote per seat</em> and each vote is counted.  Voters are expressing preferences for <em>both seats</em>.  In this new model you express a bunch of stuff but only <em>one of your votes is actually counted</em> regardless of the number of seats.  That's the 'feature' designed to increase kinds of representation.
-        </p>
-
-        <p>
-            Concretely, this means that there's a calculated threshold and a particular means of counting in order to pass that threshold.  In this model, voters provide an order of support.  65% of voters will distribute their "first choice" vote among 3 candidates in our hypothetical <em>because they have to not because this accurately reflects what they would state is their preference in terms of all the seats</em>.  Alternatively, 35% will cast their first choice vote for the same person.  In a 2 seat race with 4 candidates, the threshold is 34%.  The only thing that is certain after the first round of counting is that the least desirable outcome for 65% of people has reached it and receives a seat.  There's no counting or transfer of second or third choices or surplus votes involved in that case:  All they had to do was turn out 34% for a single candidate people are passionate about.
-        </p>
-
-        <p>
-            When you look at it in this light, the whole "electability" question isn't actually resolved either.  You're actually much more likely to prevent worse outcomes by ranking candidates that you think have a chance of passing the threshold but prefer to your least desired by ranking them artifically higher than your honest preference.  Why?  Because only one vote actually <em>counts</em> and it only counts in the sense of moving someone toward the threshold.  In the end, most of those "expressed preferences" don't actually wind up really mattering.
-        </p>
-
-    </section>
-    <section class="sectioning">
-        <h2 class="contextual-heading">So what can we do?</h2>
-        <p>
-            Well, two things: First, help me make sure that W3C membership really understands this.  Ultimately, how the W3C works rests on their shoulders.  If they want to see that changed, that can happen.  Either way, understanding how your votes are interpreted really matters.
-        </p>
-
-
-        <p>
-            I guess this is the part that actively worries me: While I understand the good intents, this actually seems like an awfully low bar to have outsized impact.  Perhaps I am simply overly sensitive to this based on events that I observe happening in the world around me, or biased based on the systems I am used to.  I'm willing to admit that that's a possibility.
-        </p>
-
-        <p>
-            But, if you share my general opinion of least desirable outcome and also think that both of the 2 seats should really be filled by 2 of the other 3 candidates - what can you do?  Well, the  <em>most important</em> thing is to help turn out the vote.  Turnout is generally very low, and "out of the box" the default liklihood is that passionate supporters with 1 candidate are more likely to show up than people who see that 3 out of 4 candidates seem acceptable.  Thus, 34% is not a hard target.  But, the bigger the turnout, the more <em>actually reflective</em> a vote will be, and, I expect the harder it will be for a candidate with small, but strong support to reach the 34% threshold.  Even reducing this support by few percent has a radical impact on the results of the hypothetical above. This is entirely achievable.
-        </p>
-
-        <p>
-            If you're an AC <em>vote</em>.  Whether or not you've voted in the past, please, please vote:  Every company's votes are counted equally - the 1 person shop that joined W3C gets the same voting power as Google, Microsoft, Intel, IBM and other really big companies.  Each of you gets 1 vote that will be counted.  Make it count.  If you do, be sure to use the "no other candidate" option rather than implying any degree of support for a least desirable outcome so that when votes transfer they don't poorly impact.  Even if this doesn't ultimately wind up impacting the results, it helps inform the AB and system whether this result is desirable.
-        </p>
-
-        <p>
-            If you <em>know</em> an AC (even if you are one yourself), please share this with them.  Make sure they see it.
-        </p>
-
-        <p>
-            If you are anyone else -- please share it on social media. Believe it or not, we're all wildly connected and you'd be suprised at how easy it is to bump into a connection who either is an AC or at least knows someone who knows one. Just, basically, help get the word out.  If you have an opinion, share it.  In the past few years, people with the power to vote have listened to what you've had to say and there's no reason to think we can't make them listen again.
-        </p>
-    </section>
-
-    <p class="thanksTo">Special thanks to my friend, Chris Wilson for spending a <em>substantial</em> amount of time helping me understand the details of this voting system.</p>
+    <main><div class="posted-on">Posted on 12/11/2017</div><article posted-on="12/11/2017" class="sectioning"><h1 class="h-">W3C Elections Just Got A Whole Lot Harder</h1>
+<p class="segue">There's a new element to W3C politics and... it kind of worries me. I'd like to make sure that people understand it and talk about what we can do about it.</p>
+<section class="sectioning">
+  <h2 class="h-">Some basics...</h2>
+<p>So, let's just get the simple stuff out of the way: There are 2 seats up for reelction in the W3C TAG. If you're not familliar with how the W3C Works or what the TAG is or why it matters, fear not, there's a ~400 word <a href="/blog/W3CPrimer.html">Primer for Busy People</a>. There are 4 nominations for these seats, 2 of them are incumbents. You can read <a href="https://www.w3.org/2017/12/01-tag-nominations">their statements</a> for yourself if you like.</p>
+<p>In this election, I have a very strong preference for both Andrew and David. If you asked me "how much do you support them in this particular election" the answer is "I support them both fully and enthusiastically". I thought they were good candidates when they ran the first time, neither of been there particularly long and the record shows that they're both doing good work.</p>
+<p>Another candidate's (Reto) statement makes me actively worry that adding them to the TAG would potentially undo some of what I see as valuable progress. I'm sure his work is excellent, but for this reason, if you asked how much I support him in this particular election, the answer is "I think that would the <em>least desirable</em> outcome" because actually, I think that the work we've seen TAG doing in the last few years is on a really <em>good</em> track.</p>
+<p>The fourth candidate (Lukasz) is somewhere in between those two postions: While I would be sad to see either David or Andrew not be reelected, nothing in his statement leads me to believe he wants to change what the TAG has been doing and his experience is broader. In truth, I just don't know a lot about Lukasz compared to current, sitting members. They are "proven" and "known". But there are things I like about this candidate's statement. So in this particular election, all I can say really is I support them "considerably less than fully, but more than 0".</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">The Old Ways</h2>
+<p>Until recently, the W3C used a simple plurality voting system to elect for TAG and AB. In the old model, each member could cast <em>one vote per available open seat</em>: They'd simply, for example, vote for Andrew and David. When voting closed, they'd simply count up the votes for each candidate and the ones with the highest totals win the seats. Simple enough.</p>
+<p>Plurality systems are not without well known flaws. They aren't expressive. Given an election with 3 candidates (A, B and C). You might really, really like Candidate A, and might you really, really <em>dislike</em> the idea of Candidate C being elected, and your feelings about Candidate B could be anywhere in between the two extremes. Plurality elections are, ultimately, won by the difference. This means that in a 3 way race you have to guess whether your preferred candidate is actually "electable" becauseby not increasing the competitive count of Candidate B (as you would have if Candidate A weren't an option), Candidate C gains. This is unfortunate. It is, however, at least very easy to understand.</p>
+<p>One of the key problems with plurality voting is that it just isn't very expressive and also therefore encourages less than perfectly "honest" voting. It doesn't capture the true intents of the voter. Perhaps a lot of "spoilers" are actually far more widely acceptable than we think, for example, and if people could safely just express that then maybe we'd have outcomes that more people were more happy with.</p>
+<p>To this end, there are <em>lots</em> of other forms of voting that aim to do better and, recently, the W3C has switched the one they use. <em>Who</em> to for vote for isn't the only question anymore - it's now also <em>how</em> to vote and <em>what does my vote mean?</em> This is new and, I am worried likely to confuse. In fact, I am not at all confident that W3C membership at large actually understood the implications when this was approved, so, let me explain the implications...</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">Implications</h2>
+<p>I want to state very clearly that I am generally supportive of a more expressive voting system that allows true intents to be recorded and considered more accurately. What's important to realize, however, is that given the same pool of voters, the same information, and the same candidates - different systems will have different outcomes. There is no inherently "right" answer, there are simply outcomes and the ability for us to judge collectively whether those are good or bad. So, let's do that...</p>
+<p>Let's imagine, hypothetically, that 65% of people felt approximately the way that I do: The <em>least desirable outcome</em> is to give Reto one of the available seats. All of those people agree that both seats should go to either David, Andrew or Lukasz. What we disagree on, to lesser degrees is how strongly we feel about each one. But 35% of people feel precisely the opposite: Reto is their first choice. They think that the TAG has taken a wrong turn in recent years. Perhaps they read his statement and they think he'll bring more semantic web stuff and more 'conceptual innovation' back to TAG. The least desirable outcome to <em>them</em> is that both incumbents get relected.</p>
+<p>So, given this information: What should happen? Well, here are my own feelings:</p>
+<ul>
+<li>Ideally the candidate who is least acceptable to 65% of people would not be elected, and it wouldn't require strategy to acheive that aim.</li>
+<li>Ideally, the 2 candidates with the widest support should get the seats.</li>
+<li>Ideally the system helps deal with the "but they probably can't win" bias by letting people accuratey express their honest preferences, thereby giving candidates with actual potential (instead of just perceived potential) a real shot.</li>
+</ul>
+<p></p>
+<p>However, given this hyptothetical scenario, this is not actually what happens with the system recently adopted. What would happen in that system is that the candidate who is the least acceptable to 65% of people is interpreted as the best choice and is pretty much guaranteed a seat.</p>
+<p>To me, this feels like a bug - but it is actually a design <em>feature</em> of the system that's been chosen. As I said, there isn't a right or wrong answer to "how should it work". There are only inputs and outputs that we can discuss and weigh. There are reasons that it is designed this way and proponents view this as precisely what should happen. But this particular implication seems less than ideal to me.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">Wait... How can that be?</h2>
+<p>Well, this system is pretty complicated but below is a video summary of how it "works"...</p>
+<div class="captioned-image">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/Ac9070OIMUg" frameborder="0" gesture="media" allow="encrypted-media" allowfullscreen=""></iframe>
+</div>
+<p>The key point to "realize" is that in the old, plurality model, you cast <em>one vote per seat</em> and each vote is counted. Voters are expressing preferences for <em>both seats</em>. In this new model you express a bunch of stuff but only <em>one of your votes is actually counted</em> regardless of the number of seats. That's the 'feature' designed to increase kinds of representation.</p>
+<p>Concretely, this means that there's a calculated threshold and a particular means of counting in order to pass that threshold. In this model, voters provide an order of support. 65% of voters will distribute their "first choice" vote among 3 candidates in our hypothetical <em>because they have to not because this accurately reflects what they would state is their preference in terms of all the seats</em>. Alternatively, 35% will cast their first choice vote for the same person. In a 2 seat race with 4 candidates, the threshold is 34%. The only thing that is certain after the first round of counting is that the least desirable outcome for 65% of people has reached it and receives a seat. There's no counting or transfer of second or third choices or surplus votes involved in that case: All they had to do was turn out 34% for a single candidate people are passionate about.</p>
+<p>When you look at it in this light, the whole "electability" question isn't actually resolved either. You're actually much more likely to prevent worse outcomes by ranking candidates that you think have a chance of passing the threshold but prefer to your least desired by ranking them artifically higher than your honest preference. Why? Because only one vote actually <em>counts</em> and it only counts in the sense of moving someone toward the threshold. In the end, most of those "expressed preferences" don't actually wind up really mattering.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">So what can we do?</h2>
+<p>Well, two things: First, help me make sure that W3C membership really understands this. Ultimately, how the W3C works rests on their shoulders. If they want to see that changed, that can happen. Either way, understanding how your votes are interpreted really matters.</p>
+<p>I guess this is the part that actively worries me: While I understand the good intents, this actually seems like an awfully low bar to have outsized impact. Perhaps I am simply overly sensitive to this based on events that I observe happening in the world around me, or biased based on the systems I am used to. I'm willing to admit that that's a possibility.</p>
+<p>But, if you share my general opinion of least desirable outcome and also think that both of the 2 seats should really be filled by 2 of the other 3 candidates - what can you do? Well, the <em>most important</em> thing is to help turn out the vote. Turnout is generally very low, and "out of the box" the default liklihood is that passionate supporters with 1 candidate are more likely to show up than people who see that 3 out of 4 candidates seem acceptable. Thus, 34% is not a hard target. But, the bigger the turnout, the more <em>actually reflective</em> a vote will be, and, I expect the harder it will be for a candidate with small, but strong support to reach the 34% threshold. Even reducing this support by few percent has a radical impact on the results of the hypothetical above. This is entirely achievable.</p>
+<p>If you're an AC <em>vote</em>. Whether or not you've voted in the past, please, please vote: Every company's votes are counted equally - the 1 person shop that joined W3C gets the same voting power as Google, Microsoft, Intel, IBM and other really big companies. Each of you gets 1 vote that will be counted. Make it count. If you do, be sure to use the "no other candidate" option rather than implying any degree of support for a least desirable outcome so that when votes transfer they don't poorly impact. Even if this doesn't ultimately wind up impacting the results, it helps inform the AB and system whether this result is desirable.</p>
+<p>If you <em>know</em> an AC (even if you are one yourself), please share this with them. Make sure they see it.</p>
+<p>If you are anyone else -- please share it on social media. Believe it or not, we're all wildly connected and you'd be suprised at how easy it is to bump into a connection who either is an AC or at least knows someone who knows one. Just, basically, help get the word out. If you have an opinion, share it. In the past few years, people with the power to vote have listened to what you've had to say and there's no reason to think we can't make them listen again.</p>
+</section>
+<p class="thanksTo">Special thanks to my friend, Chris Wilson for spending a <em>substantial</em> amount of time helping me understand the details of this voting system.</p>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1100,5 +1280,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

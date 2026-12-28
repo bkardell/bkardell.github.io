@@ -1,18 +1,20 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
-    <meta name="twitter:title" content=" What even is a web browser?">
-    <meta name="twitter:description" content="A number of things (some of which I will share later this month) have me thinking about this question.  It probably seems silly at first, but it's suprisingly kind of interesting -">
+    <meta name="twitter:title" content="What even is a web browser?">
+    <meta name="twitter:description" content="A number of things (some of which I will share later this month) have me thinking about this question. It probably seems silly at first, but it&#39;s suprisingly kind of interesting - ">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
     <link rel="alternate" type="application/rss+xml" href="https://bkardell.com/blog/feed.rss" title="bkardell.com/blog rss feed">
-    <title> What even is a web browser?</title> 
+    <title>What even is a web browser?</title> 
     <style>/*!
  * Web Fonts from Fontspring.com
  *
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,129 +716,67 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 01/14/2022</div><article posted-on="01/14/2022" class="sectioning">
-    <h1 class="contextual-heading"> What even is a web browser?</h1>
-    <p class="segue">  
-        A number of things (some of which I will share later this month) have me thinking about this question.  It probably seems silly at first, but it's suprisingly kind of interesting - and maybe important question.</p>
+    <main><div class="posted-on">Posted on 01/14/2022</div><article posted-on="01/14/2022" class="sectioning"><h1 class="h-">What even is a web browser?</h1>
+<p class="segue">A number of things (some of which I will share later this month) have me thinking about this question. It probably seems silly at first, but it's suprisingly kind of interesting - and maybe important question.</p>
+<p>The other day, Chris Coyier wrote a post called <a href="https://twitter.com/css/status/1480661472644833281">What is Chromium without Chrome on top</a> that hit on some things I've been thinking about/discussing recently too, so I thought I'd share a bit more.</p>
+<p>To the vast majority of people, a web browser is - you know, "the button for the internet". It's that icon that you click to somehow navigate the web. I mean, what could be simpler?</p>
+<p>
+</p>
+<p>Within the web community, we break this down pretty commonly into "engines" and "browsers". The common description of which is roughly something like...</p>
+<blockquote>
+  The browser provides the window(s) and interface (the 'chrome') around the stuff inside.  The actual rendering of the website inside the window is handled by the rendering engine.
+</blockquote>
+<p>However, this is actually kind of incomplete, and quite a lot of interesting and important conversations and debates require more. Sadly, as you dig into it - things can get a little overloaded and confusing.</p>
+<section class="sectioning"><h2 class="h-">The un-browser</h2>
+<p>Most browsers can be launched, from the terminal, in a "full screen" mode. Many can be launched in a true "kiosk" mode, even. In both cases, with none of the typical "browser" user interface parts at all. What if someone released a product that <em>only</em> did that.... Is that still a browser?</p>
+<p>Given a good start page (any popular search engine, for example), the web would still work pretty darn well. If there is some fundamental need for something (back in history, seems important), providing it via a typical window chrome with a URL bar and so on isn't the <em>only</em> possible way to provide that.</p>
+<p>If it isn't a browser - what is it? Perhaps the closest answer is that it is a WebView.</p>
+<p>Web standards, platform neutrality and good rendering are super useful to just about any program. Many "regular programs" from Sublime Text to Slack contain some kind of WebView to do all of that. WebViews (or any of the few things like it) are often called "embedded browsers".</p>
+<p>But... is a WebView really a browser? Hmm... Tricky.</p>
+</section><section class="sectioning"><h2 class="h-">No True Scotsman</h2>
+<p>You might have had that experience where you are in some "regular program" and clikcing around, reading - and everything is pretty much fine. And then you click a link to read something and are asked to login. But wait... you <em>are</em> logged in, in your browser! That kind of stuff is painful for users, and some people say that that is because it isn't a "real browser". However, that this is what happens if you have more than one "real browser" installed too. An important distinction here, perhaps, is the concept of a "default browser".</p>
+<p>But now we get into a very uncanny valley and a lot of intersting challenges and further distinctions.</p>
+<p>If you download Firefox, launch it and <em>don't</em> make it your default browser, clicking a link from a page within Firefox still opens in Firefox. You, as a user, chose to browse with Firefox right now.</p>
+<p>That is, sort of what is happening when you use something with an embedded browser too. You've <em>chosen</em> to browse with, say, Facebook Messenger - and, is it a browser? Kinda?!</p>
+<p>We really haven't entirely sorted this out.</p>
+<p>One common technique when making a "real program" with a WebView is to just not have it handle HTTP requests at all. All of the "program stuff" uses some local, non-HTTP scheme. When a user clicks a regular HTTP-based hyperlink, then, most GUI operating systems receive the notification of an effort to open a HTTP URL. To deal with this, they launch the program registered as the default handler for that - the default browser.</p>
+</section><section class="sectioning"><h2 class="h-">Are you a browser? If you are, you have to tell me.</h2>
+<p>In other words, applications built like this have to decide: "should you be handling this?" and provide an answer to the question "are you really a browser?".</p>
+<p>Nearly all "regular programs" built with WebViews don't actually claim to <em>be</em> a browser, and don't offer the ability to be registered as the default browser. The first question though is often stickier - especially on mobile.</p>
+<p>"Should you be handling this?" is often a kind of tricky question. They are after all, mostly capable of rendering anything your "real browser" can and there are valid reasons to open their own content, like documentation, that actually lives on the web, at least. The perceived cost of leaving the experience on mobile is also much higher. So, it gets tricky.</p>
+<p>But operating systems vary too, and they change over time, learning lessons and adapting along the way. It's kind of hard to pin down.</p>
+<section class="sectioning"><h3 class="h-">Default WebView</h3>
+<p>Since WebViews are super useful for all apps, every GUI OS/desktop today also ships with a default WebView that programs can use. That makes a lot of sense, because there's no point in everyone independently packing up and managing their own - and this way you <em>could</em> share logins and stuff.</p>
+<p>It makes even more sense when you realize how intertwined the OS and the rendering engine are.</p>
+<p>In fact, "engine" is a better metaphor than the way we usually describe it. An engine, all by itself, can't do anything. It only has potential. It needs to be hooked up in all directions: Something to provide it fuel, something to transfer its power into useful motion, and something to govern that with input.</p>
+<p>Web engines aren't different in that respect - they provide consistent abstractions for features but need to be connected in all directions to the OS. Each of the engines have different philosophical/design differences about what needs to be hooked up, or how.</p>
+<p>Form controls are one example. Some controls are always provided by the OS, others, in some engines are provided by the engine itself. WebSpeech is another. WebKit, for example supports WebSpeech - but some ports of WebKit don't. Chrome is similar. Speech itself can be wired up in many ways. In some browsers this wires to a service on the Web. In some browsers this uses a local speech engine packed up with the browser. In some it wires up to the OS level speech engine. In some browsers it uses one as a preference and the other as a backup, and so on.</p>
+<p>So, WebViews (or evolutions of them) are an even higher level abstraction. They're more like a kit car which is pretty much drivable - it just doesn't look like much.</p>
+</section></section><section class="sectioning"><h2 class="h-">Whose job is it anyways?</h2>
+<p>There are a lot of choices that go into all of this. Think about it: There is no <em>keyboard</em> on some devices. Whose job it is to present a virtual keyboard? The "easy" answer is that the OS itself fundamentally needs that concept so it can offer it as a service. That's pretty cool until the site decides you need animated gifs or emjoiis or a particular keyboard layout, etc. Actually, some apps kind of like having control because it means that all of their users have a more similar experience, regardless of mobile OS.</p>
+<section class="sectioning"><h3 class="h-">The OS uncanny valley</h3>
+<p>So... OSes pretty much always also ship a default <em>browser</em>, and you can change what the default browser is. Lots of apps use WebViews, so the OSes provide a default WebView that they can use instead of shipping their own.</p>
+<p>At some level, it would make sense if the default browser itself used the default OS level WebView. That would make our initial statement almost true: The browser handles the stuff on the outside, and the WebView handles the stuff on the inside.</p>
+<p>Wait... But... <em>Do they work that way?!</em></p>
+<pre style="font-size: 1.2rem;">¯\_(ツ)_/¯</pre>
+<p>Recently Duck Duck Go announced that they would do something just like this - depend on the OS level default view. That is... kind of an interesting take.</p>
+</section><section class="sectioning"><h3 class="h-">The ecosystem interplay</h3>
+<p>There is a really interesting aspect to all of this: The Duck Duck Go version kind of leans into what others are upset about in iOS. Basically, "That's not the choice of a browser - because there is only one rendering engine allowed".</p>
+<p>But... is it? I mean, everyday humans don't really choose engines. They choose something higher level: A device. They use what that device makes available to them unless it gets real bad. IE won the first browser wars because they were the default, and they more than met expectations. There was no need to go elsewhere - you had, at the time, the best browser. A browser with a synergy with the OS too.</p>
+<p>People only began looking beyond IE when lots of stuff just stopped working. Is it great that there was a competitor who could step in on the same OS - sure. Definitely but a <em>lot</em> of things have changed too.</p>
+<p>Contrast this with Android today. The default browser has the lion's share for lots of reasons - some of them are pretty good ones even. Most of what isn't that is still Chromium based. Gecko is technically "there" but it exists only at a non-trivial cost which ultimately hasn't amounted to much in terms of users. I guess this is important for Mozilla because they don't have a default OS, but you'll note that there's not a WebKit option there (yet), and there wasn't an Edge option when that was it's own engine either - until sharing the burden through Chromium made that a lot easier.</p>
+<p>If tomorrow, Google disbanded the Chrome team though - one has to imagine that the natural successor on Android is still chromium based.</p>
+<p>...If there is a successor.</p>
+<p>Chromium is bordering on 30 million lines of code - it takes an army of unparalleled size, 80% of which today is Google committers. Only a company of astonishing size and means could step in and fill the gap just to take it over and keep the lights on - Microsoft, probably, is our best hope - but I wrote lots of words around those kinds of worries and possibilites in my post <a href="/blog/Webrise.html">Webrise</a></p>
+<section class="sectioning"><h4 class="h-">From another angle ...</h4>
+<p>Of course, there are those that claim that WebKit <em>is</em> too bad and people <em>would</em> choose differently on iOS if they could. I am biased, of course, but I don't see any anecdotal data that the general public actually agrees. I know very few iOS users who aren't engineers who complain about Safari - and I know very few engineers who won't admit that WebKit has made huge strides in the last few years.</p>
+<p>If there's a random person I know who has installed another browser on iOS, it's not been about shortcomings, but everything to do with seamless integration with other Google products they own, or the payment model on Brave, or something.</p>
+<p>What's interesting to me about all of this is that one can think about it from another angle: While it's easy to agree with diversity of choice - keeping a competitive market of <em>actual choices around in the first place</em> is maybe even trickier with the current model we've built. It's interesting to think about how differently things might have played out if everything had followed the "browser is built on the OS level default WebView" model, where those WebViews were spaces of great collaboration and flexible architectures allowing differentiation.</p>
+<p>The cost to making the standard stuff would go way down - the cost toward providing the actual products would go way down. As long as there is variety of OS (there definitely will continue to be, with so many devices and uses floating out there) there would be a diversity of engines, and competition on more or less equal footing at the space of the stuff around them.</p>
+<p>I'm not suggesting that's the way it should be, but -- it's kind of interesting to think about.</p>
+</section></section></section></article></main>
  
-    <p>The other day, Chris Coyier wrote a post called <a href="https://twitter.com/css/status/1480661472644833281">What is Chromium without Chrome on top</a> that hit on some things I've been thinking about/discussing recently too, so I thought I'd share a bit more.</p>
-
-    <p>To the vast majority of people, a web browser is - you know, "the button for the internet".  It's that icon that you click to somehow navigate the web.  I mean, what could be simpler?</p><p>
-
-    </p><p>Within the web community, we break this down pretty commonly into "engines" and "browsers".  The common description of which is roughly something like...</p>
-
-    <blockquote>
-        The browser provides the window(s) and interface (the 'chrome') around the stuff inside.  The actual rendering of the website inside the window is handled by the rendering engine.
-    </blockquote>
-
-    <p>However, this is actually kind of incomplete, and quite a lot of interesting and important conversations and debates require more.  Sadly, as you dig into it - things can get a little overloaded and confusing.</p>
-
-    <section class="sectioning">
-        <h2 class="contextual-heading">The un-browser</h2>
-        <p>Most browsers can be launched, from the terminal, in a "full screen"  mode.  Many can be launched in a true "kiosk" mode, even. In both cases, with none of the typical "browser" user interface parts at all.  What if someone released a product that <em>only</em> did that.... Is that still a browser?</p>
-
-        <p>Given a good start page (any popular search engine, for example), the web would still work pretty darn well.  If there is some fundamental need for something (back in history, seems important), providing it via a typical window chrome with a URL bar and so on isn't the <em>only</em> possible way to provide that.</p>
-
-        <p>If it isn't a browser - what is it?  Perhaps the closest answer is that it is a WebView.</p>
-
-        <p>Web standards, platform neutrality and good rendering are super useful to just about any program.  Many "regular programs" from Sublime Text to Slack contain some kind of WebView to do all of that.  WebViews (or any of the few things like it) are often called "embedded browsers".</p>
-
-        <p>But... is a WebView really a browser?  Hmm... Tricky.</p>
-    </section>
-
-    <section class="sectioning">
-        <h2 class="contextual-heading">No True Scotsman</h2>
-        <p>You might have had that experience where you are in some "regular program" and clikcing around, reading - and everything is pretty much fine.  And then you click a link to read something and are asked to login.  But wait... you <em>are</em> logged in, in your browser!  That kind of stuff is painful for users, and some people say that that is because it isn't a "real browser".  However, that this is what happens if you have more than one "real browser" installed too.  An important distinction here, perhaps, is the concept of a "default browser".</p>
-
-        <p>But now we get into a very uncanny valley and a lot of intersting challenges and further distinctions.</p>
-
-        <p>If you download Firefox, launch it and <em>don't</em> make it your default browser, clicking a link from a page within Firefox still opens in Firefox.  You, as a user, chose to browse with Firefox right now.</p>
-
-        <p>That is, sort of what is happening when you use something with an embedded browser too.  You've <em>chosen</em> to browse with, say, Facebook Messenger - and, is it a browser?  Kinda?!</p>
-
-        <p>We really haven't entirely sorted this out.</p>
-
-        <p>One common technique when making a "real program" with a WebView is to just not have it handle HTTP requests at all.  All of the "program stuff" uses some local, non-HTTP scheme.  When a user clicks a regular HTTP-based hyperlink, then, most GUI operating systems receive the notification of an effort to open a HTTP URL.  To deal with this, they launch the program registered as the default handler for that - the default browser. </p>
-    </section>
-
-    <section class="sectioning">
-        <h2 class="contextual-heading">Are you a browser? If you are, you have to tell me.</h2>
-
-        <p>In other words, applications built like this have to decide: "should you be handling this?" and provide an answer to the question "are you really a browser?".</p>
-
-        <p>Nearly all "regular programs" built with WebViews  don't actually claim to <em>be</em> a browser, and don't offer the ability to be registered as the default browser. The first question though is often stickier - especially on mobile.</p>
-
-        <p>"Should you be handling this?" is often a kind of tricky question. They are after all, mostly capable of rendering anything your "real browser" can and there are valid reasons to open their own content, like documentation, that actually lives on the web, at least.
-        The perceived cost of leaving the experience on mobile is also much higher. So, it gets tricky.</p>
-
-        <p>But operating systems vary too, and they change over time, learning lessons and adapting along the way. It's kind of hard to pin down.</p>
-
-        <section class="sectioning">
-            <h3 class="contextual-heading">Default WebView</h3>
-
-        <p>Since WebViews are super useful for all apps, every GUI OS/desktop today also ships with a default WebView that programs can use.  That makes a lot of sense, because there's no point in everyone independently packing up and managing their own - and this way you <em>could</em> share logins and stuff.</p>
-
-        <p>It makes even more sense when you realize how intertwined the OS and the rendering engine are.</p>
-
-        <p>In fact, "engine" is a better metaphor than the way we usually describe it.  An engine, all by itself, can't do anything.  It only has potential. It needs to be hooked up in all directions: Something to provide it fuel, something to transfer its power into useful motion, and something to govern that with input.</p>
-
-        <p>Web engines aren't different in that respect - they provide consistent abstractions for features but need to be connected in all directions to the OS.  Each of the engines have different philosophical/design differences about what needs to be hooked up, or how.  </p>
-
-        <p>Form controls are one example.  Some controls are always provided by the OS, others, in some engines are provided by the engine itself.   WebSpeech is another.  WebKit, for example supports WebSpeech - but some ports of WebKit don't.  Chrome is similar.  Speech itself can be wired up in many ways.  In some browsers this wires to a service on the Web.  In some browsers this uses a local speech engine packed up with the browser. In some it wires up to the OS level speech engine.  In some browsers it uses one as a preference and the other as a backup, and so on.</p>
-
-        <p>So, WebViews (or evolutions of them) are an even higher level abstraction.  They're more like a kit car which is pretty much drivable - it just doesn't look like much.</p>
-        </section>
-    </section>
-
-    <section class="sectioning">
-        <h2 class="contextual-heading">Whose job is it anyways?</h2>
-        <p>There are a lot of choices that go into all of this.  Think about it: There is no <em>keyboard</em> on some devices. Whose job it is to present a virtual keyboard?  The "easy" answer is that the OS itself fundamentally needs that concept so it can offer it as a service.  That's pretty cool until the site decides you need animated gifs or emjoiis or a particular keyboard layout, etc.  Actually, some apps kind of like having control because it means that all of their users have a more similar experience, regardless of mobile OS.</p>
-
-        <section class="sectioning">
-            <h3 class="contextual-heading">The OS uncanny valley</h3>
-            <p>So... OSes pretty much always also ship a default <em>browser</em>, and you can change what the default browser is.  Lots of apps use WebViews, so the OSes provide a default WebView that they can use instead of shipping their own.</p>
-
-            <p>At some level, it would make sense if the default browser itself used the default OS level WebView.  That would make our initial statement almost true: The browser handles the stuff on the outside, and the WebView handles the stuff on the inside.</p>
-
-            <p>Wait... But... <em>Do they work that way?!</em></p>
-
-            <pre style="font-size: 1.2rem;">¯\_(ツ)_/¯</pre>
-
-            <p>Recently Duck Duck Go announced that they would do something just like this - depend on the OS level default view. That is... kind of an interesting take.</p>
-        </section>
-        <section class="sectioning">
-            <h3 class="contextual-heading">The ecosystem interplay</h3>
-
-            <p>There is a really interesting aspect to all of this: The Duck Duck Go version kind of leans into what others are upset about in iOS.  Basically, "That's not the choice of a browser - because there is only one rendering engine allowed".</p>
-
-            <p>But... is it?  I mean, everyday humans don't really choose engines.  They choose something higher level: A device. They use what that device makes available to them unless it gets real bad. IE won the first browser wars because they were the default, and they more than met expectations.  There was no need to go elsewhere - you had, at the time, the best browser.  A browser with a synergy with the OS too.</p>
-
-            <p>People only began looking beyond IE when lots of stuff just stopped working. Is it great that there was a competitor who could step in on the same OS - sure.  Definitely but a <em>lot</em> of things have changed too.</p>
-
-            <p>Contrast this with Android today. The default browser has the lion's share for lots of reasons - some of them are pretty good ones even.  Most of what isn't that is still Chromium based.  Gecko is technically "there" but it exists only at a non-trivial cost which ultimately hasn't amounted to much in terms of users. I guess this is important for Mozilla because they don't have a default OS, but you'll note that there's not a WebKit option there (yet), and there wasn't an Edge option when that was it's own engine either - until sharing the burden through Chromium made that a lot easier.</p>
-
-            <p>If tomorrow, Google disbanded the Chrome team though - one has to imagine that the natural successor on Android is still chromium based.</p>
-
-            <p>...If there is a successor.</p>
-
-            <p>Chromium is bordering on 30 million lines of code - it takes an army of unparalleled size, 80% of which today is Google committers.  Only a company of astonishing size and means could step in and fill the gap just to take it over and keep the lights on - Microsoft, probably, is our best hope - but I wrote lots of words around those kinds of worries and possibilites in my post <a href="https://bkardell.com/blog/Webrise.html">Webrise</a>
-
-            </p><section class="sectioning">
-                <h4 class="contextual-heading">From another angle ...</h4> 
-                <p>Of course, there are those that claim that WebKit <em>is</em> too bad and people <em>would</em> choose differently on iOS if they could. I am biased, of course, but I don't see any anecdotal data that the general public actually agrees.  I know very few iOS users who aren't engineers who complain about Safari - and I know very few engineers who won't admit that WebKit has made huge strides in the last few years.  </p>
-
-                <p>If there's a random person I know who has installed another browser on iOS, it's not been about shortcomings, but everything to do with seamless integration with other Google products they own, or the payment model on Brave, or something.</p>
-
-                <p>What's interesting to me about all of this is that one can think about it from another angle: While it's easy to agree with diversity of choice - keeping a competitive market of <em>actual choices around in the first place</em> is maybe even trickier with the current model we've built.  It's interesting to think about how differently things might have played out if everything had followed the "browser is built on the OS level default WebView" model, where those WebViews were spaces of great collaboration and flexible architectures allowing differentiation.</p>
-
-                <p>The cost to making the standard stuff would go way down - the cost toward providing the actual products would go way down.  As long as there is variety of OS (there definitely will continue to be, with so many devices and uses floating out there) there would be a diversity of engines, and competition on more or less equal footing at the space of the stuff around them.  </p>
-
-                <p>I'm not suggesting that's the way it should be, but -- it's kind of interesting to think about.</p>
-                </section>
-            </section>
-</section></article></main>
- 
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1100,5 +1288,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

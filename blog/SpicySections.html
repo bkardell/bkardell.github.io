@@ -1,7 +1,9 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -467,134 +717,134 @@ America (art for sale)</a></li>
   }, 1000);
 </script>
     <main><div class="posted-on">Posted on 07/04/2021</div><article posted-on="07/04/2021" class="sectioning">
-  <h1 class="contextual-heading">Tabs in HTML?</h1>
- 
-<p class="segue">Please help us evaluate an idea!</p>
+  <h1 class="h-">Tabs in HTML?</h1>
 
-<p>I've fallen a bit behind on my podcast consumption (thanks to being very busy), but I was recently catching up during a drive in the car and was pleased to hear Dave Rupert and Chris Coyier having some good discussion on the Shop Talk Show episode 466 (time jumped to the start) <a href="https://shoptalkshow.com/466/#t=04:12">about some work we've been doing and that we're looking for more opinions/thoughts on</a>. Dave did a bang-up job explaining I think, but just trying to imagine it all might be a little difficult, so I wanted to share something a little more concrete, provide some context around it, and to re-iterate that "we'd like (need) your help in evaluating this idea ".</p>
+  <p class="segue">Please help us evaluate an idea!</p>
 
-<section class="sectioning">
-<h2 class="contextual-heading">Show me something...</h2>
+  <p>I've fallen a bit behind on my podcast consumption (thanks to being very busy), but I was recently catching up during a drive in the car and was pleased to hear Dave Rupert and Chris Coyier having some good discussion on the Shop Talk Show episode 466 (time jumped to the start) <a href="https://shoptalkshow.com/466/#t=04:12">about some work we've been doing and that we're looking for more opinions/thoughts on</a>. Dave did a bang-up job explaining I think, but just trying to imagine it all might be a little difficult, so I wanted to share something a little more concrete, provide some context around it, and to re-iterate that "we'd like (need) your help in evaluating this idea ".</p>
 
-<p>Imagine that you could have something that worked .... kind of like this (insert giant hand wavey motions):  You write some good old HTML that looks just like HTML you  write today, but are able to express that want you to <em>sometimes</em> treat it with different interaction affordances - just like the way scroll panes work on the Web today...</p>
+  <section class="sectioning">
+    <h2 class="h-">Show me something...</h2>
 
-<div class="captioned-image">
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/1x_SDV4PDQU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
-   <p>A running demo showing sections that gain tabset or collapse affordances as the screen resizes.</p>
-</div>
+    <p>Imagine that you could have something that worked .... kind of like this (insert giant hand wavey motions):  You write some good old HTML that looks just like HTML you  write today, but are able to express that want you to <em>sometimes</em> treat it with different interaction affordances - just like the way scroll panes work on the Web today...</p>
 
-<p>You should be able to load the demo in this video yourself in any browser...</p>
+    <div class="captioned-image">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/1x_SDV4PDQU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+      <p>A running demo showing sections that gain tabset or collapse affordances as the screen resizes.</p>
+    </div>
 
-<a href="https://codepen.io/bkardell/pen/VwpJGGL?editors=1100" style="border: 1px solid blue;
+    <p>You should be able to load the demo in this video yourself in any browser...</p>
+
+    <a href="https://codepen.io/bkardell/pen/VwpJGGL?editors=1100" style="border: 1px solid blue;
     display: block;
     margin: 1rem 20%;
-    background: papayawhip;
-    padding: 0.5rem; 
+    background: light-dark(papayawhip, #3b3226);
+    padding: 0.5rem;
     text-align: center;
     border-radius: 0.5rem;">Show me the demo</a>
 
-<p>If you view the source of that page, you'll see there is just a single element that we have cleverly named <code>&lt;spicy-sections&gt;</code>.</p>
+    <p>If you view the source of that page, you'll see there is just a single element that we have cleverly named <code>&lt;spicy-sections&gt;</code>.</p>
 
-<p>Please check it out: It's <a href="https://github.com/tabvengers/spicy-sections">very easy to try</a>. Note that the actual syntax or way to express the association with interactive afforances is entirely up in the air. This custom element <em>isn't</em> a proposal itself. There are many efforts happening in parallel discussing precisely how this should (and shouldn't or can and can't) work, but the custom element should help you explore the ideas.</p>
+    <p>Please check it out: It's <a href="https://github.com/tabvengers/spicy-sections">very easy to try</a>. Note that the actual syntax or way to express the association with interactive afforances is entirely up in the air. This custom element <em>isn't</em> a proposal itself. There are many efforts happening in parallel discussing precisely how this should (and shouldn't or can and can't) work, but the custom element should help you explore the ideas.</p>
 
-<p>Play with it. Build something useful.  Ask questions, show us your uses, <a href="https://github.com/tabvengers/spicy-sections/issues">give us feedback about what you like or don't</a>. This will help us shape good and successful approaches and inform actual proposals. Question #1 is on the crux of the idea itself.</p>
+    <p>Play with it. Build something useful.  Ask questions, show us your uses, <a href="https://github.com/tabvengers/spicy-sections/issues">give us feedback about what you like or don't</a>. This will help us shape good and successful approaches and inform actual proposals. Question #1 is on the crux of the idea itself.</p>
 
-<p>If the answer to "how do I get a native tabset in the browser?"" involved using 0...1 'new' elements (perhaps one to identify content which could fit these models) and some CSS (or CSS-like) means of expressing 'when'" - would you call that a win? Do you get it? Do you love it? Do you hate it? What are your questions?</p>
+    <p>If the answer to "how do I get a native tabset in the browser?"" involved using 0...1 'new' elements (perhaps one to identify content which could fit these models) and some CSS (or CSS-like) means of expressing 'when'" - would you call that a win? Do you get it? Do you love it? Do you hate it? What are your questions?</p>
 
-<section class="sectioning">
-<h3 class="contextual-heading">A little background</h3>
+    <section class="sectioning">
+      <h3 class="h-">A little background</h3>
 
-<p>There are lots of efforts around adding new elements to HTML - many of which are being coordiated through an effort in WICG called "Open UI". This effort involves browser implementers, developers, UI Toolkit makers, etc, and I think that's great. I <em>really</em> want the web to have a better set of tools for making basic UI and I hope that Open UI can show us a better way forward than we've done in the past.</p>
+      <p>There are lots of efforts around adding new elements to HTML - many of which are being coordiated through an effort in WICG called "Open UI". This effort involves browser implementers, developers, UI Toolkit makers, etc, and I think that's great. I <em>really</em> want the web to have a better set of tools for making basic UI and I hope that Open UI can show us a better way forward than we've done in the past.</p>
 
-<p>To me, this means involving more people. It means meeting developers closer to where they are and giving them something useful to evaluate, to tighten the feedback loop and make sure we're able to course correct.  But it also means that we should be producing things out in the open along the way that allow anyone to see how we even got to here.  Proposals shouldn't lack a back-story or explantion, or seem like they appeared out of nowhere.  There shouln''t be any things "you just have to trust us on".</p>
+      <p>To me, this means involving more people. It means meeting developers closer to where they are and giving them something useful to evaluate, to tighten the feedback loop and make sure we're able to course correct.  But it also means that we should be producing things out in the open along the way that allow anyone to see how we even got to here.  Proposals shouldn't lack a back-story or explantion, or seem like they appeared out of nowhere.  There shouln''t be any things "you just have to trust us on".</p>
 
-<p>So, that's what we're trying to do: A group of us have been looking at 'tabs' - and there is a reason we're asking.  Chances are, I think, this won't  match your first ideas about how the browser would get native support for tabs.  It didn't match my own, in fact.  I've built and used a lot of tabs over the last 20+ years, and never thought of it this way either.  So, I wanted to add some context and explanation for the curious...</p>
-</section>
-</section>
+      <p>So, that's what we're trying to do: A group of us have been looking at 'tabs' - and there is a reason we're asking.  Chances are, I think, this won't  match your first ideas about how the browser would get native support for tabs.  It didn't match my own, in fact.  I've built and used a lot of tabs over the last 20+ years, and never thought of it this way either.  So, I wanted to add some context and explanation for the curious...</p>
+    </section>
+  </section>
 
-<section class="sectioning">
-<h2 class="contextual-heading">Step 1: Define Tabs?</h2>
+  <section class="sectioning">
+    <h2 class="h-">Step 1: Define Tabs?</h2>
 
-<p>I realize this sounds almost silly.  In fact, when I asked the question "can we define 'tabs'" a friend replied to me...
+    <p>I realize this sounds almost silly.  In fact, when I asked the question "can we define 'tabs'" a friend replied to me...
 
-</p><blockquote>You know what tabs are, Brian".  </blockquote>
+    </p><blockquote>You know what tabs are, Brian".  </blockquote>
 
-<p>I mean... You use them every day, on every OS. Everybody <em>knows</em> they exist in every toolbox. All that's left is to "just pave the cowpaths!" But when you get right down to it, it's a lot more complicated than that.</p>
+    <p>I mean... You use them every day, on every OS. Everybody <em>knows</em> they exist in every toolbox. All that's left is to "just pave the cowpaths!" But when you get right down to it, it's a lot more complicated than that.</p>
 
-<p>Different "tabset" implementations have different features and different limits.  All of them have changed and evolved over time.  Today, most UI toolboxes have <em>multiple</em> APIs for creating things that users would just call "tabs" - and there are reasons for that.  Sometimes these APIs are even the basis of things a user might <em>not</em> call tabs!  In many cases, the APIs themselves <em>aren't called "tabs" (or anything close to that)</em>.  So, if we want to discuss these things (any components, really), we need to begin with a survey and lay down some clear definitions and goals.  We laid this all out in <a href="https://open-ui.org/components/tabs.research.parts">this research identifying the parts and features</a> in the landscape.</p>
+    <p>Different "tabset" implementations have different features and different limits.  All of them have changed and evolved over time.  Today, most UI toolboxes have <em>multiple</em> APIs for creating things that users would just call "tabs" - and there are reasons for that.  Sometimes these APIs are even the basis of things a user might <em>not</em> call tabs!  In many cases, the APIs themselves <em>aren't called "tabs" (or anything close to that)</em>.  So, if we want to discuss these things (any components, really), we need to begin with a survey and lay down some clear definitions and goals.  We laid this all out in <a href="https://open-ui.org/components/tabs.research.parts">this research identifying the parts and features</a> in the landscape.</p>
 
-<section class="sectioning">
-  <h3 class="contextual-heading">An interesting distinction</h3>
-  <p>One thing which falls out this is an intesting distinction of 2 broad "kinds of tabset-like controls":</p>
-  <ul>
-    <li>One kind is actually a <em>window manager</em>. The tabs at the top of the browser you're looking at right now are windows that happen to be arranged visually as groups that look like tabs.</li>
-    <li>Another kind manages exclusive display and focus management patterns of what are, effectively, sections within the same document that happen to look like tabs.</li>
-  </ul>
-  <p>As end-users we probably don't think about this much, but it is a pretty important distinction actually and there are differences we understand commonly.  In fact, so many expectations about both the shape of the UI and user interactions flow from this. Text searching happens in a window, not across windows, for example.  Windows can be "dragged out" and displayed as, well, windows. The keyboard interactions and accessibility roles of windows are expected to be... windows. And so on.</p>
+    <section class="sectioning">
+      <h3 class="h-">An interesting distinction</h3>
+      <p>One thing which falls out this is an intesting distinction of 2 broad "kinds of tabset-like controls":</p>
+      <ul>
+        <li>One kind is actually a <em>window manager</em>. The tabs at the top of the browser you're looking at right now are windows that happen to be arranged visually as groups that look like tabs.</li>
+        <li>Another kind manages exclusive display and focus management patterns of what are, effectively, sections within the same document that happen to look like tabs.</li>
+      </ul>
+      <p>As end-users we probably don't think about this much, but it is a pretty important distinction actually and there are differences we understand commonly.  In fact, so many expectations about both the shape of the UI and user interactions flow from this. Text searching happens in a window, not across windows, for example.  Windows can be "dragged out" and displayed as, well, windows. The keyboard interactions and accessibility roles of windows are expected to be... windows. And so on.</p>
 
-  <p>For our purposes, we have chosen to focus primarily on the ltter kind which are prevalent in UI kits for the Web.</p>
-</section>
+      <p>For our purposes, we have chosen to focus primarily on the ltter kind which are prevalent in UI kits for the Web.</p>
+    </section>
 
-</section>
+  </section>
 
-<section class="sectioning">
-<h2 class="contextual-heading">Markup and APIs</h2>
+  <section class="sectioning">
+    <h2 class="h-">Markup and APIs</h2>
 
-<p>Again, it <em>feels</em> like it shouldn't be difficult to pave these paths into markup.  However, even in systems <em>without</em> markup, the shape of APIs varies pretty considerably.  Translating this to markup adds a new set of challenges.  There isn't a clear/self evident mapping to DOM/markup at all - and whatever decisions we make somehow dictate something about how APIs should work on the web.</p>
+    <p>Again, it <em>feels</em> like it shouldn't be difficult to pave these paths into markup.  However, even in systems <em>without</em> markup, the shape of APIs varies pretty considerably.  Translating this to markup adds a new set of challenges.  There isn't a clear/self evident mapping to DOM/markup at all - and whatever decisions we make somehow dictate something about how APIs should work on the web.</p>
 
-<p>To illustrate this, we have also collected <a href="https://open-ui.org/components/tabs.research.markup">a bunch of research showing all sorts of variants over the years</a> and various dissected pros and cons of each.</p>
+    <p>To illustrate this, we have also collected <a href="https://open-ui.org/components/tabs.research.markup">a bunch of research showing all sorts of variants over the years</a> and various dissected pros and cons of each.</p>
 
-<section class="sectioning">
-  <h3 class="contextual-heading">Some things we thought were important...</h3>
+    <section class="sectioning">
+      <h3 class="h-">Some things we thought were important...</h3>
 
-<p>We thought it is worth thinking about progressive enhancement.  Support for new features generally rolls out unevenly (we only got the last support for summary/details about a year ago, for example).  This means that for potentially a long time, some browsers may not have support for native tabs.</p>
+      <p>We thought it is worth thinking about progressive enhancement.  Support for new features generally rolls out unevenly (we only got the last support for summary/details about a year ago, for example).  This means that for potentially a long time, some browsers may not have support for native tabs.</p>
 
-<p>But that's only part of the story: When you consider "other browsers" - things like embedded devices which update more slowly still, or search engines or reader modes... What happens to content?</p>
+      <p>But that's only part of the story: When you consider "other browsers" - things like embedded devices which update more slowly still, or search engines or reader modes... What happens to content?</p>
 
-<p>Further, we'd would like to test out any theory with a custom element (as above), and the script can fail to download.  In fact, these things seem to dovetail nicely. We'd like the content to be "good" even if script for some reason doesn't execute in that case.</p>
+      <p>Further, we'd would like to test out any theory with a custom element (as above), and the script can fail to download.  In fact, these things seem to dovetail nicely. We'd like the content to be "good" even if script for some reason doesn't execute in that case.</p>
 
-<p>This fed into roads we didn't go down..</p>
+      <p>This fed into roads we didn't go down..</p>
 
-<section class="sectioning">
-  <h4 class="contextual-heading">Attributes?</h4>
-  <p>One popular approach involves putting the tab's "label" as an attribute.  That has a lot of really nice qualities, but it falls down on a number of other points.  Without support (including all of those cases above), users would be left with information loss and a wall of run-on and unlabelled content.  This also has pretty extreme limitations on what can be put <em>into</em> a tab label. No additional elements means no ruby text, for example,  or interesting icon treatments or stylistic markup or structured text of any kind.  So, we suggest that attributes for labels are not our first choice.</p>
-</section>
+      <section class="sectioning">
+        <h4 class="h-">Attributes?</h4>
+        <p>One popular approach involves putting the tab's "label" as an attribute.  That has a lot of really nice qualities, but it falls down on a number of other points.  Without support (including all of those cases above), users would be left with information loss and a wall of run-on and unlabelled content.  This also has pretty extreme limitations on what can be put <em>into</em> a tab label. No additional elements means no ruby text, for example,  or interesting icon treatments or stylistic markup or structured text of any kind.  So, we suggest that attributes for labels are not our first choice.</p>
+      </section>
 
-<section class="sectioning">
-  <h4 class="contextual-heading">TOC Style?</h4>
-  <p>Another very popular set of solutions involves "table of contents (TOC) style" markup. These draw a parallel which equates tab labels to items in a table of contents.  In fact, over the years this sort of pattern has been popular with progressive enhancement enthusiasts because you can use a list of links. The markup itself even "looks like tabs" already. It's probably surprising then that this isn't our first choice - why?</p>
+      <section class="sectioning">
+        <h4 class="h-">TOC Style?</h4>
+        <p>Another very popular set of solutions involves "table of contents (TOC) style" markup. These draw a parallel which equates tab labels to items in a table of contents.  In fact, over the years this sort of pattern has been popular with progressive enhancement enthusiasts because you can use a list of links. The markup itself even "looks like tabs" already. It's probably surprising then that this isn't our first choice - why?</p>
 
-  <p>
-  The short answer is that there are some fundamental flaws in this analogy which have impacts.  Tables of contents are an enhancement of headings, not a replacement for them.  That is, they are generally built based on headings that label content and simply repeated/reflected earlier.  Without these already in place, the un-enhanced content is just a wall of unbroken text without labels. It's almost exactly the same issue as attribute style.  While it's possible to repeat the headings too, why repeat yourself? If you have the heading, you can build the TOC, but not vice-versa.</p>
+        <p>
+          The short answer is that there are some fundamental flaws in this analogy which have impacts.  Tables of contents are an enhancement of headings, not a replacement for them.  That is, they are generally built based on headings that label content and simply repeated/reflected earlier.  Without these already in place, the un-enhanced content is just a wall of unbroken text without labels. It's almost exactly the same issue as attribute style.  While it's possible to repeat the headings too, why repeat yourself? If you have the heading, you can build the TOC, but not vice-versa.</p>
 
-  <p>Similarly, the argument that "the markup looks like tabs already" is less than perfect.  As our research shows, tabset labels can exist along any axis, or even around the circumference of a circle.  If you look at it just slightly differently, they can perhaps even be interleaved in the content ('responsive tabs' do this, and at one point ARIA's "single select accordions" were also tabs).</p>
+        <p>Similarly, the argument that "the markup looks like tabs already" is less than perfect.  As our research shows, tabset labels can exist along any axis, or even around the circumference of a circle.  If you look at it just slightly differently, they can perhaps even be interleaved in the content ('responsive tabs' do this, and at one point ARIA's "single select accordions" were also tabs).</p>
 
-  <p>So, we suggest TOC-style isn't our first choice either.</p>
-</section>
+        <p>So, we suggest TOC-style isn't our first choice either.</p>
+      </section>
 
-<section class="sectioning">
-  <h4 class="contextual-heading">A tabset element?</h4>
-  <p>All of this helps shine light on some interesting questions and led to my post <a href="https://bkardell.com/blog/DesignAffordanceControls.html">Design Afforance Controls</a> which talks about why the way we approach this matters. It holds up flaws in the inherent control-specific-ness of <code>&lt;summary&gt;</code> and <code>&lt;details&gt;</code> and contrasts this with the fact that we don't have a <code>&lt;scrollpane&gt;</code> element - but rather employ those affordances when they make sense.</p>
+      <section class="sectioning">
+        <h4 class="h-">A tabset element?</h4>
+        <p>All of this helps shine light on some interesting questions and led to my post <a href="/blog/DesignAffordanceControls.html">Design Afforance Controls</a> which talks about why the way we approach this matters. It holds up flaws in the inherent control-specific-ness of <code>&lt;summary&gt;</code> and <code>&lt;details&gt;</code> and contrasts this with the fact that we don't have a <code>&lt;scrollpane&gt;</code> element - but rather employ those affordances when they make sense.</p>
 
-  <p>If a thing's fundamental, primary "nature" is just "good sections", don't we often want to change our minds on presentation based on things like media or design? It's worth considering.</p>
+        <p>If a thing's fundamental, primary "nature" is just "good sections", don't we often want to change our minds on presentation based on things like media or design? It's worth considering.</p>
 
-  <p>So, it's not that we <em>shouldn't</em> have an element specifically for tabs as much as "isn't this maybe more useful"?
-</p></section>
+        <p>So, it's not that we <em>shouldn't</em> have an element specifically for tabs as much as "isn't this maybe more useful"?
+      </p></section>
 
-</section>
+    </section>
 
 
-<section class="sectioning">
-<h3 class="contextual-heading">What do you think?</h3>
+    <section class="sectioning">
+      <h3 class="h-">What do you think?</h3>
 
-<p>Please let us know what you think about the ideas here!  If you could provide "just good content" and have pretty much full stylistic control, and use CSS to express what kind of "showey/hidey" control it should be/when... How would you feel about that? Do you "get it"?  Do you "buy the arguments"? Or are we just barking up the wrong tree?  Your feedback will help inform how we discuss or advocate for things next in OpenUI to move things forward.</p>
-</section>
+      <p>Please let us know what you think about the ideas here!  If you could provide "just good content" and have pretty much full stylistic control, and use CSS to express what kind of "showey/hidey" control it should be/when... How would you feel about that? Do you "get it"?  Do you "buy the arguments"? Or are we just barking up the wrong tree?  Your feedback will help inform how we discuss or advocate for things next in OpenUI to move things forward.</p>
+    </section>
 
-  <p class="thanksTo">Mentions do not imply endorsements, but many thanks to folks who  proofread this post, met along the way, helped research, had discussions, and did work.  Very special thanks especially @jon_neal @TerribleMia and @davatron5000 for many thoughtful discussions.</p>
+    <p class="thanksTo">Mentions do not imply endorsements, but many thanks to folks who  proofread this post, met along the way, helped research, had discussions, and did work.  Very special thanks especially @jon_neal @TerribleMia and @davatron5000 for many thoughtful discussions.</p>
 
 </section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1106,5 +1356,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

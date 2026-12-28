@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Headings and the Seinfeld Pitch">
-    <meta name="twitter:description" content="Because of its origins, HTML has a number of elements and concepts which are, in retrospect, probably not so great.  Headings being the way they are, for example, has caused seemin">
+    <meta name="twitter:description" content="Because of its origins, HTML has a number of elements and concepts which are, in retrospect, probably not so great. Headings being the way they are, for example, has caused seeming">
     <meta name="twitter:image" content="https://bkardell.com/media/well_do_nothing.jpg">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,8 +716,7 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 02/17/2017</div><article posted-on="02/17/2017" class="sectioning">
-	<style>
+    <main><div class="posted-on">Posted on 02/17/2017</div><article posted-on="02/17/2017" class="sectioning"><style>
 		/*body:not(.preferences-set) > :not(main) { display: none; }
 		body:not(.preferences-set) {
 			background-color: #444;
@@ -478,7 +727,7 @@ America (art for sale)</a></li>
 
 		#downloadsPrefs {
 			font-size: 0.8rem;
-			background-color: #fcfcfc;
+			background-color: light-dark(#fcfcfc, #2a292e);
 			border: 1px dotted gray;
 			margin-bottom: 1rem;
 		}
@@ -537,35 +786,25 @@ America (art for sale)</a></li>
 			}
 		}())
 	</script>
-	<h1 class="contextual-heading">Headings and the Seinfeld Pitch</h1>
-	<p class="segue">Because of its origins, HTML has a number of elements and concepts which are, in retrospect, probably not so great.  Headings being the way they are, for example, has caused seemingly no end of discussion.  I'd like to explain why I think this is, as well as what we should do about it.</p>
-
-	<p>Let's talk about paragraphs.  You can't get much more basic than a paragraph. When I say "paragraph" pretty much everyone will know immediately what I mean.  While some of us might stumble a bit if pressed to describe it abstractly, most of us will, like the US Supreme Court surely "know it when I see it". <span style="display:block; margin: 1rem 0 0">Most people reading this, for example, will recognize immediately that this sentence is in its own paragraph.</span></p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">If it walks like a duck...</h2>
-
-		<p>Except that the above sentence isn't its own paragraph. Kind of.  Let me tell you a story that will help explain the disconnect...</p>
-
-		<div style="margin-top: 0" class="captioned-image p-attached p-attached-left optional">
-			<img data-src="/media/angry-sea.jpg" alt="George Costanza 'The sea was angry that day my friends'">
-		</div>
-
-		<p>You see, the interesting thing about a paragraph is that we've had the concept for hundreds of years and its entire history has been to <em>visually</em> convey the start of something. Its meaning winds up coming from the visual.  The sentence above <em>looks</em> like a paragraph on the screen or on the printed page, so, in effect it is.  Except that it isn't really.  But we'll get to that.</p>
-
-	    <p>Some of you may have seen a mark like this before: ¶.  If not, that's ok - it's an editor's mark called a "pilcrow".  It <em>means</em> "mark the start of a new paragraph".  Interestingly enough, the reason that paragraphs were historically indented in print comes from the fact that scribes began the habit of just starting a new line and leaving space to come back and draw the pilcrow later.  Once you had the new line and space, you had an easy visual semantic already - the pilcrow becomes just noise.  Editors (or teachers) will sometimes draw this mark between sentences to convey the same: "You should start a new paragraph here".</p>
-
-	    <p>The thing worth noting in this story is that a pilcow (or newline+indent) were <em>visual markers</em> that implied, logically, that you were not just beginning a paragraph, you were inherently ending the previous one.</p>
-
-	</section>
-
-    <section class="sectioning">
-    	<h2 class="contextual-heading">Flat Earth Markup</h2>
-    	<p>Flash forward a few hundred years to when we were just beginning to use computers.  GML borrowed the concept of editors marks like the pilcrow in the 1960s.  Thus, they reasoned about things the same way: No "closing tag" was required for many things.  These traditions carried on years later in SGML, and years laters still in HTML.  As you may know, the original vocabulary of HTML was based on a lot of SGML at CERN.  It was built "on the bones" with the intent that you could view these documents with a web browser and still pretty much understand it.</p>
-
-    	<p>Given this history, HTML originally (unsuprisingly) contained only the simplest and most basic concepts from print. It was originally intended to be written with a simple rich text style editor in your browser, in a more or less "flat" fashion - visually. Thus, something like this might be an example of a really common "original" document back in the day:</p>
-
-    	<code-format type="html"><pre>&lt;h1&gt;This marks the top level heading
+<h1 class="h-">Headings and the Seinfeld Pitch</h1>
+<p class="segue">Because of its origins, HTML has a number of elements and concepts which are, in retrospect, probably not so great. Headings being the way they are, for example, has caused seemingly no end of discussion. I'd like to explain why I think this is, as well as what we should do about it.</p>
+<p>Let's talk about paragraphs. You can't get much more basic than a paragraph. When I say "paragraph" pretty much everyone will know immediately what I mean. While some of us might stumble a bit if pressed to describe it abstractly, most of us will, like the US Supreme Court surely "know it when I see it". <span style="display:block; margin: 1rem 0 0">Most people reading this, for example, will recognize immediately that this sentence is in its own paragraph.</span></p>
+<section class="sectioning">
+  <h2 class="h-">If it walks like a duck...</h2>
+<p>Except that the above sentence isn't its own paragraph. Kind of. Let me tell you a story that will help explain the disconnect...</p>
+<div style="margin-top: 0" class="captioned-image p-attached p-attached-left optional">
+  <img data-src="/media/angry-sea.jpg" alt="George Costanza 'The sea was angry that day my friends'">
+</div>
+<p>You see, the interesting thing about a paragraph is that we've had the concept for hundreds of years and its entire history has been to <em>visually</em> convey the start of something. Its meaning winds up coming from the visual. The sentence above <em>looks</em> like a paragraph on the screen or on the printed page, so, in effect it is. Except that it isn't really. But we'll get to that.</p>
+<p>Some of you may have seen a mark like this before: ¶. If not, that's ok - it's an editor's mark called a "pilcrow". It <em>means</em> "mark the start of a new paragraph". Interestingly enough, the reason that paragraphs were historically indented in print comes from the fact that scribes began the habit of just starting a new line and leaving space to come back and draw the pilcrow later. Once you had the new line and space, you had an easy visual semantic already - the pilcrow becomes just noise. Editors (or teachers) will sometimes draw this mark between sentences to convey the same: "You should start a new paragraph here".</p>
+<p>The thing worth noting in this story is that a pilcow (or newline+indent) were <em>visual markers</em> that implied, logically, that you were not just beginning a paragraph, you were inherently ending the previous one.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">Flat Earth Markup</h2>
+<p>Flash forward a few hundred years to when we were just beginning to use computers. GML borrowed the concept of editors marks like the pilcrow in the 1960s. Thus, they reasoned about things the same way: No "closing tag" was required for many things. These traditions carried on years later in SGML, and years laters still in HTML. As you may know, the original vocabulary of HTML was based on a lot of SGML at CERN. It was built "on the bones" with the intent that you could view these documents with a web browser and still pretty much understand it.</p>
+<p>Given this history, HTML originally (unsuprisingly) contained only the simplest and most basic concepts from print. It was originally intended to be written with a simple rich text style editor in your browser, in a more or less "flat" fashion - visually. Thus, something like this might be an example of a really common "original" document back in the day:</p>
+<code-format type="html">
+  <pre>&lt;h1&gt;This marks the top level heading
 &lt;p&gt;You can know that this is a paragraph and not heading,
 because paragraphs and headings are mutually exclusive ideas,
 so, no need for a closing tag to that h1
@@ -574,92 +813,59 @@ ends when this one starts, because anything else would be non-sensical.
 It is, effectively, a pilcrow, no need to close the p
 &lt;h2&gt;You can know that this is a subsection because we haven't hit
 another h1 yet.
-&lt;p&gt;And so on..</pre></code-format>
-
-    	<p>Except... Remember at the beginning when I said that sentence "wasn't a paragraph?"  In fact, it is a <code tag-esc="">span</code> <em>inside</em> of the previous paragraph.  That is something that defies logic, and yet - there it is.  Kind of.</p>
-
-    	 <div style="margin-top: 0; background-color: transparent;" class="captioned-image optional">
-			<img data-src="/media/always-a-problem.jpg" alt="George Costanza 'Why must there always be a problem?'">
-		</div>
-
-
-		<section class="sectioning">
-    		<h3 class="contextual-heading">Much ado about nothing?</h3>
-
-	    	<p>A lot of people might think <em>who cares? is it that big of a deal?</em>.  Yes, I think it is.  We can't understand an "outline" of the document and it would be super if we could.  Have you ever wanted to auto-generate a table of contents?  Well, you can't easily do that based on mud or at best it is a really "dumb" outline.  If the only way to really discern the proper boundaries of a section and their relationships with "headings" requires eyesight, well, machines don't have it.  What if a new device, like a watch or something came along and wanted to generate an outline and present you with sections?  How could it?  Or how about this: You're driving in your car and I send you a link that says "read the history section here".  Wouldn't it be nice if you could ask your phone's voice assistant "open this link and read me the history section".  Or wouldn't it be nice if search engines and AI could analyze  your sections?    Oh, and also anyone using assistive technology (AT) would have a hard time.  I mention them last because I want to stress that, <em>in fact, all of these things rely on the same stuff</em>.  It's not just "people using screen readers" who need this. You too, effectively use (and will increasingly use) a kind of AT.</p>
-
-    	</section>
-
-    	<div style="margin-top: 0" class="captioned-image p-attached p-attached-left optional">
-			<img data-src="/media/what-did-you-want-to-be.jpg" alt="">
-			What did headings want to be? How did we want an outline to work? I don't remember... but it certainly wasn't this.
-		</div>
-
-    	<p>Ok, so why are we so bad at this?  First, I think it is because we are by and large such visual creatures.  If the visual semantics "seem right" we just kind of assume they are - even when they are total shit.  While "default visual styling" was supposed to be a side-effect of getting it right, it seems to have played the opposite role since it is so easy to muck up everything else and still get the visuals right.  You can put a heading in any old place - like as the only child of a meaningless element.  What is that a heading for? When does that "section" start and stop?  It's hard to definitively know.  Likewise, search engines making use of headings intelligently was supposed to be a side effect of getting it right too.  Given all this, we seem to have always stressed the side-effects and forgot the meaning.</p>
-
-
-    	<p>However, it's not just that "we made a mess by misusing them" - the truth is, they are kind of unusable.  It's implausible to imagine reasoning about things with flat markers anymore.   Modern documents aren't flat, not remotely.  They are increasingly rich and structured and highly stylized.  Today we have complex sections and articles and navs and things <em>between</em> those and so on.  Hell, modern documents frequently contain a lot of markup that exists purely as something to hang CSS on.   We just cannot reason about "markers" in the same way.  We can create one hell of a mess though thinking that it actually "means" what it seems to clearly mean visually.</p>
-
- 		<div style="margin-top: 0" class="captioned-image optional">
-			<img data-src="/media/whatever-you-want-it-to.jpg
+&lt;p&gt;And so on..</pre>
+</code-format>
+<p>Except... Remember at the beginning when I said that sentence "wasn't a paragraph?" In fact, it is a <code tag-esc="">span</code> <em>inside</em> of the previous paragraph. That is something that defies logic, and yet - there it is. Kind of.</p>
+<div style="margin-top: 0; background-color: transparent;" class="captioned-image optional">
+  <img data-src="/media/always-a-problem.jpg" alt="George Costanza 'Why must there always be a problem?'">
+</div>
+<section class="sectioning">
+  <h3 class="h-">Much ado about nothing?</h3>
+<p>A lot of people might think <em>who cares? is it that big of a deal?</em>. Yes, I think it is. We can't understand an "outline" of the document and it would be super if we could. Have you ever wanted to auto-generate a table of contents? Well, you can't easily do that based on mud or at best it is a really "dumb" outline. If the only way to really discern the proper boundaries of a section and their relationships with "headings" requires eyesight, well, machines don't have it. What if a new device, like a watch or something came along and wanted to generate an outline and present you with sections? How could it? Or how about this: You're driving in your car and I send you a link that says "read the history section here". Wouldn't it be nice if you could ask your phone's voice assistant "open this link and read me the history section". Or wouldn't it be nice if search engines and AI could analyze your sections? Oh, and also anyone using assistive technology (AT) would have a hard time. I mention them last because I want to stress that, <em>in fact, all of these things rely on the same stuff</em>. It's not just "people using screen readers" who need this. You too, effectively use (and will increasingly use) a kind of AT.</p>
+</section>
+<div style="margin-top: 0" class="captioned-image p-attached p-attached-left optional">
+  <img data-src="/media/what-did-you-want-to-be.jpg" alt="">
+  What did headings want to be? How did we want an outline to work? I don't remember... but it certainly wasn't this.
+</div>
+<p>Ok, so why are we so bad at this? First, I think it is because we are by and large such visual creatures. If the visual semantics "seem right" we just kind of assume they are - even when they are total shit. While "default visual styling" was supposed to be a side-effect of getting it right, it seems to have played the opposite role since it is so easy to muck up everything else and still get the visuals right. You can put a heading in any old place - like as the only child of a meaningless element. What is that a heading for? When does that "section" start and stop? It's hard to definitively know. Likewise, search engines making use of headings intelligently was supposed to be a side effect of getting it right too. Given all this, we seem to have always stressed the side-effects and forgot the meaning.</p>
+<p>However, it's not just that "we made a mess by misusing them" - the truth is, they are kind of unusable. It's implausible to imagine reasoning about things with flat markers anymore. Modern documents aren't flat, not remotely. They are increasingly rich and structured and highly stylized. Today we have complex sections and articles and navs and things <em>between</em> those and so on. Hell, modern documents frequently contain a lot of markup that exists purely as something to hang CSS on. We just cannot reason about "markers" in the same way. We can create one hell of a mess though thinking that it actually "means" what it seems to clearly mean visually.</p>
+<div style="margin-top: 0" class="captioned-image optional">
+  <img data-src="/media/whatever-you-want-it-to.jpg
 " alt="">
-			Some people seem to think "it means whatever the hell you want it to mean".  It doesn't.
-		</div>
-
-    	<p>Consider all of the ways that we stitch together forms of reusable fragments: CMSs, build tools, application servers and templates, etc.  All of those are Really Good Things.  A whole lot of the Web only exists because of them.  Except that there is <em>no way to know ahead of time which level heading is actually appropriate to include in a reusable fragment!</em>  Wow.</p>
-
-    	<p>Now - here's the really really shitty part: <em>We kind of seem to have known this since the beginning</em>.  Before there was a W3C, before there was a Netscape or even a Mosaic, before almost anyone even knew there was a "web" there was already (and continued to be) a lot of talk scratching around the idea that "flat" doesn't work here and at least at some level trying to talk about things in terms of just "sections with headings".  In fact, the in the 4th email ever sent to the new www-talk mailing list <a href="https://lists.w3.org/Archives/Public/www-talk/1991SepOct/0003.html">Sir Tim Berners-Lee described this as his preference himself</a>.  Note that the first message was Tim testing the server, and the second was announcing itself and 3rd was someone subscribing.  Realistically, one can say this might have been <em>the first real chat</em> about something in HTML.  Let that sink in.</p>
-
-    	 <div class="captioned-image optional">
-			<img data-src="/media/serenity-now.jpg" alt="Frank Costanza yelling 'Serenity now!'">
-		</div>
-
-    </section>
-
-    <section class="sectioning">
-    	<h2 class="contextual-heading">Round Earth Headings</h2>
-    	<p>So yeah - the earth is round, documents are structured, and we should fix this problem with headings.</p>
-
-    	<p>During the creation of HTML5, this was much discussed and there was a proposal for how to create a "Document Outline".  This was speculative fiction, no one implemented it. Not even a little bit.  Not even at all.</p>
-
-    	<p>In June 2014, Steve Faulkner posted a kind of speculative polyfill (aka prollyfill) for an <code tag-esc="">h</code> element which was implemented in Polymer and tried to stride the line that the Document Outline did.  Then, just recently, Jonathan Neal reopened the discussion with a "not exactly custom element" speculative polyfill (it uses Mutation Observers to achieve that effect).  That's great, I'm very excited.  So, Jon and I consulted a bit on this new <code tag-esc="">h</code> proposal.  I felt like I was having a hard time articulating my thoughts, and particularly why I had the same kinds of worries and what I'd like to see (and why).  So I wrote this to explain.  You see, a lot of proposals  so far seem to kind of attempt to stride the flat earth/round earth line. They carry on or adapt, to some degree or other, either the idea that the implication of starts can work or that 'level' is seperable somehow from structure.  However, I think these things are just kind of fundamentally broken and failed at their core.  So here's what I'd like to see, and what I think is missing that will really help... Nothing.</p>
-    	
-    </section>
-
-    <section style="clear:both" class="sectioning">
-
-    	<h2 class="contextual-heading">The Seinfeld Pitch</h2>
-    	<p>Ok, ready?  What does the <code tag-esc="">h</code> tag mean?  Nothing.</p>
-
-		<p>Ok, that probably needs more...</p>
-
-		<p>It is possible to create a fairly simple receipe in which you <em>can</em> express meaningful outlines with an <code tag-esc="">h</code> tag.  If you use it this way, we can derive meaning.  If you don't - for example, if an author tries to flat-earth them, or nest them, or do some other crazy shit - we can't.  That's where the Nothing comes in.</p>
-
-		<div class="captioned-image share-image optional">
-			<img data-src="/media/well_do_nothing.jpg" alt="">
-			Everyone is doing something.  We'll do nothing.
-		</div>
-
-    	<p>Let's pretend that you just open an editor and start typing HTML today and you use a <code tag-esc="">foo</code> tag.  You can, you always could  You know what it means?  Nothing.  You know what it looks like?  Again, Nothing.  Its insides match its outsides.  That seems... good?</p>
-
-    	<p>Now, let's imagine something else: Take your <code tag-esc="">foo</code> and style it to look like an <code tag-esc="">h1</code>.  Visually it means <code tag-esc="">h1</code> - just like our opening example.  But guess what it means to everything else?  Nothing.</p>
-
-    	<p>I would wager that if anyone suggested that we simply solve the heading problem by adding an <code tag-esc="">h</code> rule to the default UA stylesheet, pretty much everyone would have the same reaction "you will confuse authors - because it <em>means Nothing</em>".  And they'd be right - but that's kind of what we've been doing with headings all these years.  In those scenarios where authors wrote funky markup, the visual looks great, but the tree is whack.  It means "nothing" (or at least it is misleading enough to not have real meaning). That seems... bad?</p>
-
-    	<p>I think this is kind of broken. Our "meaning" isn't obvious by default visually, so we're lulled into thinking it is "mostly right" or something, but really, that's a side effect.</p>
-
-    	<p>Imagine instead that we wrote that such that only a "good" tag would take on any meaning at all - even visually.  The rest would be explictly Nothing.  Then, our insides would match our outsides again.  It would be a really good incentive to learn "the right way to convey meaning" and to apply it.</p>
-
-    	<p>A really incomplete visualization/explanation of this can be seen in <a href="http://codepen.io/bkardell/pen/vgbgBp?editors=1100">this codepen</a> and I've opened <a href="https://github.com/jonathantneal/hfill/issues/3">an issue in Jon's repo</a> to discuss it.</p>
-
-
-    </section>
-
-    <p class="thanksTo">Very special thanks to Jeremy Keith for locating the email I was looking for originally from www-talk but had been unable to find.  This article originally contained a reference a year and a half later.</p>
-
+  Some people seem to think "it means whatever the hell you want it to mean".  It doesn't.
+</div>
+<p>Consider all of the ways that we stitch together forms of reusable fragments: CMSs, build tools, application servers and templates, etc. All of those are Really Good Things. A whole lot of the Web only exists because of them. Except that there is <em>no way to know ahead of time which level heading is actually appropriate to include in a reusable fragment!</em> Wow.</p>
+<p>Now - here's the really really shitty part: <em>We kind of seem to have known this since the beginning</em>. Before there was a W3C, before there was a Netscape or even a Mosaic, before almost anyone even knew there was a "web" there was already (and continued to be) a lot of talk scratching around the idea that "flat" doesn't work here and at least at some level trying to talk about things in terms of just "sections with headings". In fact, the in the 4th email ever sent to the new www-talk mailing list <a href="https://lists.w3.org/Archives/Public/www-talk/1991SepOct/0003.html">Sir Tim Berners-Lee described this as his preference himself</a>. Note that the first message was Tim testing the server, and the second was announcing itself and 3rd was someone subscribing. Realistically, one can say this might have been <em>the first real chat</em> about something in HTML. Let that sink in.</p>
+<div class="captioned-image optional">
+  <img data-src="/media/serenity-now.jpg" alt="Frank Costanza yelling 'Serenity now!'">
+</div>
+</section>
+<section class="sectioning">
+  <h2 class="h-">Round Earth Headings</h2>
+<p>So yeah - the earth is round, documents are structured, and we should fix this problem with headings.</p>
+<p>During the creation of HTML5, this was much discussed and there was a proposal for how to create a "Document Outline". This was speculative fiction, no one implemented it. Not even a little bit. Not even at all.</p>
+<p>In June 2014, Steve Faulkner posted a kind of speculative polyfill (aka prollyfill) for an <code tag-esc="">h</code> element which was implemented in Polymer and tried to stride the line that the Document Outline did. Then, just recently, Jonathan Neal reopened the discussion with a "not exactly custom element" speculative polyfill (it uses Mutation Observers to achieve that effect). That's great, I'm very excited. So, Jon and I consulted a bit on this new <code tag-esc="">h</code> proposal. I felt like I was having a hard time articulating my thoughts, and particularly why I had the same kinds of worries and what I'd like to see (and why). So I wrote this to explain. You see, a lot of proposals so far seem to kind of attempt to stride the flat earth/round earth line. They carry on or adapt, to some degree or other, either the idea that the implication of starts can work or that 'level' is seperable somehow from structure. However, I think these things are just kind of fundamentally broken and failed at their core. So here's what I'd like to see, and what I think is missing that will really help... Nothing.</p>
+</section>
+<section style="clear:both" class="sectioning">
+  <h2 class="h-">The Seinfeld Pitch</h2>
+<p>Ok, ready? What does the <code tag-esc="">h</code> tag mean? Nothing.</p>
+<p>Ok, that probably needs more...</p>
+<p>It is possible to create a fairly simple receipe in which you <em>can</em> express meaningful outlines with an <code tag-esc="">h</code> tag. If you use it this way, we can derive meaning. If you don't - for example, if an author tries to flat-earth them, or nest them, or do some other crazy shit - we can't. That's where the Nothing comes in.</p>
+<div class="captioned-image share-image optional">
+  <img data-src="/media/well_do_nothing.jpg" alt="">
+  Everyone is doing something.  We'll do nothing.
+</div>
+<p>Let's pretend that you just open an editor and start typing HTML today and you use a <code tag-esc="">foo</code> tag. You can, you always could You know what it means? Nothing. You know what it looks like? Again, Nothing. Its insides match its outsides. That seems... good?</p>
+<p>Now, let's imagine something else: Take your <code tag-esc="">foo</code> and style it to look like an <code tag-esc="">h1</code>. Visually it means <code tag-esc="">h1</code> - just like our opening example. But guess what it means to everything else? Nothing.</p>
+<p>I would wager that if anyone suggested that we simply solve the heading problem by adding an <code tag-esc="">h</code> rule to the default UA stylesheet, pretty much everyone would have the same reaction "you will confuse authors - because it <em>means Nothing</em>". And they'd be right - but that's kind of what we've been doing with headings all these years. In those scenarios where authors wrote funky markup, the visual looks great, but the tree is whack. It means "nothing" (or at least it is misleading enough to not have real meaning). That seems... bad?</p>
+<p>I think this is kind of broken. Our "meaning" isn't obvious by default visually, so we're lulled into thinking it is "mostly right" or something, but really, that's a side effect.</p>
+<p>Imagine instead that we wrote that such that only a "good" tag would take on any meaning at all - even visually. The rest would be explictly Nothing. Then, our insides would match our outsides again. It would be a really good incentive to learn "the right way to convey meaning" and to apply it.</p>
+<p>A really incomplete visualization/explanation of this can be seen in <a href="http://codepen.io/bkardell/pen/vgbgBp?editors=1100">this codepen</a> and I've opened <a href="https://github.com/jonathantneal/hfill/issues/3">an issue in Jon's repo</a> to discuss it.</p>
+</section>
+<p class="thanksTo">Very special thanks to Jeremy Keith for locating the email I was looking for originally from www-talk but had been unable to find.  This article originally contained a reference a year and a half later.</p>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1171,5 +1377,4 @@ another h1 yet.
 
     })
   </script>
-
-</body></html>
+</html>

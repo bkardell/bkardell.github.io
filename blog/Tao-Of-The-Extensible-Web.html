@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="What Would Bruce Lee Do? The Tao of the Extensible Web.">
-    <meta name="twitter:description" content="Recently I participated in a panel on The Standards Process and the Extensible Web Manifesto at Edge Conf. &nbsp;While ours was the very last session of the day (you can watch the video">
+    <meta name="twitter:description" content="Recently I participated in a panel on The Standards Process and the Extensible Web Manifesto at Edge Conf. While ours was the very last session of the day (you can watch the video ">
     <meta name="twitter:image" content="https://bkardell.com/media/bruce-lee-obey-principles.jpg">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,14 +716,7 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 10/7/2014</div><article posted-on="10/7/2014" class="sectioning">
-	<style>
-        section { clear: both; }
-		.captioned-image {
-		  background-color: transparent;
-		}
-	</style>
-	<style>
+    <main><div class="posted-on">Posted on 10/7/2014</div><article posted-on="10/7/2014" class="sectioning"><style>
 		/*body:not(.preferences-set) > :not(main) { display: none; }
 		body:not(.preferences-set) {
 			background-color: #444;
@@ -484,7 +727,7 @@ America (art for sale)</a></li>
 
 		#downloadsPrefs {
 			font-size: 0.8rem;
-			background-color: #fcfcfc;
+			background-color: light-dark(#fcfcfc, #2a292e);
 			border: 1px dotted gray;
 			margin-bottom: 1rem;
 		}
@@ -543,106 +786,68 @@ America (art for sale)</a></li>
 			}
 		}())
 	</script>
-	<h1 class="contextual-heading">What Would Bruce Lee Do? The Tao of the Extensible Web.</h1>
-	<div class="captioned-image p-attached p-attached-right optional">
-		<img data-src="/media/bruce-lee-absorb-useful.jpg" alt="Absorb What is Useful, Reject what is useless - Bruce Lee">
-	</div>
-	<p class="segue">Recently I participated in a panel on The Standards Process and the Extensible Web Manifesto at <a href="http://edgeconf.com/" target="_blank">Edge Conf</a>. &nbsp;While ours was the very last session of the day (you can watch the video <a href="https://www.youtube.com/watch?v=vl4q0Q9ucIs" target="_blank">here</a>), nearly every topic that day called out some mention of the <a href="http://extensiblewebmanifesto.org/" target="_blank">Extensible Web Manifesto</a>. &nbsp;Privately,&nbsp;there were still&nbsp;plenty&nbsp;of people I met between sessions who privately said “So, what exactly is this Manifesto&nbsp;thing I keep hearing about, tell me more…”. &nbsp;and my day was filled with discussions at all levels about how exactly we should apply its words&nbsp;in practice or&nbsp;what exactly we meant by x - or specifically what we want to change about standards.  Given this, I thought&nbsp;it worth a post to share my own personal thoughts, and say some of the things I didn't have an opportunity to say on the panel. &nbsp; I'll begin in the obvious place: &nbsp;Bruce Lee.</p>
-
-	<hr style="margin: 1rem; visibility: hidden">
-	<div class="captioned-image optional p-attached p-attached-left">
-		<img data-src="/media/bruce-lee-wwbd.png" alt="">
-		What Would Bruce Lee Do? T-shirt from partyonshirts.com who totally agrees with me (I think, they didn't actually say it, but I suspect it).
-	</div>
-
-	<p>Let's&nbsp;talk about Bruce Lee. &nbsp;Chances are pretty good that you've heard of him from his film work and pop-culture status, but it's (slightly at least) less commonly known that he was more than just an exceptional martial artist: &nbsp;He was a trained philosopher and deep thinker - and he did something&nbsp;<em>really&nbsp;</em>new: &nbsp;He questioned the status quo of traditional martial arts. &nbsp;He published&nbsp;a book entitled "The Tao of Jeet Kune Do" and&nbsp;laid out an entirely new approach to fighting. &nbsp;He taught, trained and fought in a way unlike anyone before him.</p>
-
-
-	<p style="clear: right"><em>He kicked ass in precisely&nbsp;the same way that standards don't.</em>, and It started&nbsp;by being both intelligent and gutsy enough to make some observations...</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">There are values in principles, but nothing is too holy to be questioned...</h2>
-		<div class="captioned-image optional share-image p-attached p-attached-right">
-			<img data-src="/media/bruce-lee-obey-principles.jpg" alt="Obey the principles without being bound by them - Bruce Lee">
-			You know, all I keep hearing is "the fight took too long," "too&nbsp;much tradition,&nbsp;too much&nbsp;classical mess, too many fixed positions and Wing Chun". You know everything that's wrong, so fix it.&nbsp;- Linda Lee's character to Bruce in "Dragon: The Bruce Lee Story" (a fictional, but inspiring scene)
-		</div>
-
-		<p>Ok, so we all agree that standards are painful to develop and have sometimes gone very wrong. &nbsp;From the outside they look, at times, almost comically inefficient, illogical or even self-defeating. &nbsp;Many comments in our panel were about this in some form: &nbsp;<em>Too much classical mess - too much Wing Chun</em>.</p>
-
-		<p style="clear: left">Bruce Lee saw through the strict rules of forms to what they were trying to accomplish, and he said "yeah, but that&nbsp;could be better- what about this instead"... and&nbsp;opponents fell.</p>
-
-		<p>Likewise, standards bodies and processes are not a religion. &nbsp;Sometimes process is just process - it can be in the way, unproductive - even&nbsp;harmful if it isn't serving its true&nbsp;purpose. &nbsp;There are no&nbsp;holy texts (including the Manifesto itself) and there should be no blind faith in them: &nbsp;We are thinking, rational people. &nbsp;The Manifesto lays out guiding principles, with what we hope is a well rationed incentive, not absolutes. &nbsp;<em>Ideological absolutes suck, if you ask me, and Bruce's approach makes me think he'd agree.</em></p>
-
-		<p>The Manifesto is pretty short though, it begs follow-on and one recurrent theme was that many people at the conference seemed interested in discussing what they perceived to be contradiction in that we have not redirected absolutely everything toward the absolute lowest primitives possible (and for others, a fear that we would). &nbsp;I'd like to explain my own perspective:</p>
-
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">It is often more important to ask the question than it is to answer it perfectly.</h3>
-
-			<div class="captioned-image optional p-attached p-attached-left">
-				<img data-src="/media/bruce-lee-goal-not-always-meant-to-be-reached.jpeg" alt="A Goal is not always meant to be reached, it often serves simply as something to aim at - Bruce Lee">
-			</div>
-
-			<p>Again, the Manifesto&nbsp;lays&nbsp;out <em>principles to strive for, not laws</em>:&nbsp;Avoid large, deep sinks of high-level decisions which involve many new abstractions and eliminate the possibility of competition&nbsp;and innovation - we have finite resources and this is not a good use of them.&nbsp;Favor lower level APIs&nbsp;that <em>allow</em> these things to occur instead - they will, and try to help explain existing features. &nbsp;<em>Where to draw the line between pragmatism and perfection is debatable, and that's ok - we don't have to have all of the perfect answers right now, and that's good, because we don't.</em></p>
-
-			<div class="captioned-image optional p-attached p-attached-right">
-				<img data-src="/media/bruce-lee-too-much-time-thinking.png" alt="If you spend too much time thinking about a thing, you'll never get it done - Bruce Lee">
-			</div>
-
-
-			<p>Paralysis is bad. &nbsp;Perfect, as they say, can be&nbsp;the enemy of good: &nbsp;Progress matters and 'perfect' is actually a non-option because it's an optimization problem that involves many things, including an ever changing environment. &nbsp;Realize that&nbsp;there are many kinds of advantage that have historically trumped theoretical purity<em> every time</em>&nbsp;- the technically best answer has never, to the best of my knowledge 'won' - and shipping <em>something</em> is definitely way up there in terms of things you need to succeed. More importantly, do what we can to avoid bad.&nbsp;At some <em>very basic&nbsp;</em>level, all the Manifesto is really saying is: &nbsp;"Hey standards bodies -- Let's find ways to manage risk and complexity, to work efficiently and use data for the really big choices".</p>
-
-			<p>In my mind, the W3C TAG has done a great job of attempting to redirect spec authors, <em>without paralyzing progress,&nbsp;</em>toward asking the right questions: "Is this at an <em>appropriately</em> low level?", "If it isn't quite at the bottom, <em>does it look like we can get there from here</em> - or is it what's here too high-level and overly complicated with magic to be explained?", "Can we explain existing magic with this?" and, "Is it consistent in the platform so that authors can re-apply common lessons and reasoning"?</p>
-
-			<p>I'm sure the there are some who would disagree, but in the end, I think that&nbsp;<a href="https://dvcs.w3.org/hg/audio/raw-file/tip/webaudio/specification.html" target="_blank">Web Audio API</a>&nbsp;is a nice&nbsp;example of this kind of pragmatism at play. &nbsp;There are things that we know already: &nbsp;We've have an <code tag-esc="">audio</code> tag, for example, for a while. We have&nbsp;a collected&nbsp;cases which should be plausible, but currently aren't. &nbsp;The Web Audio API tries to address this at a considerably lower level, but <em>definitely</em> not the lowest one possible. &nbsp;<em>However...&nbsp;</em>It has been purposely planned and reviewed to make sure that it gives good answers to the above questions. &nbsp;While it's possible that this could lead to something unexpected beneath, we've done a lot to mitigate that risk and admitted that we don't have all of the information we need to make good choices there yet. &nbsp;It was built with the idea that it will have further low-level fleshing out and that we think we know enough about it to say that we can use it to explain the mechanics of the audio tag with it. &nbsp;We got the initial spec and now, nearly immediately, they've begun work on the next&nbsp;steps. &nbsp;This has the advantage of steady progress, drawing a boundary around the problem and gives a lot of developers new tools with which they'll help ask the right questions and through use, imagine new use cases which feed into a better process. &nbsp;It gives us tools that we need so that efforts&nbsp;like <a href="https://github.com/dglazkov/html-as-custom-elements" target="_blank">HTML as Custom Elements</a>&nbsp;can begin to contribute in helping to explain the higher level feature. &nbsp;The real danger is only in stopping the progressive work.</p>
-
-			<p>Similarly, it was asked&nbsp;by someone whether&nbsp;<a href="http://www.w3.org/TR/beacon/#sec-sendBeacon-method" target="_blank">Beacon</a><em>&nbsp;"</em>flies in the face of the Extensible Web Manifesto" because it could be described by still further low level primitives (it might be possible to implement with Service Workers, for example). &nbsp;Again, I'd like to argue that in fact, it doesn't. &nbsp;It's always been <em>plausible</em>, but prohibitively cumbersome to achieve roughly the same effect - this is why <a href="https://developers.whatwg.org/links.html#ping" target="_blank">HTML added a declarative&nbsp;<code>ping</code> attribute to links</a>: &nbsp;Simple use cases should be simple and declarative - the problem isn't that high-level, declarative things&nbsp;exist, we <em>want those - </em>the Manifesto is explicit about this --&nbsp;the problem is in how we go about identifying them. &nbsp;Because this is a really common case that's been around for a long time - we already <em>have</em> a lot of good data on that. &nbsp;As it happens, ping wasn't implemented by some browsers, but they were interested in sendBeacon, which - hooray - can actually be used to describe what ping does, and maybe polyfill it too! &nbsp;It's simple, constrained, concise - and it's getting implemented. &nbsp;It's enough for new experimentation and it's also different enough from what you typically do with other network level APIs that maybe it's fine that it have no further explanation. &nbsp;If you read my posts, you know that I like to make the analogy of evolution, and so I'll point to something similar in the natural world: &nbsp;This may simply be a case of convergent evolution - differently adapted&nbsp;DNA that has a similar-looking effect, but share none of the primitives you might think, and that too can actually be ok.</p>
-
-
-
-			<p>The important part isn't that we achieve perfection as much as that we ask the questions, avoid bad mistakes and make good progress that we can iterate on: <em>Everyone actually shipping something that serves real needs and isn't actively bad is actually a killer feature.</em></p>
-		</section>
-
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">The Non-Option</h3>
-
-			<div class="captioned-image optional p-attached p-attached-left">
-				<img data-src="/media/bruce-lee-defeat-state-of-mind.jpg" alt="Defeat is a state of mind; no one is ever defeated until defeat has been accepted as a reality - Bruce Lee">
-			</div>
-
-			<p>Bruce had a lot excellent quotes about the pitfalls of aiming too low or defeating yourself.</p>
-
-			<p style="clear:right">It's easy to look at the very hard challenges ahead of us to distill the cumbersome sky-castles we've built into sensible layers and fundamentals and just say "too hard" or "we can't because explaining it locks out our ability to improve performance".</p>
-
-			<p>Simultaneously, one of the most urgent needs is that we fill the gaps - if the Web lacks features that exist in native, we're losing. Developers don't want to make that choice, but we force them to.</p>
-
-			<p>We're doing best when we are balancing both ends of this equation to move ever forward.</p>
-
-			<p>Don't give up. &nbsp;It's going to be hard but we can easily defeat ourselves before we ever get started if we're not careful. &nbsp;We can't accept that - we need to convince ourselves that it's a non-option, because it is. &nbsp;If we don't do the hard work, we won't adapt - and eventually this inability will be the downfall of the Web as a competitive platform.</p>
-		</section>
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">Jump in the Fire</h3>
-			<p>Good things happen when we ship early and ship often while focusing this way. &nbsp;As we provide lower-level features we'll see co-evolution with what's happening in the developer community, this data can help us make intelligent choices - lots of hard choices have been made, we can see what's accepted, we can see new use cases.</p>
-
-			<p>Some have&nbsp;made the case - to me at least -&nbsp;that we shouldn't try applying any of this to standards until we&nbsp;have everything laid out with very precise rules about what to apply when and where. &nbsp;I disagree. &nbsp;Sometimes, the&nbsp;only way to figure some of it out is to jump in, have the discussions and do some work.</p>
-
-			<div class="captioned-image optional">
-				<img data-src="/media/bruce-lee-jump-in-water.jpg" alt="If you want to learn to swim, jump in the water. On dry land no frame of mind is ever going to help you." -="" bruce="" lee"="">
-			</div>
-
-			<p>Standards processes and even bodies themselves have evolved over time, and we should continue to adapt where we see things that aren't working. &nbsp;It won't be perfect - reality never is -- it's messy, and that's&nbsp;ok..</p>
-
-		</section>
-
-	</section>
-
-	<p class="thanksTo">Very special thanks to Brendan Eich and Bruce Lawson for kindly reviewing and providing useful thoughts, commentary and corrections ❤..</p>
-
+<h1 class="h-">What Would Bruce Lee Do? The Tao of the Extensible Web.</h1>
+<div class="captioned-image p-transparent p-attached p-attached-right optional">
+  <img data-src="/media/bruce-lee-absorb-useful.jpg" alt="Absorb What is Useful, Reject what is useless - Bruce Lee">
+</div>
+<p class="segue">Recently I participated in a panel on The Standards Process and the Extensible Web Manifesto at <a href="http://edgeconf.com/" target="_blank">Edge Conf</a>. &nbsp;While ours was the very last session of the day (you can watch the video <a href="https://www.youtube.com/watch?v=vl4q0Q9ucIs" target="_blank">here</a>), nearly every topic that day called out some mention of the <a href="http://extensiblewebmanifesto.org/" target="_blank">Extensible Web Manifesto</a>. &nbsp;Privately,&nbsp;there were still&nbsp;plenty&nbsp;of people I met between sessions who privately said “So, what exactly is this Manifesto&nbsp;thing I keep hearing about, tell me more…”. &nbsp;and my day was filled with discussions at all levels about how exactly we should apply its words&nbsp;in practice or&nbsp;what exactly we meant by x - or specifically what we want to change about standards. Given this, I thought&nbsp;it worth a post to share my own personal thoughts, and say some of the things I didn't have an opportunity to say on the panel. &nbsp; I'll begin in the obvious place: &nbsp;Bruce Lee.</p>
+<hr style="margin: 1rem; visibility: hidden">
+<div class="captioned-image p-transparent optional p-attached p-attached-left">
+  <img data-src="/media/bruce-lee-wwbd.png" alt="">
+  What Would Bruce Lee Do? T-shirt from partyonshirts.com who totally agrees with me (I think, they didn't actually say it, but I suspect it).
+</div>
+<p>Let's&nbsp;talk about Bruce Lee. &nbsp;Chances are pretty good that you've heard of him from his film work and pop-culture status, but it's (slightly at least) less commonly known that he was more than just an exceptional martial artist: &nbsp;He was a trained philosopher and deep thinker - and he did something&nbsp;<em>really&nbsp;</em>new: &nbsp;He questioned the status quo of traditional martial arts. &nbsp;He published&nbsp;a book entitled "The Tao of Jeet Kune Do" and&nbsp;laid out an entirely new approach to fighting. &nbsp;He taught, trained and fought in a way unlike anyone before him.</p>
+<p style="clear: right"><em>He kicked ass in precisely&nbsp;the same way that standards don't.</em>, and It started&nbsp;by being both intelligent and gutsy enough to make some observations...</p>
+<section class="sectioning">
+  <h2 class="h-">There are values in principles, but nothing is too holy to be questioned...</h2>
+<div class="captioned-image p-transparent optional share-image p-attached p-attached-right">
+  <img data-src="/media/bruce-lee-obey-principles.jpg" alt="Obey the principles without being bound by them - Bruce Lee">
+  You know, all I keep hearing is "the fight took too long," "too&nbsp;much tradition,&nbsp;too much&nbsp;classical mess, too many fixed positions and Wing Chun". You know everything that's wrong, so fix it.&nbsp;- Linda Lee's character to Bruce in "Dragon: The Bruce Lee Story" (a fictional, but inspiring scene)
+</div>
+<p>Ok, so we all agree that standards are painful to develop and have sometimes gone very wrong. &nbsp;From the outside they look, at times, almost comically inefficient, illogical or even self-defeating. &nbsp;Many comments in our panel were about this in some form: &nbsp;<em>Too much classical mess - too much Wing Chun</em>.</p>
+<p style="clear: left">Bruce Lee saw through the strict rules of forms to what they were trying to accomplish, and he said "yeah, but that&nbsp;could be better- what about this instead"... and&nbsp;opponents fell.</p>
+<p>Likewise, standards bodies and processes are not a religion. &nbsp;Sometimes process is just process - it can be in the way, unproductive - even&nbsp;harmful if it isn't serving its true&nbsp;purpose. &nbsp;There are no&nbsp;holy texts (including the Manifesto itself) and there should be no blind faith in them: &nbsp;We are thinking, rational people. &nbsp;The Manifesto lays out guiding principles, with what we hope is a well rationed incentive, not absolutes. &nbsp;<em>Ideological absolutes suck, if you ask me, and Bruce's approach makes me think he'd agree.</em></p>
+<p>The Manifesto is pretty short though, it begs follow-on and one recurrent theme was that many people at the conference seemed interested in discussing what they perceived to be contradiction in that we have not redirected absolutely everything toward the absolute lowest primitives possible (and for others, a fear that we would). &nbsp;I'd like to explain my own perspective:</p>
+<section class="sectioning">
+  <h3 class="h-">It is often more important to ask the question than it is to answer it perfectly.</h3>
+<div class="captioned-image p-transparent optional p-attached p-attached-left">
+  <img data-src="/media/bruce-lee-goal-not-always-meant-to-be-reached.jpeg" alt="A Goal is not always meant to be reached, it often serves simply as something to aim at - Bruce Lee">
+</div>
+<p>Again, the Manifesto&nbsp;lays&nbsp;out <em>principles to strive for, not laws</em>:&nbsp;Avoid large, deep sinks of high-level decisions which involve many new abstractions and eliminate the possibility of competition&nbsp;and innovation - we have finite resources and this is not a good use of them.&nbsp;Favor lower level APIs&nbsp;that <em>allow</em> these things to occur instead - they will, and try to help explain existing features. &nbsp;<em>Where to draw the line between pragmatism and perfection is debatable, and that's ok - we don't have to have all of the perfect answers right now, and that's good, because we don't.</em></p>
+<div class="captioned-image p-transparent optional p-attached p-attached-right">
+  <img data-src="/media/bruce-lee-too-much-time-thinking.png" alt="If you spend too much time thinking about a thing, you'll never get it done - Bruce Lee">
+</div>
+<p>Paralysis is bad. &nbsp;Perfect, as they say, can be&nbsp;the enemy of good: &nbsp;Progress matters and 'perfect' is actually a non-option because it's an optimization problem that involves many things, including an ever changing environment. &nbsp;Realize that&nbsp;there are many kinds of advantage that have historically trumped theoretical purity<em> every time</em>&nbsp;- the technically best answer has never, to the best of my knowledge 'won' - and shipping <em>something</em> is definitely way up there in terms of things you need to succeed. More importantly, do what we can to avoid bad.&nbsp;At some <em>very basic&nbsp;</em>level, all the Manifesto is really saying is: &nbsp;"Hey standards bodies -- Let's find ways to manage risk and complexity, to work efficiently and use data for the really big choices".</p>
+<p>In my mind, the W3C TAG has done a great job of attempting to redirect spec authors, <em>without paralyzing progress,&nbsp;</em>toward asking the right questions: "Is this at an <em>appropriately</em> low level?", "If it isn't quite at the bottom, <em>does it look like we can get there from here</em> - or is it what's here too high-level and overly complicated with magic to be explained?", "Can we explain existing magic with this?" and, "Is it consistent in the platform so that authors can re-apply common lessons and reasoning"?</p>
+<p>I'm sure the there are some who would disagree, but in the end, I think that&nbsp;<a href="https://dvcs.w3.org/hg/audio/raw-file/tip/webaudio/specification.html" target="_blank">Web Audio API</a>&nbsp;is a nice&nbsp;example of this kind of pragmatism at play. &nbsp;There are things that we know already: &nbsp;We've have an <code tag-esc="">audio</code> tag, for example, for a while. We have&nbsp;a collected&nbsp;cases which should be plausible, but currently aren't. &nbsp;The Web Audio API tries to address this at a considerably lower level, but <em>definitely</em> not the lowest one possible. &nbsp;<em>However...&nbsp;</em>It has been purposely planned and reviewed to make sure that it gives good answers to the above questions. &nbsp;While it's possible that this could lead to something unexpected beneath, we've done a lot to mitigate that risk and admitted that we don't have all of the information we need to make good choices there yet. &nbsp;It was built with the idea that it will have further low-level fleshing out and that we think we know enough about it to say that we can use it to explain the mechanics of the audio tag with it. &nbsp;We got the initial spec and now, nearly immediately, they've begun work on the next&nbsp;steps. &nbsp;This has the advantage of steady progress, drawing a boundary around the problem and gives a lot of developers new tools with which they'll help ask the right questions and through use, imagine new use cases which feed into a better process. &nbsp;It gives us tools that we need so that efforts&nbsp;like <a href="https://github.com/dglazkov/html-as-custom-elements" target="_blank">HTML as Custom Elements</a>&nbsp;can begin to contribute in helping to explain the higher level feature. &nbsp;The real danger is only in stopping the progressive work.</p>
+<p>Similarly, it was asked&nbsp;by someone whether&nbsp;<a href="http://www.w3.org/TR/beacon/#sec-sendBeacon-method" target="_blank">Beacon</a><em>&nbsp;"</em>flies in the face of the Extensible Web Manifesto" because it could be described by still further low level primitives (it might be possible to implement with Service Workers, for example). &nbsp;Again, I'd like to argue that in fact, it doesn't. &nbsp;It's always been <em>plausible</em>, but prohibitively cumbersome to achieve roughly the same effect - this is why <a href="https://developers.whatwg.org/links.html#ping" target="_blank">HTML added a declarative&nbsp;<code>ping</code> attribute to links</a>: &nbsp;Simple use cases should be simple and declarative - the problem isn't that high-level, declarative things&nbsp;exist, we <em>want those - </em>the Manifesto is explicit about this --&nbsp;the problem is in how we go about identifying them. &nbsp;Because this is a really common case that's been around for a long time - we already <em>have</em> a lot of good data on that. &nbsp;As it happens, ping wasn't implemented by some browsers, but they were interested in sendBeacon, which - hooray - can actually be used to describe what ping does, and maybe polyfill it too! &nbsp;It's simple, constrained, concise - and it's getting implemented. &nbsp;It's enough for new experimentation and it's also different enough from what you typically do with other network level APIs that maybe it's fine that it have no further explanation. &nbsp;If you read my posts, you know that I like to make the analogy of evolution, and so I'll point to something similar in the natural world: &nbsp;This may simply be a case of convergent evolution - differently adapted&nbsp;DNA that has a similar-looking effect, but share none of the primitives you might think, and that too can actually be ok.</p>
+<p>The important part isn't that we achieve perfection as much as that we ask the questions, avoid bad mistakes and make good progress that we can iterate on: <em>Everyone actually shipping something that serves real needs and isn't actively bad is actually a killer feature.</em></p>
+</section>
+<section class="sectioning">
+  <h3 class="h-">The Non-Option</h3>
+<div class="captioned-image p-transparent optional p-attached p-attached-left">
+  <img data-src="/media/bruce-lee-defeat-state-of-mind.jpg" alt="Defeat is a state of mind; no one is ever defeated until defeat has been accepted as a reality - Bruce Lee">
+</div>
+<p>Bruce had a lot excellent quotes about the pitfalls of aiming too low or defeating yourself.</p>
+<p style="clear:right">It's easy to look at the very hard challenges ahead of us to distill the cumbersome sky-castles we've built into sensible layers and fundamentals and just say "too hard" or "we can't because explaining it locks out our ability to improve performance".</p>
+<p>Simultaneously, one of the most urgent needs is that we fill the gaps - if the Web lacks features that exist in native, we're losing. Developers don't want to make that choice, but we force them to.</p>
+<p>We're doing best when we are balancing both ends of this equation to move ever forward.</p>
+<p>Don't give up. &nbsp;It's going to be hard but we can easily defeat ourselves before we ever get started if we're not careful. &nbsp;We can't accept that - we need to convince ourselves that it's a non-option, because it is. &nbsp;If we don't do the hard work, we won't adapt - and eventually this inability will be the downfall of the Web as a competitive platform.</p>
+</section>
+<section class="sectioning">
+  <h3 class="h-">Jump in the Fire</h3>
+<p>Good things happen when we ship early and ship often while focusing this way. &nbsp;As we provide lower-level features we'll see co-evolution with what's happening in the developer community, this data can help us make intelligent choices - lots of hard choices have been made, we can see what's accepted, we can see new use cases.</p>
+<p>Some have&nbsp;made the case - to me at least -&nbsp;that we shouldn't try applying any of this to standards until we&nbsp;have everything laid out with very precise rules about what to apply when and where. &nbsp;I disagree. &nbsp;Sometimes, the&nbsp;only way to figure some of it out is to jump in, have the discussions and do some work.</p>
+<div class="captioned-image p-transparent optional">
+  <img data-src="/media/bruce-lee-jump-in-water.jpg" alt="If you want to learn to swim, jump in the water. On dry land no frame of mind is ever going to help you." -="" bruce="" lee"="">
+</div>
+<p>Standards processes and even bodies themselves have evolved over time, and we should continue to adapt where we see things that aren't working. &nbsp;It won't be perfect - reality never is -- it's messy, and that's&nbsp;ok..</p>
+</section>
+</section>
+<p class="thanksTo">Very special thanks to Brendan Eich and Bruce Lawson for kindly reviewing and providing useful thoughts, commentary and corrections ❤..</p>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1154,5 +1359,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

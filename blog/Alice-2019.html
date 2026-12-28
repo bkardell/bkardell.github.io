@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Alice 2019">
-    <meta name="twitter:description" content="I began blogging about W3C politics and elections in 2012.  If you've read my pieces before or are otherwise already familliar with the W3C Technical Architecture Group, you can sk">
+    <meta name="twitter:description" content="I began blogging about W3C politics and elections in 2012. If you&#39;ve read my pieces before or are otherwise already familliar with the W3C Technical Architecture Group, you can ski">
     <meta name="twitter:image" content="https://bkardell.com/media/Vote_Alice.png">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,77 +716,38 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 12/23/2018</div><article posted-on="12/23/2018" class="sectioning">
-	<h1 class="contextual-heading">Alice 2019</h1>
-	<p class="segue">I began blogging about W3C politics and elections in 2012.  If you've read my pieces before or are otherwise already familliar with the W3C Technical Architecture Group, you can skip ahead to "<a href="#alright-tell-me-about-this-election">Alright, tell me about this election</a>".  If, however, you find youself thinking "Elections in W3C? Politics?" then let me fill you in.</p> 
-
-	<section class="sectioning">
-		<h2 class="contextual-heading"><span id="user-content-elections-w3c-politics">Elections? W3C Politics?</span></h2>
-
-		<p>Yes.   I wrote a brief (~400 word) "<a href="https://bkardell.com/blog/W3CPrimer.html">Primer for Busy People</a>" on the general "parts" of the W3C and introducing the two elected bodies, and if you find any of these terms confusing, pop over and give that a read.</p>
-
-		<p>While working groups (like the CSS Working Group, for example) are unbounded in size and composed through 'appointment', the Technical Architecture Group (TAG) is kind of different.  It is chaired by "The Director" (still currently Sir Tim Berners-Lee) and composed of a very small number of "seats", a little over half of those are filled through an election process.</p>
-
-		<section class="sectioning">
-			<h3 class="contextual-heading"><span id="user-content-ok-but-what-does-the-tag-do">Ok, but what does the TAG <em>do</em>?</span>
-			</h3>
-			
-			<p>While working groups are focused on solving particular problems, the TAG's job is to make sure it all makes sense together - to  be a kind of steering committee for the W3C/Web at large.  They are charged with the broad view and direction - asking questions about things that seem problematic or inconsistent and giving helpful feedback and advice to help pull it all together and guide everyone along.</p>
-
-			<p>So, basically, if you have 'broader' concerns within the W3C, the TAG can help guide things along and maybe help give them a nudge.</p>
-
-			<p><a href="https://www.smashingmagazine.com/2016/03/houdini-maybe-the-most-exciting-development-in-css-youve-never-heard-of/" rel="nofollow">Houdini</a>, for example, was a discussion that began in the W3C TAG and became a Task Force with members from all of the major browser vendors on it.   In merely a couple of years (that is light speed in Web standards), things that seemed highly implausible and maybe not worth the time now seem both reasonable and exciting to all the members I've talked to, not just those currently implementing.</p>
-
-
-			<p>Even simple things like making sure in reviews that API signatures were similar and consistent across the platform are a huge win.</p>
-		</section>
-
-		<section class="sectioning">
-			<h3 class="contextual-heading"><span id="user-content-alright-tell-me-about-this-election">Alright, tell me about this election!</span></h3>
-
-			<p>I think it's fairly important that we keep The W3C TAG staffed with the right mix of people for the right times and continue to improve how the W3C and standards work.  I think it is important that Web developers are kept in mind and have a voice, and so for the last few years I have blogged about who I thought should be elected, and why - and asked developers to lend their support asking W3C member companies to support this choice (or make their own).  This worked.  Candidates that we publicly supported were overwelmingly elected.</p>
-		</section>
-
-		<section class="sectioning">
-
-			<h3 class="contextual-heading"><span id="user-content-and-then">And then...</span>
-			</h3>
-			
-			<p>A little over a year ago, the W3C changed the way that elections work.  Previously, people could cast 1 vote per open seat and the people with the most ballots filled the seats.  It was imperfect, but it was simple.  As a result of the change, however, <a href="https://bkardell.com/blog/W3CTAGElectionChange.html" rel="nofollow">things got more complicated</a>.  Now, members cast, effectively, a single vote.  It has lots of preferences, but only one is actually counted.  Arguing for a slate of people has no positive effect in this system, it's specifically designed with this as a feature.  Further, I can imagine negative ones.  Some people will debate the latter, I'm sure, but the net result has been that it's kept me from making a case for who I think the W3C should elect since and instead focused entirely on helping make sure there are good options in the first place.</p>
-
-			<p>So, there's an election and with luck, we have <a href="https://www.w3.org/2018/12/03-tag-nominations" rel="nofollow">4 super great nominees</a>  for 3 open seats: Alice, Tess, Travis and Sangwhan (in alphabetical order).  Really, I love them all.  They are all super smart, I think they would all be great on TAG.  I wish we could just say "yes please" and seat them all.  Good luck to all of you friends.</p>
-		</section>
-
-		<section class="sectioning">
-			<h3 class="contextual-heading"><span id="user-content-excitement">Excitement</span>
-			</h3>
-
-			<p>Since I've already explained that I worry about making a case for a particular slate of people with these changes, and that I'll be satisfied with any outcome in this election, you might wonder why I am writing at all.</p>
-
-			<p>The answer is pretty simple: <em>Because Alice Boxhall is running, and I'm pretty excited about it.</em></p>
-
-			<p>I've hoped Alice would run for TAG for a while now, and now that she is I just want to say that I wholeheartedly support her.  If I had a ballot, I would enthusiastically place her name in my #1 spot because I think the TAG needs someone just like her.  As I say, <em>all of these candidates are great</em> and bring something positive - but Alice brings something that I don't think anyone else can.</p>
-
-			<p>If you don't know Alice (<a href="https://twitter.com/sundress" rel="nofollow">@sundress</a> on Twitter), she is part of a (great) team whose wide ranging-responsibilities include just about everything you can imagine surrounding accessibility on nearly everything involving the words "Web" or "Chrome" in any way.</p>
-
-			<p>Usually, when we're talking about people who work 'at browser vendor', it's normally not a person with accessibility attached to their name as a primary goal. And conversely, we have a lot of really great accessibility experts who just don't have the technical experience of actually working on a browser engine. But Alice combines the perspectives of implementer, developer advocate, and ally for people with disabilities.</p>
-
-			<p>She's worked on excellent (and free) education about accessibility which is really understandable for developers. At the same time, she doesn't assume the problem is just that we're simply all too lazy to learn something - she empathizes with how overwhelming, or sometimes even convoluted things can feel and how hard it can be to get even simple things right and that this won't yield good results. So she also works on tools to make it easier. Have you ever used the little color contrast thing right in the Chrome DevTools style tab? That's Alice, for example.</p>
-
-			<p>That's a lot, and already I think, more than enough reason to vote for her - but there's more: She doesn't just care about educating developers and making it easier for them to get right - she's also interested in improving the platform itself and including developers in that process. That's how I came to know her, in fact. She has written articles, helped incubate proposals, created polyfills, popularized them enough to let developers help iterate, test and prove we have a good answer that helps make it easier and more plausible to 'get it right'.</p>
-
-			<p>I feel like <a href="https://www.w3.org/2018/12/03-tag-nominations#ab" rel="nofollow">she explains all of this better herself</a> in her statement, but, essentially:  It seems to me that Alice brings a rare and broad blend of skills, perspective and knowledge that I think would really benefit us all to have at to the TAG table, and that she is uniquely qualified to do so.  She's not just one thing - she's an 'all of the above' that is rare.</p>
-			<p>So... I'm happy that Alice is runnning.  I'm excited.  I support her.  If what she writes resonates with you too, and you agree that she would be an important addition to TAG, let someone know.  If you know a W3C member, tell them.  If not, just share your support.  History seems to show that if enough people share it, it gets seen.  I hope lots of people place her in their #1 spot on the ballot before the polls close at 11:59pm on January 4th.</p>
-
-			<figure class="captioned-image">
-				<img src="https://bkardell.com/media/Vote_Alice.png">
-				<figcaption>Vote for Alice</figcaption>
-			</figure>
-		</section>
-	</section>
-</article></main>
+    <main><div class="posted-on">Posted on 12/23/2018</div><article posted-on="12/23/2018" class="sectioning"><h1 class="h-">Alice 2019</h1>
+<p class="segue">I began blogging about W3C politics and elections in 2012. If you've read my pieces before or are otherwise already familliar with the W3C Technical Architecture Group, you can skip ahead to "<a href="#alright-tell-me-about-this-election">Alright, tell me about this election</a>". If, however, you find youself thinking "Elections in W3C? Politics?" then let me fill you in.</p>
+<section class="sectioning"><h2 class="h-"><span id="user-content-elections-w3c-politics">Elections? W3C Politics?</span></h2>
+<p>Yes. I wrote a brief (~400 word) "<a href="/blog/W3CPrimer.html">Primer for Busy People</a>" on the general "parts" of the W3C and introducing the two elected bodies, and if you find any of these terms confusing, pop over and give that a read.</p>
+<p>While working groups (like the CSS Working Group, for example) are unbounded in size and composed through 'appointment', the Technical Architecture Group (TAG) is kind of different. It is chaired by "The Director" (still currently Sir Tim Berners-Lee) and composed of a very small number of "seats", a little over half of those are filled through an election process.</p>
+<section class="sectioning"><h3 class="h-"><span id="user-content-ok-but-what-does-the-tag-do">Ok, but what does the TAG <em>do</em>?</span></h3>
+<p>While working groups are focused on solving particular problems, the TAG's job is to make sure it all makes sense together - to be a kind of steering committee for the W3C/Web at large. They are charged with the broad view and direction - asking questions about things that seem problematic or inconsistent and giving helpful feedback and advice to help pull it all together and guide everyone along.</p>
+<p>So, basically, if you have 'broader' concerns within the W3C, the TAG can help guide things along and maybe help give them a nudge.</p>
+<p><a href="https://www.smashingmagazine.com/2016/03/houdini-maybe-the-most-exciting-development-in-css-youve-never-heard-of/" rel="nofollow">Houdini</a>, for example, was a discussion that began in the W3C TAG and became a Task Force with members from all of the major browser vendors on it. In merely a couple of years (that is light speed in Web standards), things that seemed highly implausible and maybe not worth the time now seem both reasonable and exciting to all the members I've talked to, not just those currently implementing.</p>
+<p>Even simple things like making sure in reviews that API signatures were similar and consistent across the platform are a huge win.</p>
+</section><section class="sectioning"><h3 class="h-"><span id="user-content-alright-tell-me-about-this-election">Alright, tell me about this election!</span></h3>
+<p>I think it's fairly important that we keep The W3C TAG staffed with the right mix of people for the right times and continue to improve how the W3C and standards work. I think it is important that Web developers are kept in mind and have a voice, and so for the last few years I have blogged about who I thought should be elected, and why - and asked developers to lend their support asking W3C member companies to support this choice (or make their own). This worked. Candidates that we publicly supported were overwelmingly elected.</p>
+</section><section class="sectioning"><h3 class="h-"><span id="user-content-and-then">And then...</span></h3>
+<p>A little over a year ago, the W3C changed the way that elections work. Previously, people could cast 1 vote per open seat and the people with the most ballots filled the seats. It was imperfect, but it was simple. As a result of the change, however, <a href="/blog/W3CTAGElectionChange.html" rel="nofollow">things got more complicated</a>. Now, members cast, effectively, a single vote. It has lots of preferences, but only one is actually counted. Arguing for a slate of people has no positive effect in this system, it's specifically designed with this as a feature. Further, I can imagine negative ones. Some people will debate the latter, I'm sure, but the net result has been that it's kept me from making a case for who I think the W3C should elect since and instead focused entirely on helping make sure there are good options in the first place.</p>
+<p>So, there's an election and with luck, we have <a href="https://www.w3.org/2018/12/03-tag-nominations" rel="nofollow">4 super great nominees</a> for 3 open seats: Alice, Tess, Travis and Sangwhan (in alphabetical order). Really, I love them all. They are all super smart, I think they would all be great on TAG. I wish we could just say "yes please" and seat them all. Good luck to all of you friends.</p>
+</section><section class="sectioning"><h3 class="h-"><span id="user-content-excitement">Excitement</span></h3>
+<p>Since I've already explained that I worry about making a case for a particular slate of people with these changes, and that I'll be satisfied with any outcome in this election, you might wonder why I am writing at all.</p>
+<p>The answer is pretty simple: <em>Because Alice Boxhall is running, and I'm pretty excited about it.</em></p>
+<p>I've hoped Alice would run for TAG for a while now, and now that she is I just want to say that I wholeheartedly support her. If I had a ballot, I would enthusiastically place her name in my #1 spot because I think the TAG needs someone just like her. As I say, <em>all of these candidates are great</em> and bring something positive - but Alice brings something that I don't think anyone else can.</p>
+<p>If you don't know Alice (<a href="https://twitter.com/sundress" rel="nofollow">@sundress</a> on Twitter), she is part of a (great) team whose wide ranging-responsibilities include just about everything you can imagine surrounding accessibility on nearly everything involving the words "Web" or "Chrome" in any way.</p>
+<p>Usually, when we're talking about people who work 'at browser vendor', it's normally not a person with accessibility attached to their name as a primary goal. And conversely, we have a lot of really great accessibility experts who just don't have the technical experience of actually working on a browser engine. But Alice combines the perspectives of implementer, developer advocate, and ally for people with disabilities.</p>
+<p>She's worked on excellent (and free) education about accessibility which is really understandable for developers. At the same time, she doesn't assume the problem is just that we're simply all too lazy to learn something - she empathizes with how overwhelming, or sometimes even convoluted things can feel and how hard it can be to get even simple things right and that this won't yield good results. So she also works on tools to make it easier. Have you ever used the little color contrast thing right in the Chrome DevTools style tab? That's Alice, for example.</p>
+<p>That's a lot, and already I think, more than enough reason to vote for her - but there's more: She doesn't just care about educating developers and making it easier for them to get right - she's also interested in improving the platform itself and including developers in that process. That's how I came to know her, in fact. She has written articles, helped incubate proposals, created polyfills, popularized them enough to let developers help iterate, test and prove we have a good answer that helps make it easier and more plausible to 'get it right'.</p>
+<p>I feel like <a href="https://www.w3.org/2018/12/03-tag-nominations#ab" rel="nofollow">she explains all of this better herself</a> in her statement, but, essentially: It seems to me that Alice brings a rare and broad blend of skills, perspective and knowledge that I think would really benefit us all to have at to the TAG table, and that she is uniquely qualified to do so. She's not just one thing - she's an 'all of the above' that is rare.</p>
+<p>So... I'm happy that Alice is runnning. I'm excited. I support her. If what she writes resonates with you too, and you agree that she would be an important addition to TAG, let someone know. If you know a W3C member, tell them. If not, just share your support. History seems to show that if enough people share it, it gets seen. I hope lots of people place her in their #1 spot on the ballot before the polls close at 11:59pm on January 4th.</p>
+<figure class="captioned-image">
+  <img src="https://bkardell.com/media/Vote_Alice.png">
+  <figcaption>Vote for Alice</figcaption>
+</figure>
+</section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1048,5 +1259,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

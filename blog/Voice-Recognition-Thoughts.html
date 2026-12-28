@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Thoughts on Voice Recognition: Web Speech APIs Part IV">
-    <meta name="twitter:description" content="This is part of a series about making the browser speak and listen to speech. In my last post You Don't Say: Web Speech APIs Part III, I talked about the recognition interfaces: li">
+    <meta name="twitter:description" content="This is part of a series about making the browser speak and listen to speech. In my last post You Don&#39;t Say: Web Speech APIs Part III, I talked about the recognition interfaces: li">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,7 +503,113 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
+    <link rel="stylesheet" href="/code.css">
+    <script type="module" src="/microlighter/microlighter.min.js"></script>
     <style> 
       .captioned-image { font-size: 0.9rem; }
       .thanksTo { font-style: italic; font-size: 0.8rem; }
@@ -406,8 +646,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +688,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,146 +718,74 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 09/17/2017</div><article posted-on="09/17/2017" class="sectioning">
-  <h1 class="contextual-heading">Thoughts on Voice Recognition: Web Speech APIs Part IV</h1>
-  <p class="segue">This is part of a series about making the browser speak and listen to speech. In my last post <a href="https://bkardell.com/blog/Listen-Up.html">You Don't Say: Web Speech APIs Part III</a>, I talked about the recognition interfaces: <em>listening</em> or <em>speech-to-text</em>.</p>
-
-  <script src="../prism.js"></script>
-  <script src="../test/listening/basic-voice-listener.js"></script>
-  <script src="../test/listening/pausable-voice-listener.js"></script>
-  <script src="../test/listening/VoiceInputElement.js"></script>
-  <link rel="stylesheet" href="../prism.css">
-  <style data-id="AIzaSyBcqG9hwjurgnXOQy8yGYahRICNl2TUbuI">
-
-    .note {
-      background-color: rgba(255, 255, 0, 0.24);
-      padding: 1rem;
-      font-style: italic;
+    <main><div class="posted-on">Posted on 09/17/2017</div><article posted-on="09/17/2017" class="sectioning"><h1 class="h-">Thoughts on Voice Recognition: Web Speech APIs Part IV</h1>
+<p class="segue">This is part of a series about making the browser speak and listen to speech. In my last post <a href="/blog/Listen-Up.html">You Don't Say: Web Speech APIs Part III</a>, I talked about the recognition interfaces: <em>listening</em> or <em>speech-to-text</em>.</p>
+<script src="../test/listening/basic-voice-listener.js"></script>
+<script src="../test/listening/pausable-voice-listener.js"></script>
+<script src="../test/listening/VoiceInputElement.js"></script>
+<script>
+  document.body.addEventListener("click", function (evt) {
+    if (evt.target.classList.contains("run")) {
+      let clone = document.importNode(evt.target.previousElementSibling.content, true);
+      document.body.appendChild(clone);
+    } else if (evt.target.classList.contains("cancel")) {
+      speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance("normalcy should be restored"));
     }
-    .note::before {
-      content: 'Note';
-      font-size: 0.8rem;
-      background-color: black;
-      color: white;
-      padding: 0.25rem;
-      margin-right: 0.5rem;
-    }
-    .output {
-      margin-left: 1rem;
-      font-family: "Courier New", Courier, monospace;
-    }
-    pre code.output {
-      font-size: 0.7rem;
-      border-left: 1px dotted gray;
-      padding-left: 1rem;
-      display: block;
-    }
-
-    .spec-quote {
-      display: block;
-      margin: 1rem;
-    }
-  </style>
-  <script>
-    document.body.addEventListener("click", function(evt) {
-      if (evt.target.classList.contains("run")) {
-        let clone = document.importNode(
-          evt.target.previousElementSibling.content,
-          true
-        );
-        document.body.appendChild(clone);
-      } else if (evt.target.classList.contains("cancel")) {
-        speechSynthesis.cancel();
-        speechSynthesis.speak(
-          new SpeechSynthesisUtterance("normalcy should be restored")
-        );
-      }
-    });
-  </script>
-
-  <p>To sum up the state of things with recognition:</p>
-
-  <ol>
-    <li>It's <em>much</em> less widely implemented and deployed than Text-To-Speech (TTS).</li>
-    <li>Like TTS, it is not an 'official' standard. Browsers are working on it, but not much work seems to be happening 'together' on this anymore.</li>
-    <li>It requires special privileges</li>
-    <li>Its API is kind of confusing</li>
-  </ol>
-
-  <section class="sectioning">
-    <h2 class="contextual-heading">What's wrong with the current APIs</h2>
-    <p class="note">These are just my personal opinions after using it a lot for the past couple of months.
-    Sometimes eating the dogfood gives you new perspectives and nothing in this should be taken as a
-    criticism of the brave souls that worked hard to bring us what we have.  It's easy to forget that we're standing on their shoulders. Hats off to them.</p>
-
-    <p>Let's assume that the API worked consistently, as advertised by the existing draft, across browsers and on all devices. The trouble with is that I see is mostly just that it doesn't "fit" in the Web platform today.  It's not really a high level API, nor is it quite the low level we probably need.
-    </p>
-
-    <section class="sectioning">
-      <h3 class="contextual-heading">Imagine...</h3>
-      <p>When I hear "voice recognition" or "speech to text", this implies to me that I can take a sound,
-          analyze it and turn it into a transcipt of text.  When I watch a demo and I see someone speak into the mic and words come out on the screen, I have the same impression.  I get excited and begin thinking of the possibilities. Yes, I want that.  Think of all the things I could do with the ability to turn sounds of spoken word into text - I begin to imagine...
-          </p>
-
-          <ul>
-            <li>I turn the directory of podcasts I've downloaded into text. I could do lots of interesting things with that, skim them for example to see if I want to listen.  Better still, I can index them and hyperlink them.. I can make a word cloud... I can search for things that were discussed without trying to remember what was said about Web Components in .. hmm some a podcast? or was it a talk? It was Jeremy Keith... I think? Last year maybe? In fact, I don't even have to have watched it to know that.</li>
-
-            <li>Speaking of podcasts, I've been thinking of doing one.  Imagine I'm in a studio with 4 other people all with their own mics.  It'd be super neat to identify them by name and capture their transcribed text in a simple transcript.  Hey, that's kind of like meetings.  I attend a lot of meetings that aren't minuted.  We could fix that.</li>
-
-            <li>I have a thing that lets me upload a video to a website I maintain... I know that for accessibility sake I need captions of this video and that has to be in Timed Text Markup Language (TTML).  Wow, that's a pain in the ass to write from scratch.  I could write a thing to take the audio track, turns chunks of it into text, inserts that into TTML and uploads me a draft in my workflow that I can then simply proof, correct,  approve and publish.  We can't do that with this API either.</li>
-
-            <li>I also had an idea for simplistic, hands-free conversational assistant for while I am driving - kind of my own simplified Jarvis.</li>
-          </ul>
-
-          <p>But there's the rub, none of these are actually easily accomplishable with the current API for various reasons, and mostly simply because it is kind of hard-wired toward that sound coming from the mic without really exposing that.</p>
-
-          <p>This is a shame because since <a href="https://extensiblewebmanifesto.org">The Extensible Web Manifesto</a> (EWM), we've worked very hard to help "explain the magic" already burried in features of the platform and focus our initial efforts on the powers that are fundamentally new. As far as I can tell, really the only thing in these APIs that is fundamentally new is the idea of an interface for transcibing audio of speech into text.  Things like promises, web audio, media devices, fetch and streams are all things we've worked on and that can potentially be used to help explain just about everything else in this API.  As the speech draft predates all this, it's no suprise that none of that is taken into account, but it's not too late.</p>
-
-          <p class="note">In fact, the authors of the spec did recognize some of this and there are notes in the spec and errata that link to, for example <a href="https://lists.w3.org/Archives/Public/public-speech-api/2012Sep/0072.html">this observation</a> with the thought that perhaps it was too late for this draft, as it is actually a 'final report' and not an official spec.  I hope we have room to revisit this.</p>
-
-          <p>Let's use this as an exersize to start low and build up the concepts we want, as each level affords new opportunities for people to dream up things we weren't even considering.
-          I've <a href="http://bkardell.com/blog/Prognostication-And-The-Failure-Of-The-Web.html">written about this before</a>, but it's astonishing how many creations that are fundamental things today turned out to <em>not</em> be what their inventors even thought they would be. Houses were originally wired for artifical lighting  - there were no plugs, because there was nothing to plug in.  While we were busy standardizing bulbs, an astonishing flourishing of inventions and whole new industries were created by the simple fact that we gave people electricity.
-          </p>
-      </section>
-
-
-      <section class="sectioning">
-        <h3 class="contextual-heading">A 'low-level' transcription interface</h3>
-        <p>Let's imagine that we started simply with the idea of an API that gave us just the fundamentally new part: Something that takes some audio and gives you back the transcribed text.  Accessing your filesystem or your mic are things that require permission, but what we're talking about here doesn't itself do that, so that's not even something we need to worry about.  Actually, asking for analysis of something could be modeled after the HTTP request/response model, and that seems kind of fitting because there's potentially some variance in the response.  For example, different implementations can definitely have different interpretations of the same sounds.  So, let's start with the common model of being simple async and transactional, pass/fail things that we deal with via promises and resolve some kind of response...something like:</p>
-
-        <pre><code class="language-javascript">// let's save bikeshedding a name for another day...
+  });
+</script>
+<p>To sum up the state of things with recognition:</p>
+<ol>
+<li>It's <em>much</em> less widely implemented and deployed than Text-To-Speech (TTS).</li>
+<li>Like TTS, it is not an 'official' standard. Browsers are working on it, but not much work seems to be happening 'together' on this anymore.</li>
+<li>It requires special privileges</li>
+<li>Its API is kind of confusing</li>
+</ol>
+<section class="sectioning">
+  <h2 class="h-">What's wrong with the current APIs</h2>
+<p class="note">These are just my personal opinions after using it a lot for the past couple of months.
+  Sometimes eating the dogfood gives you new perspectives and nothing in this should be taken as a
+  criticism of the brave souls that worked hard to bring us what we have.  It's easy to forget that we're standing on their shoulders. Hats off to them.</p>
+<p>Let's assume that the API worked consistently, as advertised by the existing draft, across browsers and on all devices. The trouble with is that I see is mostly just that it doesn't "fit" in the Web platform today. It's not really a high level API, nor is it quite the low level we probably need.</p>
+<section class="sectioning">
+  <h3 class="h-">Imagine...</h3>
+<p>When I hear "voice recognition" or "speech to text", this implies to me that I can take a sound, analyze it and turn it into a transcipt of text. When I watch a demo and I see someone speak into the mic and words come out on the screen, I have the same impression. I get excited and begin thinking of the possibilities. Yes, I want that. Think of all the things I could do with the ability to turn sounds of spoken word into text - I begin to imagine...</p>
+<ul>
+<li>I turn the directory of podcasts I've downloaded into text. I could do lots of interesting things with that, skim them for example to see if I want to listen. Better still, I can index them and hyperlink them.. I can make a word cloud... I can search for things that were discussed without trying to remember what was said about Web Components in .. hmm some a podcast? or was it a talk? It was Jeremy Keith... I think? Last year maybe? In fact, I don't even have to have watched it to know that.</li>
+<li>Speaking of podcasts, I've been thinking of doing one. Imagine I'm in a studio with 4 other people all with their own mics. It'd be super neat to identify them by name and capture their transcribed text in a simple transcript. Hey, that's kind of like meetings. I attend a lot of meetings that aren't minuted. We could fix that.</li>
+<li>I have a thing that lets me upload a video to a website I maintain... I know that for accessibility sake I need captions of this video and that has to be in Timed Text Markup Language (TTML). Wow, that's a pain in the ass to write from scratch. I could write a thing to take the audio track, turns chunks of it into text, inserts that into TTML and uploads me a draft in my workflow that I can then simply proof, correct, approve and publish. We can't do that with this API either.</li>
+<li>I also had an idea for simplistic, hands-free conversational assistant for while I am driving - kind of my own simplified Jarvis.</li>
+</ul>
+<p>But there's the rub, none of these are actually easily accomplishable with the current API for various reasons, and mostly simply because it is kind of hard-wired toward that sound coming from the mic without really exposing that.</p>
+<p>This is a shame because since <a href="https://extensiblewebmanifesto.org">The Extensible Web Manifesto</a> (EWM), we've worked very hard to help "explain the magic" already burried in features of the platform and focus our initial efforts on the powers that are fundamentally new. As far as I can tell, really the only thing in these APIs that is fundamentally new is the idea of an interface for transcibing audio of speech into text. Things like promises, web audio, media devices, fetch and streams are all things we've worked on and that can potentially be used to help explain just about everything else in this API. As the speech draft predates all this, it's no suprise that none of that is taken into account, but it's not too late.</p>
+<p class="note">In fact, the authors of the spec did recognize some of this and there are notes in the spec and errata that link to, for example <a href="https://lists.w3.org/Archives/Public/public-speech-api/2012Sep/0072.html">this observation</a> with the thought that perhaps it was too late for this draft, as it is actually a 'final report' and not an official spec.  I hope we have room to revisit this.</p>
+<p>Let's use this as an exersize to start low and build up the concepts we want, as each level affords new opportunities for people to dream up things we weren't even considering. I've <a href="/blog/Prognostication-And-The-Failure-Of-The-Web.html">written about this before</a>, but it's astonishing how many creations that are fundamental things today turned out to <em>not</em> be what their inventors even thought they would be. Houses were originally wired for artifical lighting - there were no plugs, because there was nothing to plug in. While we were busy standardizing bulbs, an astonishing flourishing of inventions and whole new industries were created by the simple fact that we gave people electricity.</p>
+</section>
+<section class="sectioning">
+  <h3 class="h-">A 'low-level' transcription interface</h3>
+<p>Let's imagine that we started simply with the idea of an API that gave us just the fundamentally new part: Something that takes some audio and gives you back the transcribed text. Accessing your filesystem or your mic are things that require permission, but what we're talking about here doesn't itself do that, so that's not even something we need to worry about. Actually, asking for analysis of something could be modeled after the HTTP request/response model, and that seems kind of fitting because there's potentially some variance in the response. For example, different implementations can definitely have different interpretations of the same sounds. So, let's start with the common model of being simple async and transactional, pass/fail things that we deal with via promises and resolve some kind of response...something like:</p>
+<pre><code class="language-javascript">// let's save bikeshedding a name for another day...
 let transcriber = new FictionalTranscriber()
 
 transcriber.transcribe(someAudioStream).then((response) =&gt; {
   // we'll talk more about this
-})</code></pre>
-
-        <p>That's pretty straightfoward I think. A transcriber has a <code>response</code> and an error is handled with the promise's <code>.catch</code> method.</p>
-
-        <section class="sectioning">
-          <h4 class="contextual-heading">Results</h4>
-          <p>While the current interface you get these wonky array-likes which default to having exactly one
-          item in them, but let's kind of work backwards and see if we can avoid this.. Imagine that the response itself simply contains the properties <code>.transcript</code> and <code>.confidence</code> (from the existing APIs).  Then the default 'just give me your best guess' case is as simple as:</p>
-
-          <pre><code class="language-javascript">let service = new FictionalTranscriber()
+})
+</code></pre>
+<p>That's pretty straightfoward I think. A transcriber has a <code>response</code> and an error is handled with the promise's <code>.catch</code> method.</p>
+<section class="sectioning">
+  <h4 class="h-">Results</h4>
+<p>While the current interface you get these wonky array-likes which default to having exactly one item in them, but let's kind of work backwards and see if we can avoid this.. Imagine that the response itself simply contains the properties <code>.transcript</code> and <code>.confidence</code> (from the existing APIs). Then the default 'just give me your best guess' case is as simple as:</p>
+<pre><code class="language-javascript">let service = new FictionalTranscriber()
 
 transcriber.transcribe(someAudioStream).then((response) =&gt; {
   console.log(`
     I am ${response.confidence}% confident
     that I heard "${response.transcript}".
   `)
-})</code></pre>
-
-          <p>The existing APIs also contain a separate event called <code>onnomatch</code> that is
-          different from <code>onerror</code> in that it's more about it receiving
-          something and processing it but not being able to confidently enough
-          deterimine what was said. It seems that what we mean to say is "we recognized nothing" or
-          "we heard something but what it was is undefined".  In both cases these have
-          programming concepts for these: The null string ("") or, in JavaScript we also have <code>undefined</code>.  In JavaScript are falsey - so I think we can get rid of that extra event
-          entirely with something as simple as saying that that is a possiblility...</p>
-
-
-        <pre><code class="language-javascript">let transcriber = new FictionalTranscriber()
+})
+</code></pre>
+<p>The existing APIs also contain a separate event called <code>onnomatch</code> that is different from <code>onerror</code> in that it's more about it receiving something and processing it but not being able to confidently enough deterimine what was said. It seems that what we mean to say is "we recognized nothing" or "we heard something but what it was is undefined". In both cases these have programming concepts for these: The null string ("") or, in JavaScript we also have <code>undefined</code>. In JavaScript are falsey - so I think we can get rid of that extra event entirely with something as simple as saying that that is a possiblility...</p>
+<pre><code class="language-javascript">let transcriber = new FictionalTranscriber()
 
 transcriber.transcribe(someAudioStream).then((response) =&gt; {
   // if we didn't match anything sufficiently
@@ -618,14 +798,12 @@ transcriber.transcribe(someAudioStream).then((response) =&gt; {
     `)
   }
 
-})</code></pre>
-
-
-          <section class="sectioning">
-            <h5 class="contextual-heading">Alternatives</h5>
-            <p>"Ah," you're thinking, "but those arrays are meaningful... One of them contains N possible 'alternatives'".   True, but alternative to what even?  This seems like a strange use of the word anyway.  Conversely, our model could also allow our response to contain an <code>.alternatives</code> array beyond our best guess transcript.  By default, it would be empty because there are no alternatives. This seems to actually match the meaning of the word "alternative" better anyway. Asking, for them seems like it could simply be an optional configuration...</p>
-
-          <pre><code class="language-javascript">let transcriber = new FictionalTranscriber({maxAlternatives: 10})
+})
+</code></pre>
+<section class="sectioning">
+  <h5 class="h-">Alternatives</h5>
+<p>"Ah," you're thinking, "but those arrays are meaningful... One of them contains N possible 'alternatives'". True, but alternative to what even? This seems like a strange use of the word anyway. Conversely, our model could also allow our response to contain an <code>.alternatives</code> array beyond our best guess transcript. By default, it would be empty because there are no alternatives. This seems to actually match the meaning of the word "alternative" better anyway. Asking, for them seems like it could simply be an optional configuration...</p>
+<pre><code class="language-javascript">let transcriber = new FictionalTranscriber({maxAlternatives: 10})
 
 transcriber.transcribe(someAudioStream).then((response) =&gt; {
   console.log(`
@@ -643,37 +821,28 @@ transcriber.transcribe(someAudioStream).then((response) =&gt; {
     })
   }
 
-})</code></pre>
-          </section>
-
-          <section class="sectioning">
-            <h5 class="contextual-heading">Implementation Flexibility and Black Boxing</h5>
-            <p>The existing API designs seem to want to allow you to specify a serviceURI and that sort of thing,
-            but it seems unimplemented and there seems to be some kind of hand-waving on just how that would work, because there are competing ideas.</p>
-
-            <p>One of the extra handy things about this kind of design, I think, is that it also neatly sidesteps a number of problems that are impossibly difficult to resolve at this stage by boxing those problems at an appropriate place where there is easier to reach value and yet room for experimentation.  Let me explain...</p>
-
-            <p>What we are providing what is, effectively, a service interface.  We're not saying how the actual
-            transciption should be done.  There are an astounding amount of challenges there.  There are lots of different existing remote services with lots of different qualities, lots of different APIs and lot of different sorts of inputs. A want to figure all of this out will stall a process for a very long time and be, ultimately, as much about politics and sway as actual merit.</p>
-
-            <p>On the other hand, if we simply say "Here's what it has to look like on the client, and the client should include a default implementation" we have to agree to very little.  While this seems like it isn't giving you 'much', the adoption of this simple pattern would provide the standard we most desparately need:  All we have to agree on at this stage is what the client interface looks like.</p>
-
-            <p>There are some other practical upshots to this too.  The first is that we can also make that extensible by defining basic API lifecycle methods and allow competition and variance to play itself out very easily and employ lines of thinking we can't easily consider in a standards body.  Imagine, for example, that Google's cloud platform could release a subclass:</p>
-
-            <pre><code class="language-javascript">export default class FictionalGoogleCloudTranscriber
+})
+</code></pre>
+</section>
+<section class="sectioning">
+  <h5 class="h-">Implementation Flexibility and Black Boxing</h5>
+<p>The existing API designs seem to want to allow you to specify a serviceURI and that sort of thing, but it seems unimplemented and there seems to be some kind of hand-waving on just how that would work, because there are competing ideas.</p>
+<p>One of the extra handy things about this kind of design, I think, is that it also neatly sidesteps a number of problems that are impossibly difficult to resolve at this stage by boxing those problems at an appropriate place where there is easier to reach value and yet room for experimentation. Let me explain...</p>
+<p>What we are providing what is, effectively, a service interface. We're not saying how the actual transciption should be done. There are an astounding amount of challenges there. There are lots of different existing remote services with lots of different qualities, lots of different APIs and lot of different sorts of inputs. A want to figure all of this out will stall a process for a very long time and be, ultimately, as much about politics and sway as actual merit.</p>
+<p>On the other hand, if we simply say "Here's what it has to look like on the client, and the client should include a default implementation" we have to agree to very little. While this seems like it isn't giving you 'much', the adoption of this simple pattern would provide the standard we most desparately need: All we have to agree on at this stage is what the client interface looks like.</p>
+<p>There are some other practical upshots to this too. The first is that we can also make that extensible by defining basic API lifecycle methods and allow competition and variance to play itself out very easily and employ lines of thinking we can't easily consider in a standards body. Imagine, for example, that Google's cloud platform could release a subclass:</p>
+<pre><code class="language-javascript">export default class FictionalGoogleCloudTranscriber
   extends FictionalTranscriber {
     // override
     request: (audio) =&gt; {
       // return some promise that meets the expected API
       return fetch(....).then(...)
     }
-}</code></pre>
-
-          <p>The only thing that changes is which one you instantiate - they all work, at the API level, the same way.  This means that these adapters are then as easily distributable as jQuery plugins and Amazon can compete with Google and Microsoft and Mozilla and... well... anyone while we figure out </p>
-
-          <p>This also fits very nicely with allowing us to experiment with the remaining (seemingly unimplemented) ideas in the APIs (like <em>grammars</em>) and provides room for us to work things out.  Eventually, perhaps we can derive a higher level protocol allowing us to express things as simply as:</p>
-
-          <pre><code class="language-javascript">let transcriber = new FictionalTranscriber({
+}
+</code></pre>
+<p>The only thing that changes is which one you instantiate - they all work, at the API level, the same way. This means that these adapters are then as easily distributable as jQuery plugins and Amazon can compete with Google and Microsoft and Mozilla and... well... anyone while we figure out</p>
+<p>This also fits very nicely with allowing us to experiment with the remaining (seemingly unimplemented) ideas in the APIs (like <em>grammars</em>) and provides room for us to work things out. Eventually, perhaps we can derive a higher level protocol allowing us to express things as simply as:</p>
+<pre><code class="language-javascript">let transcriber = new FictionalTranscriber({
   serviceURI: 'blah',
   grammars: whateverThisIs
 })
@@ -683,38 +852,24 @@ transcriber.transcribe(someAudioStream).then((response) =&gt; {
     I am ${response.confidence}% confident
     that I heard "${response.transcript}".
   `)
-})</code></pre>
-
-            <p>Importantly though, this means we don't have to wait for that day and we can be part of the solution in figuring out what it should be.</p>
-
-            <p>Interestingly, there was <a href="https://docs.google.com/document/d/1QRajFwBdV82aTnPCQNKOfL2ZGkyfG9X9ZfCYgK2xstk/edit" target="_blank">another proposal</a>, also from someone at Google
-        more recently that is considerably closer to this idea.  However, that idea
-        seems to have not gone far.</p>
-          </section>
-        </section>
-        </section>
-      </section>
-
-
-        <section class="sectioning">
-          <h2 class="contextual-heading">Low Level <em>First</em>, Not Exclusively</h2>
-          <p>The idea isn't ever to stop at the low level APIs.  It's not even that we
-          absolutely positively have to have the low level APIs entirely in place.
-          As I explain in <a href="https://bkardell.com/blog/Tao-Of-The-Extensible-Web.html">What Would Bruce Lee Do? The Tao of the Extensible Web</a>, in some cases we can come back and expose details of a carefully designed black box after the fact.  At a minimum, describing the API in common platform terms and the thought exercise of what a suitable low level API would look like allows us to design the boxes and
-          layers carefully.</p>
-
-          <p>For example, given such an API as described above, it <em>would</em> make sense to add a
-          higher level API which made use of it and exposed it... A pattern which explained
-          the common lifecycle of grabbing a device, getting permission, listening to a channel, chunking that input, sending it to the transcriber and ultimately pumping out transcripts.  Perhaps something like..
-          </p>
-
-          <pre><code class="language-javascript">// Here we create an object not entirely unlike what
+})
+</code></pre>
+<p>Importantly though, this means we don't have to wait for that day and we can be part of the solution in figuring out what it should be.</p>
+<p>Interestingly, there was <a href="https://docs.google.com/document/d/1QRajFwBdV82aTnPCQNKOfL2ZGkyfG9X9ZfCYgK2xstk/edit" target="_blank">another proposal</a>, also from someone at Google more recently that is considerably closer to this idea. However, that idea seems to have not gone far.</p>
+</section>
+</section>
+</section>
+</section>
+<section class="sectioning">
+  <h2 class="h-">Low Level <em>First</em>, Not Exclusively</h2>
+<p>The idea isn't ever to stop at the low level APIs. It's not even that we absolutely positively have to have the low level APIs entirely in place. As I explain in <a href="/blog/Tao-Of-The-Extensible-Web.html">What Would Bruce Lee Do? The Tao of the Extensible Web</a>, in some cases we can come back and expose details of a carefully designed black box after the fact. At a minimum, describing the API in common platform terms and the thought exercise of what a suitable low level API would look like allows us to design the boxes and layers carefully.</p>
+<p>For example, given such an API as described above, it <em>would</em> make sense to add a higher level API which made use of it and exposed it... A pattern which explained the common lifecycle of grabbing a device, getting permission, listening to a channel, chunking that input, sending it to the transcriber and ultimately pumping out transcripts. Perhaps something like..</p>
+<pre><code class="language-javascript">// Here we create an object not entirely unlike what
 // the API already had - it defaults to being initialized
 // with the audio context/primary mic, sends a chunk
 // of sound to our transcriber and relays the promise
 // results or errors to events
 let speechRecognizer = new FictionalSpeechRecognizer()
-
 
 // event based methods relay promise results
 speechRecognizer.onresult = (evt) =&gt; { /* evt.response.transcript */ }
@@ -722,77 +877,40 @@ speechRecognizer.onerror = (evt) =&gt; { /* evt.error */ }
 
 // the audioContext is exposed: You can control it
 speechRecognizer.audioContext.start()
-speechRecognizer.audioContext.stop()</code></pre>
-
-        <p>The general idea being that we can answer the questions "what's under there?"
-        by saying "it has an audio context and a transcriber" and we can expose those
-        for extensibility... For example, we could allow you to swap out the transcriber
-        implementation without forcing you to reimagine any other part in the system..</p>
-
-         <pre><code class="language-javascript">let speechRecognizer = new FictionalSpeechRecognizer({
+speechRecognizer.audioContext.stop()
+</code></pre>
+<p>The general idea being that we can answer the questions "what's under there?" by saying "it has an audio context and a transcriber" and we can expose those for extensibility... For example, we could allow you to swap out the transcriber implementation without forcing you to reimagine any other part in the system..</p>
+<pre><code class="language-javascript">let speechRecognizer = new FictionalSpeechRecognizer({
   transcriber: new FictionalGoogleCloudTranscriber()
-})</code></pre>
-
-        <p>Or if you can get an audio context another way (say, one of N line inputs, or from a file),
-        you can swap that out easily without forcing you to reimagine anything else either..</p>
-
-        <pre><code class="language-javascript">let speechRecognizer = new FictionalSpeechRecognizer({
+})
+</code></pre>
+<p>Or if you can get an audio context another way (say, one of N line inputs, or from a file), you can swap that out easily without forcing you to reimagine anything else either..</p>
+<pre><code class="language-javascript">let speechRecognizer = new FictionalSpeechRecognizer({
   audioContext: someAudioContext
-})</code></pre>
-
-        <p>Given such an explanation, we could easily experiment with further layers, floating ideas as
-        custom elements.  For example: An <code tag-esc="">input</code> decorator that could progressively
-        enhance an textual form controls to allow you to populate them with speech.  All you'd need
-        to say is 'they have one of those speech recognizer things and provide a toggle that pipes
-        voice to it and the output back into the field'.. Something like this.. </p>
-
-        <pre><code class="language-html">
+})
+</code></pre>
+<p>Given such an explanation, we could easily experiment with further layers, floating ideas as custom elements. For example: An <code tag-esc="">input</code> decorator that could progressively enhance an textual form controls to allow you to populate them with speech. All you'd need to say is 'they have one of those speech recognizer things and provide a toggle that pipes voice to it and the output back into the field'.. Something like this..</p>
+<pre><code class="language-html">
 &lt;x-voice-listener&gt;
   &lt;input name="input"&gt;
 &lt;/x-voice-listener&gt;
-        </code></pre>
-        <x-voice-listener>
-            <input placeholder="How can I help?">
-        </x-voice-listener>
-
-        <p>That's kind of interesting because there were <a href="https://web.archive.org/web/20090308033937/http://www.voicexml.org/specs/multimodal/x+v/12/spec.html">specs trying to do something like that
-          back to the early 2000's</a> and it seems to be where Google restarted the converstaion in 2012 as well.  We could figure that out, and do it with real world experimentation and testing! As you can
-          see from this super rough demo, there's a lot to think about.. Should there be an attribute to
-          autostart? Should it automatically stop?  Should other attributes be present? <code>paused</code>, for example? I don't know, but we could try a lot of things and see what works.
-        </p>
-        </section>
-      
-
-
-      <section class="sectioning">
-        <h2 class="contextual-heading">So now what?</h2>
-        <p>Since there's something implemented on Chrome and Android, you have a lot of
-        0's in the number of machines that actually support the existing API.  As with
-        a lot of 'new' features on the Web, you'll probably want think about how you can use
-        progressive enhancement for a lot of use cases... In some cases, the API is
-        good enough that you can paper over its kinks and that might be 'good enough'.</p>
-
-        <p>Unfortunately, the low-level API sketched out in this document isn't possible
-        to achieve <em>using the existing Speech APIs</em> because they don't provide adequate explanations
-        or hooks. Fortunately, however, it is entirely plausbile to make this API real
-        today using a remote service that conforms to a design like this.  Such services that transcribe
-        sounds of speech to text are plentiful - Google's Cloud Platform and Amazon both
-        provide APIs capable of achieving this for limited purposes would be free enough
-        to experiment with and prove out, and fairly low cost beyond that.</p>
-
-        <p>I have a kind of rough POC that I'll be building out, for purposes of demonstrating ideas to limited groups, but wide publicly sharable demonstration is potentially cost prohibitive (unless some vendor
-        wants to donate free time).  However, if you have a business use for this,
-        perhaps it's worthwhile.  If you're interested in helping out with that,
-        or hearing more, let me know.</p>
-      </section>
-
-  
-
-  <p class="thanksTo">Special thanks to my friend, the great Chris Wilson for proofing/commenting on pieces in this series.</p>
-
+        
+</code></pre>
+<x-voice-listener>
+  <input placeholder="How can I help?">
+</x-voice-listener>
+<p>That's kind of interesting because there were <a href="https://web.archive.org/web/20090308033937/http://www.voicexml.org/specs/multimodal/x+v/12/spec.html">specs trying to do something like that back to the early 2000's</a> and it seems to be where Google restarted the converstaion in 2012 as well. We could figure that out, and do it with real world experimentation and testing! As you can see from this super rough demo, there's a lot to think about.. Should there be an attribute to autostart? Should it automatically stop? Should other attributes be present? <code>paused</code>, for example? I don't know, but we could try a lot of things and see what works.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">So now what?</h2>
+<p>Since there's something implemented on Chrome and Android, you have a lot of 0's in the number of machines that actually support the existing API. As with a lot of 'new' features on the Web, you'll probably want think about how you can use progressive enhancement for a lot of use cases... In some cases, the API is good enough that you can paper over its kinks and that might be 'good enough'.</p>
+<p>Unfortunately, the low-level API sketched out in this document isn't possible to achieve <em>using the existing Speech APIs</em> because they don't provide adequate explanations or hooks. Fortunately, however, it is entirely plausbile to make this API real today using a remote service that conforms to a design like this. Such services that transcribe sounds of speech to text are plentiful - Google's Cloud Platform and Amazon both provide APIs capable of achieving this for limited purposes would be free enough to experiment with and prove out, and fairly low cost beyond that.</p>
+<p>I have a kind of rough POC that I'll be building out, for purposes of demonstrating ideas to limited groups, but wide publicly sharable demonstration is potentially cost prohibitive (unless some vendor wants to donate free time). However, if you have a business use for this, perhaps it's worthwhile. If you're interested in helping out with that, or hearing more, let me know.</p>
+</section>
+<p class="thanksTo">Special thanks to my friend, the great Chris Wilson for proofing/commenting on pieces in this series.</p>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1304,5 +1422,4 @@ speechRecognizer.audioContext.stop()</code></pre>
 
     })
   </script>
-
-</body></html>
+</html>

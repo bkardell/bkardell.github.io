@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Get Clamped: Unwinding Some Difficult CSS History">
-    <meta name="twitter:description" content="Sometimes features take a long and winding road on the way to a good solution. We could use your help testing improvements for something that's been somehow developing for about a ">
+    <meta name="twitter:description" content="Sometimes features take a long and winding road on the way to a good solution. We could use your help testing improvements for something that&#39;s been somehow developing for about a ">
     <meta name="twitter:image" content="https://bkardell.com/media/2026/mbb.gif">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,7 +503,113 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
+    <link rel="stylesheet" href="/code.css">
+    <script type="module" src="/microlighter/microlighter.min.js"></script>
     <style> 
       .captioned-image { font-size: 0.9rem; }
       .thanksTo { font-style: italic; font-size: 0.8rem; }
@@ -406,8 +646,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +688,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,64 +718,56 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 05/22/2026</div><article posted-on="05/22/2026" class="sectioning">
-  <h1 class="contextual-heading">Get Clamped: Unwinding Some Difficult CSS History</h1>
-  <p class="segue">Sometimes features take a long and winding road on the way to a good solution. We could use your help testing improvements for something that's been somehow developing for about a quarter of a century...</p>
-  <script src="../prism.js"></script>
-  <link rel="stylesheet" href="../prism.css">
-  <p>Back in the mid-2000s there was a great debate on where the web was going. The web itself had really exploded and people were really starting to use it as an application delivery platform. Most of the world, including W3C members, seemed to kind of assume that we would get a web for apps instead of documents, and there were several pieces being developed for this. Mozilla had XUL, Microsoft had XAML, Adobe had Flex, even Oracle wound up with this JFX thing. Back then, anyone using these would have definitely noticed that the layout models were different from the web which was then still all abspos and floats. David Baron <a href="https://web.archive.org/web/20080406015507/http://xtech06.usefulinc.com/schedule/paper/146">wrote about this in 2006</a>.</p>
-  <p>This all brewed for a while until CSS picked up a similar concept. As often happens, they were experimenting with implementations before anyone submitted a public draft. David Baron <a href="https://lists.w3.org/Archives/Public/www-style/2008Jun/0003.html">wrote to the www-style mailing list in June 2008</a></p>
-  <blockquote>
-    <p>Much of the specification is implemented in both Gecko and Webkit (with prefixes), and this implementation forms the basis of the formatting model of XUL</p>
-  </blockquote>
-  <p>This created <code>-webkit-box</code> which was an earlier take on Flexbox.</p>
-  <section class="sectioning">
-    <h2 class="contextual-heading">This is <em>not</em> flexbox's story.</h2>
-    <p>It is instead the strange story of the origins of <em>line clamping</em>, if you can believe it! That's because given this internal ability, Apple added some support for line clamping which used it. Internally, WebKit supported <code>-apple-line-clamp</code> (and later <code>-khtml-line-clamp</code>). This became <code>-webkit-line-clamp</code> and it accidentally escaped the lab and made it into the public releases of Safari.</p>
-    <p>Given it, one could suddenly have a few lines that would show ellipsis if rendering went beyond that.</p>
-    <pre><code class="language-css">.things {
+    <main><div class="posted-on">Posted on 05/22/2026</div><article posted-on="05/22/2026" class="sectioning"><h1 class="h-">Get Clamped: Unwinding Some Difficult CSS History</h1>
+<p class="segue">Sometimes features take a long and winding road on the way to a good solution. We could use your help testing improvements for something that's been somehow developing for about a quarter of a century...</p>
+<p>Back in the mid-2000s there was a great debate on where the web was going. The web itself had really exploded and people were really starting to use it as an application delivery platform. Most of the world, including W3C members, seemed to kind of assume that we would get a web for apps instead of documents, and there were several pieces being developed for this. Mozilla had XUL, Microsoft had XAML, Adobe had Flex, even Oracle wound up with this JFX thing. Back then, anyone using these would have definitely noticed that the layout models were different from the web which was then still all abspos and floats. David Baron <a href="https://web.archive.org/web/20080406015507/http://xtech06.usefulinc.com/schedule/paper/146">wrote about this in 2006</a>.</p>
+<p>This all brewed for a while until CSS picked up a similar concept. As often happens, they were experimenting with implementations before anyone submitted a public draft. David Baron <a href="https://lists.w3.org/Archives/Public/www-style/2008Jun/0003.html">wrote to the www-style mailing list in June 2008</a></p>
+<blockquote>
+<p>Much of the specification is implemented in both Gecko and Webkit (with prefixes), and this implementation forms the basis of the formatting model of XUL</p>
+</blockquote>
+<p>This created <code>-webkit-box</code> which was an earlier take on Flexbox.</p>
+<section class="sectioning"><h2 class="h-">This is <em>not</em> flexbox's story.</h2>
+<p>It is instead the strange story of the origins of <em>line clamping</em>, if you can believe it! That's because given this internal ability, Apple added some support for line clamping which used it. Internally, WebKit supported <code>-apple-line-clamp</code> (and later <code>-khtml-line-clamp</code>). This became <code>-webkit-line-clamp</code> and it accidentally escaped the lab and made it into the public releases of Safari.</p>
+<p>Given it, one could suddenly have a few lines that would show ellipsis if rendering went beyond that.</p>
+<pre><code class="language-css">.things {
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-}</code></pre> 
-    <p>As far as I can tell, it was never actually publicized by Apple.  Despite this, it was useful enough that as people learned about it, they shared (as we do) and eventually so many people used it that it became something of a de facto standard. This is before the WebKit/Blink fork, and so it wound up in Chrome and later in other chromium flavored browsers, all with the <code>-webkit-</code> prefixes. In the Project Spartan/EdgeHTML era Microsoft found that they needed to support it for compatibility and added support for the <code>-webkit-</code> prefix in April 2018. Firefox added support in July 2019. The fact that it was internally  flex related at all changed in most browsers a while back, but this weird winding road led through lot of pains.. Chris Coyier wrote a piece about the state of it <a href="https://css-tricks.com/line-clampin/">in 2013</a>. A few years later, in 2016 Nils Rasmusson wrote <a href="https://medium.com/mofed/css-line-clamp-the-good-the-bad-and-the-straight-up-broken-865413f16e5">CSS Line-Clamp — The Good, the Bad and the Straight-up Broken</a>.</p>
-    <p>Today, according to <a href="https://chromestatus.com/metrics/css/timeline/popularity/260">chromestatus</a>, it's in over 40% of page loads, and on over 30% of pages in the HTTPArchive crawl — and popularity is <em>still</em> growing.</p>
-  </section>
-  <section class="sectioning">
-    <h2 class="contextual-heading">Interoperability and Correction</h2>
-    <p>Despite all of that, lots of it was not consistent or interoperable.</p>
-    <p>Lots of it didn't even really make sense internally.</p>
-    <p>It wasn't well designed.</p>
-    <p>So, there has been a real effort to create a good solution here for the past few years. Igalia (primarily my colleague <a href="https://www.igalia.com/team/abotella">Andreu Botella</a>) has been working on it, and started with <a href="https://github.com/Igalia/explainers/blob/main/css/line-clamp/README.md">an explainer that is still pretty good and includes images and lots more info</a>. It is now part of <a href="https://drafts.csswg.org/css-overflow-4/">CSS Overflow Level 4</a>, and there is an updated implementation in Chromium — you can try it today by enabling experimental web platform features at <code>chrome://flags/#enable-experimental-web-platform-features</code>. If you flip that flag, you're using it!</p>
-    <p>Guess what it lets you do now....</p>
-    <pre><code class="language-css">.thingr {
+}
+</code></pre>
+<p>As far as I can tell, it was never actually publicized by Apple. Despite this, it was useful enough that as people learned about it, they shared (as we do) and eventually so many people used it that it became something of a de facto standard. This is before the WebKit/Blink fork, and so it wound up in Chrome and later in other chromium flavored browsers, all with the <code>-webkit-</code> prefixes. In the Project Spartan/EdgeHTML era Microsoft found that they needed to support it for compatibility and added support for the <code>-webkit-</code> prefix in April 2018. Firefox added support in July 2019. The fact that it was internally flex related at all changed in most browsers a while back, but this weird winding road led through lot of pains.. Chris Coyier wrote a piece about the state of it <a href="https://css-tricks.com/line-clampin/">in 2013</a>. A few years later, in 2016 Nils Rasmusson wrote <a href="https://medium.com/mofed/css-line-clamp-the-good-the-bad-and-the-straight-up-broken-865413f16e5">CSS Line-Clamp — The Good, the Bad and the Straight-up Broken</a>.</p>
+<p>Today, according to <a href="https://chromestatus.com/metrics/css/timeline/popularity/260">chromestatus</a>, it's in over 40% of page loads, and on over 30% of pages in the HTTPArchive crawl — and popularity is <em>still</em> growing.</p>
+</section><section class="sectioning"><h2 class="h-">Interoperability and Correction</h2>
+<p>Despite all of that, lots of it was not consistent or interoperable.</p>
+<p>Lots of it didn't even really make sense internally.</p>
+<p>It wasn't well designed.</p>
+<p>So, there has been a real effort to create a good solution here for the past few years. Igalia (primarily my colleague <a href="https://www.igalia.com/team/abotella">Andreu Botella</a>) has been working on it, and started with <a href="https://github.com/Igalia/explainers/blob/main/css/line-clamp/README.md">an explainer that is still pretty good and includes images and lots more info</a>. It is now part of <a href="https://drafts.csswg.org/css-overflow-4/">CSS Overflow Level 4</a>, and there is an updated implementation in Chromium — you can try it today by enabling experimental web platform features at <code>chrome://flags/#enable-experimental-web-platform-features</code>. If you flip that flag, you're using it!</p>
+<p>Guess what it lets you do now....</p>
+<pre><code class="language-css">.thingr {
   line-clamp: 3;
-}</code></pre>
-   <figure class="captioned-image"> 
-    <img src="/media/2026/mbb.gif">
-    <figcaption>So cool that Millie Bobby Brown's mind is blown... (<a href="https://giphy.com/gifs/converse-3o8dFn5CXJlCV9ZEsg">via GIPHY</a>)</figcaption>
-   </figure>
-    <p>It's so simple by default. So good, right?</p>
-    <p>You can also use the <code>auto</code> value to do this based on some kind of measured value — a <code>max-height</code>, for example:</p>
-    <pre><code class="language-css">.thingr {
+}
+</code></pre>
+<figure class="captioned-image">
+  <img src="/media/2026/mbb.gif">
+  <figcaption>So cool that Millie Bobby Brown's mind is blown... (<a href="https://giphy.com/gifs/converse-3o8dFn5CXJlCV9ZEsg">via GIPHY</a>)</figcaption>
+</figure>
+<p>It's so simple by default. So good, right?</p>
+<p>You can also use the <code>auto</code> value to do this based on some kind of measured value — a <code>max-height</code>, for example:</p>
+<pre><code class="language-css">.thingr {
   max-height: 400px;
   line-clamp: auto;
-}</code></pre>
-  </section>
-  <section class="sectioning">
-    <h2 class="contextual-heading">Great, how can I help?</h2>
-    <p>Excellent, I'm glad you asked!</p>
-    <p>Well, for one you can try out the new unprefixed <code>line-clamp</code>, it's way nicer. You can read about it in <a href="https://github.com/Igalia/explainers/blob/main/css/line-clamp/README.md#implementation">the explainer</a>.</p>
-    <p>Ask questions (you can send them to Andreu on <a href="https://bsky.app/profile/andreubotella.com">bluesky</a> or <a href="https://mastodon.andreubotella.com/@andreu">mastodon</a>), or report issues if you find them.</p>
-
-    <p>Maybe say "thanks" to Bloomberg Tech for funding the work!</p>
-
-    <p>But <em>more importantly</em>: This work also involved reconciling as much as we can in order to share code and tests and standard, well-defined behavior for <code>-webkit-line-clamp</code> and friends. We <em>believe</em> that all of these decisions are good, but we need some time for research and feedback given the scale of existing deployments. Remember — this thing is on over 40% of page loads. That means even a small percentage of regressions is a lot of real pages and real users. Check your sites, let us know if you experience issues related to this, and help us make sure a quarter century of history ends with something everyone can be proud of.</p>
-  </section>
-</article></main>
+}
+</code></pre>
+</section><section class="sectioning"><h2 class="h-">Great, how can I help?</h2>
+<p>Excellent, I'm glad you asked!</p>
+<p>Well, for one you can try out the new unprefixed <code>line-clamp</code>, it's way nicer. You can read about it in <a href="https://github.com/Igalia/explainers/blob/main/css/line-clamp/README.md#implementation">the explainer</a>.</p>
+<p>Ask questions (you can send them to Andreu on <a href="https://bsky.app/profile/andreubotella.com">bluesky</a> or <a href="https://mastodon.andreubotella.com/@andreu">mastodon</a>), or report issues if you find them.</p>
+<p>Maybe say "thanks" to Bloomberg Tech for funding the work!</p>
+<p>But <em>more importantly</em>: This work also involved reconciling as much as we can in order to share code and tests and standard, well-defined behavior for <code>-webkit-line-clamp</code> and friends. We <em>believe</em> that all of these decisions are good, but we need some time for research and feedback given the scale of existing deployments. Remember — this thing is on over 40% of page loads. That means even a small percentage of regressions is a lot of real pages and real users. Check your sites, let us know if you experience issues related to this, and help us make sure a quarter century of history ends with something everyone can be proud of.</p>
+</section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1035,5 +1279,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

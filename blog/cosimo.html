@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Florence Discovery">
-    <meta name="twitter:description" content="Last week, on my way back from TPAC I took a holiday in Florence, Italy.  It was an awesome experience all around, but one thing was really personal and I wanted to write it down..">
+    <meta name="twitter:description" content="Last week, on my way back from TPAC I took a holiday in Florence, Italy. It was an awesome experience all around, but one thing was really personal and I wanted to write it down..">
     <meta name="twitter:image" content="https://bkardell.com/media/sante-croce-1.jpg">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,84 +716,50 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 09/30/2023</div><article posted-on="09/30/2023" class="sectioning">
-	<h1 class="contextual-heading">Florence Discovery</h1>
-	<p class="segue">Last week, on my way back from TPAC I took a holiday in Florence, Italy.  It was an awesome experience all around, but one thing was really personal and I wanted to write it down..</p>
-	
-	<p>So... I am Italian.</p>  
-
-	<p>I know, "Kardell" doesn't sound Italian - and that's because it isn't.  Kardell is my biological father's name and it has, as best I know, a mix of German and Irish roots.  But my from even my very youngest memories, I was raised with/by my maternal side.  My parents divorced when I was all of 5.</p>
-
-	<p>My mother's maiden name is <em>Frediani</em>, and both of her parents were first born generations in America, shortly after their parents arrived.   My maternal grandfather's family (Muzio Frediani) was from Tuscany.  His father was a printer (and all of his kids were later).  Their print shop  was a historic landmark in Pittsburgh's strip district.  He also founded the <a href="https://orderisda.org">Italian Sons and Daughters of America</a>.  Among a lot of other things, they did a lot with Italian Americans, unions and political campaigns. My maternal grandmother's family name was Casale and they were from Silcily.  Her father (Giuseppe Casale) was a contractor/mason and he built many of the houses in the neighborhood my grandparents lived in, and my mom now lives in.</p>
-
-	<p>This side of the family had a very strong culture. There was a lot of community. Some people in the family even still spoke Italian. They were constantly instilling this in me: You are Italian. And so, these are the roots that have always resonated in me.</p>
-
-	<p>When I learn about Michelangelo, Galileo, Dante,  Leonardo, Raphael or Donatello (and so many more) - I felt... Actually <em>connected to it somehow</em>.  I don't know, maybe that's silly. But the result was that Italy was the one place I've always wanted to go since I was a child.</p>
-
-	<p>I never really managed to get very far in making a family tree (lots of those services to help you feel outrageously expensive to me).  Florence, where I went, is part of Tuscany.  I went to Florence because my sister had been there kind of actively looking for connections to our family.  Frediani isn't a super common name -  I've never met another myself.</p>
-
-	<p>Anyway... I went to Florence.</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">A series of fortunate events.</h2>
-		<p>I wasted no time, I spent pretty much all of the waking hours touring <em>something</em>: some church, garden, museum, street, bridge, etc.  In a lucky coincidence, some friend from TPAC was also in Florence and we met up for dinner.  They asked me if I had been to the church where Michelangelo was buried. No! They said "I think maybe Dante is also buried there?".</p>
-
-		<p>Wow I wanted to go so much - I'm so fortunate that I wound up in a situation where they were there and we had dinner and they could mention it!  They had me at Michelangelo, I was very keen to go.</p>
-
-		<p>I went the next afternoon, but I was in shorts and that's not allowed and I'd have to shift my schedule and come back the following day.</p>
-
-		<p>So, on my very last day I went to this <a href="https://en.wikipedia.org/wiki/Santa_Croce,_Florence">church at Sante Croce</a>.  Unlike every other thing I'd been to, there was no line.  Because it was the last day, I had nowhere else I really wanted to go afterward.  This was my last "big" stop.  So, I decided I would really take my time, soak it all in, and pay my respects.  Given this, I also decided to pay extra and do the audio guided tour.</p>
-
-		<figure class="captioned-image">
-			<img src="/media/sante-croce-1.jpg">
-			<figcaption>Looking down the nave of the main church.</figcaption>
-		</figure>
-
-		<p>Inside I was surprised to see there were tombs in the floor everywhere - people were walking on them. A few were roped off - I think they were damaged, but mainly there were just occasionally these tombs in the floor. Around the outer wall of the church were bigger memorials to a number of important Italians (mainly Florentine, but not exclusively).  Yeah, wow. Michelangelo, Fermi, Galileo, Dante, Machiavelli - so many.</p>
-
-		<p>I really took my time. I learned a ton of interesting stuff and took a lot of pictures.</p>
-
-		<p>Before leaving the main part of the church I sat down and listened to more about how all of the people buried here were somehow "important".</p>
-
-		<p>I had this fleeting thought that maybe I should go through carefully and see if I can find my family name, but I dismissed this very quickly. Florence is a huge place inside the huge place that is Tuscany - there can't be more than 70 people buried here.  The odds would be astronautical. I decided to plod on.</p>
-	</section>
-	<section class="sectioning">
-		<h2 class="contextual-heading">And just then...</h2>
-
-		<p>As the tour turns from the main church, it points you to a marble corridor leading to the Medici chapel (and more).  On the floor down the hall are numerous engraved marble slabs, many are worn to unreadable condition.  As I looked down the hallway my audio suddenly said</p>
-
-		<blockquote>
-		<p>The corridor is paved with white marble tomb slabs with gray frames, which bear names and coats-of-arms erased by time. <strong>One inscription is more clearly legible than the others, almost as if time itself had obeyed the wish it expresses; see if you can find it, it's the tomb of Cosimo Frediani, and on it is written: "Don't tread on me".</strong></p>
-		</blockquote>
-
-		<p>Wait what?  Surely that is just my mind playing tricks on me.</p>
-
-		<p>I rewound it and listened again. It sure <em>sounded</em> like my family name.</p> 
-
-		<p>I found how to switch and look at the transcript.. It was!</p>
-
-		<p>It kind of gave me a chill.</p>
-
-		<p>I searched the stones, even enlisting the help of the museum personel.  There it was: It was also the only one with a relief carved on it.</p>
-
-		<figure class="captioned-image">
-			<img src="/media/cosimo-1.jpg">
-			<figcaption>The marble tomb of Cosimo Frediani.</figcaption>
-		</figure>
-
-		<p>Wow.</p>
-
-		<p>Very cool.</p>  
-
-		<p>But... Who was he?  What did he do?  How far are we related? I spent some time searching and I'm not totally sure yet!  We've found a bit, but it will surely be a new family quest to find out.</p>
-
-		<p>But, I mean... How amazing is it that maybe someone in my family he is buried perhaps 50-100 meters from all of those famous Italians that I feel so connected with 🖤.</p>
-
-		<p>What a great experience :)</p>
-	</section>
-</article></main>
+    <main><div class="posted-on">Posted on 09/30/2023</div><article posted-on="09/30/2023" class="sectioning"><h1 class="h-">Florence Discovery</h1>
+<p class="segue">Last week, on my way back from TPAC I took a holiday in Florence, Italy. It was an awesome experience all around, but one thing was really personal and I wanted to write it down..</p>
+<p>So... I am Italian.</p>
+<p>I know, "Kardell" doesn't sound Italian - and that's because it isn't. Kardell is my biological father's name and it has, as best I know, a mix of German and Irish roots. But my from even my very youngest memories, I was raised with/by my maternal side. My parents divorced when I was all of 5.</p>
+<p>My mother's maiden name is <em>Frediani</em>, and both of her parents were first born generations in America, shortly after their parents arrived. My maternal grandfather's family (Muzio Frediani) was from Tuscany. His father was a printer (and all of his kids were later). Their print shop was a historic landmark in Pittsburgh's strip district. He also founded the <a href="https://orderisda.org">Italian Sons and Daughters of America</a>. Among a lot of other things, they did a lot with Italian Americans, unions and political campaigns. My maternal grandmother's family name was Casale and they were from Silcily. Her father (Giuseppe Casale) was a contractor/mason and he built many of the houses in the neighborhood my grandparents lived in, and my mom now lives in.</p>
+<p>This side of the family had a very strong culture. There was a lot of community. Some people in the family even still spoke Italian. They were constantly instilling this in me: You are Italian. And so, these are the roots that have always resonated in me.</p>
+<p>When I learn about Michelangelo, Galileo, Dante, Leonardo, Raphael or Donatello (and so many more) - I felt... Actually <em>connected to it somehow</em>. I don't know, maybe that's silly. But the result was that Italy was the one place I've always wanted to go since I was a child.</p>
+<p>I never really managed to get very far in making a family tree (lots of those services to help you feel outrageously expensive to me). Florence, where I went, is part of Tuscany. I went to Florence because my sister had been there kind of actively looking for connections to our family. Frediani isn't a super common name - I've never met another myself.</p>
+<p>Anyway... I went to Florence.</p>
+<section class="sectioning"><h2 class="h-">A series of fortunate events.</h2>
+<p>I wasted no time, I spent pretty much all of the waking hours touring <em>something</em>: some church, garden, museum, street, bridge, etc. In a lucky coincidence, some friend from TPAC was also in Florence and we met up for dinner. They asked me if I had been to the church where Michelangelo was buried. No! They said "I think maybe Dante is also buried there?".</p>
+<p>Wow I wanted to go so much - I'm so fortunate that I wound up in a situation where they were there and we had dinner and they could mention it! They had me at Michelangelo, I was very keen to go.</p>
+<p>I went the next afternoon, but I was in shorts and that's not allowed and I'd have to shift my schedule and come back the following day.</p>
+<p>So, on my very last day I went to this <a href="https://en.wikipedia.org/wiki/Santa_Croce,_Florence">church at Sante Croce</a>. Unlike every other thing I'd been to, there was no line. Because it was the last day, I had nowhere else I really wanted to go afterward. This was my last "big" stop. So, I decided I would really take my time, soak it all in, and pay my respects. Given this, I also decided to pay extra and do the audio guided tour.</p>
+<figure class="captioned-image">
+  <img src="/media/sante-croce-1.jpg">
+  <figcaption>Looking down the nave of the main church.</figcaption>
+</figure>
+<p>Inside I was surprised to see there were tombs in the floor everywhere - people were walking on them. A few were roped off - I think they were damaged, but mainly there were just occasionally these tombs in the floor. Around the outer wall of the church were bigger memorials to a number of important Italians (mainly Florentine, but not exclusively). Yeah, wow. Michelangelo, Fermi, Galileo, Dante, Machiavelli - so many.</p>
+<p>I really took my time. I learned a ton of interesting stuff and took a lot of pictures.</p>
+<p>Before leaving the main part of the church I sat down and listened to more about how all of the people buried here were somehow "important".</p>
+<p>I had this fleeting thought that maybe I should go through carefully and see if I can find my family name, but I dismissed this very quickly. Florence is a huge place inside the huge place that is Tuscany - there can't be more than 70 people buried here. The odds would be astronautical. I decided to plod on.</p>
+</section><section class="sectioning"><h2 class="h-">And just then...</h2>
+<p>As the tour turns from the main church, it points you to a marble corridor leading to the Medici chapel (and more). On the floor down the hall are numerous engraved marble slabs, many are worn to unreadable condition. As I looked down the hallway my audio suddenly said</p>
+<blockquote>
+<p>The corridor is paved with white marble tomb slabs with gray frames, which bear names and coats-of-arms erased by time. <strong>One inscription is more clearly legible than the others, almost as if time itself had obeyed the wish it expresses; see if you can find it, it's the tomb of Cosimo Frediani, and on it is written: "Don't tread on me".</strong></p>
+</blockquote>
+<p>Wait what? Surely that is just my mind playing tricks on me.</p>
+<p>I rewound it and listened again. It sure <em>sounded</em> like my family name.</p>
+<p>I found how to switch and look at the transcript.. It was!</p>
+<p>It kind of gave me a chill.</p>
+<p>I searched the stones, even enlisting the help of the museum personel. There it was: It was also the only one with a relief carved on it.</p>
+<figure class="captioned-image">
+  <img src="/media/cosimo-1.jpg">
+  <figcaption>The marble tomb of Cosimo Frediani.</figcaption>
+</figure>
+<p>Wow.</p>
+<p>Very cool.</p>
+<p>But... Who was he? What did he do? How far are we related? I spent some time searching and I'm not totally sure yet! We've found a bit, but it will surely be a new family quest to find out.</p>
+<p>But, I mean... How amazing is it that maybe someone in my family he is buried perhaps 50-100 meters from all of those famous Italians that I feel so connected with 🖤.</p>
+<p>What a great experience :)</p>
+</section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1055,5 +1271,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

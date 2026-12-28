@@ -1,18 +1,20 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
-    <meta name="twitter:title" content="2019, That's a Wrap.">
-    <meta name="twitter:description" content="As 2019 draws to a close and we look toward a new year (a new decade, in fact) Igalians like to take a moment and look back on the year.  As it is my first year at Igalia, I am sub">
+    <meta name="twitter:title" content="2019, That&#39;s a Wrap.">
+    <meta name="twitter:description" content="As 2019 draws to a close and we look toward a new year (a new decade, in fact) Igalians like to take a moment and look back on the year. As it is my first year at Igalia, I am subs">
     <meta name="twitter:image" content="https://pbs.twimg.com/media/EJWhOZeUwAAicpP?format=jpg&amp;name=4096x4096">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
     <link rel="alternate" type="application/rss+xml" href="https://bkardell.com/blog/feed.rss" title="bkardell.com/blog rss feed">
-    <title>2019, That's a Wrap.</title> 
+    <title>2019, That&#39;s a Wrap.</title> 
     <style>/*!
  * Web Fonts from Fontspring.com
  *
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,249 +716,151 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 12/16/2019</div><article posted-on="12/16/2019" class="sectioning">
-	<h1 class="contextual-heading">2019, That's a Wrap.</h1>
- 
-<p class="segue">As 2019 draws to a close and we look toward a new year (a new decade, in fact) Igalians like to take a moment and look back on the year.  As it is my first year at Igalia, I am substantially impressed by the long list of things we accomplished.  I thought it was worth, then, highlighting some of that work and putting it into context: What we did, how, and why I think this work is important the open web platform and to us all…</p>
-<style> 
-	.note {
-        background-color: rgba(255,255,0,0.24);
-        padding: 1rem;
-        font-style: italic;
-    }
-    .note::before {
-        content: 'Note';
-        font-size: 0.8rem;
-        background-color: black;
-        color: white;
-        padding: 0.25rem;
-        margin-right: 0.5rem;
-    }
-    figcaption {
-    	font-style: italic;
-    	font-size: 0.8rem;
-    }
-    .twitter-tweet {
-    	margin: 1rem auto;
-    }
-</style>
-
-<section class="sectioning">
-	<h2 class="contextual-heading">All the Browsers…</h2>
-
-	<p>All of the browser projects are open source now and we are active and trusted committers to all of them.  That's important because browser diversity matters and we're able to  jump in and lend a hand wherever necessary.  The rate at which we contribute to any browser can vary from year to year for reasons (many explained in this post), but I'd like to illustrate what that actually <em>looked like</em> in 2019.  Let's look at the commits for 2019…</p>
-
-	<p class="note">Commits are an imperfect kind of measure.  Not all commits are of the same value (in fact, value is hard to qualify here).  It doesn't account for potentially lots and lots of downstream work that went into getting one upstream commit.  Even figuring out how to count them can be tricky.  Looking at them purely as a vague relative scale of "how much did we do", they're one useful illustration.  That's how I'd like to you view these statisics - about our slice of the commit pie, and not anyone elses.</p>
-
-	<section class="sectioning">
-		<h3 class="contextual-heading">Chromium</h3>
-
-		<p>During BlinkOn this year, you might have seen a number of mentions about our contributions to Chromium in 2019: We made the second most commits after Google this year.  </p>
-
-		<figure>
-		<img width="300" src="https://pbs.twimg.com/media/EJWhOZeUwAAicpP?format=jpg&amp;name=4096x4096" style="display:block;margin: 1rem auto;">
-		<figcaption>Just one of the slides shared from Google’s presentation at blinkon 2019 showing 1782 commits from Igalia at that point in 2019…</figcaption>
-		</figure>
-
-		<p>Chromium, if you're not aware, is a <em>very</em> large and busy project with lots of big company contributors, so it's quite exciting to show the level at which we are contributing here. (Speaking of imperfections in this measure - all of our MathML work was done downstream and thus commits toward this very significant project aren't even counted here!)</p>
-	</section>
-	<section class="sectioning">
-		<h3 class="contextual-heading">Mozilla</h3>
-
-		<p>This year, our contributions to Mozilla projects were  relatively small by comparison.  Nevertheless, 9 Igalians still actively contributed over 160 commits to servo and mozilla-central in 2019 placing us in the top 10 contributors to servo and the top 20 to mozilla-central.</p>
-
-		<figure>
-		<img width="300" src="/media/2019-contributions-to-servo.png" style="display:block;width: 100%;">
-		<figcaption>A little over 1% of contributions to Servo were by Igalians in 2019 (over 3.4% of non-Mozillan commits).</figcaption>
-		</figure>
-
-		<p>As an aside, it's pretty great to see that the #1 committer to mozilla-central this year is our friend Emilio Cobos (by a wide margin, over 2-to-1).  Emilio completed an Igalia Coding Experience in 2017… and gave a great talk at least years Web Engines Hackfest.  Congratulations Emilio!</p>
-	</section>
-	<section class="sectioning">
-		<h3 class="contextual-heading">WebKit</h3>
-
-		<p>Very importantly: We are also the #2 contributor to WebKit.  In 2019 37 Igalians made over 1100 commits to WebKit this year, delivering ~11% of the total commits.</p>
-
-		<figure>
-		<img width="300" src="/media/webkit-contributions-2019.png" style="display:block;width: 100%;">
-		<figcaption>Almost 11% of all commits to WebKit in 2019 were from Igalians.</figcaption>
-		</figure>
-
-		<p>In fact, if we zoom out and look at what that looks like <em>without</em> Apple, our level of committment is even more evident…</p>
-
-		<figure>
-		<img width="300" src="/media/webkit-contributions-2019-sans-apple.png" style="display:block;width: 100%;">
-		<figcaption>60% of all non-Apple commits to WebKit in 2019 were from Igalians.</figcaption>
-		</figure>
-
-		<p>I think this is important because there's a larger, untold story here which I look forward to talking more about next year.  In short though: While you might think of WebKit as “Apple”, the truth is that there are a number of companies invested and interested in keeping WebKit alive and increasingly competitive, and Igalia is key among them.  Why? Because 3 of the 5 downloads available from webkit.org are actually maintained by Igalia.  These WebKit browsers are used on <em>hundreds of millions of devices</em> already, and that's growing.  Chances are even pretty good that you've encountered one, maybe even have one, and just didn't even know it.  </p>
-	</section>
-	<section class="sectioning">
-		<h3 class="contextual-heading">A Unique Role…</h3>
-
-		<p>As I explained in my post earlier this year <a href="https://bkardell.com/blog/Beyond.html">Beyond Browser Vendors</a>: Igalia does this work by uniquely expanding the ability to prioritize work and allowing us all to better collectively improve the commons and share the load.</p>
-
-		<p>Bloomberg, as you might know, funded the development of CSS Grid.  In 2019 they continue to fund a lot great efforts in both JavaScript and CSS standardization and implementation. To name just a few in 2019:  In CSS they funded some paint optimizations, development of <code>white-space: break-spaces</code>, <code>line-break: anywhere</code>, <code>overflow-wrap: anywhere</code>, <code>::marker</code> and <code>list-style-type: &lt;string&gt;</code>.  In JavaScript, <code>BigInt</code>, Public and Private Class Fields, Decorators and Records and Tuples.</p>
-
-		<p>But they weren't remotely alone: 2019 saw many diverse clients funding some kind of upstream work for all sorts of reasons.  Google AMP, as another example, funded a lot of great work in our partnership for Predictability efforts.  Several sponsors helped fund work on MathML.  Our work with embedded browsers has helped introduce a number of new paths for contributions as well.  We worked on Internationalization, accessibility, module loading, top-level-await, a proposal for operator overloading and more.</p>
-
-		<p>I'm also very proud of fact that we are an example of what we preach in this respect:<em>  Among those who sponsor our work is… us.</em> Igalia cares about doing things that matter, and while we are great at finding ways to help fund the advancement of work that matters, we're also willing to invest ourselves.</p>
-	</section>
- 
-	<section class="sectioning">
-		<h3 class="contextual-heading">So, what matters?</h3>
-
-		<p>Lots of things matter to Igalia, here are a few broad technical areas that we priortized in 2019…</p>
-
-		<section class="sectioning">
-			<h4 class="contextual-heading">Predictability</h4>
-
-			<p>This year MDN organized a giant survey which turned up a lot of interesting findings about what things caused developers pain, or that they would like to see improved.  Several of these had to do with uneven, inconsistent (buggy) or lacking implementations of standards.</p>
-
-			<p>Thanks to lots of clients, and some of our own  investment, we were able to help here in a big way.  This year we were able to resolve a number of incompatibilities, fix bugs, create a lot of tests, and fix bugs that cause a lot of developer pain.
-			<a href="https://blog.amp.dev/2019/12/16/our-2019-contributions-to-web-platform-interoperability/">AMP, notably, has sponsored a lot of these important things in partnership with us</a>, even funding 'last implementations' of important missing features to WebKit like <code>ResizeObserver</code> and preloading for responsive images. </p>
-
-			<p>In 2019, 20 Igalians made 343 commits to Web Platform Tests, adding thousands of new tests and placing us among the top few contributors..</p>
-
-			<figure>
-			<img width="300" src="/media/2019-contributions-to-WPT.png" style="display:block;width: 100%;">
-			<figcaption>In 2019, Igalia was the #3 contributor to Web Platform Tests, after Google and Mozilla.</figcaption>
-			</figure>
-
-			<p>We were also among the top contributors to Test262 as well… Great contributions here from our friends at Bocoup!  We are two very unique companies in this space - contributing to the open web with a different kind of background than most. It's excellent to see how much we're all accomplishing together - just between the two of us, that's approaching 60% of the commits!</p>
-			<figure>
-			<img width="300" src="/media/2019-contributions-to-test262.png" style="display:block;width: 100%;">
-			<figcaption>We're among the top contributors to Test262 as well.</figcaption>
-			</figure>
-		</section>
-		<section class="sectioning">
-			<h4 class="contextual-heading">Acccessibility</h4>
-
-			<p>“Accessibility is very important to us” might sound like a nice thing to say, but at Igalia it's <em>very</em> true.  We are probably accessibility on Linux's greatest champions.  Here's what Igalia brought to the table in 2019:</p>
-
-			<p>As the maintainers of the Orca screen reader for the Gnome desktop we did an enormous amount of work this year with over 460 commits (over 83%) in 2019 to Orca itself.  </p>
-
-			<figure>
-			<img width="300" src="/media/2019-contributions-to-orca.png" style="display:block;width: 100%;">
-			<figcaption>Over 83% of all commits to Orca in 2019 were from Igalians.</figcaption>
-			</figure>
-
-			<p>We were also active contributors for lots of the underlying parts (at-spi2-atk, at-spi2-core).  And, thanks to investment from Google, we were also able to properly implement ATK support in Chromium, making Chrome for Linux now very accessible with a screen reader.  We also actively contributed to Accerciser, a popular Python based interactive accessibility explorer.</p>
-		</section>
-		<section class="sectioning">
-			<h4 class="contextual-heading">Standards</h4>
-
-			<p>Of course, all of our implentation work is predicated on open <em>standards</em>, and we care deeply about them, and I'm proud of our participation.  Here are a few highlights from 2019:</p>
-
-			<p>Igalia's <a href="https://www.igalia.com/igalian/jdiggs">Joanmarie Diggs</a> is the chair the ARIA Working Group, and co-editor of several of its related specifications.  Igalia had the second most commits to the ARIA specification itself - almost 20% in 2019 behind only Adobe (well done Adobe!). </p>
-
-			<figure>
-			<img width="300" src="/media/2019-contributions-to-ARIA.png" style="display:block;width: 100%;">
-			<figcaption>Almost 1/5th of contributions to ARIA came from Igalians in 2019.</figcaption>
-			</figure>
-
-			<p>We were also the top 3 contributor to the <a href="https://w3c.github.io/html-aam/">HTML Accessibility API Mappings 1.0</a> and actively contributed to <a href="https://w3c.github.io/accname/">Accessible Name and Description Computation</a>.  </p>
-
-			<p>This year, during the CSS Working Group's Face-to-Face meeting at the Mozilla offices in Toronto, our colleage <a href="https://www.igalia.com/igalian/obrufau">Oriol Brufau</a> was unanimously, and quickly appointed as co-editor of the CSS Grid Specification.</p>
-
-			<p>2019 also saw the hiring of Nikolas Zimmerman, <a href="https://twitter.com/briankardell/status/1185278473931231232">bringing the original authors of KSVG</a> (the original SVG implementation) back together at Igalia.  We've nominated Niko to the SVG working group and we we're so excited to share what he's working on (see end of post):</p>
-
-
-		</section>
-		<section class="sectioning">
-			<h4 class="contextual-heading">Math on the Web</h4>
-
-			<p>Enabling authors to share text was an original goal of the Web.  That math was an important aspect of this was evident from the very earliest days at CERN, however, because of a complex history and lacking implementation in Chromium, this remained elusive and without a starting point for productive conversation.  We believe that this matters to society, and resolving and enabling a way to move forward it is the right thing to do.</p>
-
-			<p>With some initial funding from sponsors,  this year we also helped to steadily advance and define an interoperable, modern and rigorous <a href="https://mathml-refresh.github.io/mathml-core">MathML Core</a> specification which is well integrated with the Web Platform to provide a starting point. Igalia's Fred Wang is the co-editor of MathML Core, and we've implemented alongside and completed an initial implementation thanks to lots of hard work from Rob Buis and Fred, and worked to write tests and align high quality interoperability.</p>
-
-
-			<figure>
-			<img width="300" src="/media/mathml-implementations-2019.png" style="display:block;width: 100%;">
-			<figcaption>Modern interoperabilty and high quality rendering by July 2019.</figcaption>
-			</figure> 
-
-			<p>We filed the <a href="https://groups.google.com/a/chromium.org/forum/m/?utm_medium=email&amp;utm_source=footer#!msg/blink-dev/OOZIrtSPLeM/QsTCnouFDgAJ">Intent to Implement</a> and began the process of upstreaming.  As part of this, we have also created a corresponding <a href="https://github.com/mathml-refresh/mathml-core/blob/master/docs/explainer.md">explainer</a> and filed for a <a href="https://github.com/w3ctag/design-reviews/issues/438">review with the W3C Technical Architecture Group (TAG)</a>.  We've seen positive movement and feedback and several patches have already begun to land upstream toward this long, <a href="https://bugs.chromium.org/p/chromium/issues/detail?id=6606#c84">popular and overdue issue</a>.  Thanks to our work, we will soon be able to say (interoperably), that the Web can handle original use cases <a href="https://www.w3.org/MarkUp/HTMLPlus/htmlplus_45.html">defined at CERN in the early 1990s</a>.</p>
-		</section>
-		<section class="sectioning">
-			<h4 class="contextual-heading">Outreach and Community</h4>
-
-			<p>Standards are a complex process and we believe that enabling good standardization requires input from a considerably larger audience than is historically able to engage in standards meetings.  Bringing diverse parts of the community together is important.  This has historically been quite a challenge to achieve.  As such, we've been doing a lot in this space.  </p>
-
-			<ul>
-			<li><p>Each year we organize an annual Web Engines Hackfest and bring together attendees from all over the world with varying interests around browsers and Web standards come together.  Last October we held this event at our offices in A Coruña Spain.  There were many <a href="https://www.youtube.com/playlist?list=PL4sEzdAGvRgDCN6qACHWs04mQQTWBkdGq">great talks</a> and a lot of great collaboration and discussion.  </p></li>
-			<li><p>We began a number of JavaScript outreach groups with different stakeholders.  We meet with each monthly, review and discuss what's happened recently or is brewing new in TC39 and related standards <a href="https://github.com/js-outreach/js-outreach-groups">see </a>.  One of these efforts has also spawned a new effort <a href="https://twitter.com/StandardsIn2Min">Standards in 2 Minutes</a> to allow developers to more easily stay in touch.</p></li>
-			<li><p>We joined in partnership on a new effort <a href="https://webwewant.fyi">WebWeWant.fyi</a> which aims to do more direct outreach from standards right to developers, where they are with regard to creating useful feedback into the system.</p></li>
-			<li><p>We partnered with colleagues at Bocoup to contribute the research, writing and tooling for the <a href="https://almanac.httparchive.org/en/2019/markup">2019 Web Almanac's chapter on Markup</a>, including for the first time data about non-standard and custom elements with an eye toward answering the question “What new cow paths are being laid down that HTML should consider standardizing”.</p></li>
-			<li><p>We began outreach to publishing, design and editorial communities within the W3C and have been connecting discussions with browser vendors on how to move a whole lot of exciting things forward.</p></li>
-			<li><p>We gave a lot of talks and participated in a lot of events, here are just a few that there are videos of…</p>
-
-			<ul>
-			<li>
-			<a href="https://www.youtube.com/watch?v=C1JcKq3NzWU" rel="nofollow noreferrer noopener" target="_blank">Grid Implementation Details</a> by Manuel Rego at CSS Day</li>
-			<li><a href="https://www.youtube.com/watch?v=GLi37QPSOv4&amp;list=PLe9psSNJBf74yYiVXDXz8UnRnWf3NHzS-">Standardizing JavaScript Decorators in TC39</a> by Dan Ehrenberg
-			</li>
-			<li>
-			<a href="https://youtu.be/Q8Z1D2i61j8" rel="nofollow noreferrer noopener" target="_blank">MathML in Browsers</a> by Frédéric Wang at Web Engines Hackfest</li>
-			<li><a href="https://www.youtube.com/watch?v=ceiUozUFF3Y">Web APIs in Node.js Core: Past, Present, and Future</a> at JSConf EU by Joyee Chung</li>
-			<li><a href="https://www.youtube.com/watch?v=Rc2TpO7WXYc&amp;t=486s">JavaScript Class Features: A case study in TC39</a> by Dan Ehrenberg</li>
-			<li>
-			<a href="https://youtu.be/Rc2TpO7WXYc rel=" nofollow="" noreferrer="" noopener"="" target="_blank">Improving Website Performance with CSS Containment</a> by Manuel Rego at CSSconf EU</li>
-			<li><a href="https://www.youtube.com/watch?v=gS3wLIoQAAY&amp;feature=youtu.be" noreferrer="" noopener="" target="_blank">The Battle of the Event Loops</a> by Ujjwal Sharma at HolyJS</li>
-			<!--li>
+    <main><div class="posted-on">Posted on 12/16/2019</div><article posted-on="12/16/2019" class="sectioning"><h1 class="h-">2019, That's a Wrap.</h1>
+<p class="segue">As 2019 draws to a close and we look toward a new year (a new decade, in fact) Igalians like to take a moment and look back on the year. As it is my first year at Igalia, I am substantially impressed by the long list of things we accomplished. I thought it was worth, then, highlighting some of that work and putting it into context: What we did, how, and why I think this work is important the open web platform and to us all…</p>
+<section class="sectioning"><h2 class="h-">All the Browsers…</h2>
+<p>All of the browser projects are open source now and we are active and trusted committers to all of them. That's important because browser diversity matters and we're able to jump in and lend a hand wherever necessary. The rate at which we contribute to any browser can vary from year to year for reasons (many explained in this post), but I'd like to illustrate what that actually <em>looked like</em> in 2019. Let's look at the commits for 2019…</p>
+<p class="note">Commits are an imperfect kind of measure.  Not all commits are of the same value (in fact, value is hard to qualify here).  It doesn't account for potentially lots and lots of downstream work that went into getting one upstream commit.  Even figuring out how to count them can be tricky.  Looking at them purely as a vague relative scale of "how much did we do", they're one useful illustration.  That's how I'd like to you view these statisics - about our slice of the commit pie, and not anyone elses.</p>
+<section class="sectioning"><h3 class="h-">Chromium</h3>
+<p>During BlinkOn this year, you might have seen a number of mentions about our contributions to Chromium in 2019: We made the second most commits after Google this year.</p>
+<figure>
+  <img width="300" src="https://pbs.twimg.com/media/EJWhOZeUwAAicpP?format=jpg&amp;name=4096x4096" style="display:block;margin: 1rem auto;">
+  <figcaption>Just one of the slides shared from Google’s presentation at blinkon 2019 showing 1782 commits from Igalia at that point in 2019…</figcaption>
+</figure>
+<p>Chromium, if you're not aware, is a <em>very</em> large and busy project with lots of big company contributors, so it's quite exciting to show the level at which we are contributing here. (Speaking of imperfections in this measure - all of our MathML work was done downstream and thus commits toward this very significant project aren't even counted here!)</p>
+</section><section class="sectioning"><h3 class="h-">Mozilla</h3>
+<p>This year, our contributions to Mozilla projects were relatively small by comparison. Nevertheless, 9 Igalians still actively contributed over 160 commits to servo and mozilla-central in 2019 placing us in the top 10 contributors to servo and the top 20 to mozilla-central.</p>
+<figure>
+  <img width="300" src="/media/2019-contributions-to-servo.png" style="display:block;width: 100%;">
+  <figcaption>A little over 1% of contributions to Servo were by Igalians in 2019 (over 3.4% of non-Mozillan commits).</figcaption>
+</figure>
+<p>As an aside, it's pretty great to see that the #1 committer to mozilla-central this year is our friend Emilio Cobos (by a wide margin, over 2-to-1). Emilio completed an Igalia Coding Experience in 2017… and gave a great talk at least years Web Engines Hackfest. Congratulations Emilio!</p>
+</section><section class="sectioning"><h3 class="h-">WebKit</h3>
+<p>Very importantly: We are also the #2 contributor to WebKit. In 2019 37 Igalians made over 1100 commits to WebKit this year, delivering ~11% of the total commits.</p>
+<figure>
+  <img width="300" src="/media/webkit-contributions-2019.png" style="display:block;width: 100%;">
+  <figcaption>Almost 11% of all commits to WebKit in 2019 were from Igalians.</figcaption>
+</figure>
+<p>In fact, if we zoom out and look at what that looks like <em>without</em> Apple, our level of committment is even more evident…</p>
+<figure>
+  <img width="300" src="/media/webkit-contributions-2019-sans-apple.png" style="display:block;width: 100%;">
+  <figcaption>60% of all non-Apple commits to WebKit in 2019 were from Igalians.</figcaption>
+</figure>
+<p>I think this is important because there's a larger, untold story here which I look forward to talking more about next year. In short though: While you might think of WebKit as “Apple”, the truth is that there are a number of companies invested and interested in keeping WebKit alive and increasingly competitive, and Igalia is key among them. Why? Because 3 of the 5 downloads available from webkit.org are actually maintained by Igalia. These WebKit browsers are used on <em>hundreds of millions of devices</em> already, and that's growing. Chances are even pretty good that you've encountered one, maybe even have one, and just didn't even know it.</p>
+</section><section class="sectioning"><h3 class="h-">A Unique Role…</h3>
+<p>As I explained in my post earlier this year <a href="/blog/Beyond.html">Beyond Browser Vendors</a>: Igalia does this work by uniquely expanding the ability to prioritize work and allowing us all to better collectively improve the commons and share the load.</p>
+<p>Bloomberg, as you might know, funded the development of CSS Grid. In 2019 they continue to fund a lot great efforts in both JavaScript and CSS standardization and implementation. To name just a few in 2019: In CSS they funded some paint optimizations, development of <code>white-space: break-spaces</code>, <code>line-break: anywhere</code>, <code>overflow-wrap: anywhere</code>, <code>::marker</code> and <code>list-style-type: &lt;string&gt;</code>. In JavaScript, <code>BigInt</code>, Public and Private Class Fields, Decorators and Records and Tuples.</p>
+<p>But they weren't remotely alone: 2019 saw many diverse clients funding some kind of upstream work for all sorts of reasons. Google AMP, as another example, funded a lot of great work in our partnership for Predictability efforts. Several sponsors helped fund work on MathML. Our work with embedded browsers has helped introduce a number of new paths for contributions as well. We worked on Internationalization, accessibility, module loading, top-level-await, a proposal for operator overloading and more.</p>
+<p>I'm also very proud of fact that we are an example of what we preach in this respect:<em>  Among those who sponsor our work is… us.</em> Igalia cares about doing things that matter, and while we are great at finding ways to help fund the advancement of work that matters, we're also willing to invest ourselves.</p>
+</section><section class="sectioning"><h3 class="h-">So, what matters?</h3>
+<p>Lots of things matter to Igalia, here are a few broad technical areas that we priortized in 2019…</p>
+<section class="sectioning"><h4 class="h-">Predictability</h4>
+<p>This year MDN organized a giant survey which turned up a lot of interesting findings about what things caused developers pain, or that they would like to see improved. Several of these had to do with uneven, inconsistent (buggy) or lacking implementations of standards.</p>
+<p>Thanks to lots of clients, and some of our own investment, we were able to help here in a big way. This year we were able to resolve a number of incompatibilities, fix bugs, create a lot of tests, and fix bugs that cause a lot of developer pain. <a href="https://blog.amp.dev/2019/12/16/our-2019-contributions-to-web-platform-interoperability/">AMP, notably, has sponsored a lot of these important things in partnership with us</a>, even funding 'last implementations' of important missing features to WebKit like <code>ResizeObserver</code> and preloading for responsive images.</p>
+<p>In 2019, 20 Igalians made 343 commits to Web Platform Tests, adding thousands of new tests and placing us among the top few contributors..</p>
+<figure>
+  <img width="300" src="/media/2019-contributions-to-WPT.png" style="display:block;width: 100%;">
+  <figcaption>In 2019, Igalia was the #3 contributor to Web Platform Tests, after Google and Mozilla.</figcaption>
+</figure>
+<p>We were also among the top contributors to Test262 as well… Great contributions here from our friends at Bocoup! We are two very unique companies in this space - contributing to the open web with a different kind of background than most. It's excellent to see how much we're all accomplishing together - just between the two of us, that's approaching 60% of the commits!</p>
+<figure>
+  <img width="300" src="/media/2019-contributions-to-test262.png" style="display:block;width: 100%;">
+  <figcaption>We're among the top contributors to Test262 as well.</figcaption>
+</figure>
+</section><section class="sectioning"><h4 class="h-">Acccessibility</h4>
+<p>“Accessibility is very important to us” might sound like a nice thing to say, but at Igalia it's <em>very</em> true. We are probably accessibility on Linux's greatest champions. Here's what Igalia brought to the table in 2019:</p>
+<p>As the maintainers of the Orca screen reader for the Gnome desktop we did an enormous amount of work this year with over 460 commits (over 83%) in 2019 to Orca itself.</p>
+<figure>
+  <img width="300" src="/media/2019-contributions-to-orca.png" style="display:block;width: 100%;">
+  <figcaption>Over 83% of all commits to Orca in 2019 were from Igalians.</figcaption>
+</figure>
+<p>We were also active contributors for lots of the underlying parts (at-spi2-atk, at-spi2-core). And, thanks to investment from Google, we were also able to properly implement ATK support in Chromium, making Chrome for Linux now very accessible with a screen reader. We also actively contributed to Accerciser, a popular Python based interactive accessibility explorer.</p>
+</section><section class="sectioning"><h4 class="h-">Standards</h4>
+<p>Of course, all of our implentation work is predicated on open <em>standards</em>, and we care deeply about them, and I'm proud of our participation. Here are a few highlights from 2019:</p>
+<p>Igalia's <a href="https://www.igalia.com/igalian/jdiggs">Joanmarie Diggs</a> is the chair the ARIA Working Group, and co-editor of several of its related specifications. Igalia had the second most commits to the ARIA specification itself - almost 20% in 2019 behind only Adobe (well done Adobe!).</p>
+<figure>
+  <img width="300" src="/media/2019-contributions-to-ARIA.png" style="display:block;width: 100%;">
+  <figcaption>Almost 1/5th of contributions to ARIA came from Igalians in 2019.</figcaption>
+</figure>
+<p>We were also the top 3 contributor to the <a href="https://w3c.github.io/html-aam/">HTML Accessibility API Mappings 1.0</a> and actively contributed to <a href="https://w3c.github.io/accname/">Accessible Name and Description Computation</a>.</p>
+<p>This year, during the CSS Working Group's Face-to-Face meeting at the Mozilla offices in Toronto, our colleage <a href="https://www.igalia.com/igalian/obrufau">Oriol Brufau</a> was unanimously, and quickly appointed as co-editor of the CSS Grid Specification.</p>
+<p>2019 also saw the hiring of Nikolas Zimmerman, <a href="https://twitter.com/briankardell/status/1185278473931231232">bringing the original authors of KSVG</a> (the original SVG implementation) back together at Igalia. We've nominated Niko to the SVG working group and we we're so excited to share what he's working on (see end of post):</p>
+</section><section class="sectioning"><h4 class="h-">Math on the Web</h4>
+<p>Enabling authors to share text was an original goal of the Web. That math was an important aspect of this was evident from the very earliest days at CERN, however, because of a complex history and lacking implementation in Chromium, this remained elusive and without a starting point for productive conversation. We believe that this matters to society, and resolving and enabling a way to move forward it is the right thing to do.</p>
+<p>With some initial funding from sponsors, this year we also helped to steadily advance and define an interoperable, modern and rigorous <a href="https://mathml-refresh.github.io/mathml-core">MathML Core</a> specification which is well integrated with the Web Platform to provide a starting point. Igalia's Fred Wang is the co-editor of MathML Core, and we've implemented alongside and completed an initial implementation thanks to lots of hard work from Rob Buis and Fred, and worked to write tests and align high quality interoperability.</p>
+<figure>
+  <img width="300" src="/media/mathml-implementations-2019.png" style="display:block;width: 100%;">
+  <figcaption>Modern interoperabilty and high quality rendering by July 2019.</figcaption>
+</figure>
+<p>We filed the <a href="https://groups.google.com/a/chromium.org/forum/m/?utm_medium=email&amp;utm_source=footer#!msg/blink-dev/OOZIrtSPLeM/QsTCnouFDgAJ">Intent to Implement</a> and began the process of upstreaming. As part of this, we have also created a corresponding <a href="https://github.com/mathml-refresh/mathml-core/blob/master/docs/explainer.md">explainer</a> and filed for a <a href="https://github.com/w3ctag/design-reviews/issues/438">review with the W3C Technical Architecture Group (TAG)</a>. We've seen positive movement and feedback and several patches have already begun to land upstream toward this long, <a href="https://bugs.chromium.org/p/chromium/issues/detail?id=6606#c84">popular and overdue issue</a>. Thanks to our work, we will soon be able to say (interoperably), that the Web can handle original use cases <a href="https://www.w3.org/MarkUp/HTMLPlus/htmlplus_45.html">defined at CERN in the early 1990s</a>.</p>
+</section><section class="sectioning"><h4 class="h-">Outreach and Community</h4>
+<p>Standards are a complex process and we believe that enabling good standardization requires input from a considerably larger audience than is historically able to engage in standards meetings. Bringing diverse parts of the community together is important. This has historically been quite a challenge to achieve. As such, we've been doing a lot in this space.</p>
+<ul>
+  <li>
+    <p>Each year we organize an annual Web Engines Hackfest and bring together attendees from all over the world with varying interests around browsers and Web standards come together.  Last October we held this event at our offices in A Coruña Spain.  There were many <a href="https://www.youtube.com/playlist?list=PL4sEzdAGvRgDCN6qACHWs04mQQTWBkdGq">great talks</a> and a lot of great collaboration and discussion.  </p>
+  </li>
+  <li>
+    <p>We began a number of JavaScript outreach groups with different stakeholders.  We meet with each monthly, review and discuss what's happened recently or is brewing new in TC39 and related standards <a href="https://github.com/js-outreach/js-outreach-groups">see </a>.  One of these efforts has also spawned a new effort <a href="https://twitter.com/StandardsIn2Min">Standards in 2 Minutes</a> to allow developers to more easily stay in touch.</p>
+  </li>
+  <li>
+    <p>We joined in partnership on a new effort <a href="https://webwewant.fyi">WebWeWant.fyi</a> which aims to do more direct outreach from standards right to developers, where they are with regard to creating useful feedback into the system.</p>
+  </li>
+  <li>
+    <p>We partnered with colleagues at Bocoup to contribute the research, writing and tooling for the <a href="https://almanac.httparchive.org/en/2019/markup">2019 Web Almanac's chapter on Markup</a>, including for the first time data about non-standard and custom elements with an eye toward answering the question “What new cow paths are being laid down that HTML should consider standardizing”.</p>
+  </li>
+  <li>
+    <p>We began outreach to publishing, design and editorial communities within the W3C and have been connecting discussions with browser vendors on how to move a whole lot of exciting things forward.</p>
+  </li>
+  <li>
+    <p>We gave a lot of talks and participated in a lot of events, here are just a few that there are videos of…</p>
+    <ul>
+      <li>
+        <a href="https://www.youtube.com/watch?v=C1JcKq3NzWU" rel="nofollow noreferrer noopener" target="_blank">Grid Implementation Details</a> by Manuel Rego at CSS Day</li>
+      <li><a href="https://www.youtube.com/watch?v=GLi37QPSOv4&amp;list=PLe9psSNJBf74yYiVXDXz8UnRnWf3NHzS-">Standardizing JavaScript Decorators in TC39</a> by Dan Ehrenberg
+      </li>
+      <li>
+        <a href="https://youtu.be/Q8Z1D2i61j8" rel="nofollow noreferrer noopener" target="_blank">MathML in Browsers</a> by Frédéric Wang at Web Engines Hackfest</li>
+      <li><a href="https://www.youtube.com/watch?v=ceiUozUFF3Y">Web APIs in Node.js Core: Past, Present, and Future</a> at JSConf EU by Joyee Chung</li>
+      <li><a href="https://www.youtube.com/watch?v=Rc2TpO7WXYc&amp;t=486s">JavaScript Class Features: A case study in TC39</a> by Dan Ehrenberg</li>
+      <li>
+        <a href="https://youtu.be/Rc2TpO7WXYc rel=" nofollow="" noreferrer="" noopener"="" target="_blank">Improving Website Performance with CSS Containment</a> by Manuel Rego at CSSconf EU</li>
+      <li><a href="https://www.youtube.com/watch?v=gS3wLIoQAAY&amp;feature=youtu.be" noreferrer="" noopener="" target="_blank">The Battle of the Event Loops</a> by Ujjwal Sharma at HolyJS</li>
+      <!--li>
 			<a href="https://slides.com/briankardell/60-21-22-23#/" rel="nofollow noreferrer noopener" target="_blank">The Web Commons:Past, Present and Future</a> by <em>brian</em>. Abstractions II</li -->
-			<li>
-			<a href="https://www.youtube.com/watch?v=AqzztIpGCD8" rel="nofollow noreferrer noopener" target="_blank">Implementing Accessibility for the Web Platform</a> by Martin Robinson at Web Engines Hackfest</li>
-			<li><a href="https://www.youtube.com/watch?v=olSQai4EUD8">This.Javascript: State of Browsers panel, representing WebKit</a>, several TC39 panels like <a href="https://www.youtube.com/watch?v=m8KfqLPgi_w">this one from JSConf EU</a>, some podcasts, like <a href="https://www.youtube.com/watch?v=weVNrflT-vU">Talkscript</a> and started doing some <a href="https://www.youtube.com/watch?v=dw6QDmH7Sgs">interviews of our own.</a></li>
-			</ul>
-
-			</li><li>
-				<p>We wrote a lot of blog posts  too, here are a few I chose to highlight here that I thought were particularly interesting:</p>
-				<ul>
-					
-
-			<li>
-			<a href="https://blogs.igalia.com/mrego/2019/06/19/speaking-at-css-day-2019/" rel="nofollow noreferrer noopener" target="_blank">Speaking at CSS Day 2019</a> (a post about what it takes to implement and ship a new feature) by Manuel Rego</li>
-
-			<li>
-			<a href="https://bkardell.com/blog/OnePlatform.html" rel="nofollow noreferrer noopener" target="_blank">One Platform</a> (a post about resolving historical co-evolutionary oddities in the platform so we can more forward) by <em>Brian Kardell</em>
-			</li>
-
-
-			<li>
-			<a href="https://blogs.igalia.com/jfernandez/2019/06/10/a-new-terminal-style-line-breaking-with-css-text/" rel="nofollow noreferrer noopener" target="_blank">A terminal-style line breaking with CSS Text</a> by javif</li>
-
-
-			<li>
-			<a href="https://blogs.igalia.com/mrego/2019/01/11/an-introduction-to-css-containment/" rel="nofollow noreferrer noopener" target="_blank">An introduction to CSS Containment</a> by rego</li>
-
-			<li>
-			<a href="https://bkardell.com/blog/Beyond.html" rel="nofollow noreferrer noopener" target="_blank">Beyond Browser Vendors</a> (a post the not-often discussed reasons why we get the features that we do, and the changing landscape that enabled new ideas) by <em>Brian Kardell</em>
-			</li>
-
-			<!-- li>
+      <li>
+        <a href="https://www.youtube.com/watch?v=AqzztIpGCD8" rel="nofollow noreferrer noopener" target="_blank">Implementing Accessibility for the Web Platform</a> by Martin Robinson at Web Engines Hackfest</li>
+      <li><a href="https://www.youtube.com/watch?v=olSQai4EUD8">This.Javascript: State of Browsers panel, representing WebKit</a>, several TC39 panels like <a href="https://www.youtube.com/watch?v=m8KfqLPgi_w">this one from JSConf EU</a>, some podcasts, like <a href="https://www.youtube.com/watch?v=weVNrflT-vU">Talkscript</a> and started doing some <a href="https://www.youtube.com/watch?v=dw6QDmH7Sgs">interviews of our own.</a></li>
+    </ul>
+  </li>
+  <li>
+    <p>We wrote a lot of blog posts  too, here are a few I chose to highlight here that I thought were particularly interesting:</p>
+    <ul>
+      <li>
+        <a href="https://blogs.igalia.com/mrego/2019/06/19/speaking-at-css-day-2019/" rel="nofollow noreferrer noopener" target="_blank">Speaking at CSS Day 2019</a> (a post about what it takes to implement and ship a new feature) by Manuel Rego</li>
+      <li>
+        <a href="/blog/OnePlatform.html" rel="nofollow noreferrer noopener" target="_blank">One Platform</a> (a post about resolving historical co-evolutionary oddities in the platform so we can more forward) by <em>Brian Kardell</em>
+      </li>
+      <li>
+        <a href="https://blogs.igalia.com/jfernandez/2019/06/10/a-new-terminal-style-line-breaking-with-css-text/" rel="nofollow noreferrer noopener" target="_blank">A terminal-style line breaking with CSS Text</a> by javif</li>
+      <li>
+        <a href="https://blogs.igalia.com/mrego/2019/01/11/an-introduction-to-css-containment/" rel="nofollow noreferrer noopener" target="_blank">An introduction to CSS Containment</a> by rego</li>
+      <li>
+        <a href="/blog/Beyond.html" rel="nofollow noreferrer noopener" target="_blank">Beyond Browser Vendors</a> (a post the not-often discussed reasons why we get the features that we do, and the changing landscape that enabled new ideas) by <em>Brian Kardell</em>
+      </li>
+      <!-- li>
 			<a href="https://docs.google.com/document/d/1DpwvJsDhMc32UGxxKVo1hGlaYLGwPWIVi37o8nt-pH0" rel="nofollow noreferrer noopener" target="_blank">Google AMP (a review)</a> by cathie, fred and rob</li -->
-
-				</ul>
-			</li>
-
-			</ul>
-			
-		</section>
-	</section>
-	<section class="sectioning">
-		<h3 class="contextual-heading">2020…</h3>
-		<p>So, I think we did some amazing and important things in 2019.  But, as amazing as it was: <em>Just wait until you see what we do 2020</em>. </p>
-
-		<p>In fact, we're excited about so many things, we couldn't even wait to give you a taste...</p>
-
-
-		<blockquote class="twitter-tweet"><p lang="en" dir="ltr">I just published an article about my first large project <a href="https://twitter.com/igalia?ref_src=twsrc%5Etfw">@igalia</a> on my blog: enabling CSS 3D transformations in <a href="https://twitter.com/webkit?ref_src=twsrc%5Etfw">@webkit</a> SVG. I am looking forward to your comments - checkout <a href="https://t.co/SMWXnY5Iwv">https://t.co/SMWXnY5Iwv</a>.<br><br>I am excited :-)</p>— Nikolas Zimmermann (@NikolasZimmerm1) <a href="https://twitter.com/NikolasZimmerm1/status/1205136265835888640?ref_src=twsrc%5Etfw">December 12, 2019</a></blockquote> <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-	</section>
-</section>
-</article></main>
+    </ul>
+  </li>
+</ul>
+</section></section><section class="sectioning"><h3 class="h-">2020…</h3>
+<p>So, I think we did some amazing and important things in 2019. But, as amazing as it was: <em>Just wait until you see what we do 2020</em>.</p>
+<p>In fact, we're excited about so many things, we couldn't even wait to give you a taste...</p>
+<blockquote class="twitter-tweet">
+  <p lang="en" dir="ltr">I just published an article about my first large project <a href="https://twitter.com/igalia?ref_src=twsrc%5Etfw">@igalia</a> on my blog: enabling CSS 3D transformations in <a href="https://twitter.com/webkit?ref_src=twsrc%5Etfw">@webkit</a> SVG. I am looking forward to your comments - checkout <a href="https://t.co/SMWXnY5Iwv">https://t.co/SMWXnY5Iwv</a>.<br><br>I am excited :-)</p>— Nikolas Zimmermann (@NikolasZimmerm1) <a href="https://twitter.com/NikolasZimmerm1/status/1205136265835888640?ref_src=twsrc%5Etfw">December 12, 2019</a></blockquote>
+<script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1220,5 +1372,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

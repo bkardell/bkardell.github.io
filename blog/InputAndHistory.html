@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Design, Input and History">
-    <meta name="twitter:description" content="One of my favorite things to mention to people is all of the problems with the design of <input>. People seem drawn to propose things like that, with a type attribute (or something">
+    <meta name="twitter:description" content="One of my favorite things to mention to people is all of the problems with the design of &lt;input&gt;. People seem drawn to propose things like that, with a type attribute (or something">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,33 +716,29 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 12/09/2026</div><article posted-on="12/09/2026" class="sectioning">
-  <h1 class="contextual-heading">Design, Input and History</h1>
-  <p class="segue">One of my favorite things to mention to people is all of the problems with the design of <code>&lt;input&gt;</code>. People seem drawn to propose things <em>like</em> that, with a <code>type</code> attribute (or something similar) as if it is a pattern that we should follow; however, it's largely agreed among browser folk today that it isn't.</p>
-
-  <p>I've mentioned it several times here and elsewhere, but Monica Dinculescu's talk from 2016 <a href="https://www.youtube.com/watch?v=CG8hbhiSSbc&amp;list=PLjnstNlepBvPwPa9cihpq5Tz5eqpsS659&amp;index=8">Input I &lt;3 You But You're Bringing Me Down</a> is one of the most enjoyable ways to see a lot of the problems that the design of <code>&lt;input&gt;</code> with its significantly different <code>type</code>s caused. Basically, <code>type</code> is too overloaded, and it’s not a great design pattern. Apple rejected the <code>is</code> attribute for not entirely disimilar reasons (see my post <a href="https://bkardell.com/blog/TheWalrus.html"><code>&lt;i is="the walrus&gt;"</code></a>).</p>
-  <p>In 2022 the <a href="https://github.com/w3ctag/design-principles/issues/370">W3C TAG decided to write this down in the Design Principles</a>. I'm glad, it should be documented. Fast forward to today, it's my turn to be on the W3C's Technical Architecture Group (TAG). I know I've not metioned it here before because it feels strange to say, but I've recently been nominated to help work on the <a href="https://w3ctag.github.io/design-principles/">Design Principles</a> document. </p>
-  <p>Where to start? There are, as I sit to write this post, <a href="https://github.com/w3ctag/design-principles/issues/">123 open isssues</a>. That means that about 61% of all issues opened on this repo since it was moved here in 2015 are currently unresolved - so I'd like to improve that. And, in the process I've been looking at a lot of them including some followups on the 2022 issue mentioned above..</p>
-  <p>Those linked issues got me thinking and, as often happens with me, I wondered "how exactly did this happen?" (I like history, but also am keen on a <a href="https://www.chesterton.org/taking-a-fence-down/">Chesterton's Fence</a>-inspired approach to looking at things like this). I had a vague recollection that I'd learned way back that this was a kind of a progressive enhancement design, because HTTP dealt in text,  better ways to just type text input is <en>helpful, but not strictly necessary. But then I started to think about it more - when we did get all of the form stuff?  Does that idea even hold up?  Did we ship a plain <code>&lt;input&gt;</code> type before others?  Why did we wind up with the various <code>&lt;input type=?&gt;</code> values and yet specifically we wound up with <code>&lt;textarea&gt;</code>, but not elements for the other possible type values? Surely there were reasons! What was the debate?</en></p>
-  <p>Now, it's a little hard to parse the history that exists, but keep in mind that the original HTTP only had <code>GET</code> and there were no forms in HTML at all. Tim's notes from CERN in 1992 for HTTP include the idea of <a href="https://www.w3.org/Protocols/HTTP/Methods.html">different methods</a>, so there were already discussions. On Dec 18th 1992 Lou Montulli effectively described the need in terms of "searching" but was describing forms, and 3 days later Tim Berners-Lee replied and used the words "a forms interface" and linked to an already written <a href="http://info.cern.ch/hypertext/WWW/Provider/RadioButtons.html">set of design thoughts</a> which describes more a way to build the URLs, again, for searching. About a month later, Jan 19, 1993, Dave Raggett proposed <code>&lt;queryform&gt;</code> and <code>&lt;input&gt;</code>. <a href="https://lists.w3.org/Archives/Public/www-talk/1993Oct/0154.html">https://lists.w3.org/Archives/Public/www-talk/1993Oct/0154.html</a> On October 11th Marc Andreesen said:</p>
-  <blockquote>
-    <p>I'd like to suggest that multiline text fields have a different type (e.g. "textarea") than single-line fields ("text"), as they really are different types of things, and imply different issues (semantics) for client-side handling.</p>
-  </blockquote>
-  <p>This discussion went on a bit, with some arguing that <code>&lt;input&gt;</code> was just fine for this. But, by the time we got to the HTMLPlus proposal, there were <a href="https://www.w3.org/MarkUp/HTMLPlus/htmlplus_41.html">lots of input types envisioned</a>: <code>text</code>, <code>int</code>, <code>float</code>, <code>date</code>, <code>URL</code>, <code>checkbox</code>, <code>range</code>, <code>image</code>, <code>scribble</code>, <code>audio</code>, <code>submit</code> and <code>reset</code> (except all of them were uppercase, which was the style at the time). Some of these we still don't have today! But... note that that same page in HTMLPlus also contains <code>&lt;textarea&gt;</code> as well as a design note:</p>
-  <blockquote>
-    <p>In the initial design for forms, multi-line text fields were supported by the INPUT element with TYPE=TEXT. Unfortunately, this causes problems for fields with long text values as SGML limits the length of attribute literals. The HTML+ DTD allows for up to 1024 characters (the SGML default is only 240 characters!).</p>
-  </blockquote>
-  <p>It's just a fun little bit of history to share, and to think about. What do you think? Do you wish we didn't have a separate <code>&lt;textarea&gt;</code>? I don't think I do, personally. I'm fine with them being separate, because I see them as very similar, but not the same. Even without the SGML limits that they faced at the time, as an author, I think that embedding lots of text (with newlines) into an attribute would be painful. There are also some difference, as noted, in client side handling between them. For example, the fact that pressing return on an <code>&lt;input&gt;</code> submits the form, but in <code>&lt;textarea&gt;</code> it creates a newline. It seems to me that trying even more complex ways for <code>&lt;input&gt;</code> types to work wouldn't be better.</p>
-  <p>Some of the types are relatively easy to squint at and see why text is attractive - <code>email</code> for example - because a user still inputs the same kind of text regardless, and your server needs to check the input anyway, so this can be a kind of progressive enhancement, as I said. That really helps with the rollout story for new kinds of input. But once you start squinting at it, where do you stop?</p>
-  <p>Imagine that we'd just kept going with <code>&lt;input&gt;</code> types. What if we'd done <code>&lt;select&gt;</code> with <code>&lt;input type="options"&gt;</code> too? In fact, Andreeson <a href="https://lists.w3.org/Archives/Public/www-talk/1993Oct/0140.html">originally tried to put options into an input</a> ala <code>&lt;INPUT TYPE="options" OPTIONS="option1,option2,option3" VALUE="option2" NAME="myoptions"&gt;</code>. I'm glad that we got <code>&lt;select&gt;</code> and <code>&lt;option&gt;</code> instead. But we also could have had <code>&lt;checkbox&gt;</code> and <code>&lt;radio&gt;</code>. In the long run, I think those feel much more desirable to me. </p>
-  <p>I mention all of this to mainly to say that this is a case where there wasn't a perfectly "correct" answer and reasonable people can disagree. The separate <code>&lt;input&gt;</code> and <code>&lt;textarea&gt;</code> elements that we wound up with today can (and do) share a lot of code and specification without literally being the same thing. It also made me realize that it might be handy to add some nuance to the design principles about the fact that it is a living document, and whenever it uses negative examples from the existing platform, it isn't necessarily saying that they are <em>wrong</em> and also to acknowledge that they were often made under vastly different constraints.</p>
- 
-  <p>Good to keep in mind.</p>
-
-  <p class="note">Looking up this stuff used to be harder, if you can believe it. Thanks to the W3C noting that the archives of the <a href="https://www.w3.org/blog/2026/historical-www-talk-archives-made-complete/">www-talk mailing list have been made fully available</a>.</p>
+    <main><div class="posted-on">Posted on 12/09/2026</div><article posted-on="12/09/2026" class="sectioning"><h1 class="h-">Design, Input and History</h1>
+<p class="segue">One of my favorite things to mention to people is all of the problems with the design of <code>&lt;input&gt;</code>. People seem drawn to propose things <em>like</em> that, with a <code>type</code> attribute (or something similar) as if it is a pattern that we should follow; however, it's largely agreed among browser folk today that it isn't.</p>
+<p>I've mentioned it several times here and elsewhere, but Monica Dinculescu's talk from 2016 <a href="https://www.youtube.com/watch?v=CG8hbhiSSbc&amp;list=PLjnstNlepBvPwPa9cihpq5Tz5eqpsS659&amp;index=8">Input I &lt;3 You But You're Bringing Me Down</a> is one of the most enjoyable ways to see a lot of the problems that the design of <code>&lt;input&gt;</code> with its significantly different <code>type</code>s caused. Basically, <code>type</code> is too overloaded, and it’s not a great design pattern. Apple rejected the <code>is</code> attribute for not entirely disimilar reasons (see my post <a href="/blog/TheWalrus.html"><code>&lt;i is="the walrus&gt;"</code></a>).</p>
+<p>In 2022 the <a href="https://github.com/w3ctag/design-principles/issues/370">W3C TAG decided to write this down in the Design Principles</a>. I'm glad, it should be documented. Fast forward to today, it's my turn to be on the W3C's Technical Architecture Group (TAG). I know I've not metioned it here before because it feels strange to say, but I've recently been nominated to help work on the <a href="https://w3ctag.github.io/design-principles/">Design Principles</a> document.</p>
+<p>Where to start? There are, as I sit to write this post, <a href="https://github.com/w3ctag/design-principles/issues/">123 open isssues</a>. That means that about 61% of all issues opened on this repo since it was moved here in 2015 are currently unresolved - so I'd like to improve that. And, in the process I've been looking at a lot of them including some followups on the 2022 issue mentioned above..</p>
+<p>Those linked issues got me thinking and, as often happens with me, I wondered "how exactly did this happen?" (I like history, but also am keen on a <a href="https://www.chesterton.org/taking-a-fence-down/">Chesterton's Fence</a>-inspired approach to looking at things like this). I had a vague recollection that I'd learned way back that this was a kind of a progressive enhancement design, because HTTP dealt in text, better ways to just type text input is <en>helpful, but not strictly necessary. But then I started to think about it more - when we did get all of the form stuff?  Does that idea even hold up?  Did we ship a plain <code>&lt;input&gt;</code> type before others?  Why did we wind up with the various <code>&lt;input type=?&gt;</code> values and yet specifically we wound up with <code>&lt;textarea&gt;</code>, but not elements for the other possible type values? Surely there were reasons! What was the debate?</en></p>
+<p>Now, it's a little hard to parse the history that exists, but keep in mind that the original HTTP only had <code>GET</code> and there were no forms in HTML at all. Tim's notes from CERN in 1992 for HTTP include the idea of <a href="https://www.w3.org/Protocols/HTTP/Methods.html">different methods</a>, so there were already discussions. On Dec 18th 1992 Lou Montulli effectively described the need in terms of "searching" but was describing forms, and 3 days later Tim Berners-Lee replied and used the words "a forms interface" and linked to an already written <a href="http://info.cern.ch/hypertext/WWW/Provider/RadioButtons.html">set of design thoughts</a> which describes more a way to build the URLs, again, for searching. About a month later, Jan 19, 1993, Dave Raggett proposed <code>&lt;queryform&gt;</code> and <code>&lt;input&gt;</code>. <a href="https://lists.w3.org/Archives/Public/www-talk/1993Oct/0154.html">https://lists.w3.org/Archives/Public/www-talk/1993Oct/0154.html</a> On October 11th Marc Andreesen said:</p>
+<blockquote>
+<p>I'd like to suggest that multiline text fields have a different type (e.g. "textarea") than single-line fields ("text"), as they really are different types of things, and imply different issues (semantics) for client-side handling.</p>
+</blockquote>
+<p>This discussion went on a bit, with some arguing that <code>&lt;input&gt;</code> was just fine for this. But, by the time we got to the HTMLPlus proposal, there were <a href="https://www.w3.org/MarkUp/HTMLPlus/htmlplus_41.html">lots of input types envisioned</a>: <code>text</code>, <code>int</code>, <code>float</code>, <code>date</code>, <code>URL</code>, <code>checkbox</code>, <code>range</code>, <code>image</code>, <code>scribble</code>, <code>audio</code>, <code>submit</code> and <code>reset</code> (except all of them were uppercase, which was the style at the time). Some of these we still don't have today! But... note that that same page in HTMLPlus also contains <code>&lt;textarea&gt;</code> as well as a design note:</p>
+<blockquote>
+<p>In the initial design for forms, multi-line text fields were supported by the INPUT element with TYPE=TEXT. Unfortunately, this causes problems for fields with long text values as SGML limits the length of attribute literals. The HTML+ DTD allows for up to 1024 characters (the SGML default is only 240 characters!).</p>
+</blockquote>
+<p>It's just a fun little bit of history to share, and to think about. What do you think? Do you wish we didn't have a separate <code>&lt;textarea&gt;</code>? I don't think I do, personally. I'm fine with them being separate, because I see them as very similar, but not the same. Even without the SGML limits that they faced at the time, as an author, I think that embedding lots of text (with newlines) into an attribute would be painful. There are also some difference, as noted, in client side handling between them. For example, the fact that pressing return on an <code>&lt;input&gt;</code> submits the form, but in <code>&lt;textarea&gt;</code> it creates a newline. It seems to me that trying even more complex ways for <code>&lt;input&gt;</code> types to work wouldn't be better.</p>
+<p>Some of the types are relatively easy to squint at and see why text is attractive - <code>email</code> for example - because a user still inputs the same kind of text regardless, and your server needs to check the input anyway, so this can be a kind of progressive enhancement, as I said. That really helps with the rollout story for new kinds of input. But once you start squinting at it, where do you stop?</p>
+<p>Imagine that we'd just kept going with <code>&lt;input&gt;</code> types. What if we'd done <code>&lt;select&gt;</code> with <code>&lt;input type="options"&gt;</code> too? In fact, Andreeson <a href="https://lists.w3.org/Archives/Public/www-talk/1993Oct/0140.html">originally tried to put options into an input</a> ala <code>&lt;INPUT TYPE="options" OPTIONS="option1,option2,option3" VALUE="option2" NAME="myoptions"&gt;</code>. I'm glad that we got <code>&lt;select&gt;</code> and <code>&lt;option&gt;</code> instead. But we also could have had <code>&lt;checkbox&gt;</code> and <code>&lt;radio&gt;</code>. In the long run, I think those feel much more desirable to me.</p>
+<p>I mention all of this to mainly to say that this is a case where there wasn't a perfectly "correct" answer and reasonable people can disagree. The separate <code>&lt;input&gt;</code> and <code>&lt;textarea&gt;</code> elements that we wound up with today can (and do) share a lot of code and specification without literally being the same thing. It also made me realize that it might be handy to add some nuance to the design principles about the fact that it is a living document, and whenever it uses negative examples from the existing platform, it isn't necessarily saying that they are <em>wrong</em> and also to acknowledge that they were often made under vastly different constraints.</p>
+<p>Good to keep in mind.</p>
+<p class="note">Looking up this stuff used to be harder, if you can believe it. Thanks to the W3C noting that the archives of the <a href="https://www.w3.org/blog/2026/historical-www-talk-archives-made-complete/">www-talk mailing list have been made fully available</a>.</p>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1004,5 +1250,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

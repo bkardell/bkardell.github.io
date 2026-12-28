@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Listen up: Web Speech APIs Part III">
-    <meta name="twitter:description" content="This is part of a series about making the browser speak and listen to speech. In my last post You Don't Say: Web Speech APIs Part II, I talked about how I'm personally papering ove">
+    <meta name="twitter:description" content="This is part of a series about making the browser speak and listen to speech. In my last post You Don&#39;t Say: Web Speech APIs Part II, I talked about how I&#39;m personally papering ove">
     <meta name="twitter:image" content="../media/mic-permission-granted.png">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,7 +503,113 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
+    <link rel="stylesheet" href="/code.css">
+    <script type="module" src="/microlighter/microlighter.min.js"></script>
     <style> 
       .captioned-image { font-size: 0.9rem; }
       .thanksTo { font-style: italic; font-size: 0.8rem; }
@@ -406,8 +646,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +688,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -467,56 +719,23 @@ America (art for sale)</a></li>
   }, 1000);
 </script>
     <main><div class="posted-on">Posted on 08/25/2017</div><article posted-on="08/25/2017" class="sectioning">
-  <h1 class="contextual-heading">Listen up: Web Speech APIs Part III</h1>
-  <p class="segue">This is part of a series about making the browser speak and listen to speech. In my last post <a href="https://bkardell.com/blog/Basic-Voice-Speaker.html">You Don't Say: Web Speech APIs Part II</a>, I talked about how I'm personally papering over what
+  <h1 class="h-">Listen up: Web Speech APIs Part III</h1>
+  <p class="segue">This is part of a series about making the browser speak and listen to speech. In my last post <a href="/blog/Basic-Voice-Speaker.html">You Don't Say: Web Speech APIs Part II</a>, I talked about how I'm personally papering over what
     we "have" today with regard to making the browser "talk" and why. In this post I'll talk about the other end of that: <em>listening</em> or <em>speech-to-text</em>.</p>
 
-  <script src="../prism.js"></script>
-  <link rel="stylesheet" href="../prism.css">
+  
+  
+  
   <script src="../test/speaking/basic-voice-speaker-ii.js"></script>
-  <style>
-    .note {
-      background-color: rgba(255, 255, 0, 0.24);
-      padding: 1rem;
-      font-style: italic;
-    }
-    .note::before {
-      content: 'Note';
-      font-size: 0.8rem;
-      background-color: black;
-      color: white;
-      padding: 0.25rem;
-      margin-right: 0.5rem;
-    }
-    .output {
-      margin-left: 1rem;
-      font-family: "Courier New", Courier, monospace;
-    }
-    pre code.output {
-      font-size: 0.7rem;
-      border-left: 1px dotted gray;
-      padding-left: 1rem;
-      display: block;
-    }
 
-    .spec-quote {
-      display: block;
-      margin: 1rem;
-    }
-  </style>
   <script>
-    document.body.addEventListener("click", function(evt) {
+    document.body.addEventListener("click", function (evt) {
       if (evt.target.classList.contains("run")) {
-        let clone = document.importNode(
-          evt.target.previousElementSibling.content,
-          true
-        );
+        let clone = document.importNode(evt.target.previousElementSibling.content, true);
         document.body.appendChild(clone);
       } else if (evt.target.classList.contains("cancel")) {
         speechSynthesis.cancel();
-        speechSynthesis.speak(
-          new SpeechSynthesisUtterance("normalcy should be restored")
-        );
+        speechSynthesis.speak(new SpeechSynthesisUtterance("normalcy should be restored"));
       }
     });
   </script>
@@ -527,7 +746,7 @@ America (art for sale)</a></li>
 
 
   <section class="sectioning">
-    <h2 class="contextual-heading">Let's get started</h2>
+    <h2 class="h-">Let's get started</h2>
     <p>Ok, so first things first: <code>webkitSpeechRecognition</code>. This is the thing that makes recognition possible. There are a number of really good articles that will tell you that you should have a line that looks something like this:
     </p>
 
@@ -555,81 +774,81 @@ const recognition = new webkitSpeechRecognition();
     <p>
       But this is just creating an interface for you, it's not <em>actually doing</em> anything yet.
 
-      </p><section class="sectioning">
-        <h3 class="contextual-heading">Events</h3>
-        <p>In order to actually do anything with it, we're going to want to tell this recognizer what we actually want from it via attaching some listeners to it. There are a lot of events that we can plug into, as you will see below but in practice I haven't
-          personally required many of them.</p>
+    </p><section class="sectioning">
+      <h3 class="h-">Events</h3>
+      <p>In order to actually do anything with it, we're going to want to tell this recognizer what we actually want from it via attaching some listeners to it. There are a lot of events that we can plug into, as you will see below but in practice I haven't
+        personally required many of them.</p>
 
-        <ul>
-          <li><code>audiostart</code> "Fired when the user agent has started to capture audio."</li>
-          <li><code>soundstart</code> "Fired when some sound, possibly speech, has been detected."</li>
-          <li><code>speechstart</code> "Fired when the speech that will be used for speech recognition has started."</li>
-          <li><code>speechend</code> "Fired when the speech that will be used for speech recognition has ended."</li>
-          <li><code>soundend</code> "Fired when some sound is no longer detected."</li>
-          <li><code>audioend</code> "Fired when the user agent has finished capturing audio."</li>
-          <li><code>result</code> "Fired when the speech recognizer returns a result." </li>
-          <li><code>nomatch</code> Don't worry about this one for now, we'll come back to it.</li>
-          <li><code>error</code> "Fired when a speech recognition error occurs."</li>
-          <li><code>start</code> "Fired when the recognition service has begun to listen to the audio with the intention of recognizing"</li>
-          <li><code>end</code> "Fired when the service has disconnected"</li>
-        </ul>
+      <ul>
+        <li><code>audiostart</code> "Fired when the user agent has started to capture audio."</li>
+        <li><code>soundstart</code> "Fired when some sound, possibly speech, has been detected."</li>
+        <li><code>speechstart</code> "Fired when the speech that will be used for speech recognition has started."</li>
+        <li><code>speechend</code> "Fired when the speech that will be used for speech recognition has ended."</li>
+        <li><code>soundend</code> "Fired when some sound is no longer detected."</li>
+        <li><code>audioend</code> "Fired when the user agent has finished capturing audio."</li>
+        <li><code>result</code> "Fired when the speech recognizer returns a result." </li>
+        <li><code>nomatch</code> Don't worry about this one for now, we'll come back to it.</li>
+        <li><code>error</code> "Fired when a speech recognition error occurs."</li>
+        <li><code>start</code> "Fired when the recognition service has begun to listen to the audio with the intention of recognizing"</li>
+        <li><code>end</code> "Fired when the service has disconnected"</li>
+      </ul>
 
-        <p>A few of these are self explanatory in terms of their lifecycle: Starts have to occur before their corresponding ends. However, one could be forgiven for wondering, for example, "which happens first according to these descriptions? audio start
-          or sound start?" To answer your question, let me just quote the spec:
+      <p>A few of these are self explanatory in terms of their lifecycle: Starts have to occur before their corresponding ends. However, one could be forgiven for wondering, for example, "which happens first according to these descriptions? audio start
+        or sound start?" To answer your question, let me just quote the spec:
 
-          <span class="spec-quote">Unless specified below, the ordering of the different events is undefined. For example, some implementations may fire audioend before speechstart or speechend if the audio detector is client-side and the speech detector is server-side.</span>
-        </p>
+        <span class="spec-quote">Unless specified below, the ordering of the different events is undefined. For example, some implementations may fire audioend before speechstart or speechend if the audio detector is client-side and the speech detector is server-side.</span>
+      </p>
 
-        <p class="note">If you're thinking to yourself: "Wow, that seems potentially really confusing and hard to work with," same.</p>
-      </section>
+      <p class="note">If you're thinking to yourself: "Wow, that seems potentially really confusing and hard to work with," same.</p>
+    </section>
 
 
-      <section class="sectioning">
-        <h3 class="contextual-heading">Methods</h3>
-        <p>
-          The recognition object also has 3 methods in charge of whether it is actively listening and feeding things to the above events:
-        </p>
+    <section class="sectioning">
+      <h3 class="h-">Methods</h3>
+      <p>
+        The recognition object also has 3 methods in charge of whether it is actively listening and feeding things to the above events:
+      </p>
 
-        <ul>
-          <li><code>start</code></li>
-          <li><code>stop</code></li>
-          <li><code>abort</code></li>
-        </ul>
+      <ul>
+        <li><code>start</code></li>
+        <li><code>stop</code></li>
+        <li><code>abort</code></li>
+      </ul>
 
-        <p>
-          If you're wondering what the difference between <em>stop</em> and <em>abort</em> is, it's actually pretty simple.: Stop means stop listening, but not stop processing and feeding any pending events to its listeners. Abort is a hard disconnect
-          of all the things.
-        </p>
-      </section>
+      <p>
+        If you're wondering what the difference between <em>stop</em> and <em>abort</em> is, it's actually pretty simple.: Stop means stop listening, but not stop processing and feeding any pending events to its listeners. Abort is a hard disconnect
+        of all the things.
+      </p>
+    </section>
 
-      <p>So, at it's most basic: You create a recognizer, add some listeners and call <code>.start()</code> and you should get some results until they are again disconnected (we'll come back to that in a moment)</p>
+    <p>So, at it's most basic: You create a recognizer, add some listeners and call <code>.start()</code> and you should get some results until they are again disconnected (we'll come back to that in a moment)</p>
 
-      <section class="sectioning">
-        <h3 class="contextual-heading">Starting up</h3>
-        <p>Before we set up an example, it's worth explaining that this feature is "different". <em>Playing</em> some media is something that has been a part of the Web for a really long time, it's not something that requires a special permission. But
-          <em>listening to your microphone</em> is different, as it should be. That's something that the user has to explicitly give permission for and be made aware when it's happening. As such, when you call <code>.start()</code> Chrome will ask the
-          user if it's ok for this website to use the mic. Keep in mind, they could well say "no" so you'll want to prepare for that eventuality - it will call the error handler with the <code>event.error</code> property of <code>not-allowed</code>.</p>
+    <section class="sectioning">
+      <h3 class="h-">Starting up</h3>
+      <p>Before we set up an example, it's worth explaining that this feature is "different". <em>Playing</em> some media is something that has been a part of the Web for a really long time, it's not something that requires a special permission. But
+        <em>listening to your microphone</em> is different, as it should be. That's something that the user has to explicitly give permission for and be made aware when it's happening. As such, when you call <code>.start()</code> Chrome will ask the
+        user if it's ok for this website to use the mic. Keep in mind, they could well say "no" so you'll want to prepare for that eventuality - it will call the error handler with the <code>event.error</code> property of <code>not-allowed</code>.</p>
 
-        <p>Even this, however, is incomplete. "Ok to access the mic" is a pretty 'simple' answer, but it's far reaching. If I want to be able to click a field and speak into it (like Google search on Android), does that mean I am also giving permission to
-          listen to the conversations in the room at all other times as long as there's a tab open? That sounds terrible in most use cases, but there are use cases that are kind of almost that. This is tricky to manage, as you can imagine, so the draft
-          and implementation say that the UA (browser) has to indicate to the user when it is and isn't actually listening and it has to stop when the tab is no longer active. This can take a few different forms, and we'll come back to that - but generally
-          speaking, Chrome on the desktop will (currently) give a user two indicators that distinguish the difference between these two things.</p>
+      <p>Even this, however, is incomplete. "Ok to access the mic" is a pretty 'simple' answer, but it's far reaching. If I want to be able to click a field and speak into it (like Google search on Android), does that mean I am also giving permission to
+        listen to the conversations in the room at all other times as long as there's a tab open? That sounds terrible in most use cases, but there are use cases that are kind of almost that. This is tricky to manage, as you can imagine, so the draft
+        and implementation say that the UA (browser) has to indicate to the user when it is and isn't actually listening and it has to stop when the tab is no longer active. This can take a few different forms, and we'll come back to that - but generally
+        speaking, Chrome on the desktop will (currently) give a user two indicators that distinguish the difference between these two things.</p>
 
-        <div class="captioned-image" style="background-color: inherit;">
-          <img src="../media/mic-permission-granted.png" alt=""> Once the user has given permission, in the right of the address bar, it will say it is accessing the mic. That doesn't mean actively listening for speech.<p></p>
-    </div>
+      <div class="captioned-image" style="background-color: inherit;">
+        <img src="../media/mic-permission-granted.png" alt=""> Once the user has given permission, in the right of the address bar, it will say it is accessing the mic. That doesn't mean actively listening for speech.<p></p>
+      </div>
 
-    <div class="captioned-image" style="background-color: inherit;">
-      <img src="../media/actively-listening-to-mic.png" alt=""> Once we actively start listening, in the tab itself, it will show a red "recording" dot. This dot will disappear when we stop.<p></p>
-    </div>
+      <div class="captioned-image" style="background-color: inherit;">
+        <img src="../media/actively-listening-to-mic.png" alt=""> Once we actively start listening, in the tab itself, it will show a red "recording" dot. This dot will disappear when we stop.<p></p>
+      </div>
 
-    <p class="note">I personally have trouble believing that the average user will really understand the difference without some training which could happen the first time the mic permission is granted or something, but I've never seen. I'm also not entirely sure how
-      this translates for someone who can't actually see the screen, for example. This is interesting, because that is actually the default assumption on mobile so, on Android it will play audible listening/done listening tones. I'll come back to why
-      this too is currently imperfect, but let's move one.</p>
+      <p class="note">I personally have trouble believing that the average user will really understand the difference without some training which could happen the first time the mic permission is granted or something, but I've never seen. I'm also not entirely sure how
+        this translates for someone who can't actually see the screen, for example. This is interesting, because that is actually the default assumption on mobile so, on Android it will play audible listening/done listening tones. I'll come back to why
+        this too is currently imperfect, but let's move one.</p>
     </section>
 
     <section class="sectioning">
-      <h3 class="contextual-heading">The most basic example</h3>
+      <h3 class="h-">The most basic example</h3>
       <p>Alright, so now you know what to expect, as a user and we know basically what the API looks like, let's talk about code.</p>
 
       <pre><code class="language-javascript">
@@ -655,37 +874,35 @@ recognition.onresult = (evt) =&gt; {
 recognition.start()
                 </code></pre>
       <template>
-                    <script>
-                    (function () {
-                        const recognition = new webkitSpeechRecognition(),
-                              basicExampleOut = document.querySelector('#basicExampleOut')
+        <script>
+(function () {
+  const recognition = new webkitSpeechRecognition(),
+    basicExampleOut = document.querySelector("#basicExampleOut");
 
-                        recognition.onerror = (evt) => {
-                            if (evt.error == 'not-allowed') {
-                                basicExampleOut.innerText =
-                                    `I can't listen if you don't grant me permission :(`
-                            } else {
-                                basicExampleOut.innerText =
-                                    `Whoops I got an ${evt.error} error`
-                            }
-                        }
+  recognition.onerror = (evt) => {
+    if (evt.error == "not-allowed") {
+      basicExampleOut.innerText = `I can't listen if you don't grant me permission :(`;
+    } else {
+      basicExampleOut.innerText = `Whoops I got an ${evt.error} error`;
+    }
+  };
 
-                        recognition.onresult = (evt) => {
-                            // What is this crazy thing?! Don't worry, we'll get to it.
-                            let whatIHeard = evt.results[0][0].transcript
-                            basicExampleOut.innerText = whatIHeard
-                        }
+  recognition.onresult = (evt) => {
+    // What is this crazy thing?! Don't worry, we'll get to it.
+    let whatIHeard = evt.results[0][0].transcript;
+    basicExampleOut.innerText = whatIHeard;
+  };
 
-                        recognition.start()
-                    }())
-                    </script>
-                </template>
+  recognition.start();
+})();
+        </script>
+      </template>
       <button class="run">Run this and say something</button><span class="output" id="basicExampleOut">Some output will come here</span>
 
       <p>Note that once you got a result, it stopped listening for more results automatically. By default, this is how it works. Now let's talk about that crazy <code>evt.results[0][0].transcript</code> thing.</p>
 
       <section class="sectioning">
-        <h4 class="contextual-heading"><code>evt.results</code></h4>
+        <h4 class="h-"><code>evt.results</code></h4>
         <p><code>evt.results</code> is, as you might have guessed a collection. Unfortunately, it is not a true <code>Array</code> (very sadly since other things in the TTS portions covered in previous articles are) but another weird array-like thing called
           a <code>SpeechRecognitionResults</code>. By default, it will have exactly one item. It contains, in turn, individial <code>SpeechRecognitionResult</code> objects.</p>
 
@@ -695,7 +912,7 @@ recognition.start()
         <p><code>SpeechRecognitionAlternative</code> is really the 'thing' that you want and <code>.transcript</code> is the text it transcribed from what it heard on the mic. This object also has property called <code>confidence</code> which is a numeric
           value between 0 and 1 representing how confident the recogntion system is that it got that right.</p>
 
-            <pre><code class="language-javascript">
+        <pre><code class="language-javascript">
 recognition.onresult = (evt) =&gt; {
         // evt.results is an array-like collection of
         // SpeechRecognitionResult objects
@@ -718,11 +935,11 @@ recognition.onresult = (evt) =&gt; {
           next property/example to see why..</p>
 
         <section class="sectioning">
-            <h5 class="contextual-heading">Max Alternatives</h5>
+          <h5 class="h-">Max Alternatives</h5>
 
-            <p>The recognizer we set up has a property called <code>maxAlternatives</code> which is a numeric value indicating how many alternatives we're willing to receive. Let's take the following example:</p>
+          <p>The recognizer we set up has a property called <code>maxAlternatives</code> which is a numeric value indicating how many alternatives we're willing to receive. Let's take the following example:</p>
 
-            <pre><code class="language-javascript">
+          <pre><code class="language-javascript">
 var recog = new webkitSpeechRecognition()
 recog.maxAlternatives = 10
 recog.onerror = (evt) =&gt; {
@@ -741,8 +958,8 @@ recog.onresult = (evt) =&gt; {
 recog.start()
             </code></pre>
 
-            <p>If I run this in Chrome, on my desktop mac, and then say "Tutu" it will log something <em>like</em> this:</p>
-            <pre><code class="output">confidence: 0.7706348896026611
+          <p>If I run this in Chrome, on my desktop mac, and then say "Tutu" it will log something <em>like</em> this:</p>
+          <pre><code class="output">confidence: 0.7706348896026611
 transcript: "tutu"
 
 confidence: 0.9056409001350403
@@ -772,68 +989,68 @@ transcript: "to 2"
 confidence: 0.9352703094482422
 transcript: "tu tu"</code></pre>
 
-                <p>If, however, I run the same code and say "Desmond Tutu", I get only a single result:</p>
-                <pre><code class="output">confidence: 0.9614496827125549
+          <p>If, however, I run the same code and say "Desmond Tutu", I get only a single result:</p>
+          <pre><code class="output">confidence: 0.9614496827125549
         transcript: "Desmond Tutu"</code></pre>
-                <p>So, as you can see, speech can be ambiguous and depending on the quality of the implementation of the thing transcribing speech and the amount of context you hand them, the quality of the mic and the voice/pronounciation/accent of the speaker, they may be able to, or want to give you alternatives if they can't be very sure.  And - well - if you're into that sort of thing and prepared to deal with that yourself, that's pretty cool.</p>
+          <p>So, as you can see, speech can be ambiguous and depending on the quality of the implementation of the thing transcribing speech and the amount of context you hand them, the quality of the mic and the voice/pronounciation/accent of the speaker, they may be able to, or want to give you alternatives if they can't be very sure.  And - well - if you're into that sort of thing and prepared to deal with that yourself, that's pretty cool.</p>
 
-                <p>Ok, but what about that <code>SpeechRecognitionResults</code> thing... Why is <em>that</em> an array-like??  Why do we still grab the first one in that last example?  Hang in there...</p>
-            </section>
-
-            <section class="sectioning">
-                <h5 class="contextual-heading"><code>.continuous</code></h5>
-                <p>The recognizer you create also has a <code>.continuous</code> property which, by default is false.  The idea is that there are use cases (like dictation) in which once the user has indicated that they want the program to start listening, we do not actually want it to stop (or miss anything) until it's told to. That's "continuous mode".</p>
-
-                <p>If the "continuous mode" flag is set then <code>evt.results</code> will have one more item each time and you'll want the <code>evt.results[evt.results.length-1]</code> to get 'this one'.</p>
-
-                <p class="note">Chrome on the desktop's implementation is buggy and shows it still
-                recording after page refresh despite the fact that you have no way to now tell it to stop
-                or to get the results it's grabbing anymore.  Basically, you have to kill the tab to
-                get it to stop as far as I can tell, which seems awful.</p>
-
-
-                <p class="note">Firefox doesn't support this.  They say you can have the handling of one
-                result just start listening again.  That is indeed much simpler, probably much easier on
-                the memory and very nearly approximate - except on mobile where start/stop listening
-                is accompanied by audible tones.</p>
-
-            </section>
+          <p>Ok, but what about that <code>SpeechRecognitionResults</code> thing... Why is <em>that</em> an array-like??  Why do we still grab the first one in that last example?  Hang in there...</p>
         </section>
-
 
         <section class="sectioning">
-            <h4 class="contextual-heading">"Other" bits</h4>
-            <p><code>SpeechRecognition</code> (the recognizer object you create) has some 'other bits' too...</p>
+          <h5 class="h-"><code>.continuous</code></h5>
+          <p>The recognizer you create also has a <code>.continuous</code> property which, by default is false.  The idea is that there are use cases (like dictation) in which once the user has indicated that they want the program to start listening, we do not actually want it to stop (or miss anything) until it's told to. That's "continuous mode".</p>
+
+          <p>If the "continuous mode" flag is set then <code>evt.results</code> will have one more item each time and you'll want the <code>evt.results[evt.results.length-1]</code> to get 'this one'.</p>
+
+          <p class="note">Chrome on the desktop's implementation is buggy and shows it still
+            recording after page refresh despite the fact that you have no way to now tell it to stop
+            or to get the results it's grabbing anymore.  Basically, you have to kill the tab to
+            get it to stop as far as I can tell, which seems awful.</p>
 
 
-            <p>There's a <code>.lang</code> property.  Like speech, it defaults to the document language and can be a string representing a <a href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47 language tag</a> (like en-US) which changes the dictionaries it's recognizing against.  So, setting it to <code>it</code>, will make it recognize Italian, but not English or Japanese.</p>
-
-            <p class="note">As it was with utterances, setting this to something invalid, like for example,
-            "Pittsburghese" will simply cause it to use the default.</p>
-
-            <p>There's a <code>.serviceURI</code> property which is supposed to let you
-            choose which recognition service to use if not the default one.
-            In theory, being a <code>URI</code> it can be either a
-            local service or a remote URL. </p>
-
-            <p class="note"> In theory, it would also "work" - but it seems to be ignored
-            entirely in Chrome and so I see little point in saying much more about it here.</p>
-
-            <p>There's a <code>.grammars</code> property which is another array-like called a <code>SpeechGrammarList</code> with two methods for modifying it: <code>.addFromURI(in DOMString src,
-                        optional float weight)</code> and <code>.addFromString(in DOMString string,
-                        optional float weight)</code>.  The idea here is to allow you to express
-                        domain specific grammars as a kind of weighted rule-set.</p>
-            <p class="note">As near as I can tell, here's what the draft as to say about what grammars are supported: <code style="font-style: normal" aria-hidden="true">¯\_(ツ)_/¯</code><span class="sr-only">shrug</span>.
-            You'll see some examples (for example on MDN) that show these using, for example, JSGF (Java Speech Grammar Format).  Note, that's not really a 'standard' as far as I can tell either, there's a W3C note about it. In any case, it's unspecified currently how it will work <em>without</em> a grammar or entirely how those should work and <em>in practice</em> in Chrome I was unable to find any difference at all whether you set it or not, so again, little point in saying more about it here and now beyond that.</p>
+          <p class="note">Firefox doesn't support this.  They say you can have the handling of one
+            result just start listening again.  That is indeed much simpler, probably much easier on
+            the memory and very nearly approximate - except on mobile where start/stop listening
+            is accompanied by audible tones.</p>
 
         </section>
+      </section>
+
+
+      <section class="sectioning">
+        <h4 class="h-">"Other" bits</h4>
+        <p><code>SpeechRecognition</code> (the recognizer object you create) has some 'other bits' too...</p>
+
+
+        <p>There's a <code>.lang</code> property.  Like speech, it defaults to the document language and can be a string representing a <a href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47 language tag</a> (like en-US) which changes the dictionaries it's recognizing against.  So, setting it to <code>it</code>, will make it recognize Italian, but not English or Japanese.</p>
+
+        <p class="note">As it was with utterances, setting this to something invalid, like for example,
+          "Pittsburghese" will simply cause it to use the default.</p>
+
+        <p>There's a <code>.serviceURI</code> property which is supposed to let you
+          choose which recognition service to use if not the default one.
+          In theory, being a <code>URI</code> it can be either a
+          local service or a remote URL. </p>
+
+        <p class="note"> In theory, it would also "work" - but it seems to be ignored
+          entirely in Chrome and so I see little point in saying much more about it here.</p>
+
+        <p>There's a <code>.grammars</code> property which is another array-like called a <code>SpeechGrammarList</code> with two methods for modifying it: <code>.addFromURI(in DOMString src,
+            optional float weight)</code> and <code>.addFromString(in DOMString string,
+            optional float weight)</code>.  The idea here is to allow you to express
+          domain specific grammars as a kind of weighted rule-set.</p>
+        <p class="note">As near as I can tell, here's what the draft as to say about what grammars are supported: <code style="font-style: normal" aria-hidden="true">¯\_(ツ)_/¯</code><span class="sr-only">shrug</span>.
+          You'll see some examples (for example on MDN) that show these using, for example, JSGF (Java Speech Grammar Format).  Note, that's not really a 'standard' as far as I can tell either, there's a W3C note about it. In any case, it's unspecified currently how it will work <em>without</em> a grammar or entirely how those should work and <em>in practice</em> in Chrome I was unable to find any difference at all whether you set it or not, so again, little point in saying more about it here and now beyond that.</p>
+
+      </section>
 
     </section>
 
     <section class="sectioning">
-      <h3 class="contextual-heading">Wrapping up</h3>
+      <h3 class="h-">Wrapping up</h3>
       <p>So, it's interesting.  It works experimentally, if you can use only the parts that work.  It isn't nearly as far along 'in practice' as the text-to-speech APIs and even the limited implementations we have have some wonky bits... In my next post, I'll talk about how I am dealing with the wonky bits of this,
-      and putting together some interesting things you can do with it.
+        and putting together some interesting things you can do with it.
       </p>
     </section>
 
@@ -842,7 +1059,7 @@ transcript: "tu tu"</code></pre>
 
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1354,5 +1571,4 @@ transcript: "tu tu"</code></pre>
 
     })
   </script>
-
-</body></html>
+</html>

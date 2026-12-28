@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Open Prioritization First Experiment Wrap Up">
-    <meta name="twitter:description" content="Earlier this year, Igalia launched an experiment called &quot;Open Prioritization&quot; which, effectively, lets us pull money together to prioritize work on a feature in web browsers.  In t">
+    <meta name="twitter:description" content="Earlier this year, Igalia launched an experiment called &quot;Open Prioritization&quot; which, effectively, lets us pull money together to prioritize work on a feature in web browsers. In th">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,64 +716,62 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 11/20/2020</div><article posted-on="11/20/2020" class="sectioning">
-  <h1 class="contextual-heading">Open Prioritization First Experiment Wrap Up</h1>
-  <p class="segue">Earlier this year, Igalia launched an experiment called "Open Prioritization" which, effectively, lets us pull money together to prioritize work on a feature in web browsers.  In this piece I'll talk about the outcome, lessons learned along the way and next steps.
-  </p>
- 
-  <p>
-  Our Open Prioritization experiment was a pretty big idea.  On the surface, it seems to be asking a pretty simple question: "Could we crowdfund some development work on browser?"  However, it was quite a bit more involved in its goals, because there is a lot more hiding behind that question than meets the eye, and most of it is kind of difficult to talk about in purely theoretical ways. I'll get into all of that in a minute, but let's start with the results...</p>
-
-  <section class="sectioning">
-<h2 class="contextual-heading">One project advances: <code>:focus-visible</code></h2>
-
-<p>We began the experiment with six possible things we would try to crowdfund, and I'm pleased to say that one <em>will</em> advance: <code>:focus-visible</code> in WebKit.  </p>
-
-<p>We are working with Open Collective on next steps as it involves some decision making on how we manage future experiments and a bigger idea too.  However, very soon this will shift from a <em>pledged</em> collective which just asked "would you financially support this project if it were to be offered?" to a proper way to collect funds for it.  If you pledged, you will receive an contact when it's ready asking you to fulfill your pledge with information on how.  We will also write a post when that happens as it's likely that at least some people will not come back and fulfill their pledge.</p>
-
-<p>As soon as this begins and enough funds are available, it will enter our developers work queue and as staff frees up, they will shift to begin work on implementing this in WebKit!    </p>
-
+    <main><div class="posted-on">Posted on 11/20/2020</div><article posted-on="11/20/2020" class="sectioning"><h1 class="h-">Open Prioritization First Experiment Wrap Up</h1>
+<p class="segue">Earlier this year, Igalia launched an experiment called "Open Prioritization" which, effectively, lets us pull money together to prioritize work on a feature in web browsers. In this piece I'll talk about the outcome, lessons learned along the way and next steps.</p>
+<p>Our Open Prioritization experiment was a pretty big idea. On the surface, it seems to be asking a pretty simple question: "Could we crowdfund some development work on browser?" However, it was quite a bit more involved in its goals, because there is a lot more hiding behind that question than meets the eye, and most of it is kind of difficult to talk about in purely theoretical ways. I'll get into all of that in a minute, but let's start with the results...</p>
+<section class="sectioning"><h2 class="h-">One project advances: <code>:focus-visible</code></h2>
+<p>We began the experiment with six possible things we would try to crowdfund, and I'm pleased to say that one <em>will</em> advance: <code>:focus-visible</code> in WebKit.</p>
+<p>We are working with Open Collective on next steps as it involves some decision making on how we manage future experiments and a bigger idea too. However, very soon this will shift from a <em>pledged</em> collective which just asked "would you financially support this project if it were to be offered?" to a proper way to collect funds for it. If you pledged, you will receive an contact when it's ready asking you to fulfill your pledge with information on how. We will also write a post when that happens as it's likely that at least some people will not come back and fulfill their pledge.</p>
+<p>As soon as this begins and enough funds are available, it will enter our developers work queue and as staff frees up, they will shift to begin work on implementing this in WebKit!</p>
 <p>We did it! We at Igalia would like to say a giant "thank you" for all of those who helped support these efforts in improving our commons.</p>
-<section class="sectioning">
-<h3 class="contextual-heading">Retrospective</h3>
-
-<p>Let's talk about some of those bigger ideas this experiment was aiming to look at, and lessons we learned along the way, in retrospect...  </p>
-
+<section class="sectioning"><h3 class="h-">Retrospective</h3>
+<p>Let's talk about some of those bigger ideas this experiment was aiming to look at, and lessons we learned along the way, in retrospect...</p>
 <ul>
-<li><p><strong>Resources are finite. Prioritization is hard.</strong> No matter how big the budget, resources are still finite and work has to be prioritized. Even with only a few choices on the table to choose from, it's not necessarily easy or plain what to choose because there isn't a "right" answer.  </p></li>
-<li><p><strong>There are reasonable arguments for prioritizing different things</strong>.  The two finalists both had strong arguments from different angles, but even a step back - at least <em>some</em> people  chose to pledge to something <em>else</em>.  Some thought that  supporting SVG path syntax in CSS was the best choice. They only pledged to that one. Many of these were final implementations, but this wasn't.  Some people thought that advancing <em>new</em> things that no one else seems to be advancing was the way to go.  Others supported it because they thought that it was really important to boost ones that are help Mozilla.  There just weren't <em>enough</em> people either seeing or agreeing with that weighting of things.</p></li>
-<li><p><strong>Cost is a <em>factor</em></strong> It's not an exclusive factor - the cheapest option by far (SVG Path in CSS/Mozilla) was eliminated earlier.  There are other reasons <code>:focus-visible</code> made some giant leaps too, but - at the end of the day the bar was also just lower.  The second place project never actually managed to pull ahead, depite hoving more actual pledged dollars at one point.</p></li>
-<li><p><strong>Investing with uncertainty is especially hard</strong> .  Just last week, Twitter exploded with excitement that Google was going to prototype some high level stuff with Container Queries. Fundamental to Google's intent is <em>CSS containment in a single direction</em>.  CSS does not currently define containment in a single direction, but it does define the <em>containment</em> module where it would be defined.   Containment was, in part, trying to lay some potential groundwork here.  When we launched the project, I wrote about this: WebKit doesn't currently support the containment that <em>is</em> defined already and is a necessary prerequisite of any proposal involving that approach. The trouble is: We don't <em>know</em> if that will be the approach, and supporting it is a big task.  Building a high level solution on the magic in our <code>switch</code> proposal, for example, doesn't require containment at all.   Adding general containment support was the most expensive project on our list, by far.  In fact, we could have done a couple of them for that price.  This makes the value proposition of that work very speculative. Despite being potentially critically valuable for the single biggest/longest ask in CSS history - that project didn't make the finals when we put it to the public either.</p></li>
-<li><p><strong>Some things are difficult to predict</strong>. Going into this, I didn't know what to expect.  A single viral tweet and a mass of developers pitching in $1 or $2 could, in theory, have funded any of these in hours.  While I didn't expect that, I did kind of expect some amount of funds in the end would be of that sort.  Interestingly, that didn't happen.  At all.  Depite lots of efforts trying to get lots of people to pledge very small dollars even asking specifically, and making it possible to do with a tweet - very, very few did (literally 1 on the winning project pledged less than five dollars).  The most popular pledge was $20 with about a quarter of the pledges being over $50, and going up from there.</p></li>
-<li><p><strong>Matching funds are a really big deal</strong>.  You can definitely see why fundraisers stress this.  For the duration of this experiment, we saw  periods of little actual movement, despite lots of tweets about it, likes and blog posts.  There were a few giant leaps, and they all involved offers of matching dollars.  Igalia ourselves, The A11Y Project and AMPHTML all had some offer of matching dollars that really seemed to inspire a lot more participation.  The bigger the matching dollars available, the bigger the participation was.</p></li>
-<li><strong>Communication is hard. These might not have been the most ideal projects, in some respects</strong>.  This last bullet is complicated enough that I'll give it it's own section.</li>
+  <li>
+    <p><strong>Resources are finite. Prioritization is hard.</strong> No matter how big the budget, resources are still finite and work has to be prioritized. Even with only a few choices on the table to choose from, it's not necessarily easy or plain what to choose because there isn't a "right" answer.  </p>
+  </li>
+  <li>
+    <p><strong>There are reasonable arguments for prioritizing different things</strong>.  The two finalists both had strong arguments from different angles, but even a step back - at least <em>some</em> people  chose to pledge to something <em>else</em>.  Some thought that  supporting SVG path syntax in CSS was the best choice. They only pledged to that one. Many of these were final implementations, but this wasn't.  Some people thought that advancing <em>new</em> things that no one else seems to be advancing was the way to go.  Others supported it because they thought that it was really important to boost ones that are help Mozilla.  There just weren't <em>enough</em> people either seeing or agreeing with that weighting of things.</p>
+  </li>
+  <li>
+    <p><strong>Cost is a <em>factor</em></strong> It's not an exclusive factor - the cheapest option by far (SVG Path in CSS/Mozilla) was eliminated earlier.  There are other reasons <code>:focus-visible</code> made some giant leaps too, but - at the end of the day the bar was also just lower.  The second place project never actually managed to pull ahead, depite hoving more actual pledged dollars at one point.</p>
+  </li>
+  <li>
+    <p><strong>Investing with uncertainty is especially hard</strong> .  Just last week, Twitter exploded with excitement that Google was going to prototype some high level stuff with Container Queries. Fundamental to Google's intent is <em>CSS containment in a single direction</em>.  CSS does not currently define containment in a single direction, but it does define the <em>containment</em> module where it would be defined.   Containment was, in part, trying to lay some potential groundwork here.  When we launched the project, I wrote about this: WebKit doesn't currently support the containment that <em>is</em> defined already and is a necessary prerequisite of any proposal involving that approach. The trouble is: We don't <em>know</em> if that will be the approach, and supporting it is a big task.  Building a high level solution on the magic in our <code>switch</code> proposal, for example, doesn't require containment at all.   Adding general containment support was the most expensive project on our list, by far.  In fact, we could have done a couple of them for that price.  This makes the value proposition of that work very speculative. Despite being potentially critically valuable for the single biggest/longest ask in CSS history - that project didn't make the finals when we put it to the public either.</p>
+  </li>
+  <li>
+    <p><strong>Some things are difficult to predict</strong>. Going into this, I didn't know what to expect.  A single viral tweet and a mass of developers pitching in $1 or $2 could, in theory, have funded any of these in hours.  While I didn't expect that, I did kind of expect some amount of funds in the end would be of that sort.  Interestingly, that didn't happen.  At all.  Depite lots of efforts trying to get lots of people to pledge very small dollars even asking specifically, and making it possible to do with a tweet - very, very few did (literally 1 on the winning project pledged less than five dollars).  The most popular pledge was $20 with about a quarter of the pledges being over $50, and going up from there.</p>
+  </li>
+  <li>
+    <p><strong>Matching funds are a really big deal</strong>.  You can definitely see why fundraisers stress this.  For the duration of this experiment, we saw  periods of little actual movement, despite lots of tweets about it, likes and blog posts.  There were a few giant leaps, and they all involved offers of matching dollars.  Igalia ourselves, The A11Y Project and AMPHTML all had some offer of matching dollars that really seemed to inspire a lot more participation.  The bigger the matching dollars available, the bigger the participation was.</p>
+  </li>
+  <li><strong>Communication is hard. These might not have been the most ideal projects, in some respects</strong>.  This last bullet is complicated enough that I'll give it it's own section.</li>
 </ul>
-
-<section class="sectioning">
-<h4 class="contextual-heading">Lessons learned: Communication challenges</h4>
-
-<p>While I am <em>tremendously</em> happy that <code>inert</code> and <code>:focus-visible</code> were our finalists and both did very well, I am biased.  I helped advocate for and specify these two features before I came to Igalia, working with some Googlers who also did the initial implementations.  I also advocated for them to be included in the list of projects we offered.  However, I failed to anticipate that the very reasons I did both of these would present challenges for the experiment, so I'd like to talk about that a bit...</p>
-
-<p>Unfortunately a confluence of things led to a lot of chatter and blog posts which were effectively saying something along the lines of "Developers shouldn't have to foot the bill because Apple doesn't care about accessibility and refuses to implement something. They don't care, and this is evidence proof - they are the last ones to not implement" and I wound up having a lot of conversations trying to correct the various misunderstanding here.  That's not everyone else's fault, it's mine.  I should have taken more time to communicate these things clearly, but for the record, nothing about this is really correct, so let me take the time to add the clarity for posterity...</p>
-
+<section class="sectioning"><h4 class="h-">Lessons learned: Communication challenges</h4>
+<p>While I am <em>tremendously</em> happy that <code>inert</code> and <code>:focus-visible</code> were our finalists and both did very well, I am biased. I helped advocate for and specify these two features before I came to Igalia, working with some Googlers who also did the initial implementations. I also advocated for them to be included in the list of projects we offered. However, I failed to anticipate that the very reasons I did both of these would present challenges for the experiment, so I'd like to talk about that a bit...</p>
+<p>Unfortunately a confluence of things led to a lot of chatter and blog posts which were effectively saying something along the lines of "Developers shouldn't have to foot the bill because Apple doesn't care about accessibility and refuses to implement something. They don't care, and this is evidence proof - they are the last ones to not implement" and I wound up having a lot of conversations trying to correct the various misunderstanding here. That's not everyone else's fault, it's mine. I should have taken more time to communicate these things clearly, but for the record, nothing about this is really correct, so let me take the time to add the clarity for posterity...</p>
 <ul>
-<li><p><strong>On last implementations</strong> The second implementations only recently began or completed in Firefox, and one of those was also by Igalia.  It seems really unfortunate and not exactly fair to suggest that being a few weeks/months behind, and especially when that came from outside help, is really an indictment.  It's not.  As an example, in the winning project, Chromium shipped this by default in October 2020.  Firefox is <em>right now</em> pending a default release. Keep in mind that vendors don't have perfect insight into what is happening in other browsers, and even if they did reallocating resources isn't a thing that is done on a whim: Different browsers have different people with different skills and availability at any given point in time.</p></li>
-<li><p><strong>On refusal to implement</strong> This is 100% incorrect. I want to <em>really</em> stress this:  Every item on our list comes from the list of things that are 'wants' from vendors themselves that need prioritization and are among the things they will be considering taking up next.  If not funded here, it will <em>definitely</em> still get done - it's just impossible to say when really, and whatever priority they give it, they can't give to something else.  This experiment gives us a more definite timeframe <em>and</em> frees them to spend that on implementing something else.</p></li>
-<li><p><strong>On web developers shouldn't have to foot the bill</strong>.  Well, if you mean contributing dollars directly in crowdfunding in order to get the feature, we absolutely don't (see above bullet).  However, generally speaking, this was in fact part of the conversation we wanted to start.  Make no mistake: You are paying today, indirectly - and the actual investment back into the commons is inefficeint and non-guaranteed.  It's wonderful that 3 organizations have seemed to foot the bill for decades, but <a href="https://bkardell.com/blog/Reimagining.html">starting a conversation about whether it is talking about that</a> is definitely part of the goal here.</p></li>
-<li><p><strong>On "Apple doesn't care about accessibility"</strong> This one makes me really sad, not only because I know it isn't true and it seems easy to show otherwise, but also because there are some really great people from Apple like James Craig who absolutely not only care very deeply but often help lead on important things.</p></li> 
-<li><p><strong>On "it's wrong to crowdfund accessibility features"</strong>Unfortunately, it seems the very things that drew me to work on these in the first place wound up working against us a little: Both  <code>inert</code> and <code>:focus-visible</code> are interesting because they are "core features" to the platform that are useful to everyone.  However, they are designed to sit at an intersection where they happily have really out-sized impact for accessibility.  There are good polyfills for both of these which work well and somewhat reduce the degree of 'urgency'.  I really thought that this made for a nice combination of interests/pains might lead to good partnerships of investment where, yes, I imagined that perhaps some organizations interested in advancing the accessibility end of things and who have historically contribute their labors, might see value in contributing to the flame more directly.  Perhaps this wasn't as wise or obviously great as I imagined.</p></li>
+  <li>
+    <p><strong>On last implementations</strong> The second implementations only recently began or completed in Firefox, and one of those was also by Igalia.  It seems really unfortunate and not exactly fair to suggest that being a few weeks/months behind, and especially when that came from outside help, is really an indictment.  It's not.  As an example, in the winning project, Chromium shipped this by default in October 2020.  Firefox is <em>right now</em> pending a default release. Keep in mind that vendors don't have perfect insight into what is happening in other browsers, and even if they did reallocating resources isn't a thing that is done on a whim: Different browsers have different people with different skills and availability at any given point in time.</p>
+  </li>
+  <li>
+    <p><strong>On refusal to implement</strong> This is 100% incorrect. I want to <em>really</em> stress this:  Every item on our list comes from the list of things that are 'wants' from vendors themselves that need prioritization and are among the things they will be considering taking up next.  If not funded here, it will <em>definitely</em> still get done - it's just impossible to say when really, and whatever priority they give it, they can't give to something else.  This experiment gives us a more definite timeframe <em>and</em> frees them to spend that on implementing something else.</p>
+  </li>
+  <li>
+    <p><strong>On web developers shouldn't have to foot the bill</strong>.  Well, if you mean contributing dollars directly in crowdfunding in order to get the feature, we absolutely don't (see above bullet).  However, generally speaking, this was in fact part of the conversation we wanted to start.  Make no mistake: You are paying today, indirectly - and the actual investment back into the commons is inefficeint and non-guaranteed.  It's wonderful that 3 organizations have seemed to foot the bill for decades, but <a href="/blog/Reimagining.html">starting a conversation about whether it is talking about that</a> is definitely part of the goal here.</p>
+  </li>
+  <li>
+    <p><strong>On "Apple doesn't care about accessibility"</strong> This one makes me really sad, not only because I know it isn't true and it seems easy to show otherwise, but also because there are some really great people from Apple like James Craig who absolutely not only care very deeply but often help lead on important things.</p>
+  </li>
+  <li>
+    <p><strong>On "it's wrong to crowdfund accessibility features"</strong>Unfortunately, it seems the very things that drew me to work on these in the first place wound up working against us a little: Both  <code>inert</code> and <code>:focus-visible</code> are interesting because they are "core features" to the platform that are useful to everyone.  However, they are designed to sit at an intersection where they happily have really out-sized impact for accessibility.  There are good polyfills for both of these which work well and somewhat reduce the degree of 'urgency'.  I really thought that this made for a nice combination of interests/pains might lead to good partnerships of investment where, yes, I imagined that perhaps some organizations interested in advancing the accessibility end of things and who have historically contribute their labors, might see value in contributing to the flame more directly.  Perhaps this wasn't as wise or obviously great as I imagined.</p>
+  </li>
 </ul>
-</section>
-</section>
-<section class="sectioning">
-<h3 class="contextual-heading">Wrapping up</h3>
-
-<p>All in all, in the end - despite some rocky communications, we are really encouraged by this first experiment.  Thank you to everyone who pledged, boosted, blogged about the effort, etc.  We're really looking forward to taking this much further next year and we'd like to begin by asking you to share which specific projects you'd be interested in seeing or supporting in the future?  Hit us up on <a href="https://twitter.com/briankardell">@briankardell</a> or <a href="https://twitter.com/igalia">@igalia</a>.</p>
-</section>
-</section>
-</article></main>
+</section></section><section class="sectioning"><h3 class="h-">Wrapping up</h3>
+<p>All in all, in the end - despite some rocky communications, we are really encouraged by this first experiment. Thank you to everyone who pledged, boosted, blogged about the effort, etc. We're really looking forward to taking this much further next year and we'd like to begin by asking you to share which specific projects you'd be interested in seeing or supporting in the future? Hit us up on <a href="https://twitter.com/briankardell">@briankardell</a> or <a href="https://twitter.com/igalia">@igalia</a>.</p>
+</section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1035,5 +1283,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

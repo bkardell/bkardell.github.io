@@ -1,7 +1,9 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,112 +716,75 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 05/03/2023</div><article posted-on="05/03/2023" class="sectioning">
-  <h1 class="contextual-heading">Wolvic Behind-the-Scenes</h1> 
-  <p class="segue">A little post about power dynamics, frustrations, mistakes and things I’m still learning along the way about the challenges of making The World’s Greatest Cross Device Open Source Browser for XR (or any browser, really).</p>
-
-  <p>The next minor (not patch) release of Wolvic will very likely include a fairly major API addition, but if it does, you won’t even find it in the release notes.  Still I find myself wanting to write about it.</p>
-
-  <p>We are … {drum roll} … very probably <sup><a href="#footnote1">[1]</a></sup> <strong>re</strong>-adding support for the WebVR API.</p>
-
-  <p>Sigh.</p>
-
-  <p>If you're not familiar: The Web<strong>VR</strong> API was first conceived in 2014 and shipped in Firefox in 2015. It ran as an <em>origin trial</em> in Chrome itself from 2016 until 2018, but was enabled in some downstream browsers.  It has been superseded since 2018 by WebXR, which supports a superset of its use cases and addresses some UX issues caused by WebVR. It was removed from Firefox and Wolvic in early 2022.</p>
-
-  <p>And now, in spite of all of that, we're very probably <sup><a href="#footnote1">[1]</a></sup> re-enabling it in Wolvic. For now, at least.</p>
-
- 
-  <p style="color:mediumpurple;font-family: monospace;">
-Record scratch <br>
-Freeze Frame <br>
-Yup, that’s me. <br>
-You’re probably wondering how I got here…
-  </p>
-
-  <section class="sectioning">
-    <h2 class="contextual-heading">Reality is Messy</h2>
-
-    <p>To reiterate, this technology</p>
-    <ul>
-      <li>Was supposed to be experimental</li>
-      <li>Was superseded <em>five years ago</em> by WebXR, which is under active development and/or partly shipping in multiple browser engines;</li>
-      <li>Has an <em>easy</em> replacement (many cases just need a library update).</li>
-    </ul>
-
-    <p>However, <em>none</em> of that really matters if you’re a “young” browser and your users complain in the app stores, because that really hampers your ability to grow.</p>
-
-    <p>And at least currently, too many do.</p>
-  </section>
-
-  <section class="sectioning">
-    <h2 class="contextual-heading">“user-agent” cuts browsers both ways</h2>
-
-    <p>I’ve written before (a few times actually) about our <a href="https://bkardell.com/blog/UAGottaBeKidding.html" target="_blank" rel="noopener">trials with the user agent string</a>, and sites just blocking our browser from getting immersive content and why we have to tell <a href="https://bkardell.com/blog/AFewGoodLies.html" target="_blank" rel="noopener">A Few Good Lies</a> on behalf of the user. We are the <em>user agent</em>, that’s our job.</p>
-
-    <p>But also, if we don’t tell those lies, people will give us bad ratings in the stores.</p>
-
-    <p>It makes sense, right? I don’t really blame them.  At the end of the day <em>users just don’t care who did <span style="font-family: fantasy">The Bad Thing™</span></em>.</p>
-
-    <p>They don’t care that websites shouldn’t try use the UA string like that, or any of that other unseen stuff.  What they care about is that from their perspective it just</p>
-
-    <blockquote>
-      <p><em>doesn’t work in your shitty upstart browser. ☆ 1 star</em>.</p>
-    </blockquote>
-
-    <p>For a young browser, app store reviews matter <em>a lot</em><sup><a href="#footnote2">[2]</a></sup>. And reviews will typically skew negative, because happy users don’t really have a good motivation to give you a positive review; they just want to do whatever they do in the browser, not jump over to the app store to say 
-
-    </p><blockquote>
-      <p>It got right out of my way. ☆☆☆☆☆ five stars</p>. 
-    </blockquote>
-
-    <p>Unhappy users, though: <em>they’ll</em> leave a review, because they’re frustrated and this is the only real chance they have to do anything about it.</p>
-
-    <p>On the one hand, that kind of mechanism can be generally helpful: It gives users at least some way to apply pressure on apps to make users happy. Stores also give us ways to reply and ask questions, and to let them know their issue is fixed so that hopefully they can update their review. That happens, and in an ideal world, maybe that’s fine.</p>
-
-  </section>
-
-  <section class="sectioning">
-    <h2 class="contextual-heading">At the same time: You might not want to tell everyone exactly what you were doing...</h2>
-
-    <p><em>However</em>, users don’t always want to give details on what precise thing they were doing that led to them to getting frustrated enough to leave a bad review.</p>
-
-    <p>So, for example, a surprising number of sites which offer streaming video <em>don’t</em> use the <code>&lt;video&gt;</code> element. Often, instead they’ll use some library which rolls its own video streaming support, usually with device feature targeting, based on some lower-level APIs.  So, they'll offer you an immersive experience if they think that's possible.  If support for those APIs is dropped, it <em>looks like</em> video streaming broke, with no warning.  Libraries might have updates available, but sites don't always get updates like that.</p>
-
-    <p>So... For example, if your upstart browser appears to have problems with some sexually explicit streaming video sites, those people might be <em>highly motivated</em> to tell you that your browser is shitty or broken.</p>
-
-    <p>But also, that’s about all they will tell you.</p>
-
-    <p>Again, I get it!  I mean, they don’t care why it’s broken, and they don’t want to tell you what they were looking at. I can respect both of those things!</p>
-
-    <p>But… that also means it’s very hard to actually do anything about it.</p>
-
-    <p>Look, the web is really terribly, mindbogglingly <em>huge</em> place and certainly by far the vast majority of it appears to be working just fine.  If we can identify a thing that isn’t working, we’d like to fix it. But we’re unlikely to just stumble across it ourselves.</p>
-
-    <p>The worst part about this is that I imagine it will be very hard to get those people to reconsider because it’s impossible to know when to tell them their issue is fixed, and I assume at some point they’ll just stop looking.</p>
-
-    <p>Wolvic is adding a new way to report a broken site, optionally anonymously.  Maybe that will help this specific problem, but I’m not sure.</p>
-  </section>
-
-  <section class="sectioning">
-    <h2 class="contextual-heading">Help a browser out...</h2>
-    <p>I hope it’s interesting to come on this adventure of building The World’s Greatest Cross Device Open Source Browser for XR with me.</p>
-
-    <p>I hope if you know of any WebVR stuff floating around out there you’ll encourage people to update their libraries already so we can hopefully all get rid of it someday.</p>
-
-    <p>If you have Wolvic, maybe you’ll think about popping over and give it an honest rating if you haven’t already - or tell someone to try it out.</p>
-  </section>
-  <hr>
-
-  <section> 
-    <p>Footnotes</p>
-    <ol>
-      <li id="footnote1">Assuming that we ultimately judge that this won't actually cause even worse problems after some more research.  Part of the reason we were eager to remove it early in the life of Wolvic was that there are so many of exactly the kinds of problems described here with websites or libraries <em>trying</em> to make a good accommodation but making a poor assumption.  We suspect that many things were checking for WebVR before WebXR, which would prevent the preferred APIs from being used and further entrench the focus on the deprecated ones!</li>
-      <li id="footnote2">I think about these rating things in stores every time I’m shopping. It feels like they generally not great. They are a dull instrument and full of problems and bad incentives and ways to game.  <em>We should be able to do better than that</em>. For example, a small number of reviews from people I have some reason to trust is worth thousands from random internet accounts I have plenty of reason to <em>mistrust</em>.  I’m not sure how we build that yet, but maybe one of you can figure it out. Please :) If you don’t mind, and share it with the rest of the class. Thanks.</li>
-    </ol>
-  </section>
+    <main><div class="posted-on">Posted on 05/03/2023</div><article posted-on="05/03/2023" class="sectioning"><h1 class="h-">Wolvic Behind-the-Scenes</h1>
+<p class="segue">A little post about power dynamics, frustrations, mistakes and things I’m still learning along the way about the challenges of making The World’s Greatest Cross Device Open Source Browser for XR (or any browser, really).</p>
+<p>The next minor (not patch) release of Wolvic will very likely include a fairly major API addition, but if it does, you won’t even find it in the release notes. Still I find myself wanting to write about it.</p>
+<p>We are … {drum roll} … very probably <sup><a href="#footnote1">[1]</a></sup> <strong>re</strong>-adding support for the WebVR API.</p>
+<p>Sigh.</p>
+<p>If you're not familiar: The Web<strong>VR</strong> API was first conceived in 2014 and shipped in Firefox in 2015. It ran as an <em>origin trial</em> in Chrome itself from 2016 until 2018, but was enabled in some downstream browsers. It has been superseded since 2018 by WebXR, which supports a superset of its use cases and addresses some UX issues caused by WebVR. It was removed from Firefox and Wolvic in early 2022.</p>
+<p>And now, in spite of all of that, we're very probably <sup><a href="#footnote1">[1]</a></sup> re-enabling it in Wolvic. For now, at least.</p>
+<p style="color:light-dark(mediumpurple, #b49cf0);font-family: monospace;">
+  Record scratch <br>
+  Freeze Frame <br>
+  Yup, that’s me. <br>
+  You’re probably wondering how I got here…
+</p>
+<section class="sectioning">
+  <h2 class="h-">Reality is Messy</h2>
+<p>To reiterate, this technology</p>
+<ul>
+<li>Was supposed to be experimental</li>
+<li>Was superseded <em>five years ago</em> by WebXR, which is under active development and/or partly shipping in multiple browser engines;</li>
+<li>Has an <em>easy</em> replacement (many cases just need a library update).</li>
+</ul>
+<p>However, <em>none</em> of that really matters if you’re a “young” browser and your users complain in the app stores, because that really hampers your ability to grow.</p>
+<p>And at least currently, too many do.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">“user-agent” cuts browsers both ways</h2>
+<p>I’ve written before (a few times actually) about our <a href="/blog/UAGottaBeKidding.html" target="_blank" rel="noopener">trials with the user agent string</a>, and sites just blocking our browser from getting immersive content and why we have to tell <a href="/blog/AFewGoodLies.html" target="_blank" rel="noopener">A Few Good Lies</a> on behalf of the user. We are the <em>user agent</em>, that’s our job.</p>
+<p>But also, if we don’t tell those lies, people will give us bad ratings in the stores.</p>
+<p>It makes sense, right? I don’t really blame them. At the end of the day <em>users just don’t care who did <span style="font-family: fantasy">The Bad Thing™</span></em>.</p>
+<p>They don’t care that websites shouldn’t try use the UA string like that, or any of that other unseen stuff. What they care about is that from their perspective it just</p>
+<blockquote>
+<p><em>doesn’t work in your shitty upstart browser. ☆ 1 star</em>.</p>
+</blockquote>
+<p>For a young browser, app store reviews matter <em>a lot</em><sup><a href="#footnote2">[2]</a></sup>. And reviews will typically skew negative, because happy users don’t really have a good motivation to give you a positive review; they just want to do whatever they do in the browser, not jump over to the app store to say</p>
+<blockquote>
+  <p>It got right out of my way. ☆☆☆☆☆ five stars</p>.
+</blockquote>
+<p>Unhappy users, though: <em>they’ll</em> leave a review, because they’re frustrated and this is the only real chance they have to do anything about it.</p>
+<p>On the one hand, that kind of mechanism can be generally helpful: It gives users at least some way to apply pressure on apps to make users happy. Stores also give us ways to reply and ask questions, and to let them know their issue is fixed so that hopefully they can update their review. That happens, and in an ideal world, maybe that’s fine.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">At the same time: You might not want to tell everyone exactly what you were doing...</h2>
+<p><em>However</em>, users don’t always want to give details on what precise thing they were doing that led to them to getting frustrated enough to leave a bad review.</p>
+<p>So, for example, a surprising number of sites which offer streaming video <em>don’t</em> use the <code>&lt;video&gt;</code> element. Often, instead they’ll use some library which rolls its own video streaming support, usually with device feature targeting, based on some lower-level APIs. So, they'll offer you an immersive experience if they think that's possible. If support for those APIs is dropped, it <em>looks like</em> video streaming broke, with no warning. Libraries might have updates available, but sites don't always get updates like that.</p>
+<p>So... For example, if your upstart browser appears to have problems with some sexually explicit streaming video sites, those people might be <em>highly motivated</em> to tell you that your browser is shitty or broken.</p>
+<p>But also, that’s about all they will tell you.</p>
+<p>Again, I get it! I mean, they don’t care why it’s broken, and they don’t want to tell you what they were looking at. I can respect both of those things!</p>
+<p>But… that also means it’s very hard to actually do anything about it.</p>
+<p>Look, the web is really terribly, mindbogglingly <em>huge</em> place and certainly by far the vast majority of it appears to be working just fine. If we can identify a thing that isn’t working, we’d like to fix it. But we’re unlikely to just stumble across it ourselves.</p>
+<p>The worst part about this is that I imagine it will be very hard to get those people to reconsider because it’s impossible to know when to tell them their issue is fixed, and I assume at some point they’ll just stop looking.</p>
+<p>Wolvic is adding a new way to report a broken site, optionally anonymously. Maybe that will help this specific problem, but I’m not sure.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">Help a browser out...</h2>
+<p>I hope it’s interesting to come on this adventure of building The World’s Greatest Cross Device Open Source Browser for XR with me.</p>
+<p>I hope if you know of any WebVR stuff floating around out there you’ll encourage people to update their libraries already so we can hopefully all get rid of it someday.</p>
+<p>If you have Wolvic, maybe you’ll think about popping over and give it an honest rating if you haven’t already - or tell someone to try it out.</p>
+</section>
+<hr>
+<section>
+<p>Footnotes</p>
+<ol>
+  <li id="footnote1">Assuming that we ultimately judge that this won't actually cause even worse problems after some more research.  Part of the reason we were eager to remove it early in the life of Wolvic was that there are so many of exactly the kinds of problems described here with websites or libraries <em>trying</em> to make a good accommodation but making a poor assumption.  We suspect that many things were checking for WebVR before WebXR, which would prevent the preferred APIs from being used and further entrench the focus on the deprecated ones!</li>
+  <li id="footnote2">I think about these rating things in stores every time I’m shopping. It feels like they generally not great. They are a dull instrument and full of problems and bad incentives and ways to game.  <em>We should be able to do better than that</em>. For example, a small number of reviews from people I have some reason to trust is worth thousands from random internet accounts I have plenty of reason to <em>mistrust</em>.  I’m not sure how we build that yet, but maybe one of you can figure it out. Please :) If you don’t mind, and share it with the rest of the class. Thanks.</li>
+</ol>
+</section>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1083,5 +1296,4 @@ You’re probably wondering how I got here…
 
     })
   </script>
-
-</body></html>
+</html>

@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="UA gotta be kidding">
-    <meta name="twitter:description" content="The UA String...  It's a super weird, complex string that browsers send to servers, and is mostly dealt with behind the scenes.  How big a deal could it be, really? I mean... It's ">
+    <meta name="twitter:description" content="The UA String... It&#39;s a super weird, complex string that browsers send to servers, and is mostly dealt with behind the scenes. How big a deal could it be, really? I mean... It&#39;s a ">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,144 +716,86 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 03/30/2022</div><article posted-on="03/30/2022" class="sectioning">
-	<h1 class="contextual-heading">UA gotta be kidding</h1>
-	<p class="segue">The UA String...  It's a super weird, complex string that browsers send to servers, and is mostly dealt with behind the scenes.  How big a deal could it be, really? I mean... It's a string.  Well, pull up a chair.</p>
-
-	<style>
-		.note {
-	        background-color: rgba(255,255,0,0.24);
-	        padding: 1rem;
-	        font-style: italic;
-	    }
-	    .note::before {
-	        content: 'Note';
-	        font-size: 0.8rem;
-	        background-color: black;
-	        color: white;
-	        padding: 0.25rem;
-	        margin-right: 0.5rem;
-	    }
-	</style>
-
-	<p>I am increasingly dealing with in an ever larger number of things which involve very complex discussions, interrelationships of money, history, new standards, maybe even laws that are ultimately, somehow, about... A string. It's kind of wild to think about.</p>
-
-	<p class="note">If you're interested in listening instead, I recently did an <a href="https://www.igalia.com/chats/ua-chat">Igalia Chats podcast on this topic as well with fellow Igalians Eric Meyer and Alex Dunayev.</a></p>
-
-	<p>To understand any of this, a little background is helpful.</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">How did it get so complicated?</h2>
-		<p>HTTP's first RFC 1945 was 1996. <a href="https://datatracker.ietf.org/doc/html/rfc1945#section-10.15">Section 10.15 defined the User Agent header</a> as a tokenized string which it said wasn't required, but you should send it. Its intent was for</p>
-
-		<blockquote>
-			<p>statistical purposes, the tracing of protocol violations, and automated recognition of user agents for the sake of tailoring responses to avoid particular user agent limitations</p>
-		</blockquote>
-
-	<p>Seems reasonable enough, and early browsers did that ecxactly as expected.</p>
-
-	<p>So we got things like <code>NCSA_Mosaic/2.0 (Windows 3.1)</code>, and we could count how many of our users were using that (statistical purposes).</p>
-
-	<p>But the web was new and there were lots of browsers popping up.  Netcape came along, phenomenally well funded, intending to be a "Mosaic killer" they sent <code>Mozilla/1.0 (Win3.1)</code>. Their IPO was the thing that really made the broad public really sit up and take notice of the web.  It wasn't long before they had largely been declared the winners, impossible to unseat.</p>
-
-	<p>However, about this same time, Microsoft licensed the Mosaic source through NCSA's partner (called Spyglass) and created the initial IE in late 1995. It sent <code>Microsoft Internet Explorer/1.0 (Windows 3.1)</code>.  Interestingly, Apple too got into the race with a browser called Cyberdog released in Feb 1996. It sent a similarly simple string like <code>Cyberdog/2.0 (Macintosh; 68k)</code>.</p>
-
-	<p>While we say things were taking off fast, it's worth mentioning that most people didn't have access to a computer at all. Among those that did, only a small number of them were really capable systems with graphical UIs. So text-based browsers, like the line mode browser from CERN, which could be used in university systems, for example, really helped expand the people exposed to the bigger idea of the web.  It sent a simple string like <code>W3CLineMode/5.4.0 libwww/5.4.0</code>.</p>
-
-	<p>So far, so good.</p>
-
-	<p>But just then, the interwebs were really starting to hit a tipping point.  Netscape quickly became the Chrome of their day (more, really): Super well funded, wanting to be first, and occasionally even just making shit up and shipping it.  And, as a result, they had a hella good browser (for the first time). This created a runaway market share.</p>
-	<section class="sectioning">
-		<h3 class="contextual-heading">Oh hai! Are UA Netscape Browser?</h3>
-		<p>Now, if you were a web master in those days, the gaps and bugs between the runaway top browser and others is kind of frustrating to manage.  Netscape was <em>really</em> good in comparison to others. It supported frames and lots of interesting things.  So, web masters just began creating two websites: A really nice one, with all the bells and whistles and the much simpler plain one that had all of the content, but worked fine even in text-based browsers... Or just blocking others and telling them to get a real browser. And they did this via the UA string.</p>
-
-		<p>Not too long after this became common, many other browsers (like IE and Cyberdog) <em>did</em> implement framesets and started getting <em>a lot</em> better… <em>But it didn't matter.</em></p>
-
-		<p>It didn't matter because people had already placed them them in the "less good/doesn't support framesets and other fancy features" column.  And, they weren't rushing out and changing it. Even if they wanted to, we all have other things to do, so it would take a long while before it would be changed everywhere.</p>
-
-		<p>If web masters wouldn't chage, end-users wouldn't adopt.  If users don't adopt, why would your organization even try to fund and compete.  Perhaps you can see the chicken and egg problem that Microsoft faced at this critical stage...</p>
-
-		<p><em>And so, they lied.</em></p>
-
-		<p>IE began sending <code>Mozilla/1.22 (compatible; MSIE 2.0; Windows 3.1)</code>.</p>
-
-		<p>Note that in the product token, which was intended to identify the product, they knocked on the door and identified themselves as "Mozilla".  Note also that they <em>did</em> identify themselves as MSIE in there elsewhere.</p>
-
-		<p>Why? Well, it's complicated.</p>
-
-		<p>For one, they needed to get the content. Secondly though, they needed a way to take credit, and build on it.  Finally though - intentionally or not: If you start to win, the tables can turn.  Web masters might send good stuff to MSIE and something less to everyone else.  So, effectively, they deployed a clever workaround that cheated the particular parsing that was employed at that time (because that's what the spec said it should do) to achieve detection. It was the thing that was in their control.</p>
-	</section>
-	<section class="sectioning">
-		<h3 class="contextual-heading">Wash, rinse, repeat (and fork)...</h3>
-		<p>So, basically, this just keeps happening. Everytime a browser comes along it's this problem all over again. We have to figure out a new lie that will fall through all of the right cracks in how people are currently parsing/using the UA strings.  And we've got all the same pressures.</p>
-
-		<p>By the time you get to the release of Chrome 1.0 in 2008 it is sending something like <code>Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.19 (KHTML, like Gecko) Chrome/1.0.154.39 Safari/525.19</code>.</p>
-		<p>Yikes. What <em>is</em> that Frakenstein thing?</p>
-	</section>
-	<section class="sectioning">
-		<h3 class="contextual-heading">But wait! There's more!</h3>
-		<p>As flawed and weird as that is, it's just the beginning of the problem, because as I say this string is useful in ways that are sometimes at odds. Perhaps unintentionally, we've also created a system of advesarial advances.</p>
-
-		<p>Knowing stuff about the browser <em>does</em> lets you do useful things. But the decisioning powers available to you are mostly debatable, weird, and incomplete: You are reasoning about a thing stuck in time, which can become problematic.  And so on the other end, we have to cheat.</p>
-
-		<p>That doesn't prevent people from <em>wanting</em> to know the answers to those questions or to do ever more <em>seemingly</em> useful things. "Useful things" can mean even something as simple as product planning and testing, as I say, even for browsers.</p>
-
-		<p>This goes wrong so many ways.  For example, until not long ago, everything in the world counted Samsung Internet as "Chrome".  However, that's not great for Samsung, and it's not necesarily great for all websites either.  It is very much <em>not</em> Chrome, it is chromium-based.  It's support Matrix and qualities are not the same in ways that <em>do</em> sometimes matter, at least in the moment.  The follow on effects and ripples of that are just huge - from web masters routing content, sites making project choices, which polyfills to send, or even whether users have the inkling to want to try it - all of this is based on our perceptions of those stats.</p>
-
-		<p>But, it turns out that if you actually count them right -  <em>wow yes</em> - <a href="https://gs.statcounter.com/browser-market-share/mobile/worldwide">Samsung Internet is the third most popular mobile browser worldwide</a>, and by a good margin too! And also, a lot of stuff that totally <em>should</em> have let them in the door as totally capable before should have done that, and they should've gotten a good experience with the right polyfills too.</p>
-
-		<p>Even <em>trying</em> to keep track of all of this  is <em>gnarly</em>, so we've built up whole industries to collect data, make sense of it and allow people to do "useful stuff" in ways that shield them from all of that. For example, if you use a popular CMS with things that let you say "if it's an iPad", or even just summarizes your stats in far more understandable ways like that - it's probably consulting one of these massive databases.  Things like "whatismybrowser.com" which claims to have information about <em>over 150 million unique UA strings</em> in the wild.</p>
-		<p>Almost always, these systems involve mapping the UA string (including its lies) to "the facts, as we know them".  These are used, often, not just for routing whole pages, but to deliver <em>workarounds</em> for specific devices, for example.</p>
-	</section>
-	<section class="sectioning">
-		<h3 class="contextual-heading">God of the UA Gaps</h3>
-		<p>As you can imagine it's just gotten harder and harder to slide the the right holes. So now we have a kind of a new problem...</p>
-		
-		<p>What happens when you have a lie that works for 95% of sites, but fails on, say, a few Alexa top 1k sites, or important properties you or your partners own?</p>
-		
-		<p>Well, you lie differently to those ones.</p>
-
-		<p>That's right, there are <em>many</em> levels of lies.  Your browser will send <em>different UA strings</em> to some domains, straight up spoofing another browser entirely.</p>
-
-		<p>Why? Because it <em>has to</em>.  It's basically impossible to slip through <em>all</em> the cracks, and that's the only way to make things work for users that's in the browser's control.</p>
-
-		<p>What if the lie isn't enough?  Well, you special case another kind of lie.  Maybe you force that domain into quirks mode.  You have to, because while the problem is on the site, that doesn't matter to regular users - they'll blame your "crappy browser".  Worse still, if you're unlucky enough to be a newbie working on a brand new site in that domain, surprise!  It doesn't work like almost anything else for some reason you can't explain!  So, you try to find a way, another kind of workaround... and on and on it goes.</p>
-	</section>
-	<section class="sectioning">
-			<h3 class="contextual-heading">Privacy side effects</h3>
-			<p>Of course, a side effect of all of this is that ultimately all of those simple variants in the UA and work that goes into those giant databases mean that we could know an awful lot about you, by default. So that's not great.</p>
-
-			<p>WebKit led on privacy by getting rid of most thirdparty cookies way way back. Mozilla followed. Now only Chrome does, and they're trying to figure out how to follow too.</p>
-
-			<p>But, back in 2017, WebKit also froze the UA string.  And, since then we've been working to sort out a path that strikes all of the right balances. We do an experiment, and something breaks. We talk about doing another an experiment and some people get very cross.  There are, after all, businesses built on the status quo.</p>
-
-			<p>Lots of things happening in standards (and chromium) surround trying to wrestle all of this into a manageable place.  Efforts like <a href="https://www.chromium.org/updates/ua-reduction/">UA reduction</a> or <a href="https://github.com/WICG/ua-client-hints">Client Hints</a> and many others are trying to find a way.</p>
-
-			<p>Obviously, it isn't easy.</p>
-		</section>
-
-	<section class="sectioning">
-		<h3 class="contextual-heading">Y2UA</h3>
-		<p>Because of all of this complexity, there's even some worry that as browser versions hit triple digits (which once seemed it would take generations), some things could get tripped up in important ways.</p>
-		<p>There are several articles which <a href="https://hacks.mozilla.org/2022/02/version-100-in-chrome-and-firefox/"> discuss the various plans to deal with that</a> - and, how this might involve (we hope, temporarily) some more lies.</p>
-		</section>
-		
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">Virtual (Reality) Lies</h3>
-			<p>An interesting part of this is that occasionally we spawn a whole new paradigm - like mobile devices, dual screen, foldables - or XR.</p>
-
-			<p>The XR space is really dominated by new standalone devices that run Android and have a default Chromium browser with, realistically, no competition.  Like, none.  Not engine just choice,  no actively developed browser choice.  This is always the case in new paradigms, it seems, until it isn't.</p>
-			
-			<p>As you might know, Igalia is changing that with our new Wolvic browser.  Unfortunately, a lot of really interesting things fall into this same old trap - the "enter vr" button is only presented if it is what was previously the only real choice, and everything else was considered mobile or desktop. I'm not sure if it is them, or a service or library reasoning about it that way, but that's what happens.</p>
-			<p>So guess what?  We selectively have to lie.</p>
-		</section>
-		<section>
-			<p>It's hard to overstate just how complex and intertwined this all is and what astounding amounts of money across the industry have been spent adversarially on ... a string.</p>
-		</section>
+    <main><div class="posted-on">Posted on 03/30/2022</div><article posted-on="03/30/2022" class="sectioning"><h1 class="h-">UA gotta be kidding</h1>
+<p class="segue">The UA String... It's a super weird, complex string that browsers send to servers, and is mostly dealt with behind the scenes. How big a deal could it be, really? I mean... It's a string. Well, pull up a chair.</p>
+<p>I am increasingly dealing with in an ever larger number of things which involve very complex discussions, interrelationships of money, history, new standards, maybe even laws that are ultimately, somehow, about... A string. It's kind of wild to think about.</p>
+<p class="note">If you're interested in listening instead, I recently did an <a href="https://www.igalia.com/chats/ua-chat">Igalia Chats podcast on this topic as well with fellow Igalians Eric Meyer and Alex Dunayev.</a></p>
+<p>To understand any of this, a little background is helpful.</p>
+<section class="sectioning"><h2 class="h-">How did it get so complicated?</h2>
+<p>HTTP's first RFC 1945 was 1996. <a href="https://datatracker.ietf.org/doc/html/rfc1945#section-10.15">Section 10.15 defined the User Agent header</a> as a tokenized string which it said wasn't required, but you should send it. Its intent was for</p>
+<blockquote>
+<p>statistical purposes, the tracing of protocol violations, and automated recognition of user agents for the sake of tailoring responses to avoid particular user agent limitations</p>
+</blockquote>
+<p>Seems reasonable enough, and early browsers did that ecxactly as expected.</p>
+<p>So we got things like <code>NCSA_Mosaic/2.0 (Windows 3.1)</code>, and we could count how many of our users were using that (statistical purposes).</p>
+<p>But the web was new and there were lots of browsers popping up. Netcape came along, phenomenally well funded, intending to be a "Mosaic killer" they sent <code>Mozilla/1.0 (Win3.1)</code>. Their IPO was the thing that really made the broad public really sit up and take notice of the web. It wasn't long before they had largely been declared the winners, impossible to unseat.</p>
+<p>However, about this same time, Microsoft licensed the Mosaic source through NCSA's partner (called Spyglass) and created the initial IE in late 1995. It sent <code>Microsoft Internet Explorer/1.0 (Windows 3.1)</code>. Interestingly, Apple too got into the race with a browser called Cyberdog released in Feb 1996. It sent a similarly simple string like <code>Cyberdog/2.0 (Macintosh; 68k)</code>.</p>
+<p>While we say things were taking off fast, it's worth mentioning that most people didn't have access to a computer at all. Among those that did, only a small number of them were really capable systems with graphical UIs. So text-based browsers, like the line mode browser from CERN, which could be used in university systems, for example, really helped expand the people exposed to the bigger idea of the web. It sent a simple string like <code>W3CLineMode/5.4.0 libwww/5.4.0</code>.</p>
+<p>So far, so good.</p>
+<p>But just then, the interwebs were really starting to hit a tipping point. Netscape quickly became the Chrome of their day (more, really): Super well funded, wanting to be first, and occasionally even just making shit up and shipping it. And, as a result, they had a hella good browser (for the first time). This created a runaway market share.</p>
+<section class="sectioning">
+  <h3 class="h-">Oh hai! Are UA Netscape Browser?</h3>
+<p>Now, if you were a web master in those days, the gaps and bugs between the runaway top browser and others is kind of frustrating to manage. Netscape was <em>really</em> good in comparison to others. It supported frames and lots of interesting things. So, web masters just began creating two websites: A really nice one, with all the bells and whistles and the much simpler plain one that had all of the content, but worked fine even in text-based browsers... Or just blocking others and telling them to get a real browser. And they did this via the UA string.</p>
+<p>Not too long after this became common, many other browsers (like IE and Cyberdog) <em>did</em> implement framesets and started getting <em>a lot</em> better… <em>But it didn't matter.</em></p>
+<p>It didn't matter because people had already placed them them in the "less good/doesn't support framesets and other fancy features" column. And, they weren't rushing out and changing it. Even if they wanted to, we all have other things to do, so it would take a long while before it would be changed everywhere.</p>
+<p>If web masters wouldn't chage, end-users wouldn't adopt. If users don't adopt, why would your organization even try to fund and compete. Perhaps you can see the chicken and egg problem that Microsoft faced at this critical stage...</p>
+<p><em>And so, they lied.</em></p>
+<p>IE began sending <code>Mozilla/1.22 (compatible; MSIE 2.0; Windows 3.1)</code>.</p>
+<p>Note that in the product token, which was intended to identify the product, they knocked on the door and identified themselves as "Mozilla". Note also that they <em>did</em> identify themselves as MSIE in there elsewhere.</p>
+<p>Why? Well, it's complicated.</p>
+<p>For one, they needed to get the content. Secondly though, they needed a way to take credit, and build on it. Finally though - intentionally or not: If you start to win, the tables can turn. Web masters might send good stuff to MSIE and something less to everyone else. So, effectively, they deployed a clever workaround that cheated the particular parsing that was employed at that time (because that's what the spec said it should do) to achieve detection. It was the thing that was in their control.</p>
+</section>
+<section class="sectioning">
+  <h3 class="h-">Wash, rinse, repeat (and fork)...</h3>
+<p>So, basically, this just keeps happening. Everytime a browser comes along it's this problem all over again. We have to figure out a new lie that will fall through all of the right cracks in how people are currently parsing/using the UA strings. And we've got all the same pressures.</p>
+<p>By the time you get to the release of Chrome 1.0 in 2008 it is sending something like <code>Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.19 (KHTML, like Gecko) Chrome/1.0.154.39 Safari/525.19</code>.</p>
+<p>Yikes. What <em>is</em> that Frakenstein thing?</p>
+</section>
+<section class="sectioning">
+  <h3 class="h-">But wait! There's more!</h3>
+<p>As flawed and weird as that is, it's just the beginning of the problem, because as I say this string is useful in ways that are sometimes at odds. Perhaps unintentionally, we've also created a system of advesarial advances.</p>
+<p>Knowing stuff about the browser <em>does</em> lets you do useful things. But the decisioning powers available to you are mostly debatable, weird, and incomplete: You are reasoning about a thing stuck in time, which can become problematic. And so on the other end, we have to cheat.</p>
+<p>That doesn't prevent people from <em>wanting</em> to know the answers to those questions or to do ever more <em>seemingly</em> useful things. "Useful things" can mean even something as simple as product planning and testing, as I say, even for browsers.</p>
+<p>This goes wrong so many ways. For example, until not long ago, everything in the world counted Samsung Internet as "Chrome". However, that's not great for Samsung, and it's not necesarily great for all websites either. It is very much <em>not</em> Chrome, it is chromium-based. It's support Matrix and qualities are not the same in ways that <em>do</em> sometimes matter, at least in the moment. The follow on effects and ripples of that are just huge - from web masters routing content, sites making project choices, which polyfills to send, or even whether users have the inkling to want to try it - all of this is based on our perceptions of those stats.</p>
+<p>But, it turns out that if you actually count them right - <em>wow yes</em> - <a href="https://gs.statcounter.com/browser-market-share/mobile/worldwide">Samsung Internet is the third most popular mobile browser worldwide</a>, and by a good margin too! And also, a lot of stuff that totally <em>should</em> have let them in the door as totally capable before should have done that, and they should've gotten a good experience with the right polyfills too.</p>
+<p>Even <em>trying</em> to keep track of all of this is <em>gnarly</em>, so we've built up whole industries to collect data, make sense of it and allow people to do "useful stuff" in ways that shield them from all of that. For example, if you use a popular CMS with things that let you say "if it's an iPad", or even just summarizes your stats in far more understandable ways like that - it's probably consulting one of these massive databases. Things like "whatismybrowser.com" which claims to have information about <em>over 150 million unique UA strings</em> in the wild.</p>
+<p>Almost always, these systems involve mapping the UA string (including its lies) to "the facts, as we know them". These are used, often, not just for routing whole pages, but to deliver <em>workarounds</em> for specific devices, for example.</p>
+</section>
+<section class="sectioning">
+  <h3 class="h-">God of the UA Gaps</h3>
+<p>As you can imagine it's just gotten harder and harder to slide the the right holes. So now we have a kind of a new problem...</p>
+<p>What happens when you have a lie that works for 95% of sites, but fails on, say, a few Alexa top 1k sites, or important properties you or your partners own?</p>
+<p>Well, you lie differently to those ones.</p>
+<p>That's right, there are <em>many</em> levels of lies. Your browser will send <em>different UA strings</em> to some domains, straight up spoofing another browser entirely.</p>
+<p>Why? Because it <em>has to</em>. It's basically impossible to slip through <em>all</em> the cracks, and that's the only way to make things work for users that's in the browser's control.</p>
+<p>What if the lie isn't enough? Well, you special case another kind of lie. Maybe you force that domain into quirks mode. You have to, because while the problem is on the site, that doesn't matter to regular users - they'll blame your "crappy browser". Worse still, if you're unlucky enough to be a newbie working on a brand new site in that domain, surprise! It doesn't work like almost anything else for some reason you can't explain! So, you try to find a way, another kind of workaround... and on and on it goes.</p>
+</section>
+<section class="sectioning">
+  <h3 class="h-">Privacy side effects</h3>
+<p>Of course, a side effect of all of this is that ultimately all of those simple variants in the UA and work that goes into those giant databases mean that we could know an awful lot about you, by default. So that's not great.</p>
+<p>WebKit led on privacy by getting rid of most thirdparty cookies way way back. Mozilla followed. Now only Chrome does, and they're trying to figure out how to follow too.</p>
+<p>But, back in 2017, WebKit also froze the UA string. And, since then we've been working to sort out a path that strikes all of the right balances. We do an experiment, and something breaks. We talk about doing another an experiment and some people get very cross. There are, after all, businesses built on the status quo.</p>
+<p>Lots of things happening in standards (and chromium) surround trying to wrestle all of this into a manageable place. Efforts like <a href="https://www.chromium.org/updates/ua-reduction/">UA reduction</a> or <a href="https://github.com/WICG/ua-client-hints">Client Hints</a> and many others are trying to find a way.</p>
+<p>Obviously, it isn't easy.</p>
+</section>
+<section class="sectioning">
+  <h3 class="h-">Y2UA</h3>
+<p>Because of all of this complexity, there's even some worry that as browser versions hit triple digits (which once seemed it would take generations), some things could get tripped up in important ways.</p>
+<p>There are several articles which <a href="https://hacks.mozilla.org/2022/02/version-100-in-chrome-and-firefox/"> discuss the various plans to deal with that</a> - and, how this might involve (we hope, temporarily) some more lies.</p>
+</section>
+<section class="sectioning">
+  <h3 class="h-">Virtual (Reality) Lies</h3>
+<p>An interesting part of this is that occasionally we spawn a whole new paradigm - like mobile devices, dual screen, foldables - or XR.</p>
+<p>The XR space is really dominated by new standalone devices that run Android and have a default Chromium browser with, realistically, no competition. Like, none. Not engine just choice, no actively developed browser choice. This is always the case in new paradigms, it seems, until it isn't.</p>
+<p>As you might know, Igalia is changing that with our new Wolvic browser. Unfortunately, a lot of really interesting things fall into this same old trap - the "enter vr" button is only presented if it is what was previously the only real choice, and everything else was considered mobile or desktop. I'm not sure if it is them, or a service or library reasoning about it that way, but that's what happens.</p>
+<p>So guess what? We selectively have to lie.</p>
+</section>
+<section>
+<p>It's hard to overstate just how complex and intertwined this all is and what astounding amounts of money across the industry have been spent adversarially on ... a string.</p>
+</section>
 </section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1115,5 +1307,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

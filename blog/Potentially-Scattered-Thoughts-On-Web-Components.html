@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Potentially Scattered Thoughts on Web Components and Frameworks">
-    <meta name="twitter:description" content="Chances are pretty good that you've seen at least one of the many articles and tweets flying around lately about Web Components and Frameworks. For the past week I've watched as al">
+    <meta name="twitter:description" content="Chances are pretty good that you&#39;ve seen at least one of the many articles and tweets flying around lately about Web Components and Frameworks. For the past week I&#39;ve watched as al">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,93 +716,49 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 9/26/2016</div><article posted-on="9/26/2016" class="sectioning">
-	<h1 class="contextual-heading">Potentially Scattered Thoughts on Web Components and Frameworks</h1>
-	<p class="segue">Chances are pretty good that you've seen at least one of the many articles and tweets flying around lately about Web Components and Frameworks. For the past week I've watched as all sorts of arguments have been made by friends of mine on both sides and wanted to weigh in and share some thoughts, but my life hasn't been cooperating. Finally, I have a moment so I tried to put down some thoughts that have been banging around in my head... No guarantee they are coherent and I'm out of time, so here they are....</p>
-
-
-	<p>A lot of developers (by far the vast majority) don't work for browser vendors, they aren't involved in building frameworks or standards development. They don't have the time to spend a few years considering all of the gory little details and discussions that got us to where we are today.  A lot of us stay in the loop by looking to and take queues from a comparatively small number of people who do and boil it down for us. We all have to do this with at least some things.  Then, we then further categorize into "good" and "bad" piles mentally, and we use that to determine what's worth spending time on or what will be a waste. Right now, for most people, it's probably a little overwhelming. Which pile do Web Components belong in? Are they going to be Shangri La or a real shit show?</p>
-
-	<p>The answer is: No. Neither. A little of both at times. I'm sorry if that sounds wishy-washy but real life is like that.  It's full of grays. We move forward in fits and starts.  We frequently can't even predict what people will do with things until they get them - I've written about all of this a lot.  Reality is messy.  Getting agreement is hard.  Truth is often subtler than we imagine and non-binary.</p>
-
-	<p>Let me explain what I mean though because without more, that's kind of a non-answer...</p>
-
-	<p>Web Components are <em>super </em>cool, and also - believe it or not - imperfect. I think that they're a fundamental step toward us getting much better at a lot of things, <em>and</em> I think we're kidding ourselves if we think it's not going to be bumpy for a while while we sort some things out.  I believe that we <em>can</em> make them work with very popular frameworks <em>and I also believe </em>that they are not ideally suited to them today for a number of reasons and that people may choose not to use them.  This creates challenges that I think we are not articulating well and... that actually might matter.</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Web Components or Custom Elements?</h2>
-		<p>Since I'm talking about articulating to developers... We're not always clear on this.   Sometimes we're even conflating Web Components with Polymer. We're doing better than we were in 2013, but we've got to do better still.  Polymer isn't Web Components in the way that birds aren't ducks.  Polymer is conceptually built around Web Components, but it's a library.  Because it is a library created by Google and it includes polyfills and prollyfills and because these are not always historically clearly labeled, that's gotten a little confusing sometimes.  Occasionally, that's caused bad feelings.  Use Polymer, React, Angular or Ember.  They're all good, I'm not trying to pick on one.  Just be aware what's what and what isn't.  Your mileage may vary.</p>
-
-		<p>So, in an effort to be clear - in this piece I when I say "Web Components" I am talking about Custom Elements and Shadow DOM as those are the two pieces that are near shipping.</p>
-	</section>
-
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Can/should you use the current incarnation of Web Components with all of the popular frameworks?</h2>
-		<p>Yes, probably you <em>can</em>... Sort of.</p>
-
-		<p>Believe it or not,<em> I think this is where most of the trouble lie</em>s.  "Can you" isn't the question to ask.  "Should you" or "Will People" are the questions.  One group says "resoundingly yes you should because it is native and therefore is most widely usable."  Another counters "potentially you can, but you really might not want to with a framework because it won't be as convenient as you might think.  A lot of components will either not work or will require wrappers/adapters in practice".  "Can" has a definite answer and, I'm pretty sure the answer is "yes" because we can make just about anything work if we try hard enough (see: the entire Web).</p>
-
-		<p>That's where "should you" comes in and I'm afraid that the answer there doesn't seem so cut and dry - and that "Will People" is kind of up in the air.  Why?  Because "can you" isn't the only variable.  You've probably had experiences where it gets pretty hard and you think "is this really worth it?"  I'll tell you about one of those I had below that makes me sensitive to this one.  I'm happy to be shown "it's worth it" in actual practice and "people will (more than once)" in the real world, but my own experiences thusfar don't entirely bear that out.  I'll also explain why I'm ok with that.</p>
-
-		<p>It's a pickle. But it's a pickle like "should you do x" and we have a lot of those.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Will people use Web Components with their framework?</h2>
-		<p>Yes, or at least they will <em>try </em>if a whole bunch of people are all telling them that for sure this  should work and that's part of what people are worried about.  I'm not sure this is being well articulated but the worry that some have is: It's not going to be the walk in the park that they imagine and that's that's going to turn people off to Web Components. Even framework people think that would be a shame because we <em>all</em> agree that Web Components are a great idea that we absolutely want. Web developers have been disappointed and frustrated a few times already with challenges in the morphing of Web Components as we struggled to get consensus. Regardless of reasons or blame, that seems true and we probably can't afford a lot more of that.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">So, should we go back to the drawing board and re-think Web Components from the ground up?</h2>
-		<p><em>Hellz No!</em> But, believe it or not, I don't actually think anyone really meant to imply this literally regardless of what they might have said in 140 characters one day after lunch.</p>
-
-		<p>Why not?</p>
-
-		<p>Because they're a good step forward and not shipping something fits just as neatly under the "we probably can't afford a lot more of that" heading.</p>
-
-		<p>For those who might not be aware, "Web Components" is actually a cold reboot of many previously failed attempts to do many of the same things - HTC, XUL, XAML, FLEX and XBL were all trying to do the same. These efforts were restarted, to the best of my recollection around 2009 or 2010 under the banner "Web Components" - but you can track the general idea of "custom elements" (lowercase because they were more like "Web Components") in some fashion back, practically as far as the Web itself. In all that time, we have never been so close. Why? Because the problem is hard.  Because new things come along and give us pause. Because consensus is hard. Even just between those who actually make a browser it is, in a word: <em>fucking hard</em>. <a href="https://www.youtube.com/watch?v=SHnTocdD7sk" target="_blank">Standards are like this Weird Al Song</a> . On anything that asks for the ability for authors to be able to mint elements and define them, doubly so.</p>
-
-		<p>It's not the end of the game but we can't move on further until we beat this level.</p>
-	</section>
-
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">So what <em>should</em> we do?</h2>
-		<p>Just be realistic I think. We move forward in steps. If we are pitching an all-singing, all-dancing, no challenges to be found future, that's probably not realistic.  A de-facto <em>implementation</em> that will be used everywhere regardless of framework, might be over-selling a vision until we actually see it broadly happen.  Sure, it might be <em>possible</em>, but possible isn't the only variable.  It's also entirely likely that even if someone posted such a thing, even one with an adapter for Ember or React, or even Polymer of a very popular custom element with "Web Components Underneath" that within a few days someone will say "yeah, but that's inefficient".  It's pretty easy for them to make a derivative component in their framework that does the same thing but cheaper, and it's very likely that many people with that framework will gravitate toward the "more efficient for their framework version."  I'm not sure.  We'll see.  That's all I'm saying.  That and...</p>
-
-		<p>Meh.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Meh?</h2>
-		<p>Yeah, meh. I'm ok with that for now.  We're not there yet, but we'll figure it out as long as we work together.  I know that might sound a little disappointing if you were hoping for total Nirvana - but it's hella better than what we had a few years back.  Declarative solutions are very easy to use and thank goodness we all agree on that much, even to the basic point of how we express them. In fact, all of the major frameworks have a solution that looks a lot like Custom Elements. Here's some markup, is it an Ember component or a Custom Element?  You can't tell.</p>
-
-		<code-format type="html">
-			<pre>&lt;div&gt;
+    <main><div class="posted-on">Posted on 9/26/2016</div><article posted-on="9/26/2016" class="sectioning"><h1 class="h-">Potentially Scattered Thoughts on Web Components and Frameworks</h1>
+<p class="segue">Chances are pretty good that you've seen at least one of the many articles and tweets flying around lately about Web Components and Frameworks. For the past week I've watched as all sorts of arguments have been made by friends of mine on both sides and wanted to weigh in and share some thoughts, but my life hasn't been cooperating. Finally, I have a moment so I tried to put down some thoughts that have been banging around in my head... No guarantee they are coherent and I'm out of time, so here they are....</p>
+<p>A lot of developers (by far the vast majority) don't work for browser vendors, they aren't involved in building frameworks or standards development. They don't have the time to spend a few years considering all of the gory little details and discussions that got us to where we are today. A lot of us stay in the loop by looking to and take queues from a comparatively small number of people who do and boil it down for us. We all have to do this with at least some things. Then, we then further categorize into "good" and "bad" piles mentally, and we use that to determine what's worth spending time on or what will be a waste. Right now, for most people, it's probably a little overwhelming. Which pile do Web Components belong in? Are they going to be Shangri La or a real shit show?</p>
+<p>The answer is: No. Neither. A little of both at times. I'm sorry if that sounds wishy-washy but real life is like that. It's full of grays. We move forward in fits and starts. We frequently can't even predict what people will do with things until they get them - I've written about all of this a lot. Reality is messy. Getting agreement is hard. Truth is often subtler than we imagine and non-binary.</p>
+<p>Let me explain what I mean though because without more, that's kind of a non-answer...</p>
+<p>Web Components are <em>super </em>cool, and also - believe it or not - imperfect. I think that they're a fundamental step toward us getting much better at a lot of things, <em>and</em> I think we're kidding ourselves if we think it's not going to be bumpy for a while while we sort some things out. I believe that we <em>can</em> make them work with very popular frameworks <em>and I also believe </em>that they are not ideally suited to them today for a number of reasons and that people may choose not to use them. This creates challenges that I think we are not articulating well and... that actually might matter.</p>
+<section class="sectioning"><h2 class="h-">Web Components or Custom Elements?</h2>
+<p>Since I'm talking about articulating to developers... We're not always clear on this. Sometimes we're even conflating Web Components with Polymer. We're doing better than we were in 2013, but we've got to do better still. Polymer isn't Web Components in the way that birds aren't ducks. Polymer is conceptually built around Web Components, but it's a library. Because it is a library created by Google and it includes polyfills and prollyfills and because these are not always historically clearly labeled, that's gotten a little confusing sometimes. Occasionally, that's caused bad feelings. Use Polymer, React, Angular or Ember. They're all good, I'm not trying to pick on one. Just be aware what's what and what isn't. Your mileage may vary.</p>
+<p>So, in an effort to be clear - in this piece I when I say "Web Components" I am talking about Custom Elements and Shadow DOM as those are the two pieces that are near shipping.</p>
+</section><section class="sectioning"><h2 class="h-">Can/should you use the current incarnation of Web Components with all of the popular frameworks?</h2>
+<p>Yes, probably you <em>can</em>... Sort of.</p>
+<p>Believe it or not,<em> I think this is where most of the trouble lie</em>s. "Can you" isn't the question to ask. "Should you" or "Will People" are the questions. One group says "resoundingly yes you should because it is native and therefore is most widely usable." Another counters "potentially you can, but you really might not want to with a framework because it won't be as convenient as you might think. A lot of components will either not work or will require wrappers/adapters in practice". "Can" has a definite answer and, I'm pretty sure the answer is "yes" because we can make just about anything work if we try hard enough (see: the entire Web).</p>
+<p>That's where "should you" comes in and I'm afraid that the answer there doesn't seem so cut and dry - and that "Will People" is kind of up in the air. Why? Because "can you" isn't the only variable. You've probably had experiences where it gets pretty hard and you think "is this really worth it?" I'll tell you about one of those I had below that makes me sensitive to this one. I'm happy to be shown "it's worth it" in actual practice and "people will (more than once)" in the real world, but my own experiences thusfar don't entirely bear that out. I'll also explain why I'm ok with that.</p>
+<p>It's a pickle. But it's a pickle like "should you do x" and we have a lot of those.</p>
+</section><section class="sectioning"><h2 class="h-">Will people use Web Components with their framework?</h2>
+<p>Yes, or at least they will <em>try </em>if a whole bunch of people are all telling them that for sure this should work and that's part of what people are worried about. I'm not sure this is being well articulated but the worry that some have is: It's not going to be the walk in the park that they imagine and that's that's going to turn people off to Web Components. Even framework people think that would be a shame because we <em>all</em> agree that Web Components are a great idea that we absolutely want. Web developers have been disappointed and frustrated a few times already with challenges in the morphing of Web Components as we struggled to get consensus. Regardless of reasons or blame, that seems true and we probably can't afford a lot more of that.</p>
+</section><section class="sectioning"><h2 class="h-">So, should we go back to the drawing board and re-think Web Components from the ground up?</h2>
+<p><em>Hellz No!</em> But, believe it or not, I don't actually think anyone really meant to imply this literally regardless of what they might have said in 140 characters one day after lunch.</p>
+<p>Why not?</p>
+<p>Because they're a good step forward and not shipping something fits just as neatly under the "we probably can't afford a lot more of that" heading.</p>
+<p>For those who might not be aware, "Web Components" is actually a cold reboot of many previously failed attempts to do many of the same things - HTC, XUL, XAML, FLEX and XBL were all trying to do the same. These efforts were restarted, to the best of my recollection around 2009 or 2010 under the banner "Web Components" - but you can track the general idea of "custom elements" (lowercase because they were more like "Web Components") in some fashion back, practically as far as the Web itself. In all that time, we have never been so close. Why? Because the problem is hard. Because new things come along and give us pause. Because consensus is hard. Even just between those who actually make a browser it is, in a word: <em>fucking hard</em>. <a href="https://www.youtube.com/watch?v=SHnTocdD7sk" target="_blank">Standards are like this Weird Al Song</a> . On anything that asks for the ability for authors to be able to mint elements and define them, doubly so.</p>
+<p>It's not the end of the game but we can't move on further until we beat this level.</p>
+</section><section class="sectioning"><h2 class="h-">So what <em>should</em> we do?</h2>
+<p>Just be realistic I think. We move forward in steps. If we are pitching an all-singing, all-dancing, no challenges to be found future, that's probably not realistic. A de-facto <em>implementation</em> that will be used everywhere regardless of framework, might be over-selling a vision until we actually see it broadly happen. Sure, it might be <em>possible</em>, but possible isn't the only variable. It's also entirely likely that even if someone posted such a thing, even one with an adapter for Ember or React, or even Polymer of a very popular custom element with "Web Components Underneath" that within a few days someone will say "yeah, but that's inefficient". It's pretty easy for them to make a derivative component in their framework that does the same thing but cheaper, and it's very likely that many people with that framework will gravitate toward the "more efficient for their framework version." I'm not sure. We'll see. That's all I'm saying. That and...</p>
+<p>Meh.</p>
+</section><section class="sectioning"><h2 class="h-">Meh?</h2>
+<p>Yeah, meh. I'm ok with that for now. We're not there yet, but we'll figure it out as long as we work together. I know that might sound a little disappointing if you were hoping for total Nirvana - but it's hella better than what we had a few years back. Declarative solutions are very easy to use and thank goodness we all agree on that much, even to the basic point of how we express them. In fact, all of the major frameworks have a solution that looks a lot like Custom Elements. Here's some markup, is it an Ember component or a Custom Element? You can't tell.</p>
+<code-format type="html">
+  <pre>&lt;div&gt;
   &lt;common-button id="btn"&gt;Status&lt;/common-button&gt;
   &lt;common-badge icon="favorite" for="btn" label="favorite icon"&gt;&lt;/common-badge&gt;
 &lt;/div&gt;</pre>
-		</code-format>
-
-		<p>Yes, it means there might be N implementations of the same thing instead of the one true implementation -- and yes that kinda sucks.  But... meh.</p>
-
-		<p>We have armies of developers who are probably willing to port a popular custom element to their framework of choice until we sort this out.  Within my own company we have some things implemented twice - once as a Custom Element and once as an Angular directive.  It didn't start that way, it<em> wound up that way</em> because that turned out to be easier and more efficient to say to Angular "Ok - you be you".  I fought it until I could fight no more.  Now that we did it, it's not the end of the world.  The folks who write markup still don't need to learn something new moving from frameworkless pages to Angular pages.  Their knowledge is portable.  That's not as amazing as I'd originally hoped, but in practice, it's actually been pretty damned good.  And I'll take it over all of the N-solution, very complex alternatives we had before any day.</p>
-
-		<p>I believe we will get to the day when that isn't necessary, but - if someone says "that day might not be today" I don't think they're just being difficult.  I'm super happy to be shown - in reality - that this isn't likely, but there only time will tell.  Dueling speculations won't tell us, only real experience will.</p>
-
-		<p>The mere fact that we can mint tags and easily transfer understanding between all of these is, in itself, a pretty significant leap in my opinion.  That it allows us to begin the process of developers helping to establish the "slang" and further wrestles away creative powers from being the sole domain of browser vendors and for standards to play the role of dictionary editors is, in and of itself,<a href="https://briankardell.wordpress.com/2013/05/17/dropping-the-f-bomb/"> pretty significant</a>.  We should throw this in the win column regardless of any of that other stuff.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">What next?  Are we resigned to this forever?</h2>
-		<p>Nah, I don't think so.  We should manage expectations for now, but React, Ember and Angular all have some really interesting observations about declarative serialization and how we express things and why that's a challenge for Web Components within their frameworks.  We should listen.  We should gain some experience.  We should also write the hell out of some Web Components and see what we can do.  Given new abilities I can't wait to see what developers come up with.  New capabilities inevitably breed new ideas and solutions that it's nearly impossible to imagine until it happens.</p>
-
-		<p>Will it be as pretty as it might be if we started over?  Probably not, but, I think it'll actually get done this way.  If we make some progress, we inch the impossible destination ever closer.</p>
-	</section>
-</article></main>
+</code-format>
+<p>Yes, it means there might be N implementations of the same thing instead of the one true implementation -- and yes that kinda sucks. But... meh.</p>
+<p>We have armies of developers who are probably willing to port a popular custom element to their framework of choice until we sort this out. Within my own company we have some things implemented twice - once as a Custom Element and once as an Angular directive. It didn't start that way, it<em> wound up that way</em> because that turned out to be easier and more efficient to say to Angular "Ok - you be you". I fought it until I could fight no more. Now that we did it, it's not the end of the world. The folks who write markup still don't need to learn something new moving from frameworkless pages to Angular pages. Their knowledge is portable. That's not as amazing as I'd originally hoped, but in practice, it's actually been pretty damned good. And I'll take it over all of the N-solution, very complex alternatives we had before any day.</p>
+<p>I believe we will get to the day when that isn't necessary, but - if someone says "that day might not be today" I don't think they're just being difficult. I'm super happy to be shown - in reality - that this isn't likely, but there only time will tell. Dueling speculations won't tell us, only real experience will.</p>
+<p>The mere fact that we can mint tags and easily transfer understanding between all of these is, in itself, a pretty significant leap in my opinion. That it allows us to begin the process of developers helping to establish the "slang" and further wrestles away creative powers from being the sole domain of browser vendors and for standards to play the role of dictionary editors is, in and of itself,<a href="https://briankardell.wordpress.com/2013/05/17/dropping-the-f-bomb/"> pretty significant</a>. We should throw this in the win column regardless of any of that other stuff.</p>
+</section><section class="sectioning"><h2 class="h-">What next? Are we resigned to this forever?</h2>
+<p>Nah, I don't think so. We should manage expectations for now, but React, Ember and Angular all have some really interesting observations about declarative serialization and how we express things and why that's a challenge for Web Components within their frameworks. We should listen. We should gain some experience. We should also write the hell out of some Web Components and see what we can do. Given new abilities I can't wait to see what developers come up with. New capabilities inevitably breed new ideas and solutions that it's nearly impossible to imagine until it happens.</p>
+<p>Will it be as pretty as it might be if we started over? Probably not, but, I think it'll actually get done this way. If we make some progress, we inch the impossible destination ever closer.</p>
+</section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1064,5 +1270,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

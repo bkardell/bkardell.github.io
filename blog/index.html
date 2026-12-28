@@ -39,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -50,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -102,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -160,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -173,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -191,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -230,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -257,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -278,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -310,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -328,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -340,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -358,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -371,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -408,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match>Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -447,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -468,140 +716,270 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main>
-        <contextual-heading aria-role="heading" aria-level="1">Recent Posts</contextual-heading>
+    <main>        <h- aria-role="heading" aria-level="1">Recent Posts</h->
     <ul>
-<li><a href="https://bkardell.com/blog/InputAndHistory.html">Design, Input and History</a> (Wed Dec 09 2026)</li>
-<li><a href="https://bkardell.com/blog/Ideals.html">Ideals</a> (Mon Sep 28 2026)</li>
-<li><a href="https://bkardell.com/blog/EnhancedSpellchecking.html">Enhanced Spell Checking on the Web</a> (Tue Aug 18 2026)</li>
-<li><a href="https://bkardell.com/blog/NewBrowserVision.html">A New Browser Vision?</a> (Fri Jul 10 2026)</li>
-<li><a href="https://bkardell.com/blog/FWIW.html">Fine. What Is the Web?</a> (Wed Jun 10 2026)</li>
-<li><a href="https://bkardell.com/blog/GetClamped.html">Get Clamped: Unwinding Some Difficult CSS History</a> (Fri May 22 2026)</li>
-<li><a href="https://bkardell.com/blog/language.html">Browsers and Language Features</a> (Mon May 04 2026)</li>
-<li><a href="https://bkardell.com/blog/PriorityOfConstituencies.html">Priority of Constituencies</a> (Fri Apr 17 2026)</li>
-<li><a href="https://bkardell.com/blog/WhatIfYouJustTellMe.html">What if we just</a> (Wed Feb 04 2026)</li>
-<li><a href="https://bkardell.com/blog/Bridges.html">Maintaining the Bridges</a> (Mon Feb 02 2026)</li>
-<li><a href="https://bkardell.com/blog/SecretLifeOfCustomElements.html">The Secret Life of Custom Elements</a> (Tue Jan 06 2026)</li>
-<li><a href="https://bkardell.com/blog/Queues.html">Standards Queues</a> (Thu Dec 04 2025)</li>
-<li><a href="https://bkardell.com/blog/Juice.html">The Juice</a> (Wed Oct 22 2025)</li>
-<li><a href="https://bkardell.com/blog/underinvestment.html">Under-investment</a> (Wed Oct 01 2025)</li>
-<li><a href="https://bkardell.com/blog/WebBucks.html">Web Bucks</a> (Tue Jul 01 2025)</li>
-<li><a href="https://bkardell.com/blog/HoudiniReRe.html">Houdini Re-Revisted</a> (Fri May 02 2025)</li>
-<li><a href="https://bkardell.com/blog/Operation.html">Operation</a> (Fri Apr 25 2025)</li>
-<li><a href="https://bkardell.com/blog/Breakouts2025.html">Breakouts 2025: Collective</a> (Mon Mar 31 2025)</li>
-<li><a href="https://bkardell.com/blog/11tyMath.html">11ty Math</a> (Wed Mar 12 2025)</li>
-<li><a href="https://bkardell.com/blog/LinkInBio.html">Link in Bio</a> (Thu Feb 06 2025)</li>
-<li><a href="https://bkardell.com/blog/debt.html">Interop and Hard Problems</a> (Sun Nov 24 2024)</li>
-<li><a href="https://bkardell.com/blog/2024-Midseason.html">Igalia: 2024 Mid-season Power Rankings</a> (Fri Sep 27 2024)</li>
-<li><a href="https://bkardell.com/blog/BCD-Watch.html">Keeping up: Signal to Noise</a> (Mon Sep 23 2024)</li>
-<li><a href="https://bkardell.com/blog/MicropaymentsHistory.html">Micropayments History</a> (Mon Sep 16 2024)</li>
-<li><a href="https://bkardell.com/blog/1_3M-WPTMilestone.html">1.3 Million Subtests</a> (Fri Sep 06 2024)</li>
-<li><a href="https://bkardell.com/blog/IsThisExciting.html">What makes it exciting?</a> (Thu Aug 29 2024)</li>
-<li><a href="https://bkardell.com/blog/927.html">927: Thoughts on a Global Design System</a> (Thu Jul 18 2024)</li>
-<li><a href="https://bkardell.com/blog/WPT-Dashboard.html">Improving the WPT Dashboard</a> (Tue May 21 2024)</li>
-<li><a href="https://bkardell.com/blog/BSF.html">Brian Specific Failures</a> (Thu May 09 2024)</li>
-<li><a href="https://bkardell.com/blog/known-knowns.html">Known Knowns</a> (Sat May 04 2024)</li>
-<li><a href="https://bkardell.com/blog/mirror-effects.html">Mirror Effects</a> (Mon Apr 22 2024)</li>
-<li><a href="https://bkardell.com/blog/blessing-strings.html">The Blessing of the Strings</a> (Wed Apr 03 2024)</li>
-<li><a href="https://bkardell.com/blog/HowWeFund.html">How We Fund the Web Ecosystem</a> (Wed Mar 13 2024)</li>
-<li><a href="https://bkardell.com/blog/darkening.html">The Darkening</a> (Mon Mar 11 2024)</li>
-<li><a href="https://bkardell.com/blog/parfait.html">StyleSheet Parfait</a> (Mon Feb 12 2024)</li>
-<li><a href="https://bkardell.com/blog/half-light.html">half-light</a> (Thu Jan 25 2024)</li>
-<li><a href="https://bkardell.com/blog/WhatsGood.html">What's Good?</a> (Wed Jan 03 2024)</li>
-<li><a href="https://bkardell.com/blog/LovelyTrees.html">Lovely Trees</a> (Tue Dec 26 2023)</li>
-<li><a href="https://bkardell.com/blog/NuclearMaths.html">The Effects of Nuclear Maths</a> (Fri Dec 01 2023)</li>
-<li><a href="https://bkardell.com/blog/PriorityGame.html">Let's Play a Game</a> (Thu Nov 16 2023)</li>
-<li><a href="https://bkardell.com/blog/WolvicSwag.html">Wolvic Store Experiment</a> (Wed Nov 08 2023)</li>
-<li><a href="https://bkardell.com/blog/tel-me.html">tel:me.about.it.</a> (Thu Oct 05 2023)</li>
-<li><a href="https://bkardell.com/blog/cosimo.html">Florence Discovery</a> (Sat Sep 30 2023)</li>
-<li><a href="https://bkardell.com/blog/cars.html">Completely Random Car and Design Stuff</a> (Sun Aug 27 2023)</li>
-<li><a href="https://bkardell.com/blog/2023-Mid-Season-Power-Rankings.html">Igalia: Mid-season Power Rankings</a> (Thu Aug 10 2023)</li>
-<li><a href="https://bkardell.com/blog/SaysWho.html">Says Who?</a> (Tue May 23 2023)</li>
-<li><a href="https://bkardell.com/blog/WolvicBTS.html">Wolvic Behind-the-Scenes</a> (Wed May 03 2023)</li>
-<li><a href="https://bkardell.com/blog/AFewGoodLies.html">A Few Good Lies</a> (Thu Feb 09 2023)</li>
-<li><a href="https://bkardell.com/blog/SuperbHowl.html">Superb Howl</a> (Tue Feb 07 2023)</li>
-<li><a href="https://bkardell.com/blog/NascarModel.html">The NASCAR Model</a> (Wed Jan 04 2023)</li>
-<li><a href="https://bkardell.com/blog/WeirdHoliday.html">Surreal Holiday</a> (Fri Dec 30 2022)</li>
-<li><a href="https://bkardell.com/blog/Alice-2023.html">Alice 2023</a> (Fri Nov 25 2022)</li>
-<li><a href="https://bkardell.com/blog/CoolTool.html">The Cool Thing You Didn’t Know Existed</a> (Thu Nov 17 2022)</li>
-<li><a href="https://bkardell.com/blog/WhereBrowsersComeFrom.html">Where Browsers Come From</a> (Thu Jul 07 2022)</li>
-<li><a href="https://bkardell.com/blog/IntentToMathify.html">Achievement Unlocked: Intent to Mathify</a> (Wed Jun 22 2022)</li>
-<li><a href="https://bkardell.com/blog/SpicyUpdate.html">Spicy Progress</a> (Thu Jun 02 2022)</li>
-<li><a href="https://bkardell.com/blog/OnInterfaces.html">Slightly Random Interface Thoughts</a> (Mon May 02 2022)</li>
-<li><a href="https://bkardell.com/blog/UAGottaBeKidding.html">UA gotta be kidding</a> (Wed Mar 30 2022)</li>
-<li><a href="https://bkardell.com/blog/CSSLike.html">A case for CSS-Like Languages</a> (Wed Mar 16 2022)</li>
-<li><a href="https://bkardell.com/blog/wolvic.html">Enter: Wolvic</a> (Thu Feb 03 2022)</li>
-<li><a href="https://bkardell.com/blog/WhatEvenIsABrowser.html"> What even is a web browser?</a> (Fri Jan 14 2022)</li>
-<li><a href="https://bkardell.com/blog/TheUIFund.html">Helping Move the Web Forward: The UI Fund</a> (Tue Dec 07 2021)</li>
-<li><a href="https://bkardell.com/blog/Webrise.html">Webrise</a> (Mon Nov 29 2021)</li>
-<li><a href="https://bkardell.com/blog/OffscreenCanvas.html">Making the whole web better, one canvas at a time.</a> (Thu Sep 30 2021)</li>
-<li><a href="https://bkardell.com/blog/dad.html">Dad:  A Personal Post</a> (Fri Sep 24 2021)</li>
-<li><a href="https://bkardell.com/blog/ExperimentingWithHas.html">Experimenting with :has()</a> (Fri Aug 20 2021)</li>
-<li><a href="https://bkardell.com/blog/SpicySections.html">Tabs in HTML?</a> (Sun Jul 04 2021)</li>
-<li><a href="https://bkardell.com/blog/StrangerThanFractions.html">Stranger Than Fractions</a> (Thu May 27 2021)</li>
-<li><a href="https://bkardell.com/blog/canihas.html">Can I :has()</a> (Thu May 13 2021)</li>
-<li><a href="https://bkardell.com/blog/TemporalIn2Min.html">ES Temporal: 2 Minute Standards</a> (Fri Apr 30 2021)</li>
-<li><a href="https://bkardell.com/blog/DesignAffordanceControls.html">Design Affordance Controls</a> (Sun Apr 25 2021)</li>
-<li><a href="https://bkardell.com/blog/W3C-Sandwiches.html">Optimizing The W3C Sandwiches</a> (Sun Jan 24 2021)</li>
-<li><a href="https://bkardell.com/blog/TAG-2021.html">TAG 2021</a> (Thu Dec 31 2020)</li>
-<li><a href="https://bkardell.com/blog/2020-Wrap.html">2020: The Good Parts</a> (Tue Dec 22 2020)</li>
-<li><a href="https://bkardell.com/blog/FirstOPFinished.html">Open Prioritization First Experiment Wrap Up</a> (Fri Nov 20 2020)</li>
-<li><a href="https://bkardell.com/blog/AllThemSwitches.html">All Them Switches: Responsive Elements and More</a> (Thu Nov 05 2020)</li>
-<li><a href="https://bkardell.com/blog/NumericSeparators.html">Numeric Literal Separators: 2 Minute Standards</a> (Tue Sep 08 2020)</li>
-<li><a href="https://bkardell.com/blog/Reimagining.html">Reimagining the Vendor-Only Model</a> (Wed Aug 12 2020)</li>
-<li><a href="https://bkardell.com/blog/OpenPrioritization.html">Open Prioritization and Advocacy</a> (Mon Jul 13 2020)</li>
-<li><a href="https://bkardell.com/blog/EcosystemHealth.html">Web Engine Diversity and Ecosystem Health</a> (Tue May 26 2020)</li>
-<li><a href="https://bkardell.com/blog/StrangeGame.html">Interactive Elements: A Strange Game</a> (Wed Apr 29 2020)</li>
-<li><a href="https://bkardell.com/blog/ArchivingByDefault.html">Making Sure Content Lives On...</a> (Mon Mar 09 2020)</li>
-<li><a href="https://bkardell.com/blog/TowardResponsive.html">Toward Responsive Elements</a> (Wed Feb 12 2020)</li>
-<li><a href="https://bkardell.com/blog/Unlocking-Colors.html">Unlocking Colors</a> (Wed Jan 01 2020)</li>
-<li><a href="https://bkardell.com/blog/2019-Wrap.html">2019, That's a Wrap.</a> (Mon Dec 16 2019)</li>
-<li><a href="https://bkardell.com/blog/PrivateFieldsIn2Min.html">ES Private Class Features: 2 Minute Standards</a> (Thu Oct 24 2019)</li>
-<li><a href="https://bkardell.com/blog/Beyond.html">Beyond Browser Vendors</a> (Mon Sep 16 2019)</li>
-<li><a href="https://bkardell.com/blog/2MinuteStandards.html">2 Minute Standards</a> (Tue Aug 20 2019)</li>
-<li><a href="https://bkardell.com/blog/TopLevelAwaitIn2m.html">Top Level Await: 2 Minute Standards</a> (Tue Aug 20 2019)</li>
-<li><a href="https://bkardell.com/blog/MathForward.html">Moving Math Forward, Thoughts and Experiments</a> (Tue Jul 09 2019)</li>
-<li><a href="https://bkardell.com/blog/OnePlatform.html">One Platform™</a> (Tue Jul 09 2019)</li>
-<li><a href="https://bkardell.com/blog/Fun-With-Custom-Element-Data.html">Interesting Custom Element Data Begins</a> (Thu Mar 07 2019)</li>
-<li><a href="https://bkardell.com/blog/StringyCSS.html">Intuition Bikeshed and Standards Challenges</a> (Fri Mar 01 2019)</li>
-<li><a href="https://bkardell.com/blog/Math.html">Harold Crick and the Web Platform</a> (Wed Jan 09 2019)</li>
-<li><a href="https://bkardell.com/blog/Glitch.html">I Heart Glitch</a> (Wed Jan 02 2019)</li>
-<li><a href="https://bkardell.com/blog/Alice-2019.html">Alice 2019</a> (Sun Dec 23 2018)</li>
-<li><a href="https://bkardell.com/blog/Crisis.html">Standards Crisis on Earth-1</a> (Mon Dec 03 2018)</li>
-<li><a href="https://bkardell.com/blog/Onward.html">Onward</a> (Mon Nov 05 2018)</li>
-<li><a href="https://bkardell.com/blog/W3CTAGElectionChange.html">W3C Elections Just Got A Whole Lot Harder</a> (Mon Dec 11 2017)</li>
-<li><a href="https://bkardell.com/blog/W3CPrimer.html">A Brief W3C Primer for Busy People</a> (Tue Dec 05 2017)</li>
-<li><a href="https://bkardell.com/blog/TheWalrus.html">i is="the walrus"</a> (Thu Nov 23 2017)</li>
-<li><a href="https://bkardell.com/blog/Voice-Recognition-Thoughts.html">Thoughts on Voice Recognition: Web Speech APIs Part IV</a> (Sun Sep 17 2017)</li>
-<li><a href="https://bkardell.com/blog/Listen-Up.html">Listen up: Web Speech APIs Part III</a> (Fri Aug 25 2017)</li>
-<li><a href="https://bkardell.com/blog/Basic-Voice-Speaker.html">You Don't Say: Web Speech APIs Part II</a> (Thu Aug 24 2017)</li>
-<li><a href="https://bkardell.com/blog/Greetings-Professor-Falken.html">Greetings, Professor Falken: Web Speech APIs Part I</a> (Wed Aug 23 2017)</li>
-<li><a href="https://bkardell.com/blog/The-History-Of-Speech.html">The History and State of Speech</a> (Fri Aug 18 2017)</li>
-<li><a href="https://bkardell.com/blog/W3C-Congress.html">Contact Your W3C Congress Person</a> (Mon May 15 2017)</li>
-<li><a href="https://bkardell.com/blog/Reflecting-On-Roles.html">Reflecting on Roles</a> (Tue Apr 25 2017)</li>
-<li><a href="https://bkardell.com/blog/Divs.html">Divs</a> (Tue Mar 21 2017)</li>
-<li><a href="https://bkardell.com/blog/Whats-The-Deal-With-That.html">The Document Outline...What's the Deal with that?</a> (Fri Feb 24 2017)</li>
-<li><a href="https://bkardell.com/blog/On-Headings.html">Headings and the Seinfeld Pitch</a> (Fri Feb 17 2017)</li>
-<li><a href="https://bkardell.com/blog/Incubate-All-The-Things.html">Incubate All the Things</a> (Mon Dec 26 2016)</li>
-<li><a href="https://bkardell.com/blog/Perf.html">Performance: Shame, Hope, Nuance and Interesting Problems</a> (Tue Nov 22 2016)</li>
-<li><a href="https://bkardell.com/blog/The-Glory-Days-Of-The-Web.html">The Glory Days of the Web</a> (Wed Oct 05 2016)</li>
-<li><a href="https://bkardell.com/blog/Potentially-Scattered-Thoughts-On-Web-Components.html">Potentially Scattered Thoughts on Web Components and Frameworks</a> (Mon Sep 26 2016)</li>
-<li><a href="https://bkardell.com/blog/The-Future-Web-Wants-You.html">The Future Web Wants You</a> (Wed Aug 24 2016)</li>
-<li><a href="https://bkardell.com/blog/X-Web-Days-of-Future-Past.html">X-Web: Days of Future Past</a> (Mon Jun 20 2016)</li>
-<li><a href="https://bkardell.com/blog/Prognostication-And-The-Failure-Of-The-Web.html">Prognostication and the Failure of the Web</a> (Fri May 06 2016)</li>
-<li><a href="https://bkardell.com/blog/Brief-ish-History-of-The-Web-Part-4.html">A Brief(ish) History of the Web Universe - Part IV: New Hope(s)</a> (Sun Apr 10 2016)</li>
-<li><a href="https://bkardell.com/blog/TokenLists-Missing-DNA.html">TokenLists: Missing Web DNA</a> (Tue Mar 29 2016)</li>
-<li><a href="https://bkardell.com/blog/Brief-ish-History-of-The-Web-Part-3.html">A Brief(ish) History of the Web Universe - Part III: The Early Web</a> (Fri Feb 05 2016)</li>
-<li><a href="https://bkardell.com/blog/Brief-ish-History-of-The-Web-Part-2.html">A Brief(ish) History of the Web Universe - Part II: Time</a> (Mon Dec 07 2015)</li>
-<li><a href="https://bkardell.com/blog/Brief-ish-History-of-The-Web-Part-1.html">A Brief(ish) History of the Web Universe - Part I: The Pre-Web</a> (Sun Nov 22 2015)</li>
-<li><a href="https://bkardell.com/blog/Reflections-On-Engineering.html">Reflections on Engineering</a> (Sat Jun 20 2015)</li>
-<li><a href="https://bkardell.com/blog/FriendlyFire.html">Friendly Fire: The Fog of DOM</a> (Wed Jan 14 2015)</li>
-<li><a href="https://bkardell.com/blog/Tao-Of-The-Extensible-Web.html">What Would Bruce Lee Do? The Tao of the Extensible Web.</a> (Tue Oct 07 2014)</li>
-<li><a href="https://bkardell.com/blog/A-Web-For-The-Next-Century.html">A Web for the Next Century</a> (Tue Oct 08 2013)</li>
-<li><a href="https://bkardell.com/blog/Dropping-The-F-Bomb-On-Standards.html">Dropping the F-Bomb on Web Standards</a> (Fri May 17 2013)</li>
-<li><a href="https://bkardell.com/blog/Off-With-Their-Heads.html">Off With Their Heads: Disband the W3C?</a> (Tue Apr 23 2013)</li>
-<li><a href="https://bkardell.com/blog/Really-Classy-CSS.html">(Really) classy CSS</a> (Fri May 11 2012)</li>
-</ul></main>
+
+<li><a href="/blog/InputAndHistory.html">Design, Input and History</a> (Wed Dec 09 2026)</li>
+
+<li><a href="/blog/Ideals.html">Ideals</a> (Mon Sep 28 2026)</li>
+
+<li><a href="/blog/EnhancedSpellchecking.html">Enhanced Spell Checking on the Web</a> (Tue Aug 18 2026)</li>
+
+<li><a href="/blog/NewBrowserVision.html">A New Browser Vision?</a> (Fri Jul 10 2026)</li>
+
+<li><a href="/blog/FWIW.html">Fine. What Is the Web?</a> (Wed Jun 10 2026)</li>
+
+<li><a href="/blog/GetClamped.html">Get Clamped: Unwinding Some Difficult CSS History</a> (Fri May 22 2026)</li>
+
+<li><a href="/blog/language.html">Browsers and Language Features</a> (Mon May 04 2026)</li>
+
+<li><a href="/blog/PriorityOfConstituencies.html">Priority of Constituencies</a> (Fri Apr 17 2026)</li>
+
+<li><a href="/blog/WhatIfYouJustTellMe.html">What if we just</a> (Wed Feb 04 2026)</li>
+
+<li><a href="/blog/Bridges.html">Maintaining the Bridges</a> (Mon Feb 02 2026)</li>
+
+<li><a href="/blog/SecretLifeOfCustomElements.html">The Secret Life of Custom Elements</a> (Tue Jan 06 2026)</li>
+
+<li><a href="/blog/Queues.html">Standards Queues</a> (Thu Dec 04 2025)</li>
+
+<li><a href="/blog/Juice.html">The Juice</a> (Wed Oct 22 2025)</li>
+
+<li><a href="/blog/underinvestment.html">Under-investment</a> (Wed Oct 01 2025)</li>
+
+<li><a href="/blog/WebBucks.html">Web Bucks</a> (Tue Jul 01 2025)</li>
+
+<li><a href="/blog/HoudiniReRe.html">Houdini Re-Revisted</a> (Fri May 02 2025)</li>
+
+<li><a href="/blog/Operation.html">Operation</a> (Fri Apr 25 2025)</li>
+
+<li><a href="/blog/Breakouts2025.html">Breakouts 2025: Collective</a> (Mon Mar 31 2025)</li>
+
+<li><a href="/blog/11tyMath.html">11ty Math</a> (Wed Mar 12 2025)</li>
+
+<li><a href="/blog/LinkInBio.html">Link in Bio</a> (Thu Feb 06 2025)</li>
+
+<li><a href="/blog/debt.html">Interop and Hard Problems</a> (Sun Nov 24 2024)</li>
+
+<li><a href="/blog/2024-Midseason.html">Igalia: 2024 Mid-season Power Rankings</a> (Fri Sep 27 2024)</li>
+
+<li><a href="/blog/BCD-Watch.html">Keeping up: Signal to Noise</a> (Mon Sep 23 2024)</li>
+
+<li><a href="/blog/MicropaymentsHistory.html">Micropayments History</a> (Mon Sep 16 2024)</li>
+
+<li><a href="/blog/1_3M-WPTMilestone.html">1.3 Million Subtests</a> (Fri Sep 06 2024)</li>
+
+<li><a href="/blog/IsThisExciting.html">What makes it exciting?</a> (Thu Aug 29 2024)</li>
+
+<li><a href="/blog/927.html">927: Thoughts on a Global Design System</a> (Thu Jul 18 2024)</li>
+
+<li><a href="/blog/WPT-Dashboard.html">Improving the WPT Dashboard</a> (Tue May 21 2024)</li>
+
+<li><a href="/blog/BSF.html">Brian Specific Failures</a> (Thu May 09 2024)</li>
+
+<li><a href="/blog/known-knowns.html">Known Knowns</a> (Sat May 04 2024)</li>
+
+<li><a href="/blog/mirror-effects.html">Mirror Effects</a> (Mon Apr 22 2024)</li>
+
+<li><a href="/blog/blessing-strings.html">The Blessing of the Strings</a> (Wed Apr 03 2024)</li>
+
+<li><a href="/blog/HowWeFund.html">How We Fund the Web Ecosystem</a> (Wed Mar 13 2024)</li>
+
+<li><a href="/blog/darkening.html">The Darkening</a> (Mon Mar 11 2024)</li>
+
+<li><a href="/blog/parfait.html">StyleSheet Parfait</a> (Mon Feb 12 2024)</li>
+
+<li><a href="/blog/half-light.html">half-light</a> (Thu Jan 25 2024)</li>
+
+<li><a href="/blog/WhatsGood.html">What's Good?</a> (Wed Jan 03 2024)</li>
+
+<li><a href="/blog/LovelyTrees.html">Lovely Trees</a> (Tue Dec 26 2023)</li>
+
+<li><a href="/blog/NuclearMaths.html">The Effects of Nuclear Maths</a> (Fri Dec 01 2023)</li>
+
+<li><a href="/blog/PriorityGame.html">Let's Play a Game</a> (Thu Nov 16 2023)</li>
+
+<li><a href="/blog/WolvicSwag.html">Wolvic Store Experiment</a> (Wed Nov 08 2023)</li>
+
+<li><a href="/blog/tel-me.html">tel:me.about.it.</a> (Thu Oct 05 2023)</li>
+
+<li><a href="/blog/cosimo.html">Florence Discovery</a> (Sat Sep 30 2023)</li>
+
+<li><a href="/blog/cars.html">Completely Random Car and Design Stuff</a> (Sun Aug 27 2023)</li>
+
+<li><a href="/blog/2023-Mid-Season-Power-Rankings.html">Igalia: Mid-season Power Rankings</a> (Thu Aug 10 2023)</li>
+
+<li><a href="/blog/SaysWho.html">Says Who?</a> (Tue May 23 2023)</li>
+
+<li><a href="/blog/WolvicBTS.html">Wolvic Behind-the-Scenes</a> (Wed May 03 2023)</li>
+
+<li><a href="/blog/AFewGoodLies.html">A Few Good Lies</a> (Thu Feb 09 2023)</li>
+
+<li><a href="/blog/SuperbHowl.html">Superb Howl</a> (Tue Feb 07 2023)</li>
+
+<li><a href="/blog/NascarModel.html">The NASCAR Model</a> (Wed Jan 04 2023)</li>
+
+<li><a href="/blog/WeirdHoliday.html">Surreal Holiday</a> (Fri Dec 30 2022)</li>
+
+<li><a href="/blog/Alice-2023.html">Alice 2023</a> (Fri Nov 25 2022)</li>
+
+<li><a href="/blog/CoolTool.html">The Cool Thing You Didn’t Know Existed</a> (Thu Nov 17 2022)</li>
+
+<li><a href="/blog/WhereBrowsersComeFrom.html">Where Browsers Come From</a> (Thu Jul 07 2022)</li>
+
+<li><a href="/blog/IntentToMathify.html">Achievement Unlocked: Intent to Mathify</a> (Wed Jun 22 2022)</li>
+
+<li><a href="/blog/SpicyUpdate.html">Spicy Progress</a> (Thu Jun 02 2022)</li>
+
+<li><a href="/blog/OnInterfaces.html">Slightly Random Interface Thoughts</a> (Mon May 02 2022)</li>
+
+<li><a href="/blog/UAGottaBeKidding.html">UA gotta be kidding</a> (Wed Mar 30 2022)</li>
+
+<li><a href="/blog/CSSLike.html">A case for CSS-Like Languages</a> (Wed Mar 16 2022)</li>
+
+<li><a href="/blog/wolvic.html">Enter: Wolvic</a> (Thu Feb 03 2022)</li>
+
+<li><a href="/blog/WhatEvenIsABrowser.html">What even is a web browser?</a> (Fri Jan 14 2022)</li>
+
+<li><a href="/blog/TheUIFund.html">Helping Move the Web Forward: The UI Fund</a> (Tue Dec 07 2021)</li>
+
+<li><a href="/blog/Webrise.html">Webrise</a> (Mon Nov 29 2021)</li>
+
+<li><a href="/blog/OffscreenCanvas.html">Making the whole web better, one canvas at a time.</a> (Thu Sep 30 2021)</li>
+
+<li><a href="/blog/dad.html">Dad: A Personal Post</a> (Fri Sep 24 2021)</li>
+
+<li><a href="/blog/ExperimentingWithHas.html">Experimenting with :has()</a> (Fri Aug 20 2021)</li>
+
+<li><a href="/blog/SpicySections.html">Tabs in HTML?</a> (Sun Jul 04 2021)</li>
+
+<li><a href="/blog/StrangerThanFractions.html">Stranger Than Fractions</a> (Thu May 27 2021)</li>
+
+<li><a href="/blog/canihas.html">Can I :has()</a> (Thu May 13 2021)</li>
+
+<li><a href="/blog/TemporalIn2Min.html">ES Temporal: 2 Minute Standards</a> (Fri Apr 30 2021)</li>
+
+<li><a href="/blog/DesignAffordanceControls.html">Design Affordance Controls</a> (Sun Apr 25 2021)</li>
+
+<li><a href="/blog/W3C-Sandwiches.html">Optimizing The W3C Sandwiches</a> (Sun Jan 24 2021)</li>
+
+<li><a href="/blog/TAG-2021.html">TAG 2021</a> (Thu Dec 31 2020)</li>
+
+<li><a href="/blog/2020-Wrap.html">2020: The Good Parts</a> (Tue Dec 22 2020)</li>
+
+<li><a href="/blog/FirstOPFinished.html">Open Prioritization First Experiment Wrap Up</a> (Fri Nov 20 2020)</li>
+
+<li><a href="/blog/AllThemSwitches.html">All Them Switches: Responsive Elements and More</a> (Thu Nov 05 2020)</li>
+
+<li><a href="/blog/NumericSeparators.html">Numeric Literal Separators: 2 Minute Standards</a> (Tue Sep 08 2020)</li>
+
+<li><a href="/blog/Reimagining.html">Reimagining the Vendor-Only Model</a> (Wed Aug 12 2020)</li>
+
+<li><a href="/blog/OpenPrioritization.html">Open Prioritization and Advocacy</a> (Mon Jul 13 2020)</li>
+
+<li><a href="/blog/EcosystemHealth.html">Web Engine Diversity and Ecosystem Health</a> (Tue May 26 2020)</li>
+
+<li><a href="/blog/StrangeGame.html">Interactive Elements: A Strange Game</a> (Wed Apr 29 2020)</li>
+
+<li><a href="/blog/ArchivingByDefault.html">Making Sure Content Lives On...</a> (Mon Mar 09 2020)</li>
+
+<li><a href="/blog/TowardResponsive.html">Toward Responsive Elements</a> (Wed Feb 12 2020)</li>
+
+<li><a href="/blog/Unlocking-Colors.html">Unlocking Colors</a> (Wed Jan 01 2020)</li>
+
+<li><a href="/blog/2019-Wrap.html">2019, That's a Wrap.</a> (Mon Dec 16 2019)</li>
+
+<li><a href="/blog/PrivateFieldsIn2Min.html">ES Private Class Features: 2 Minute Standards</a> (Thu Oct 24 2019)</li>
+
+<li><a href="/blog/Beyond.html">Beyond Browser Vendors</a> (Mon Sep 16 2019)</li>
+
+<li><a href="/blog/2MinuteStandards.html">2 Minute Standards</a> (Tue Aug 20 2019)</li>
+
+<li><a href="/blog/TopLevelAwaitIn2m.html">Top Level Await: 2 Minute Standards</a> (Tue Aug 20 2019)</li>
+
+<li><a href="/blog/MathForward.html">Moving Math Forward, Thoughts and Experiments</a> (Tue Jul 09 2019)</li>
+
+<li><a href="/blog/OnePlatform.html">One Platform™</a> (Tue Jul 09 2019)</li>
+
+<li><a href="/blog/Fun-With-Custom-Element-Data.html">Interesting Custom Element Data Begins</a> (Thu Mar 07 2019)</li>
+
+<li><a href="/blog/StringyCSS.html">Intuition Bikeshed and Standards Challenges</a> (Fri Mar 01 2019)</li>
+
+<li><a href="/blog/Math.html">Harold Crick and the Web Platform</a> (Wed Jan 09 2019)</li>
+
+<li><a href="/blog/Glitch.html">I Heart Glitch</a> (Wed Jan 02 2019)</li>
+
+<li><a href="/blog/Alice-2019.html">Alice 2019</a> (Sun Dec 23 2018)</li>
+
+<li><a href="/blog/Crisis.html">Standards Crisis on Earth-1</a> (Mon Dec 03 2018)</li>
+
+<li><a href="/blog/Onward.html">Onward</a> (Mon Nov 05 2018)</li>
+
+<li><a href="/blog/W3CTAGElectionChange.html">W3C Elections Just Got A Whole Lot Harder</a> (Mon Dec 11 2017)</li>
+
+<li><a href="/blog/W3CPrimer.html">A Brief W3C Primer for Busy People</a> (Tue Dec 05 2017)</li>
+
+<li><a href="/blog/TheWalrus.html">i is="the walrus"</a> (Thu Nov 23 2017)</li>
+
+<li><a href="/blog/Voice-Recognition-Thoughts.html">Thoughts on Voice Recognition: Web Speech APIs Part IV</a> (Sun Sep 17 2017)</li>
+
+<li><a href="/blog/Listen-Up.html">Listen up: Web Speech APIs Part III</a> (Fri Aug 25 2017)</li>
+
+<li><a href="/blog/Basic-Voice-Speaker.html">You Don't Say: Web Speech APIs Part II</a> (Thu Aug 24 2017)</li>
+
+<li><a href="/blog/Greetings-Professor-Falken.html">Greetings, Professor Falken: Web Speech APIs Part I</a> (Wed Aug 23 2017)</li>
+
+<li><a href="/blog/The-History-Of-Speech.html">The History and State of Speech</a> (Fri Aug 18 2017)</li>
+
+<li><a href="/blog/W3C-Congress.html">Contact Your W3C Congress Person</a> (Mon May 15 2017)</li>
+
+<li><a href="/blog/Reflecting-On-Roles.html">Reflecting on Roles</a> (Tue Apr 25 2017)</li>
+
+<li><a href="/blog/Divs.html">Divs</a> (Tue Mar 21 2017)</li>
+
+<li><a href="/blog/Whats-The-Deal-With-That.html">The Document Outline...What's the Deal with that?</a> (Fri Feb 24 2017)</li>
+
+<li><a href="/blog/On-Headings.html">Headings and the Seinfeld Pitch</a> (Fri Feb 17 2017)</li>
+
+<li><a href="/blog/Incubate-All-The-Things.html">Incubate All the Things</a> (Mon Dec 26 2016)</li>
+
+<li><a href="/blog/Perf.html">Performance: Shame, Hope, Nuance and Interesting Problems</a> (Tue Nov 22 2016)</li>
+
+<li><a href="/blog/The-Glory-Days-Of-The-Web.html">The Glory Days of the Web</a> (Wed Oct 05 2016)</li>
+
+<li><a href="/blog/Potentially-Scattered-Thoughts-On-Web-Components.html">Potentially Scattered Thoughts on Web Components and Frameworks</a> (Mon Sep 26 2016)</li>
+
+<li><a href="/blog/The-Future-Web-Wants-You.html">The Future Web Wants You</a> (Wed Aug 24 2016)</li>
+
+<li><a href="/blog/X-Web-Days-of-Future-Past.html">X-Web: Days of Future Past</a> (Mon Jun 20 2016)</li>
+
+<li><a href="/blog/Prognostication-And-The-Failure-Of-The-Web.html">Prognostication and the Failure of the Web</a> (Fri May 06 2016)</li>
+
+<li><a href="/blog/Brief-ish-History-of-The-Web-Part-4.html">A Brief(ish) History of the Web Universe - Part IV: New Hope(s)</a> (Sun Apr 10 2016)</li>
+
+<li><a href="/blog/TokenLists-Missing-DNA.html">TokenLists: Missing Web DNA</a> (Tue Mar 29 2016)</li>
+
+<li><a href="/blog/Brief-ish-History-of-The-Web-Part-3.html">A Brief(ish) History of the Web Universe - Part III: The Early Web</a> (Fri Feb 05 2016)</li>
+
+<li><a href="/blog/Brief-ish-History-of-The-Web-Part-2.html">A Brief(ish) History of the Web Universe - Part II: Time</a> (Mon Dec 07 2015)</li>
+
+<li><a href="/blog/Brief-ish-History-of-The-Web-Part-1.html">A Brief(ish) History of the Web Universe - Part I: The Pre-Web</a> (Sun Nov 22 2015)</li>
+
+<li><a href="/blog/Reflections-On-Engineering.html">Reflections on Engineering</a> (Sat Jun 20 2015)</li>
+
+<li><a href="/blog/FriendlyFire.html">Friendly Fire: The Fog of DOM</a> (Wed Jan 14 2015)</li>
+
+<li><a href="/blog/Tao-Of-The-Extensible-Web.html">What Would Bruce Lee Do? The Tao of the Extensible Web.</a> (Tue Oct 07 2014)</li>
+
+<li><a href="/blog/A-Web-For-The-Next-Century.html">A Web for the Next Century</a> (Tue Oct 08 2013)</li>
+
+<li><a href="/blog/Dropping-The-F-Bomb-On-Standards.html">Dropping the F-Bomb on Web Standards</a> (Fri May 17 2013)</li>
+
+<li><a href="/blog/Off-With-Their-Heads.html">Off With Their Heads: Disband the W3C?</a> (Tue Apr 23 2013)</li>
+
+<li><a href="/blog/Really-Classy-CSS.html">(Really) classy CSS</a> (Fri May 11 2012)</li>
+</ul>
+</main>
  
   </body> 
   <script>

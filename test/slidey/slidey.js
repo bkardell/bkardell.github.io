@@ -65,7 +65,6 @@ class XSlider extends HTMLElement {
   z-index: 1;
   opacity: 0.3;
 }
-
       </style>
 
       <div class="projected-range"><slot></slot></div>

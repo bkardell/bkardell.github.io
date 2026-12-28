@@ -1,7 +1,9 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,109 +716,70 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 02/09/2023</div><article posted-on="02/09/2023" class="sectioning">
-  <h1 class="contextual-heading">A Few Good Lies</h1>
-  <p class="segue">On Wolvic’s new UA string in <a href="https://wolvic.com/blog/release_1.3/">1.3</a>, things working, and frustrating intertwined problems.</p>
-
-  <p>Ok, let’s play a game…  Imagine that you look at your server logs and see this UA string.  Which browser sent it to you?</p>
-
-  <pre><code>Mozilla/5.0 (Linux; Android 10; Quest 2) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/24.2.0.0.16.408393304 SamsungBrowser/4.0 Chrome/106.0.5249.79 VR Safari/537.36
-  </code></pre>
-
-  <p>I won’t blame you if you don’t immediately recognize the browser that sends that string by default (it’s the OculusBrowser).  It’s already a giant set of lies and there’s no intuitive way to decide which one to believe.</p>
-
-  <p>But... Maybe you should believe <em>none of them</em>!  <a href="https://wolvic.com/" target="_blank" rel="noopener">Wolvic</a>, for example, will send that string sometimes.  And sometimes the OculusBrowser will send <em>some other string</em>. Eek.</p>
-
-
-  <p>Okay, maybe that was just a particularly complicated example. How about this one:</p>
-  <pre><code>Mozilla/5.0 (Android 10; Mobile VR; rv:81.0) Gecko/81.0 Firefox/81.0
-  </code></pre>
-
-  <p>Ah, Firefox for Android? Sort of! Firefox <em>Reality</em> used to send that. Yes, it was for AOS-based devices, but not really for your Pixel phone’s Android.</p>
-
-  <p>Alright, alright — this one should be easy given the last one, right? Look how similar it is…</p>
+    <main><div class="posted-on">Posted on 02/09/2023</div><article posted-on="02/09/2023" class="sectioning"><h1 class="h-">A Few Good Lies</h1>
+<p class="segue">On Wolvic’s new UA string in <a href="https://wolvic.com/blog/release_1.3/">1.3</a>, things working, and frustrating intertwined problems.</p>
+<p>Ok, let’s play a game… Imagine that you look at your server logs and see this UA string. Which browser sent it to you?</p>
+<pre><code>Mozilla/5.0 (Linux; Android 10; Quest 2) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/24.2.0.0.16.408393304 SamsungBrowser/4.0 Chrome/106.0.5249.79 VR Safari/537.36
   
-  <pre><code>Mozilla/5.0 (Android 10; Mobile VR; rv:105.0) Gecko/105.0 Firefox/105.0
-  </code></pre>
+</code></pre>
+<p>I won’t blame you if you don’t immediately recognize the browser that sends that string by default (it’s the OculusBrowser). It’s already a giant set of lies and there’s no intuitive way to decide which one to believe.</p>
+<p>But... Maybe you should believe <em>none of them</em>! <a href="https://wolvic.com/" target="_blank" rel="noopener">Wolvic</a>, for example, will send that string sometimes. And sometimes the OculusBrowser will send <em>some other string</em>. Eek.</p>
+<p>Okay, maybe that was just a particularly complicated example. How about this one:</p>
+<pre><code>Mozilla/5.0 (Android 10; Mobile VR; rv:81.0) Gecko/81.0 Firefox/81.0
   
-  <p>That is… Wolvic.</p>
+</code></pre>
+<p>Ah, Firefox for Android? Sort of! Firefox <em>Reality</em> used to send that. Yes, it was for AOS-based devices, but not really for your Pixel phone’s Android.</p>
+<p>Alright, alright — this one should be easy given the last one, right? Look how similar it is…</p>
+<pre><code>Mozilla/5.0 (Android 10; Mobile VR; rv:105.0) Gecko/105.0 Firefox/105.0
   
-  <p>At least by default.  Anything where one of those numbers was over ‘81’ was probably Wolvic.  At least before this week’s release.</p>
-
-  <p>Starting with this release, Wolvic will normally send:</p>
-  <pre><code>Mozilla/5.0 (Android 10; Mobile VR; rv:105.0) Gecko/105.0 Firefox/105.0 Wolvic/1.3
-  </code></pre>
-
-  <p>Ah finally - the text “Wolvic” appears in the string! But also, still, some lies. And then, of course, sometimes we’ll have to tell a completely different lie.</p>
-
-  <p>But... I mean...<strong><em>WHO CARES</em>, right!?</strong></p>
-
-  <p>You might imagine that <em>nobody</em> cares about the UA stirng, but you would be <em>very</em> wrong.  Everybody seems to care about it, somehow.</p>
-
-  <h2 class="" id="The-lies-we-need-to-tell-ourselves"><a class="anchor hidden-xs" href="#The-lies-we-need-to-tell-ourselves" title="The-lies-we-need-to-tell-ourselves" smoothhashscroll=""><i class="fa fa-link"></i></a>The lies we need to tell ourselves</h2>
-  <p>It’s not just about an app that suddenly starts refusing to service HTTPS requests, except to tell them to use a different browser (maybe, for example, the one they just so happen to make).</p>
-  <p>It’s <em>all kinds of things that people try to reason about that ultimately somehow involves the UA string</em> — and it affects <em>so much</em>.</p>
-  <p>Maybe, for example, you use some CMS or tool that lets you think in simpler terms: Is it “mobile” or is it a “tablet” or is it a “desktop”? Cool, but how does it know, and by what definition? Does that definition hold forever?</p>
-  <p>Or maybe you use a library which tries to make it simple to give all different devices as good an experience as they can.  Again, there is some kind of attempt at categorizing in order to determine the ‘best’ experience — and it often involves (just a little maybe!) the UA string. And again, does that hold up forever?</p>
-  <p>Even if this works perfectly with every device in the whole world (it probably doesn’t!), as soon as something changes, or doesn’t neatly fit those definitions anymore, this is probably going to give users a pretty bad result.</p>
-  <p>And guess what? We’re all users! You can imagine how it might be frustrating if you are, for example, a user of some new device or browser.  Like, hypothetically, one who has bought an XR device, running an immersive operating system, and browsing the web in a broswer <em>built for that</em>, and the cool immersive experience link someone sent you is giving you the non-immersive experience instead.  The site thinks your totally capable browser just isn’t.</p>
+</code></pre>
+<p>That is… Wolvic.</p>
+<p>At least by default. Anything where one of those numbers was over ‘81’ was probably Wolvic. At least before this week’s release.</p>
+<p>Starting with this release, Wolvic will normally send:</p>
+<pre><code>Mozilla/5.0 (Android 10; Mobile VR; rv:105.0) Gecko/105.0 Firefox/105.0 Wolvic/1.3
   
-  <figure class="captioned-image share-image">
-    <img src="https://i.imgflip.com/79med9.jpg" alt="Jack Nicholson's character in famous scene from A Few Good Men">
-    <figcaption>You want the immersive?! You can't handle the Immersive!!</figcaption>
-  </figure>
-
-  <p>That kind of shit happens, a lot, and when it happens in popular libraries or CMSes or whatever, it can affect thousands of sites.</p>
-
-  <p>In fact, that’s a thing that happened with Wolvic.  A lot.</p>
-  
-  <p>You know who users get mad at when that happens?  Not the site, nor the library.  They get mad at the browser.  When that happens, browsers will start lying to your site because that makes the user happy, and stops their hate.  At the end of the day, making users happy is their job.</p>
-
-  <p>And this isn't a new thing. My colleague Eric Meyer wrote a great post about <a href="https://meyerweb.com/eric/thoughts/2008/01/24/almost-target/">something similar from 2002</a>, and we did a whole <a href="https://www.igalia.com/chats/ua-chat">Igalia chats episode</a> about all of this.</p>
-  
-  <p>"Making users happy is their job" is tricky though, right? Because in our case, the site or CMS or library maker probably introduced something there <em>because</em> they cared about users. They wanted to make sure that some browser that falls through the logic cracks gets at least the basic mobile experience or something.  Which is great, until it sucks.</p>
-
-  <p>Ugh.</p>
-
-  <p>Even if you aren’t looking at the UA string <em>functionally</em> somehow, you probably still care about it for functional reasons, if you think about it.</p>
-
-  <p>Let’s just take a for example: Should you care about how your site looks on these XR headsets? Is it worth doing something specially interesting on those? How do you decide what is worth your energy? Probably by asking “how many users of that are there?” in general, and more specifically “how many users are using that to visit my website?”</p>
-
-  <p>In both cases, you’re <em>probably</em> relying on the UA string. Either by looking through your own server logs and trying to see, or else by looking at market share numbers, which are literally a summary of other people’s server logs.</p>
-
-  <p>But, it’s possible you have 1000 people all visiting your site with Wolvic or the OculusBrowser <em>right now</em>, and you see <em>none</em> of that in your logs, because the browser makers have already figured out that we have to lie about what they are.</p>
-
-  <p>So, this is an especially frustrating thing for new browsers and new classes of devices.</p>
-
-  <p>Say, for example, you’re building a new browser. Maybe you have a logo that looks like a Wolf. Hypothetically. And you’re trying to fund a handful of developers to implement features which will serve the needs of your users.</p>
-
-  <p>The main way that a browser can pull in some income to pay said developers, historically, is by signing a default/integrated a search deal with a search engine.  However, this presents something of a chicken and egg problem.  To be a worthwhile deal, the search engine wants to know what kind of market share you have —&nbsp;in other words, how many users?  And, well, they’re certainly not going to trust your private data on this.  Metrics based on the UA string are the most obvious and public ones, but as a new browser you have to lie about what you are so that your users can, you know, use websites.</p>
-
-
-  <p>Sooooo… Cool, cool, cool, cool.</p>
-
-  <figure class="captioned-image">
-    <img src="https://media.tenor.com/images/1fb9e8629921d9a5e53ccb93f5c6530a/tenor.gif" alt="Brooklyn Nine Nine Jake saying cool cool meme" class="">
-  </figure>
-
-
-  <p>I wish none of this was the way it was, but I also don’t know how to fix it except to say “we really need to talk about the funding model”.</p>
-  
-  <p>So, please be careful.  Try not to make it worse.</p>
-  
-  <p>Use Wolvic if you can.</p> 
-  
-  <p>Test with it if you can.</p>
-
-  <p>Please definitely report bugs, but also please be patient with us if you’re a user, we’re fighting systemic problems sometimes.</p>
-
-  <p>Maybe toss some money at our <a href="https://opencollective.com/wolvic" target="_blank" rel="noopener">collective efforts</a> if you can and help instigate the kind of change we need… or, if not, maybe just tell someone about it.</p>
-
-  <p>Thanks.</p>
-
+</code></pre>
+<p>Ah finally - the text “Wolvic” appears in the string! But also, still, some lies. And then, of course, sometimes we’ll have to tell a completely different lie.</p>
+<p>But... I mean...<strong><em>WHO CARES</em>, right!?</strong></p>
+<p>You might imagine that <em>nobody</em> cares about the UA stirng, but you would be <em>very</em> wrong. Everybody seems to care about it, somehow.</p>
+<h2 class="" id="The-lies-we-need-to-tell-ourselves"><a class="anchor hidden-xs" href="#The-lies-we-need-to-tell-ourselves" title="The-lies-we-need-to-tell-ourselves" smoothhashscroll=""><i class="fa fa-link"></i></a>The lies we need to tell ourselves</h2>
+<p>It’s not just about an app that suddenly starts refusing to service HTTPS requests, except to tell them to use a different browser (maybe, for example, the one they just so happen to make).</p>
+<p>It’s <em>all kinds of things that people try to reason about that ultimately somehow involves the UA string</em> — and it affects <em>so much</em>.</p>
+<p>Maybe, for example, you use some CMS or tool that lets you think in simpler terms: Is it “mobile” or is it a “tablet” or is it a “desktop”? Cool, but how does it know, and by what definition? Does that definition hold forever?</p>
+<p>Or maybe you use a library which tries to make it simple to give all different devices as good an experience as they can. Again, there is some kind of attempt at categorizing in order to determine the ‘best’ experience — and it often involves (just a little maybe!) the UA string. And again, does that hold up forever?</p>
+<p>Even if this works perfectly with every device in the whole world (it probably doesn’t!), as soon as something changes, or doesn’t neatly fit those definitions anymore, this is probably going to give users a pretty bad result.</p>
+<p>And guess what? We’re all users! You can imagine how it might be frustrating if you are, for example, a user of some new device or browser. Like, hypothetically, one who has bought an XR device, running an immersive operating system, and browsing the web in a broswer <em>built for that</em>, and the cool immersive experience link someone sent you is giving you the non-immersive experience instead. The site thinks your totally capable browser just isn’t.</p>
+<figure class="captioned-image share-image">
+  <img src="https://i.imgflip.com/79med9.jpg" alt="Jack Nicholson's character in famous scene from A Few Good Men">
+  <figcaption>You want the immersive?! You can't handle the Immersive!!</figcaption>
+</figure>
+<p>That kind of shit happens, a lot, and when it happens in popular libraries or CMSes or whatever, it can affect thousands of sites.</p>
+<p>In fact, that’s a thing that happened with Wolvic. A lot.</p>
+<p>You know who users get mad at when that happens? Not the site, nor the library. They get mad at the browser. When that happens, browsers will start lying to your site because that makes the user happy, and stops their hate. At the end of the day, making users happy is their job.</p>
+<p>And this isn't a new thing. My colleague Eric Meyer wrote a great post about <a href="https://meyerweb.com/eric/thoughts/2008/01/24/almost-target/">something similar from 2002</a>, and we did a whole <a href="https://www.igalia.com/chats/ua-chat">Igalia chats episode</a> about all of this.</p>
+<p>"Making users happy is their job" is tricky though, right? Because in our case, the site or CMS or library maker probably introduced something there <em>because</em> they cared about users. They wanted to make sure that some browser that falls through the logic cracks gets at least the basic mobile experience or something. Which is great, until it sucks.</p>
+<p>Ugh.</p>
+<p>Even if you aren’t looking at the UA string <em>functionally</em> somehow, you probably still care about it for functional reasons, if you think about it.</p>
+<p>Let’s just take a for example: Should you care about how your site looks on these XR headsets? Is it worth doing something specially interesting on those? How do you decide what is worth your energy? Probably by asking “how many users of that are there?” in general, and more specifically “how many users are using that to visit my website?”</p>
+<p>In both cases, you’re <em>probably</em> relying on the UA string. Either by looking through your own server logs and trying to see, or else by looking at market share numbers, which are literally a summary of other people’s server logs.</p>
+<p>But, it’s possible you have 1000 people all visiting your site with Wolvic or the OculusBrowser <em>right now</em>, and you see <em>none</em> of that in your logs, because the browser makers have already figured out that we have to lie about what they are.</p>
+<p>So, this is an especially frustrating thing for new browsers and new classes of devices.</p>
+<p>Say, for example, you’re building a new browser. Maybe you have a logo that looks like a Wolf. Hypothetically. And you’re trying to fund a handful of developers to implement features which will serve the needs of your users.</p>
+<p>The main way that a browser can pull in some income to pay said developers, historically, is by signing a default/integrated a search deal with a search engine. However, this presents something of a chicken and egg problem. To be a worthwhile deal, the search engine wants to know what kind of market share you have —&nbsp;in other words, how many users? And, well, they’re certainly not going to trust your private data on this. Metrics based on the UA string are the most obvious and public ones, but as a new browser you have to lie about what you are so that your users can, you know, use websites.</p>
+<p>Sooooo… Cool, cool, cool, cool.</p>
+<figure class="captioned-image">
+  <img src="https://media.tenor.com/images/1fb9e8629921d9a5e53ccb93f5c6530a/tenor.gif" alt="Brooklyn Nine Nine Jake saying cool cool meme" class="">
+</figure>
+<p>I wish none of this was the way it was, but I also don’t know how to fix it except to say “we really need to talk about the funding model”.</p>
+<p>So, please be careful. Try not to make it worse.</p>
+<p>Use Wolvic if you can.</p>
+<p>Test with it if you can.</p>
+<p>Please definitely report bugs, but also please be patient with us if you’re a user, we’re fighting systemic problems sometimes.</p>
+<p>Maybe toss some money at our <a href="https://opencollective.com/wolvic" target="_blank" rel="noopener">collective efforts</a> if you can and help instigate the kind of change we need… or, if not, maybe just tell someone about it.</p>
+<p>Thanks.</p>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1080,5 +1291,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

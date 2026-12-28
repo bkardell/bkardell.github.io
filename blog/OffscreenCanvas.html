@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Making the whole web better, one canvas at a time.">
-    <meta name="twitter:description" content="One can have an entire career on the web and never write a single canvas.getContext('2d'), so &quot;Why should I care about this new OffscreenCanvas thing?&quot; is a decent question for man">
+    <meta name="twitter:description" content="One can have an entire career on the web and never write a single canvas.getContext(&#39;2d&#39;), so &quot;Why should I care about this new OffscreenCanvas thing?&quot; is a decent question for man">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,119 +716,64 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 09/30/2021</div><article posted-on="09/30/2021" class="sectioning">
-    <h1 class="contextual-heading">Making the whole web better, one canvas at a time.</h1>
-
-  <p class="segue">
-    One can have an entire career on the web and never write a single <code>canvas.getContext('2d')</code>, so "Why should I care about this new <code>OffscreenCanvas thing</code>?" is a decent question for many. In this post, I'll tell you why I'm certain that it will matter to you, in real ways.</p> 
-  <style>
-    iframe { width: 100%; height: fit-content; }
-    figcaption { font-style: italic; }
-  </style>
-  <section class="sectioning">
-    <h2 class="contextual-heading">How relevant is canvas?</h2>  
-    <p>As a user, you know from lived experience that <code>&lt;video&gt;</code> on the web is pretty popular.  It isn't remotely niche. However, many developers I talk to think that <code>&lt;canvas&gt;</code> is.  The sentiment seems to be something like...</p>
-
-    <blockquote>I can see how it is useful if you want to make a photo editor or something,  but... It's not really a thing I've ever added to a site or think I experience much... It's kind of niche, right?</blockquote>
-
-    <p>
-      What's interesting though, is that in reality, <code>&lt;canvas&gt;</code>'s prevalence in the the HTTPArchive isn't so far behind <code>&lt;video&gt;</code> (63rd/70th most popular elements respectively). It's considerably more widely used than many other standard HTML elements.</p>
-
-    <p>Amazing, right? I mean, how could that even be?!</p>
-
-    <p>The short answer is, it's just harder to recognize.  A great example of this is maps.  As a user, you recognize maps.  You know they are  common and popular.  But what perhaps you don't recognize that it's on a canvas.</p>
-
-    <p>As a developer, there is a fair chance you have included a <code>&lt;canvas&gt;</code> somewhere without even realizing it.  But again, since it is  harder to recognize "ah this is a canvas" we don't idenitfy it the way we do video.  Think about it: We include videos similarly all the time - not by directly including a <code>&lt;video&gt;</code> but via an abtraction - maybe it is a custom element or an iframe.  Still, as a user you still clearly idenitfy it, so in your mind, as a developer you count it.</p>
-
-    <p>If canvas is niche, it is only so in the sense of who has to worry about those details.  So let's talk about why you'll care, even if you don't directly use the API... 
-    </p>
-  </section>
-  <section class="sectioning">
-    <h2 class="contextual-heading">The trouble with canvas...</h2>
-    <p>Unfortunately, <code>&lt;canvas&gt;</code> itself has a fundamental flaw.  Let me show you... 
-
-     </p><section class="sectioning">
-        <h3 class="contextual-heading">Canvas (old)</h3>
-        <figure>
-          <div style="position: relative;display: block;padding-top:50.25%;">
-          <iframe src="https://player.vimeo.com/video/399970907" width="640" height="366" frameborder="0" style="position:absolute;top:0;left:0; width:100%; height: 100%; " allow="autoplay; fullscreen; picture-in-picture" allowfullscreen=""></iframe>
-          </div>
-          <figcaption>This video is made by Andreas Hocevar using a common mapping library, on some fairly powerful hardware. You'll note how janky it gets - what you also can't tell from the video is that user interactions are temporarily interrupted on and off as rendering tries to keep up. The interface feels a little broken and frustrating.</figcaption>
-        </figure>
-       </section>
-
-       <section class="sectioning">
-         <h3 class="contextual-heading">For whom the bell tolls</h3>
-         <p>For as bad as the video above is, as is the case on all performance related things, it's tempting to kind of shrug it off and think "Well, I don't know.. it's pretty usable, still - and hardware will catch up".</p>
-
-         <p>For all of the various appeals that have been made over the years to get us to care more about performance ("What about the fact that the majority of people use hardware less powerful than yours?" or "What about the fact that you're losing potential customers and users?" etc), we haven't moved that ball as meaningfully as we'd like.  But,W I'd like to add one more to the list of things to think about here...</p>
-
-         <blockquote>Ask not for whom the performance bell tolls, because increasingly: It tolls for you.</blockquote>
-
-         <p>While we've been busy talking about phones and computers, something interesting happened:  <em>Billions</em> of new devices using embedded web rendering engines appeared. TVs, game consoles, GPS systems, audio systems, infotainment systems in cars, planes and trains, kiosks, point of sale, digital signage, refridgerators, cooking appliances, ereaders, etc.. They're all using web engines.</p>
-
-         <p>Interstingly, if you own a high-end computer or phone, you're similarly more likely to enounter even more of these, as a user.</p>
-
-        <p>Embedded systems are <em>generally</em> way less powered than the universal devices we talk about often when they're brand new -- and their replacement rate is way slower.</p>
-
-        <p>So, while that moderately uncomfortable jank on your new iPhone still seems pretty bearable, it might translate to just a few (or even 1) FPS on your embedded device. Zoiks!</p>
-
-        <p>In other words, increasingly, that person that all of the other talks ask you to consider and empathize with... is you.</p>
-
-    
-       <section class="sectioning">
-         <h4 class="contextual-heading">Enter: <code>OffscreenCanvas</code></h4>
-
-         <p><code>OffscreenCanvas</code> is a solution to this.  It's API surface is <em>really</em> small:  It has a constructor, and a <code>getContext('2d')</code> method.  Unlike the canvas element itself, however, <em> it is neatly decoupled from the DOM</em>. It can be used in a worker - in fact, they are tranferrable - you can pass them between windows and workers via <code>postMessage</code>. The <em>existing</em> DOM <code>&lt;canvas&gt;</code> API itself adds a <code>.transferControlToOffscreen</code> which will (explcitly) give you one back, and is in charge of painting in this rectangle.</p>
-
-         <p>If you are one of the many people who don't program against canvases yourself, don't worry about the details... Instead, let me show you what that means.  The practical upshot of simply decoupling this is pretty clear, even on good hardware, as you can see in this demo...</p>
-
-         <section class="sectioning">
-          <h5 class="contextual-heading">OffscreenCanvas based maps</h5>
-          <figure>
-            <div style="position: relative; display: block;padding-top:50.25%">
-              <iframe src="https://player.vimeo.com/video/399972879" width="640" height="366" frameborder="0" style="position:absolute;top:0;left:0;width:100%;height: 100%" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen=""></iframe>
-            </div>
-            <figcaption>Using <code>OffscreenCanvas</code>, user interactions are not blocked - the rendering is way more fluid and the interface is able to feel smooth and responsive.</figcaption>
-          </figure>
-
-         </section>
-       </section>
-
-       <section class="sectioning">
-        <h4 class="contextual-heading">A Unique Opportunity</h4>
-        <p>Canvas is also pretty unique in the history of the web because it began as unusually low level.  That has its pros and its cons - but one positive thing is that the fact that most people use it by abstraction presents an intersting opportunity.  We can radically  improve things for pretty much all real users, through the actions of comparatively group of people who directly write things against the actual canvas APIs.  Your own work can realize this, in most cases, without any changes to your code. Potentially without you even knowing.  Nice.</p>
-      </section>
-
-
-       <section class="sectioning">
-        <h4 class="contextual-heading">New super powers, same great taste</h4>
-        <p>There's a knock on effect here too that might be hard to notice at first.  <code>OffscreenCanvas</code> doesn't create a whole new API to do its work - it's basically the same canvas context.  And so are Houdini Custom Paint worklets.  In fact, it's pretty hard to not see the relationship between painting on a canvas in a worker, and painting on a canvas in a worklet - right?  They are effectively the same idea.  There is minimal new platform "stuff" but we gain whole new superpowers and a clearer architecture. To me, this seems great.</p>
-
-        <p>What's more, while breaking off control and decoupling the main thread is a kind of easy win for performance and an intersting super power on it's own, we actually get more than that:  In the case of Houdini we are suddenly able to tap into <em>all of the rest of the CSS infrastructure</em> and use this to brainstorm, explore and test and polyfill interesting new paint ideas before we talk about standardizing them.  Amazing!  That's really good for both standards and users. </p>
-
-        <p>Really interestingly though: In the case of <code>OffscreenCanvas</code>, we now suddenly have the ability to <em>parallelize</em> tasks and throw more hardware at highly parallelizable problems. Maps are also an example of that, but they aren't the only one.</p>
-
-        <p>My colleague <a href="https://twitter.com/cwiiis">Chris Lord</a> recently gave a talk in which he gave a great demo visualizing an interactive and animated Mandlebrot Set (below). If you're unfamilliar with why this is impressive:  A fractal is a self repeating geometric pattern, and they can be pretty intense to visualize.  Even harder to make explorable in a UI.  At 1080p resolution, and 250 iterations, that's about <em>half a billion complex equations per rendered frame</em>.  Fortunately, they are also an example of a highly parallelizable problem, so they make for a nice demo of a thing that was just totally impossible with web technology yesterday, suddenly becomming possible with this new superpower.</p>
-
-         <section class="sectioning">
-          <h5 class="contextual-heading">OffscreenCanvas super powers!</h5>
-          <figure>
-            <div style="position: relative; display: block;padding-top:50.25%">
-              
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/8aAdP9nQSss" title="YouTube video player" style="position:absolute;top:0;left:0;width:100%;height: 100%" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
-            </div>
-            <figcaption>A video of a talk from a recent WebKit Contributors meeting, showing impressive rendering. It should be time jumped, but on the chance that that fails, you can skip to about the 5 minute mark to see the demo.</figcaption>
-          </figure>
-      </section>
-
-        <p>What other doors will this open, and what will we see come from it? It will be super exciting to see!</p>
-
-      </section>
-
-</section></section></article></main>
+    <main><div class="posted-on">Posted on 09/30/2021</div><article posted-on="09/30/2021" class="sectioning"><h1 class="h-">Making the whole web better, one canvas at a time.</h1>
+<p class="segue">One can have an entire career on the web and never write a single <code>canvas.getContext('2d')</code>, so "Why should I care about this new <code>OffscreenCanvas thing</code>?" is a decent question for many. In this post, I'll tell you why I'm certain that it will matter to you, in real ways.</p>
+<section class="sectioning"><h2 class="h-">How relevant is canvas?</h2>
+<p>As a user, you know from lived experience that <code>&lt;video&gt;</code> on the web is pretty popular. It isn't remotely niche. However, many developers I talk to think that <code>&lt;canvas&gt;</code> is. The sentiment seems to be something like...</p>
+<blockquote>I can see how it is useful if you want to make a photo editor or something,  but... It's not really a thing I've ever added to a site or think I experience much... It's kind of niche, right?</blockquote>
+<p>What's interesting though, is that in reality, <code>&lt;canvas&gt;</code>'s prevalence in the the HTTPArchive isn't so far behind <code>&lt;video&gt;</code> (63rd/70th most popular elements respectively). It's considerably more widely used than many other standard HTML elements.</p>
+<p>Amazing, right? I mean, how could that even be?!</p>
+<p>The short answer is, it's just harder to recognize. A great example of this is maps. As a user, you recognize maps. You know they are common and popular. But what perhaps you don't recognize that it's on a canvas.</p>
+<p>As a developer, there is a fair chance you have included a <code>&lt;canvas&gt;</code> somewhere without even realizing it. But again, since it is harder to recognize "ah this is a canvas" we don't idenitfy it the way we do video. Think about it: We include videos similarly all the time - not by directly including a <code>&lt;video&gt;</code> but via an abtraction - maybe it is a custom element or an iframe. Still, as a user you still clearly idenitfy it, so in your mind, as a developer you count it.</p>
+<p>If canvas is niche, it is only so in the sense of who has to worry about those details. So let's talk about why you'll care, even if you don't directly use the API...</p>
+</section><section class="sectioning"><h2 class="h-">The trouble with canvas...</h2>
+<p>Unfortunately, <code>&lt;canvas&gt;</code> itself has a fundamental flaw. Let me show you...</p>
+<section class="sectioning"><h3 class="h-">Canvas (old)</h3>
+<figure>
+  <div style="position: relative;display: block;padding-top:50.25%;">
+    <iframe src="https://player.vimeo.com/video/399970907" width="640" height="366" frameborder="0" style="position:absolute;top:0;left:0; width:100%; height: 100%; " allow="autoplay; fullscreen; picture-in-picture" allowfullscreen=""></iframe>
+  </div>
+  <figcaption>This video is made by Andreas Hocevar using a common mapping library, on some fairly powerful hardware. You'll note how janky it gets - what you also can't tell from the video is that user interactions are temporarily interrupted on and off as rendering tries to keep up. The interface feels a little broken and frustrating.</figcaption>
+</figure>
+</section><section class="sectioning"><h3 class="h-">For whom the bell tolls</h3>
+<p>For as bad as the video above is, as is the case on all performance related things, it's tempting to kind of shrug it off and think "Well, I don't know.. it's pretty usable, still - and hardware will catch up".</p>
+<p>For all of the various appeals that have been made over the years to get us to care more about performance ("What about the fact that the majority of people use hardware less powerful than yours?" or "What about the fact that you're losing potential customers and users?" etc), we haven't moved that ball as meaningfully as we'd like. But,W I'd like to add one more to the list of things to think about here...</p>
+<blockquote>Ask not for whom the performance bell tolls, because increasingly: It tolls for you.</blockquote>
+<p>While we've been busy talking about phones and computers, something interesting happened: <em>Billions</em> of new devices using embedded web rendering engines appeared. TVs, game consoles, GPS systems, audio systems, infotainment systems in cars, planes and trains, kiosks, point of sale, digital signage, refridgerators, cooking appliances, ereaders, etc.. They're all using web engines.</p>
+<p>Interstingly, if you own a high-end computer or phone, you're similarly more likely to enounter even more of these, as a user.</p>
+<p>Embedded systems are <em>generally</em> way less powered than the universal devices we talk about often when they're brand new -- and their replacement rate is way slower.</p>
+<p>So, while that moderately uncomfortable jank on your new iPhone still seems pretty bearable, it might translate to just a few (or even 1) FPS on your embedded device. Zoiks!</p>
+<p>In other words, increasingly, that person that all of the other talks ask you to consider and empathize with... is you.</p>
+<section class="sectioning"><h4 class="h-">Enter: <code>OffscreenCanvas</code></h4>
+<p><code>OffscreenCanvas</code> is a solution to this. It's API surface is <em>really</em> small: It has a constructor, and a <code>getContext('2d')</code> method. Unlike the canvas element itself, however, <em> it is neatly decoupled from the DOM</em>. It can be used in a worker - in fact, they are tranferrable - you can pass them between windows and workers via <code>postMessage</code>. The <em>existing</em> DOM <code>&lt;canvas&gt;</code> API itself adds a <code>.transferControlToOffscreen</code> which will (explcitly) give you one back, and is in charge of painting in this rectangle.</p>
+<p>If you are one of the many people who don't program against canvases yourself, don't worry about the details... Instead, let me show you what that means. The practical upshot of simply decoupling this is pretty clear, even on good hardware, as you can see in this demo...</p>
+<section class="sectioning"><h5 class="h-">OffscreenCanvas based maps</h5>
+<figure>
+  <div style="position: relative; display: block;padding-top:50.25%">
+    <iframe src="https://player.vimeo.com/video/399972879" width="640" height="366" frameborder="0" style="position:absolute;top:0;left:0;width:100%;height: 100%" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen=""></iframe>
+  </div>
+  <figcaption>Using <code>OffscreenCanvas</code>, user interactions are not blocked - the rendering is way more fluid and the interface is able to feel smooth and responsive.</figcaption>
+</figure>
+</section></section><section class="sectioning"><h4 class="h-">A Unique Opportunity</h4>
+<p>Canvas is also pretty unique in the history of the web because it began as unusually low level. That has its pros and its cons - but one positive thing is that the fact that most people use it by abstraction presents an intersting opportunity. We can radically improve things for pretty much all real users, through the actions of comparatively group of people who directly write things against the actual canvas APIs. Your own work can realize this, in most cases, without any changes to your code. Potentially without you even knowing. Nice.</p>
+</section><section class="sectioning"><h4 class="h-">New super powers, same great taste</h4>
+<p>There's a knock on effect here too that might be hard to notice at first. <code>OffscreenCanvas</code> doesn't create a whole new API to do its work - it's basically the same canvas context. And so are Houdini Custom Paint worklets. In fact, it's pretty hard to not see the relationship between painting on a canvas in a worker, and painting on a canvas in a worklet - right? They are effectively the same idea. There is minimal new platform "stuff" but we gain whole new superpowers and a clearer architecture. To me, this seems great.</p>
+<p>What's more, while breaking off control and decoupling the main thread is a kind of easy win for performance and an intersting super power on it's own, we actually get more than that: In the case of Houdini we are suddenly able to tap into <em>all of the rest of the CSS infrastructure</em> and use this to brainstorm, explore and test and polyfill interesting new paint ideas before we talk about standardizing them. Amazing! That's really good for both standards and users.</p>
+<p>Really interestingly though: In the case of <code>OffscreenCanvas</code>, we now suddenly have the ability to <em>parallelize</em> tasks and throw more hardware at highly parallelizable problems. Maps are also an example of that, but they aren't the only one.</p>
+<p>My colleague <a href="https://twitter.com/cwiiis">Chris Lord</a> recently gave a talk in which he gave a great demo visualizing an interactive and animated Mandlebrot Set (below). If you're unfamilliar with why this is impressive: A fractal is a self repeating geometric pattern, and they can be pretty intense to visualize. Even harder to make explorable in a UI. At 1080p resolution, and 250 iterations, that's about <em>half a billion complex equations per rendered frame</em>. Fortunately, they are also an example of a highly parallelizable problem, so they make for a nice demo of a thing that was just totally impossible with web technology yesterday, suddenly becomming possible with this new superpower.</p>
+<section class="sectioning">
+  <h5 class="h-">OffscreenCanvas super powers!</h5>
+<figure>
+  <div style="position: relative; display: block;padding-top:50.25%">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/8aAdP9nQSss" title="YouTube video player" style="position:absolute;top:0;left:0;width:100%;height: 100%" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+  </div>
+  <figcaption>A video of a talk from a recent WebKit Contributors meeting, showing impressive rendering. It should be time jumped, but on the chance that that fails, you can skip to about the 5 minute mark to see the demo.</figcaption>
+</figure>
+</section>
+<p>What other doors will this open, and what will we see come from it? It will be super exciting to see!</p>
+</section></section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1090,5 +1285,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

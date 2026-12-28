@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Dropping the F-Bomb on Web Standards">
-    <meta name="twitter:description" content="In 2012, Mirriam-Webster's dictionary added a&nbsp;definition for the F-Bomb. &nbsp;Why? &nbsp;Was it because some elite Mirriam-Webster working group d-wonk committee decided it was necessary to">
+    <meta name="twitter:description" content="In 2012, Mirriam-Webster&#39;s dictionary added a definition for the F-Bomb. Why? Was it because some elite Mirriam-Webster working group d-wonk committee decided it was necessary to m">
     <meta name="twitter:image" content="https://briankardell.files.wordpress.com/2013/05/small_57466134.jpg">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -467,70 +717,70 @@ America (art for sale)</a></li>
   }, 1000);
 </script>
     <main><div class="posted-on">Posted on 5/17/2013</div><article posted-on="5/17/2013" class="sectioning">
-	<h1 class="contextual-heading">Dropping the F-Bomb on Web Standards</h1>
-	<div class="captioned-image p-attached p-attached-left" style="margin-top: 1rem;">
-		<img src="https://briankardell.files.wordpress.com/2013/05/small_57466134.jpg" alt="a photo of a dictionary page">
-		 <div>photo credit: <a href="http://www.flickr.com/photos/wiccked/57466134/">wiccked</a> via <a href="http://photopin.com">photopin</a> <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">cc</a></div>
-	</div>
-	<p class="segue">In 2012, Mirriam-Webster's dictionary added a&nbsp;<a href="http://www.merriam-webster.com/dictionary/f-bomb" target="_blank">definition for the F-Bomb</a>. &nbsp;Why? &nbsp;Was it because some elite Mirriam-Webster working group d-wonk committee decided it was necessary to mint a "steamy new word"? &nbsp;No, rather, because it is a well-established part of the common vernacular of the English language. There are&nbsp;occurrences&nbsp;of it going all the way back to 1988. &nbsp;Not every slang term someone makes up will get into the dictionary. The Oxford English Dictionary has a&nbsp;<a href="http://www.telegraph.co.uk/news/newstopics/howaboutthat/7926646/Secret-vault-of-words-rejected-by-the-Oxford-English-Dictionary-uncovered.html" target="_blank">vault full of millions of words that currently do not make the cut</a>. &nbsp;Many never catch on. &nbsp;Some die out quickly and others change shape as they spread, that is what etymology is all about. &nbsp;Some stagnate and maintain distinct and valuable regional meanings, and that is fine, but they aren't part of the standard language. &nbsp;The ones that are ultimately widely understood and eventually become commonly used are accepted and codified into the dictionary. Some words even become extinct. &nbsp;In other words, the process of word standardization is&nbsp;<strong><em>evolutionary.</em></strong></p>
+  <h1 class="h-">Dropping the F-Bomb on Web Standards</h1>
+  <div class="captioned-image p-attached p-attached-left" style="margin-top: 1rem;">
+    <img src="https://briankardell.files.wordpress.com/2013/05/small_57466134.jpg" alt="a photo of a dictionary page">
+    <div>photo credit: <a href="http://www.flickr.com/photos/wiccked/57466134/">wiccked</a> via <a href="http://photopin.com">photopin</a> <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">cc</a></div>
+  </div>
+  <p class="segue">In 2012, Mirriam-Webster's dictionary added a&nbsp;<a href="http://www.merriam-webster.com/dictionary/f-bomb" target="_blank">definition for the F-Bomb</a>. &nbsp;Why? &nbsp;Was it because some elite Mirriam-Webster working group d-wonk committee decided it was necessary to mint a "steamy new word"? &nbsp;No, rather, because it is a well-established part of the common vernacular of the English language. There are&nbsp;occurrences&nbsp;of it going all the way back to 1988. &nbsp;Not every slang term someone makes up will get into the dictionary. The Oxford English Dictionary has a&nbsp;<a href="http://www.telegraph.co.uk/news/newstopics/howaboutthat/7926646/Secret-vault-of-words-rejected-by-the-Oxford-English-Dictionary-uncovered.html" target="_blank">vault full of millions of words that currently do not make the cut</a>. &nbsp;Many never catch on. &nbsp;Some die out quickly and others change shape as they spread, that is what etymology is all about. &nbsp;Some stagnate and maintain distinct and valuable regional meanings, and that is fine, but they aren't part of the standard language. &nbsp;The ones that are ultimately widely understood and eventually become commonly used are accepted and codified into the dictionary. Some words even become extinct. &nbsp;In other words, the process of word standardization is&nbsp;<strong><em>evolutionary.</em></strong></p>
 
-	<section class="sectioning">
-		<h2 class="contextual-heading">What's this got to do with Web Standards?</h2>
-		<p>There are actually many similarities between a dictionary which codifies and specifies the English language and a Web standard, but today the two work in nearly opposite ways*.</p>
+  <section class="sectioning">
+    <h2 class="h-">What's this got to do with Web Standards?</h2>
+    <p>There are actually many similarities between a dictionary which codifies and specifies the English language and a Web standard, but today the two work in nearly opposite ways*.</p>
 
-		<p>I didn’t come up with the dictionary metaphor (I dont know who did first).  I first heard Alex Russell mention it in <a href="http://infrequently.org/11/fronteers/fronteers.html#1" target="_blank">2011 in a Fronteers talk</a> while I was trying my best to find a way to describe it succinctly myself and it really struck a chord with me.  It very simply illustrates in a way that is easily understood, not just the problem itself, but some excellent/proven solutions that we can use to solve them:  What we really need is a way to develop the slang of the Web and, as it catches on,  potentially mutates or dies, eventually have a way to recognize that, pick it up and codify it into the standards dictionary.</p>
+    <p>I didn’t come up with the dictionary metaphor (I dont know who did first).  I first heard Alex Russell mention it in <a href="http://infrequently.org/11/fronteers/fronteers.html#1" target="_blank">2011 in a Fronteers talk</a> while I was trying my best to find a way to describe it succinctly myself and it really struck a chord with me.  It very simply illustrates in a way that is easily understood, not just the problem itself, but some excellent/proven solutions that we can use to solve them:  What we really need is a way to develop the slang of the Web and, as it catches on,  potentially mutates or dies, eventually have a way to recognize that, pick it up and codify it into the standards dictionary.</p>
 
-		<span style="font-size:x-small;">*&nbsp;Some attempts at seeing what people are doing outside of Web standards has happened, but for the most part, the real work of creation happens in a committee and the &nbsp; dominance or extinction happens by browser vendors (who also dominate the committees). &nbsp;This has, so far, left us with APIs that are often less than what we want, general slowness in rate of change and lots of other undesirable qualities for developers.</span>
+    <span style="font-size:x-small;">*&nbsp;Some attempts at seeing what people are doing outside of Web standards has happened, but for the most part, the real work of creation happens in a committee and the &nbsp; dominance or extinction happens by browser vendors (who also dominate the committees). &nbsp;This has, so far, left us with APIs that are often less than what we want, general slowness in rate of change and lots of other undesirable qualities for developers.</span>
 
-		<section class="sectioning">
-			<h3 class="contextual-heading">A Path for Natural Platform Evolution</h3>
-			<div class="captioned-image p-attached p-attached-left" style="margin-top: 1rem;">
-				<img src="https://briankardell.files.wordpress.com/2013/05/small_81671961.jpg" alt="a photo of a lego charles darwin">
-				 <div>photo credit: <a href="http://www.flickr.com/photos/wiccked/57466134/">wiccked</a> via <a href="http://photopin.com">photopin</a> <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">cc</a></div>
-			</div>
+    <section class="sectioning">
+      <h3 class="h-">A Path for Natural Platform Evolution</h3>
+      <div class="captioned-image p-attached p-attached-left" style="margin-top: 1rem;">
+        <img src="https://briankardell.files.wordpress.com/2013/05/small_81671961.jpg" alt="a photo of a lego charles darwin">
+        <div>photo credit: <a href="http://www.flickr.com/photos/wiccked/57466134/">wiccked</a> via <a href="http://photopin.com">photopin</a> <a href="http://creativecommons.org/licenses/by-nc-nd/2.0/">cc</a></div>
+      </div>
 
-			<p>Yehuda Katz and Alex Russell gave an excellent&nbsp;<a href="http://f.cl.ly/items/2L0a0B0R130G3u0k0b1y/Layering.pdf" target="_blank">presentation</a>&nbsp;on the importance of Layering at the first W3C Technical Architecture Group F2F recently. &nbsp;As you can see from the&nbsp;<a href="http://lists.w3.org/Archives/Public/www-tag/2013Apr/0026.html" target="_blank">minutes</a>, they returned on to this idea again with some positive/open responses from other member including questions and observations that further illustrate the language-link from Sir Tim Berners-Lee who seemed to express a lot of interest in parts.</p>
+      <p>Yehuda Katz and Alex Russell gave an excellent&nbsp;<a href="http://f.cl.ly/items/2L0a0B0R130G3u0k0b1y/Layering.pdf" target="_blank">presentation</a>&nbsp;on the importance of Layering at the first W3C Technical Architecture Group F2F recently. &nbsp;As you can see from the&nbsp;<a href="http://lists.w3.org/Archives/Public/www-tag/2013Apr/0026.html" target="_blank">minutes</a>, they returned on to this idea again with some positive/open responses from other member including questions and observations that further illustrate the language-link from Sir Tim Berners-Lee who seemed to express a lot of interest in parts.</p>
 
-			<p>It&nbsp;is critical to have competition/mutations and a population to evolve a platform - it is important to the long term health of the Web that we be<em>&nbsp;able&nbsp;to evolve the slang of the Web&nbsp;(not just specify and release)</em>. &nbsp;Yehuda called this a "Path for Natural Platform Evolution".</p>
+      <p>It&nbsp;is critical to have competition/mutations and a population to evolve a platform - it is important to the long term health of the Web that we be<em>&nbsp;able&nbsp;to evolve the slang of the Web&nbsp;(not just specify and release)</em>. &nbsp;Yehuda called this a "Path for Natural Platform Evolution".</p>
 
-			<section class="sectioning">
-				<h4 class="contextual-heading">What's in it for me? &nbsp;What do I have to do?</h4>
-				<p>If you have ever participated in the open standards lists you know: &nbsp;Most people aren't&nbsp;<em>that</em>&nbsp;committed to bettering something that might make their lives easier years from now. &nbsp; They have a job to do. &nbsp; Within a month or two of following any list, you will begin to recognize the same small group of people who really contribute at that level. &nbsp;It's not that the general public is&nbsp;<em>unwilling</em>&nbsp;to contribute, it's just really difficult to do and they don't actually get anything out of it now. &nbsp;This is distinctly different from words in a language - it's&nbsp;<strong>very&nbsp;</strong>easy (and cheap) to pick up words that you find useful or descriptive and use them in your everyday parlance, on Facebook or Twitter. &nbsp;You get something out of it when you find something becomes much easier to describe or maybe even makes you sound a little smarter or hipper than you might be without them. &nbsp;Web standards on the other hand are kind of the opposite of that at the moment.</p>
-			</section>
+      <section class="sectioning">
+        <h4 class="h-">What's in it for me? &nbsp;What do I have to do?</h4>
+        <p>If you have ever participated in the open standards lists you know: &nbsp;Most people aren't&nbsp;<em>that</em>&nbsp;committed to bettering something that might make their lives easier years from now. &nbsp; They have a job to do. &nbsp; Within a month or two of following any list, you will begin to recognize the same small group of people who really contribute at that level. &nbsp;It's not that the general public is&nbsp;<em>unwilling</em>&nbsp;to contribute, it's just really difficult to do and they don't actually get anything out of it now. &nbsp;This is distinctly different from words in a language - it's&nbsp;<strong>very&nbsp;</strong>easy (and cheap) to pick up words that you find useful or descriptive and use them in your everyday parlance, on Facebook or Twitter. &nbsp;You get something out of it when you find something becomes much easier to describe or maybe even makes you sound a little smarter or hipper than you might be without them. &nbsp;Web standards on the other hand are kind of the opposite of that at the moment.</p>
+      </section>
 
-			<section class="sectioning">
-				<h4 class="contextual-heading">Cheap ways to help</h4>
-				<ol>
-					<li><strong>Collect the slang: &nbsp;</strong>One very cheap way that you can help if you have chrome is to install&nbsp;<a href="https://chrome.google.com/webstore/detail/meaningless/gmmhpelpfhlofjjolcegdddjadkmincn" target="_blank">Meaningless</a>&nbsp;and help collect anonymous statistics about the elements and approaches used in sites that you visit - this helps inform what slang is actually picking up and which is mostly just theory or fad. &nbsp;What benefit do you, personally, get out of it right now? &nbsp;Actually none, but it's so easy, why not help :)</li>
+      <section class="sectioning">
+        <h4 class="h-">Cheap ways to help</h4>
+        <ol>
+          <li><strong>Collect the slang: &nbsp;</strong>One very cheap way that you can help if you have chrome is to install&nbsp;<a href="https://chrome.google.com/webstore/detail/meaningless/gmmhpelpfhlofjjolcegdddjadkmincn" target="_blank">Meaningless</a>&nbsp;and help collect anonymous statistics about the elements and approaches used in sites that you visit - this helps inform what slang is actually picking up and which is mostly just theory or fad. &nbsp;What benefit do you, personally, get out of it right now? &nbsp;Actually none, but it's so easy, why not help :)</li>
 
-					<li><span style="color:#000000;font-weight:bold;font-style:inherit;line-height:1.625;">Provide the environment, use the slang: &nbsp;</span><em>Prollyfills</em>&nbsp;(which I write about a lot) are to standards as slang is to words in the dictionary - they are essentially proposals that we hope catch on. &nbsp;Using them right now actually does<strong>&nbsp;</strong>deliver value and it can be pretty cheap to try them out and provide some feedback. &nbsp;If you're&nbsp;very<strong>&nbsp;</strong>interested, join the Extensible Web Community group (see prollyfills link above) and help out - it's open and you can do so in any way you like, and at your own pace. &nbsp;You can comment, show us examples/use cases, contribute new ideas, or help create tests - or just help promote some proposal you really like.</li>
-				</ol>
-			</section>
+          <li><span style="font-weight:bold;font-style:inherit;line-height:1.625;">Provide the environment, use the slang: &nbsp;</span><em>Prollyfills</em>&nbsp;(which I write about a lot) are to standards as slang is to words in the dictionary - they are essentially proposals that we hope catch on. &nbsp;Using them right now actually does<strong>&nbsp;</strong>deliver value and it can be pretty cheap to try them out and provide some feedback. &nbsp;If you're&nbsp;very<strong>&nbsp;</strong>interested, join the Extensible Web Community group (see prollyfills link above) and help out - it's open and you can do so in any way you like, and at your own pace. &nbsp;You can comment, show us examples/use cases, contribute new ideas, or help create tests - or just help promote some proposal you really like.</li>
+        </ol>
+      </section>
 
-			<section class="sectioning">
-				<h4 class="contextual-heading">Missing Links...</h4>
-				<p>
-					Unfortunately this will only take us so far with the Web platform as it is today. &nbsp;As Yehuda and Alex explained in their TAG presentation - it is hard to impossible to prollyfill some things in order for us to develop this slang in the real world: The platform doesn't contain the right layers for people to step in and tweak/develop just one piece. &nbsp;The only ones capable of doing this are browser vendors. &nbsp;The architecture is lacking.
-				</p>
+      <section class="sectioning">
+        <h4 class="h-">Missing Links...</h4>
+        <p>
+          Unfortunately this will only take us so far with the Web platform as it is today. &nbsp;As Yehuda and Alex explained in their TAG presentation - it is hard to impossible to prollyfill some things in order for us to develop this slang in the real world: The platform doesn't contain the right layers for people to step in and tweak/develop just one piece. &nbsp;The only ones capable of doing this are browser vendors. &nbsp;The architecture is lacking.
+        </p>
 
-				<p>Thus, today, developers write increasingly complex JavaScript: Re-implementing in order to emulate things that are already natively implemented in the browser just to make a single piece work a little better.</p>
+        <p>Thus, today, developers write increasingly complex JavaScript: Re-implementing in order to emulate things that are already natively implemented in the browser just to make a single piece work a little better.</p>
 
-				<p>In order to fix this problem, we need to fix the gaps in the platform. &nbsp;Some of this will take a while. &nbsp;Luckily we have some good people working on it. &nbsp;We've elected some good guys to the W3C Technical Architecture Group, both the membership and private encouragement we have gotten in the W3C Extensible Web Community Group have been encouraging &nbsp;and there are spec authors like Tab Atkins who are<a href="http://www.xanthir.com/b4N80" target="_blank"> helping to open new doors</a> to make things like this more possible in places where they are currently very hard.</p>
-			</section>
-		</section>
-	</section>
-	<section id="related-articles" class="sectioning">
-		<h2 class="contextual-heading">Related Articles</h2>
-		<ul>
-			<li><a href="https://extensiblewebmanifesto.org">The Extensible Web Manifesto</a></li>
-			<li><a href="http://infrequently.org/2012/04/bedrock/" target="_blank">Bedrock</a> (infrequently.org)</li>
-			<li><a href="http://infrequently.org/2012/04/hoisted-from-the-comments/">Hoisted from the Comments </a>(infrequently.org)</li>
-			<li><a href="http://smus.com/how-the-web-should-work/">How the Web Should Work</a> (smus.com)</li>
-		</ul>
-	</section>
+        <p>In order to fix this problem, we need to fix the gaps in the platform. &nbsp;Some of this will take a while. &nbsp;Luckily we have some good people working on it. &nbsp;We've elected some good guys to the W3C Technical Architecture Group, both the membership and private encouragement we have gotten in the W3C Extensible Web Community Group have been encouraging &nbsp;and there are spec authors like Tab Atkins who are<a href="http://www.xanthir.com/b4N80" target="_blank"> helping to open new doors</a> to make things like this more possible in places where they are currently very hard.</p>
+      </section>
+    </section>
+  </section>
+  <section id="related-articles" class="sectioning">
+    <h2 class="h-">Related Articles</h2>
+    <ul>
+      <li><a href="https://extensiblewebmanifesto.org">The Extensible Web Manifesto</a></li>
+      <li><a href="http://infrequently.org/2012/04/bedrock/" target="_blank">Bedrock</a> (infrequently.org)</li>
+      <li><a href="http://infrequently.org/2012/04/hoisted-from-the-comments/">Hoisted from the Comments </a>(infrequently.org)</li>
+      <li><a href="http://smus.com/how-the-web-should-work/">How the Web Should Work</a> (smus.com)</li>
+    </ul>
+  </section>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1042,5 +1292,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

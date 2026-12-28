@@ -1,18 +1,20 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
-    <meta name="twitter:title" content="Let's Play a Game">
-    <meta name="twitter:description" content="It's Interop 24 planning time!  Let's play a game: Tell me what you prioritize, or don't and why?">
+    <meta name="twitter:title" content="Let&#39;s Play a Game">
+    <meta name="twitter:description" content="It&#39;s Interop 24 planning time! Let&#39;s play a game: Tell me what you prioritize, or don&#39;t and why?">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
     <link rel="alternate" type="application/rss+xml" href="https://bkardell.com/blog/feed.rss" title="bkardell.com/blog rss feed">
-    <title>Let's Play a Game</title> 
+    <title>Let&#39;s Play a Game</title> 
     <style>/*!
  * Web Fonts from Fontspring.com
  *
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,34 +716,112 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 11/16/2023</div><article posted-on="11/16/2023" class="sectioning">
-	<h1 class="contextual-heading">Let's Play a Game</h1>
-	<p class="segue">It's Interop 24 planning time!  Let's play a game: Tell me what you prioritize, or don't and why?
-	</p>
-
-	<p>I've written before about how prioritization is hard.  Just in the most tangible of terms, there are differing finite resources, distributed differently across organizations.  That is, not all teams have the same size or composition, or current availability.  They're all also generally managed and planned independently with several other factors in mind, and in totally different architectures.  That's a big part of what makes standards often take so long to get sorted out to where everyone can just use them without significant concerns.</p>
-
-	<p>Conversely, occasionally we see things ship at what seems by comparison amazing speed.  Sometimes that's a bit of an illusion: They've been brewing and aligning hard parts for years and we're only counting the end bits. But other times it's just because we've aligned.  A nice way to think about this, if you're a developer,  is to compare it to web page performance. If all of the resources just load as discovered and there's no thought put into optimization, things can get really out of control.  When you do some optimization and coordination, you can get things many times faster pretty quickly.  The big difference here is mainly that instead of milliseconds, with standards substitute weeks or something.</p>
-
-	<p>I think that's one of the best things about Interop.  While it isn't a promise by anyone or anything, it does seem to serve as a function to get us to focus together on some things and align - doing that optimization work.</p>
-
-	<p>It's a damned tricky exercise though, I'm not going to lie. There are so many things to consider and align.  I kind of like sharing insight into this because I spent a really long time as a developer myself with a significantly different perspective.  Seeing all of this from the inside the last few years has been really eye-opening.  So, I thought, let's play a game... It might be useful to both of us.</p>
-
-	<p>Below is a list of links to about 90 2024 proposals. It's not carefully complete and I have excluded a few that I personally feel perhaps don't fit the necessary criteria for inclusion.  It would, of course, be a huge time suck for you to spend your unpaid time carefully researching all of them - so that's not the game.  Note that this represents a tiny fraction of the open issues in the platform - so you can start to see how this is challenging.</p>
-
-	<p>So, the game is: Bubble sort as many of these as you can (at least 5-10 would be great) and, optionally, share something back about why you prioritized or de-prioritized something.  That can be in a reply blog post, a few messages on social media of your choice, share a gist... Whatever you like.</p>
-
-	<p>Here's the list (note there is a bit more prose afterward)</p>
-
-	<ol><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/532">MediaCapture device enumeration</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/554">Standardize SVG properties in CSS to support unitless geometry</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/536">Fetch Web API</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/464">Web Share API</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/489">Full support of background properties and remove of prefixes</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/427">Canvas text rendering and metrics (2024 edition)</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/439">Scroll-driven Animations</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/528">Scrollend Events</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/572">&lt;search&gt;</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/422">text-box-trim</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/544">Web Audio API</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/535">CSS :dir() selectors and dir=auto interoperability</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/420">CSS Nesting</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/531">WebRTC peer connections and codecs</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/571">scrollbar-width CSS property</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/546">JavaScript Promise Integration</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/433">CSS style container queries (custom properties)</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/573">Allowing &lt;hr&gt; inside of &lt;select&gt;</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/517">CSS background-clip</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/562">text-wrap: pretty</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/541">font-size-adjust</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/563">requestIdleCallback</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/553">&lt;details&gt; and &lt;summary&gt; elements</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/538">CSS text-indent</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/426">Relative Color Syntax</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/417">scrollbar-color CSS property</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/527">input[type="range"] styling</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/495">Top Layer Animations</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/443">Gamut mapping</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/493">Canvas2D filter and reset</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/522">WebXR</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/428">User activation (2024 edition)</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/558">text-transform: full-size-kana &amp; text-transform: full-width</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/539">document.caretPostitionFromPoint</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/513">Unit division and multiplication for mixed units of the same type within calc()</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/555">EXPAND :has() to include support for more pseudo-classes</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/485">WebM AV1 video codec</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/465">CSS image() function</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/451">WebDriver BiDi</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/486">CSS box-decoration-break</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/561">text-wrap: balance</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/506">inverted-colors Media Query</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/526">Accessibility (computed role + accname)</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/568">display: contents</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/512">Accessibility issues with display properties (not including display: contents)</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/494">HTMLVideoElement.requestVideoFrameCallback()</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/529">Text Fragments</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/523">blocking="render" attribute on scripts and style sheets</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/516">Indexed DB v3</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/501">Declarative Shadow DOM</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/521">attr() support extended capabilities</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/534">Notifications API</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/567">HTTP(S) URLs for WebSocket</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/548">WasmGC</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/542">size-adjust</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/508">video-dynamic-range Media Query</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/419">CSS scrollbar-gutter</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/490">CSS Typed OM Level 1 (houdini)</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/436">import attributes / JSON modules / CSS modules</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/442">CSS element() function</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/437">View Transitions Level 1</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/519">Local Network Access and Mixed Content specification</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/484">WebM Opus audio codec</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/421">Custom Media Queries</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/500">Trusted Types</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/549">WebTransport API</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/503">CSS object-view-box</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/441">Intersection Observer v2</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/540">Custom Highlight API</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/564">backdrop-filter</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/533">WebRTC “end-to-end-encryption”</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/498">Streams</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/510">Media pseudo classes: :paused/:playing/:seeking/:buffering/:stalled/:muted/:volume-locked</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/556">CSS box sizing properties with MathML Core</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/518">Detect UA Transitions on same-document Navigations</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/440">css fill/stroke</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/430">JPEG XL image format</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/499">font-family keywords</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/520">CSS Multi-Column Layout block element breaking</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/435">Navigation API</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/511">Ready-made counter styles</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/491">hidden=until-found and auto-expanding details</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/423">Popover</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/559">P3 All The Things</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/525">URLPattern</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/429">margin-trim</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/560">overscroll-behavior on the root scroller</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/496">CSS Painting API Level 1 (houdini)</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/434">CSS Logical Properties and Values</a></li><li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/431">CSS caret, caret-color and caret-shape properties</a></li></ol>
-
-	<p>The tricky thing is that there is no 'right' answer here, and one can easily make several cases.  For example, perhaps we should prioritize things that cannot be polyfilled or done with pre-processors over things that can.  That sounds reasonable enough, but given that the queue never empties: Do you just do that forever? Does it eventually lead to larger areas that are ignored?  Similarly, do you focus on the things that are sure to be used by everyone, or do you assume those already get the most priority and focus on the things that don't.  Do you pick certain compat pain points/bugs, or focus on launching new features quickly and very interoperably?</p>
-
-	<p>It's a hard game! Looking forward to your answers.</p>
-
+    <main><div class="posted-on">Posted on 11/16/2023</div><article posted-on="11/16/2023" class="sectioning"><h1 class="h-">Let's Play a Game</h1>
+<p class="segue">It's Interop 24 planning time! Let's play a game: Tell me what you prioritize, or don't and why?</p>
+<p>I've written before about how prioritization is hard. Just in the most tangible of terms, there are differing finite resources, distributed differently across organizations. That is, not all teams have the same size or composition, or current availability. They're all also generally managed and planned independently with several other factors in mind, and in totally different architectures. That's a big part of what makes standards often take so long to get sorted out to where everyone can just use them without significant concerns.</p>
+<p>Conversely, occasionally we see things ship at what seems by comparison amazing speed. Sometimes that's a bit of an illusion: They've been brewing and aligning hard parts for years and we're only counting the end bits. But other times it's just because we've aligned. A nice way to think about this, if you're a developer, is to compare it to web page performance. If all of the resources just load as discovered and there's no thought put into optimization, things can get really out of control. When you do some optimization and coordination, you can get things many times faster pretty quickly. The big difference here is mainly that instead of milliseconds, with standards substitute weeks or something.</p>
+<p>I think that's one of the best things about Interop. While it isn't a promise by anyone or anything, it does seem to serve as a function to get us to focus together on some things and align - doing that optimization work.</p>
+<p>It's a damned tricky exercise though, I'm not going to lie. There are so many things to consider and align. I kind of like sharing insight into this because I spent a really long time as a developer myself with a significantly different perspective. Seeing all of this from the inside the last few years has been really eye-opening. So, I thought, let's play a game... It might be useful to both of us.</p>
+<p>Below is a list of links to about 90 2024 proposals. It's not carefully complete and I have excluded a few that I personally feel perhaps don't fit the necessary criteria for inclusion. It would, of course, be a huge time suck for you to spend your unpaid time carefully researching all of them - so that's not the game. Note that this represents a tiny fraction of the open issues in the platform - so you can start to see how this is challenging.</p>
+<p>So, the game is: Bubble sort as many of these as you can (at least 5-10 would be great) and, optionally, share something back about why you prioritized or de-prioritized something. That can be in a reply blog post, a few messages on social media of your choice, share a gist... Whatever you like.</p>
+<p>Here's the list (note there is a bit more prose afterward)</p>
+<ol>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/532">MediaCapture device enumeration</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/554">Standardize SVG properties in CSS to support unitless geometry</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/536">Fetch Web API</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/464">Web Share API</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/489">Full support of background properties and remove of prefixes</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/427">Canvas text rendering and metrics (2024 edition)</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/439">Scroll-driven Animations</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/528">Scrollend Events</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/572">&lt;search&gt;</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/422">text-box-trim</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/544">Web Audio API</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/535">CSS :dir() selectors and dir=auto interoperability</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/420">CSS Nesting</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/531">WebRTC peer connections and codecs</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/571">scrollbar-width CSS property</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/546">JavaScript Promise Integration</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/433">CSS style container queries (custom properties)</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/573">Allowing &lt;hr&gt; inside of &lt;select&gt;</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/517">CSS background-clip</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/562">text-wrap: pretty</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/541">font-size-adjust</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/563">requestIdleCallback</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/553">&lt;details&gt; and &lt;summary&gt; elements</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/538">CSS text-indent</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/426">Relative Color Syntax</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/417">scrollbar-color CSS property</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/527">input[type="range"] styling</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/495">Top Layer Animations</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/443">Gamut mapping</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/493">Canvas2D filter and reset</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/522">WebXR</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/428">User activation (2024 edition)</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/558">text-transform: full-size-kana &amp; text-transform: full-width</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/539">document.caretPostitionFromPoint</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/513">Unit division and multiplication for mixed units of the same type within calc()</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/555">EXPAND :has() to include support for more pseudo-classes</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/485">WebM AV1 video codec</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/465">CSS image() function</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/451">WebDriver BiDi</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/486">CSS box-decoration-break</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/561">text-wrap: balance</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/506">inverted-colors Media Query</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/526">Accessibility (computed role + accname)</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/568">display: contents</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/512">Accessibility issues with display properties (not including display: contents)</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/494">HTMLVideoElement.requestVideoFrameCallback()</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/529">Text Fragments</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/523">blocking="render" attribute on scripts and style sheets</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/516">Indexed DB v3</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/501">Declarative Shadow DOM</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/521">attr() support extended capabilities</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/534">Notifications API</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/567">HTTP(S) URLs for WebSocket</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/548">WasmGC</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/542">size-adjust</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/508">video-dynamic-range Media Query</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/419">CSS scrollbar-gutter</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/490">CSS Typed OM Level 1 (houdini)</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/436">import attributes / JSON modules / CSS modules</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/442">CSS element() function</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/437">View Transitions Level 1</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/519">Local Network Access and Mixed Content specification</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/484">WebM Opus audio codec</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/421">Custom Media Queries</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/500">Trusted Types</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/549">WebTransport API</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/503">CSS object-view-box</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/441">Intersection Observer v2</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/540">Custom Highlight API</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/564">backdrop-filter</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/533">WebRTC “end-to-end-encryption”</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/498">Streams</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/510">Media pseudo classes: :paused/:playing/:seeking/:buffering/:stalled/:muted/:volume-locked</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/556">CSS box sizing properties with MathML Core</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/518">Detect UA Transitions on same-document Navigations</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/440">css fill/stroke</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/430">JPEG XL image format</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/499">font-family keywords</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/520">CSS Multi-Column Layout block element breaking</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/435">Navigation API</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/511">Ready-made counter styles</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/491">hidden=until-found and auto-expanding details</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/423">Popover</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/559">P3 All The Things</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/525">URLPattern</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/429">margin-trim</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/560">overscroll-behavior on the root scroller</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/496">CSS Painting API Level 1 (houdini)</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/434">CSS Logical Properties and Values</a></li>
+<li><a target="_blank" href="https://github.com/web-platform-tests/interop/issues/431">CSS caret, caret-color and caret-shape properties</a></li>
+</ol>
+<p>The tricky thing is that there is no 'right' answer here, and one can easily make several cases. For example, perhaps we should prioritize things that cannot be polyfilled or done with pre-processors over things that can. That sounds reasonable enough, but given that the queue never empties: Do you just do that forever? Does it eventually lead to larger areas that are ignored? Similarly, do you focus on the things that are sure to be used by everyone, or do you assume those already get the most priority and focus on the things that don't. Do you pick certain compat pain points/bugs, or focus on launching new features quickly and very interoperably?</p>
+<p>It's a hard game! Looking forward to your answers.</p>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1005,5 +1333,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

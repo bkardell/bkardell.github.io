@@ -1,7 +1,9 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,8 +716,7 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 8/24/2016</div><article posted-on="8/24/2016" class="sectioning">
-	<style>
+    <main><div class="posted-on">Posted on 8/24/2016</div><article posted-on="8/24/2016" class="sectioning"><style>
 		/*body:not(.preferences-set) > :not(main) { display: none; }
 		body:not(.preferences-set) {
 			background-color: #444;
@@ -478,7 +727,7 @@ America (art for sale)</a></li>
 
 		#downloadsPrefs {
 			font-size: 0.8rem;
-			background-color: #fcfcfc;
+			background-color: light-dark(#fcfcfc, #2a292e);
 			border: 1px dotted gray;
 			margin-bottom: 1rem;
 		}
@@ -537,134 +786,94 @@ America (art for sale)</a></li>
 			}
 		}())
 	</script>
-	<h1 class="contextual-heading">The Future Web Wants You</h1>
-	<p class="segue">A few weeks ago I gave a talk in Pittsburgh, PA at Code and Supply. <a href="https://www.youtube.com/watch?v=rwWEQPc5GRE" target="_blank">It was recorded if you would rather watch the video </a>(the actual talk is ~40 minutes, the video captures some of the Q&amp;A afterward as well), but I'm more comfortable writing and I thought it might be worth a stab at a companion piece that tries to make the same points/arguments in blog-post-size, so - here it is.</p>
-
-	<div class="captioned-image p-attached p-attached-left optional" aria-hidden="true">
-		<video data-src="/media/me-in-early-90s-dreaming" autoplay="" loop=""></video>
-		Me in the mid-1990's dreaming about standards.
-	</div>
-
-	<p>In the mid-1990's, I didn't really know much about standards, but it seemed that they obviously existed.  So, when I heard that there was going to be a "standards organization" setup to bring together all sorts of powerful tech interests and that it would be led by Tim Berners-Lee (creator of the Web) himself, it didn't take much more to win my confidence.</p>
-
-	<p>I suppose I imagined something between Michelangelo's Creation panel on the Sistine Chapel Ceiling and Raphael's School of Athens. Somewhere, perhaps high in a tower in a proverbial Mount Olympus where the Gods of programming - wise and benevolent beings would debate and design - and the outcome would be an elegant, simple and beautiful solution. They would show us the One True Way. Specifications might have been handed down on tablets of stone as far as I imagined.  The future was bright. They would lead me to the promised land.</p>
-
-	<div class="captioned-image optional">
-		<img data-src="/media/school-of-athens.jpg" alt="A painting of Raphael's School of Athens">My imagination of what a W3C meeting was like..
-	</div>
-
-	<p>By around 2009, I guess you could say that my outlook had "matured".</p>
-
-	<div class="captioned-image optional" aria-hidden="true">
-		<video data-src="/media/colbert-freaking" autoplay="" loop=""></video>
-		Me, circa 2009 expressing my feelings on Web standards.
-	</div>
-
-	<p>I was jaded, yes.</p>
-
-	<p>What had happened?  I decided to begin to try following standards a little more "from the inside" and I learned a lot.  I talk more about it in the video, but here is the most important takeaway I can give you: <em> There is no standard for standards.</em></p>
-
-	<p>That is:  We really don't know what we're doing.  Standards are a really "young" idea.  In the roughly 100 years we've been trying to deal with them you can sum up a brief history something like this:</p>
-
-
-	<ul>
-		<li>Countries established national standards organizations - here in the US, ANSI.</li>
-		<li>National Standards really weren't good enough for some things, so we got an international standards organization: ISO.</li>
-		<li>ISO tweaked how they approached things a few times along the way, but when it came to networks and software, they were kind of abysmal.  After a decade of working on the OSI 7 Layer Model, Vint Cerf and some others left and created the IETF.  We got the internet. The IETF works very differently from ISO/ANSI.</li>
-		<li>When Tim Berners-Lee came along he could have taken things to ISO, or the IETF - and in fact, he did choose the later.  Some things were standardized there, others languished and never actually reached what you could call, in IETF terms, a standard.  After some mulling, the W3C was created.  It works differently than ANSI, ISO or the IETF.</li>
-		<li>When Internet Explorer began reverse engineering JavaScript and Netscape wanted to standardize it, they could have taken it to any of the above.  Instead, they took it to ECMA - a body previously dedicated to the manufacturing standards for computers in Europe.  Why?  Because historical events led them to believe that Microsoft would wield less powerful influence in this venue and that ECMA would be more fair to the creators.  It works differently than all of the above.</li>
-		<li>After a period in which much of the world (including major players like Microsoft who controlled 95% of the browser market share at the time) decided that perhaps HTML wasn't the future we wanted after all and spent a decade trying to influence a different possible future in the W3C, a group defected and created the WHATWG which - again - works very differently than all of the above.  The WHATWG was spun up in 2004, the first draft of HTML was published in 2008.</li>
-	</ul>
-	<p>Along the way we've seen features that were disappointing (AppCache) things that aren't quite interoperable (IndexedDB/WebSQL), things that failed to materialize (native dialogs, the document outline) and battles over control of the "really official standard" as well as what that even means.  In late 2014, it reached W3C status that we might call 'standard' - however, there's still a lot that doesn't work in all browsers - HTML input types support, for example.  So it would be foolish to say that process really "worked well" in total either.</p>
-
-	<div class="captioned-image p-attached p-attached-right optional">
-		<img data-src="https://briankardell.files.wordpress.com/2016/08/frabz-tis-blasphemy-cc135d.jpg?w=291" alt="A grizzled man meme pointing and saying 'tis blasphemy!" width="291" height="300"> It's not blasphemous to suggest that we can do better.
-	</div>
-
-	<p>The interesting point here is that the reason there are many venues is simple: That the ones that came before them weren't working well and that each of these has tried to adapt to get better.</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Lessons Learned</h2>
-		<p>In a nutshell: We've moved around a lot of variables a lot of times, trying to figure this out - but the one thing we haven't figured out how to tap into is developers.  This is strange because ultimately, it is developers who decide the fate of it all.  Over the years standards have come to say "we have businesses, we have academia, we have government."</p>
-
-		<div class="captioned-image p-attached p-attached-left optional">
-			<img data-src="https://briankardell.files.wordpress.com/2016/08/a967331492c30ea8002d09b1ebed6bbf.jpg" alt="A captioned scene from The Avengers where Tony Stark says 'We have a Hulk'"> Bring your army, we have developers.
-		</div>
-
-		<p>Yay.  That's great.  But, the truth is: we have <em>developers</em>.  Developers are like the Hulk,<em> their potential power is nearly limitless, it's just untapped!  </em>If you want to win the day - you<em> need the Hulk on your side.</em></p>
-
-		<p>Think about it.  Microsoft quite literally "owned" the browser market and disbanded the team.  When work continued on HTML, it created what might have been an impossible impasse.  There was no obvious way to get there from here.</p>
-
-		<p>What happened?  Polyfills. Remy Sharp coined the term and developers stepped up and filled the gap, providing a way forward.</p>
-
-		<p>When virtually every major tech company on earth was focused on "how on earth can we imagine a new, better 'Web' based on XML?" - when billions of dollars in R&amp;D had been spent over a decade and everyone was desperately trying to figure it out, developers said "JSON: I choose you!".  Guess who carried the day?</p>
-
-		<div class="captioned-image optional">
-			<img data-src="/media/i_choose_you_03.jpg" alt="photo of Pokemon's Ash saying 'I choose you'!"> JSON: I choose you!
-		</div>
-
-		<p>It's not that standards bodies are "bad" at making standards. The problem, at its core, is how we approach/view standards and how we set up the right economics.</p>
-	</section>
-	<section class="sectioning">
-		<h2 class="contextual-heading">Fixing the economics</h2>
-		<div class="captioned-image p-attached p-attached-left optional">
-			<img data-src="/media/ewm-1.jpg" alt="The extensible web logo"> The Extensible Web Manifesto Logo by the great Bruce Lawson
-		</div>
-		<p>Around 2010, a lot of people began talking about what was wrong with Web Standards and how we might fix it. This led to, not a new standards body, but a joint statement of core principles by people involved at many levels: <a href="https://extensiblewebmanifesto.org/" target="_blank">The Extensible Web Manifesto</a>.</p>
-
-		<p>Since it was published in 2013 it has become a statement of "core principles" for all of the major standards bodies involved with the Web.</p>
-
-		<p>The Extensible Web Manifesto is a short document, but it comes from considerably more detailed discussions and a bigger vision. It's a vision that says that the economics are broken.  Failure isn't avoidable, it's inevitable.  Experiments are necessary in order to get there from here.</p>
-
-		<div class="captioned-image p-attached p-attached-right optional">
-			<img data-src="https://briankardell.files.wordpress.com/2016/08/capturew5.jpg" alt="A photo of an early fan with a lightbulb socket connecting cord" width="232" height="387">Early electrical appliances plugged into light sockets!
-		</div>
-
-		<p>As my friend Matt Griffin explains well both in his A List Apart Article <em><a href="http://alistapart.com/article/the-future-of-the-web" target="_blank">The Future of the Web</a></em> and his documentary on the Web <em><a href="http://www.futureisnext.com/" target="_blank">The Future is Next</a> </em>- you can't do it right until you've done it wrong.</p>
-
-		<p>History, both of the Web and physical standards proves out that an evolutionary result is inevitable.  When homes were first electrified, for example, it was for the purpose of artificial light.  There weren't outlets - there was nothing to plug in.  Companies were battling over lights.  The result?  Early appliance inventors stepped up and filled the gap - they made cords that screwed into light sockets and birthed a whole new industry!</p>
-
-		<p>The Extensible Web Manifesto simply argues that while we're busy arguing about light bulbs, <em>the really amazing stuff is what you can do given electricity</em> - and that we'll very likely miss it.  It's unanticipatable.  We will try, and we will fail.  All failures aren't dead ends though.  Service Workers, for example, are the result of many failed experiments.</p>
-
-		<p>Some failure persists and only <em>looks</em> like failure for a time - the sum of the DNA however ultimately provide new possibilities far far beyond any of our plans.  If you were busy trying to "design" the perfect canine you'd never come up with a maned wolf.  Chances are you've never seen a maned wolf since they only evolved in a certain environment in South America.  But they are <em>amazing</em> and kind of a testiment to the power of evolution to create something that survives.  Ultimately, we need things that survive in all of the environments, even the ones we aren't thinking of - and to do that we need to be adaptable.</p>
-
-		<div class="captioned-image optional">
-			<img data-src="https://briankardell.files.wordpress.com/2016/08/maned-wolf.jpg" alt="a photo of a maned wolf - it looks kind of like half deer, half fox"> The maned wolf is real, and it is awesome.
-		</div>
-
-		<p>So, experiments and failure to reach "standard" are actually good things - that's how we can get better by exploring the edges and learning.  But the original Web plan made it the norm that experimentations ship with browsers - out in the open, and usually very high level. That led to serious problems of miscommunication and frustration and interoperability challenges.</p>
-
-		<p>Polyfills showed us a different way forward though by mixing what little DNA we had exposed to us to fill the gaps.  If you could polyfill a feature because a few browsers didn't support it, you could just as easily fill it before <em>any</em> browser supported it.  Instead of proposing something that only works in a single browser - why not use the power of the Web to propose something that works in <em>all browsers.</em>  A <em>prollyfill (</em>will it become a standard? I dunno, prolly something like it).  Given lower level DNA, we can experiment.  The Extensible Web Manifesto calls this DNA "Fundamental Primitives" and it encourages standards to focus majority efforts on them.  Sometimes this may mean introducing new ones, but there's already a lot of rich DNA already locked away within the existing higher level APIs of the platform.  Exposing it means we have more raw materials and can prollyfill more and better experiments.  Beneath the existing features are all sorts of things that deal with network fetching, streaming, parsing, caching, layout, painting and so on.  Each of these is being currently being 'excavated'.</p>
-
-		<p>The huge shift in economics that this could create is amazing.</p>
-
-		<p>In the mid-2000's, a lot of people wanted something like flexbox.  It's only now, in 2016, that we can really begin to get broad feedback from developers who are largely just starting to see what they can use it for.  In all likelihood, they will find some faults and have some better ideas.  But if we could have <em>given</em> developers flexbox in a fashion that at least many of them could use to accomplish real things - that's a good incentive to be involved. The feedback loop could be tighted up considerably and it's possible because even if it fails to become a standard, it still <em>works to accomplish something.</em></p>
-
-		<p>Wait a minute.  Hold the presses.  Think about that for a moment:  Why do developers want to learn about standards?  To feel smart?  Shit no.  Developers want standards because they have work to get done.  A standard way is portable. "Being standard" means it's had a lot of eyeballs and ultimately it winds up being "free".  But if they can't use a standard, they'll use a library.  Why?  Because things have to get done.  Libraries have <em>many </em>of the same benefits, but not all.  A lot of people ask me "why didn't we just standardize library X".  The answer is generally simple: No library has been proposed as a standard, in a fashion compatible with standardization.  They're usually too big, there are IP issues, and at the end of the day lots of people feel like they didn't get a say.  But... If a proposal is delivered like a prollyfill that works everywhere, it's roughly that - only in the right form!</p>
-
-		<p>What we need then is a way to <em>incubate </em>ideas, build prolyfills and somehow get lots of eyeballs, use and participation.  We need to see what sticks, and what can be better.  We need ideas to fail safely without breaking the economics of participation or breaking the Web<em>. </em> And we need standards to act more like<a href="https://briankardell.wordpress.com/2013/05/17/dropping-the-f-bomb/"> dictionary editors</a> than startups.  I explain in the presentation that, in fact, most of their successes have been this and that the idea is not at all radical, but I'll spare you that here.</p>
-	</section>
-	<section class="sectioning">
-		<h2 class="contextual-heading">A million voices cried out...</h2>
-		<p>Meetup.com has 4 million people signed up who call themselves Web developers.  How can we involve even thousands of them the way that we do standards now?  The answer is simple: We can't.  Discussing things on mailing lists while we wait forever for consensus and implementation doesn't scale.  An incubator would need people helping cream rise to the top - it needs <em>networked </em>communication.  Just as in networking, not all noise needs to be in all places.</p>
-
-		<p>Chapters.io is the answer (or at least the first attempt at an answer) to that problem.  Chapters is an effort to pair people who are involved with standards with meetups about the Web who can help them find, try, and discuss things that are in incubation (or proposed for incubation).  They provide a "safe" space for noisy and potentially less formal discussion.  Ideas can be collected, summarized and championed.</p>
-
-		<p>This is not a far flung dream: It is happening. The Extensible Web has helped shape ideas like the <a href="https://wicg.io/" target="_blank">Web Incubator Community Group</a> (WICG) which provides just such an outlet for incubation and the <a href="https://www.smashingmagazine.com/2016/03/houdini-maybe-the-most-exciting-development-in-css-youve-never-heard-of/" target="_blank">Houdini</a> Task Force. Browser makers and standardistas are making proposals there, and we're figuring out how to incubate them.  Good ideas find champions and move forward.  The WICG also provides a Discourse instance where developers can subscribe to and participate in a way a lot more plausible than a mailing list.  Very recently, the <a href="http://blog.jquery.com/2016/07/27/the-jquery-foundation-and-standards-2/">jQuery Foundation announced that the standards team will be helping to establish, manage and champion chapters</a>.</p>
-
-		<p>So what do you say?  Are you in?  The future Web wants you.</p>
-
-		<div class="captioned-image share-image optional">
-			<img data-src="/media/join-the-rebellion.jpg" alt="A Star Wars Poster with Leia in an Uncle Sam WWII style recuiting poster" width="284" height="432"> Don't be silent: Join the rebellion and help us organize a chapters.io near you.  Tweet interest to me @briankardell or <a href="https://github.com/jquery-foundation/standards/issues/48">open an issue like this</a> with the jQuery standards team and we'll see if we can help you get something started!  If you are in Pittsburgh, PA - <a href="http://www.meetup.com/Pittsburgh-Code-Supply/events/233600837/">join us</a>!
-		</div>
-
-	</section>
-	<p class="thanksTo">
-		<em>Very special thanks to my friends the great <a href="https://twitter.com/brucel">Bruce Lawson</a> and (the also great) <a href="https://twitter.com/garazi">Greg Rewis</a> for proofreading this piece.</em>
-	</p>
+<h1 class="h-">The Future Web Wants You</h1>
+<p class="segue">A few weeks ago I gave a talk in Pittsburgh, PA at Code and Supply. <a href="https://www.youtube.com/watch?v=rwWEQPc5GRE" target="_blank">It was recorded if you would rather watch the video </a>(the actual talk is ~40 minutes, the video captures some of the Q&amp;A afterward as well), but I'm more comfortable writing and I thought it might be worth a stab at a companion piece that tries to make the same points/arguments in blog-post-size, so - here it is.</p>
+<div class="captioned-image p-attached p-attached-left optional" aria-hidden="true">
+  <video data-src="/media/me-in-early-90s-dreaming" autoplay="" loop=""></video>
+  Me in the mid-1990's dreaming about standards.
+</div>
+<p>In the mid-1990's, I didn't really know much about standards, but it seemed that they obviously existed. So, when I heard that there was going to be a "standards organization" setup to bring together all sorts of powerful tech interests and that it would be led by Tim Berners-Lee (creator of the Web) himself, it didn't take much more to win my confidence.</p>
+<p>I suppose I imagined something between Michelangelo's Creation panel on the Sistine Chapel Ceiling and Raphael's School of Athens. Somewhere, perhaps high in a tower in a proverbial Mount Olympus where the Gods of programming - wise and benevolent beings would debate and design - and the outcome would be an elegant, simple and beautiful solution. They would show us the One True Way. Specifications might have been handed down on tablets of stone as far as I imagined. The future was bright. They would lead me to the promised land.</p>
+<div class="captioned-image optional">
+  <img data-src="/media/school-of-athens.jpg" alt="A painting of Raphael's School of Athens">My imagination of what a W3C meeting was like..
+</div>
+<p>By around 2009, I guess you could say that my outlook had "matured".</p>
+<div class="captioned-image optional" aria-hidden="true">
+  <video data-src="/media/colbert-freaking" autoplay="" loop=""></video>
+  Me, circa 2009 expressing my feelings on Web standards.
+</div>
+<p>I was jaded, yes.</p>
+<p>What had happened? I decided to begin to try following standards a little more "from the inside" and I learned a lot. I talk more about it in the video, but here is the most important takeaway I can give you: <em> There is no standard for standards.</em></p>
+<p>That is: We really don't know what we're doing. Standards are a really "young" idea. In the roughly 100 years we've been trying to deal with them you can sum up a brief history something like this:</p>
+<ul>
+<li>Countries established national standards organizations - here in the US, ANSI.</li>
+<li>National Standards really weren't good enough for some things, so we got an international standards organization: ISO.</li>
+<li>ISO tweaked how they approached things a few times along the way, but when it came to networks and software, they were kind of abysmal. After a decade of working on the OSI 7 Layer Model, Vint Cerf and some others left and created the IETF. We got the internet. The IETF works very differently from ISO/ANSI.</li>
+<li>When Tim Berners-Lee came along he could have taken things to ISO, or the IETF - and in fact, he did choose the later. Some things were standardized there, others languished and never actually reached what you could call, in IETF terms, a standard. After some mulling, the W3C was created. It works differently than ANSI, ISO or the IETF.</li>
+<li>When Internet Explorer began reverse engineering JavaScript and Netscape wanted to standardize it, they could have taken it to any of the above. Instead, they took it to ECMA - a body previously dedicated to the manufacturing standards for computers in Europe. Why? Because historical events led them to believe that Microsoft would wield less powerful influence in this venue and that ECMA would be more fair to the creators. It works differently than all of the above.</li>
+<li>After a period in which much of the world (including major players like Microsoft who controlled 95% of the browser market share at the time) decided that perhaps HTML wasn't the future we wanted after all and spent a decade trying to influence a different possible future in the W3C, a group defected and created the WHATWG which - again - works very differently than all of the above. The WHATWG was spun up in 2004, the first draft of HTML was published in 2008.</li>
+</ul>
+<p>Along the way we've seen features that were disappointing (AppCache) things that aren't quite interoperable (IndexedDB/WebSQL), things that failed to materialize (native dialogs, the document outline) and battles over control of the "really official standard" as well as what that even means. In late 2014, it reached W3C status that we might call 'standard' - however, there's still a lot that doesn't work in all browsers - HTML input types support, for example. So it would be foolish to say that process really "worked well" in total either.</p>
+<div class="captioned-image p-attached p-attached-right optional">
+  <img data-src="https://briankardell.files.wordpress.com/2016/08/frabz-tis-blasphemy-cc135d.jpg?w=291" alt="A grizzled man meme pointing and saying 'tis blasphemy!" width="291" height="300"> It's not blasphemous to suggest that we can do better.
+</div>
+<p>The interesting point here is that the reason there are many venues is simple: That the ones that came before them weren't working well and that each of these has tried to adapt to get better.</p>
+<section class="sectioning">
+  <h2 class="h-">Lessons Learned</h2>
+<p>In a nutshell: We've moved around a lot of variables a lot of times, trying to figure this out - but the one thing we haven't figured out how to tap into is developers. This is strange because ultimately, it is developers who decide the fate of it all. Over the years standards have come to say "we have businesses, we have academia, we have government."</p>
+<div class="captioned-image p-attached p-attached-left optional">
+  <img data-src="https://briankardell.files.wordpress.com/2016/08/a967331492c30ea8002d09b1ebed6bbf.jpg" alt="A captioned scene from The Avengers where Tony Stark says 'We have a Hulk'"> Bring your army, we have developers.
+</div>
+<p>Yay. That's great. But, the truth is: we have <em>developers</em>. Developers are like the Hulk,<em> their potential power is nearly limitless, it's just untapped!  </em>If you want to win the day - you<em> need the Hulk on your side.</em></p>
+<p>Think about it. Microsoft quite literally "owned" the browser market and disbanded the team. When work continued on HTML, it created what might have been an impossible impasse. There was no obvious way to get there from here.</p>
+<p>What happened? Polyfills. Remy Sharp coined the term and developers stepped up and filled the gap, providing a way forward.</p>
+<p>When virtually every major tech company on earth was focused on "how on earth can we imagine a new, better 'Web' based on XML?" - when billions of dollars in R&amp;D had been spent over a decade and everyone was desperately trying to figure it out, developers said "JSON: I choose you!". Guess who carried the day?</p>
+<div class="captioned-image optional">
+  <img data-src="/media/i_choose_you_03.jpg" alt="photo of Pokemon's Ash saying 'I choose you'!"> JSON: I choose you!
+</div>
+<p>It's not that standards bodies are "bad" at making standards. The problem, at its core, is how we approach/view standards and how we set up the right economics.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">Fixing the economics</h2>
+<div class="captioned-image p-attached p-attached-left optional">
+  <img data-src="/media/ewm-1.jpg" alt="The extensible web logo"> The Extensible Web Manifesto Logo by the great Bruce Lawson
+</div>
+<p>Around 2010, a lot of people began talking about what was wrong with Web Standards and how we might fix it. This led to, not a new standards body, but a joint statement of core principles by people involved at many levels: <a href="https://extensiblewebmanifesto.org/" target="_blank">The Extensible Web Manifesto</a>.</p>
+<p>Since it was published in 2013 it has become a statement of "core principles" for all of the major standards bodies involved with the Web.</p>
+<p>The Extensible Web Manifesto is a short document, but it comes from considerably more detailed discussions and a bigger vision. It's a vision that says that the economics are broken. Failure isn't avoidable, it's inevitable. Experiments are necessary in order to get there from here.</p>
+<div class="captioned-image p-attached p-attached-right optional">
+  <img data-src="https://briankardell.files.wordpress.com/2016/08/capturew5.jpg" alt="A photo of an early fan with a lightbulb socket connecting cord" width="232" height="387">Early electrical appliances plugged into light sockets!
+</div>
+<p>As my friend Matt Griffin explains well both in his A List Apart Article <em><a href="http://alistapart.com/article/the-future-of-the-web" target="_blank">The Future of the Web</a></em> and his documentary on the Web <em><a href="http://www.futureisnext.com/" target="_blank">The Future is Next</a> </em>- you can't do it right until you've done it wrong.</p>
+<p>History, both of the Web and physical standards proves out that an evolutionary result is inevitable. When homes were first electrified, for example, it was for the purpose of artificial light. There weren't outlets - there was nothing to plug in. Companies were battling over lights. The result? Early appliance inventors stepped up and filled the gap - they made cords that screwed into light sockets and birthed a whole new industry!</p>
+<p>The Extensible Web Manifesto simply argues that while we're busy arguing about light bulbs, <em>the really amazing stuff is what you can do given electricity</em> - and that we'll very likely miss it. It's unanticipatable. We will try, and we will fail. All failures aren't dead ends though. Service Workers, for example, are the result of many failed experiments.</p>
+<p>Some failure persists and only <em>looks</em> like failure for a time - the sum of the DNA however ultimately provide new possibilities far far beyond any of our plans. If you were busy trying to "design" the perfect canine you'd never come up with a maned wolf. Chances are you've never seen a maned wolf since they only evolved in a certain environment in South America. But they are <em>amazing</em> and kind of a testiment to the power of evolution to create something that survives. Ultimately, we need things that survive in all of the environments, even the ones we aren't thinking of - and to do that we need to be adaptable.</p>
+<div class="captioned-image optional">
+  <img data-src="https://briankardell.files.wordpress.com/2016/08/maned-wolf.jpg" alt="a photo of a maned wolf - it looks kind of like half deer, half fox"> The maned wolf is real, and it is awesome.
+</div>
+<p>So, experiments and failure to reach "standard" are actually good things - that's how we can get better by exploring the edges and learning. But the original Web plan made it the norm that experimentations ship with browsers - out in the open, and usually very high level. That led to serious problems of miscommunication and frustration and interoperability challenges.</p>
+<p>Polyfills showed us a different way forward though by mixing what little DNA we had exposed to us to fill the gaps.  If you could polyfill a feature because a few browsers didn't support it, you could just as easily fill it before <em>any</em> browser supported it.  Instead of proposing something that only works in a single browser - why not use the power of the Web to propose something that works in <em>all browsers.</em>  A <em>prollyfill (</em>will it become a standard? I dunno, prolly something like it).  Given lower level DNA, we can experiment.  The Extensible Web Manifesto calls this DNA "Fundamental Primitives" and it encourages standards to focus majority efforts on them.  Sometimes this may mean introducing new ones, but there's already a lot of rich DNA already locked away within the existing higher level APIs of the platform.  Exposing it means we have more raw materials and can prollyfill more and better experiments.  Beneath the existing features are all sorts of things that deal with network fetching, streaming, parsing, caching, layout, painting and so on.  Each of these is being currently being 'excavated'.</p>
+<p>The huge shift in economics that this could create is amazing.</p>
+<p>In the mid-2000's, a lot of people wanted something like flexbox. It's only now, in 2016, that we can really begin to get broad feedback from developers who are largely just starting to see what they can use it for. In all likelihood, they will find some faults and have some better ideas. But if we could have <em>given</em> developers flexbox in a fashion that at least many of them could use to accomplish real things - that's a good incentive to be involved. The feedback loop could be tighted up considerably and it's possible because even if it fails to become a standard, it still <em>works to accomplish something.</em></p>
+<p>Wait a minute. Hold the presses. Think about that for a moment: Why do developers want to learn about standards? To feel smart? Shit no. Developers want standards because they have work to get done. A standard way is portable. "Being standard" means it's had a lot of eyeballs and ultimately it winds up being "free". But if they can't use a standard, they'll use a library. Why? Because things have to get done. Libraries have <em>many </em>of the same benefits, but not all. A lot of people ask me "why didn't we just standardize library X". The answer is generally simple: No library has been proposed as a standard, in a fashion compatible with standardization. They're usually too big, there are IP issues, and at the end of the day lots of people feel like they didn't get a say. But... If a proposal is delivered like a prollyfill that works everywhere, it's roughly that - only in the right form!</p>
+<p>What we need then is a way to <em>incubate </em>ideas, build prolyfills and somehow get lots of eyeballs, use and participation. We need to see what sticks, and what can be better. We need ideas to fail safely without breaking the economics of participation or breaking the Web<em>. </em> And we need standards to act more like<a href="https://briankardell.wordpress.com/2013/05/17/dropping-the-f-bomb/"> dictionary editors</a> than startups. I explain in the presentation that, in fact, most of their successes have been this and that the idea is not at all radical, but I'll spare you that here.</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">A million voices cried out...</h2>
+<p>Meetup.com has 4 million people signed up who call themselves Web developers. How can we involve even thousands of them the way that we do standards now? The answer is simple: We can't. Discussing things on mailing lists while we wait forever for consensus and implementation doesn't scale. An incubator would need people helping cream rise to the top - it needs <em>networked </em>communication. Just as in networking, not all noise needs to be in all places.</p>
+<p>Chapters.io is the answer (or at least the first attempt at an answer) to that problem. Chapters is an effort to pair people who are involved with standards with meetups about the Web who can help them find, try, and discuss things that are in incubation (or proposed for incubation). They provide a "safe" space for noisy and potentially less formal discussion. Ideas can be collected, summarized and championed.</p>
+<p>This is not a far flung dream: It is happening. The Extensible Web has helped shape ideas like the <a href="https://wicg.io/" target="_blank">Web Incubator Community Group</a> (WICG) which provides just such an outlet for incubation and the <a href="https://www.smashingmagazine.com/2016/03/houdini-maybe-the-most-exciting-development-in-css-youve-never-heard-of/" target="_blank">Houdini</a> Task Force. Browser makers and standardistas are making proposals there, and we're figuring out how to incubate them. Good ideas find champions and move forward. The WICG also provides a Discourse instance where developers can subscribe to and participate in a way a lot more plausible than a mailing list. Very recently, the <a href="http://blog.jquery.com/2016/07/27/the-jquery-foundation-and-standards-2/">jQuery Foundation announced that the standards team will be helping to establish, manage and champion chapters</a>.</p>
+<p>So what do you say? Are you in? The future Web wants you.</p>
+<div class="captioned-image share-image optional">
+  <img data-src="/media/join-the-rebellion.jpg" alt="A Star Wars Poster with Leia in an Uncle Sam WWII style recuiting poster" width="284" height="432"> Don't be silent: Join the rebellion and help us organize a chapters.io near you.  Tweet interest to me @briankardell or <a href="https://github.com/jquery-foundation/standards/issues/48">open an issue like this</a> with the jQuery standards team and we'll see if we can help you get something started!  If you are in Pittsburgh, PA - <a href="http://www.meetup.com/Pittsburgh-Code-Supply/events/233600837/">join us</a>!
+</div>
+</section>
+<p class="thanksTo">
+  <em>Very special thanks to my friends the great <a href="https://twitter.com/brucel">Bruce Lawson</a> and (the also great) <a href="https://twitter.com/garazi">Greg Rewis</a> for proofreading this piece.</em>
+</p>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1176,5 +1385,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

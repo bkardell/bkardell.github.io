@@ -1,18 +1,20 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
-    <meta name="twitter:title" content="You Don't Say: Web Speech APIs Part II">
-    <meta name="twitter:description" content="This is part of a series about making the browser speak and listen to speech.  In my last post Greetings, Professor Falken: Web Speech APIs Part I, I talked about the existing APIs">
+    <meta name="twitter:title" content="You Don&#39;t Say: Web Speech APIs Part II">
+    <meta name="twitter:description" content="This is part of a series about making the browser speak and listen to speech. In my last post Greetings, Professor Falken: Web Speech APIs Part I, I talked about the existing APIs ">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
     <link rel="alternate" type="application/rss+xml" href="https://bkardell.com/blog/feed.rss" title="bkardell.com/blog rss feed">
-    <title>You Don't Say: Web Speech APIs Part II</title> 
+    <title>You Don&#39;t Say: Web Speech APIs Part II</title> 
     <style>/*!
  * Web Fonts from Fontspring.com
  *
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,7 +503,113 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
+    <link rel="stylesheet" href="/code.css">
+    <script type="module" src="/microlighter/microlighter.min.js"></script>
     <style> 
       .captioned-image { font-size: 0.9rem; }
       .thanksTo { font-style: italic; font-size: 0.8rem; }
@@ -406,8 +646,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +688,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -467,98 +719,77 @@ America (art for sale)</a></li>
   }, 1000);
 </script>
     <main><div class="posted-on">Posted on 08/24/2017</div><article posted-on="08/24/2017" class="sectioning">
-    <h1 class="contextual-heading">You Don't Say: Web Speech APIs Part II</h1>
-    <p class="segue">This is part of a series about making the browser speak and listen to speech.  In my last post <a href="https://bkardell.com/blog/Greetings-Professor-Falken.html">Greetings, Professor Falken: Web Speech APIs Part I</a>, I talked about the existing APIs we "have" for speaking (as well as why the air quotes) and all the many ways that they are wonky today.  In this post I'll share some of my own opinions on that API, as well as how I'm dealing with the <em>speaking</em> part IRL.</p>
+  <h1 class="h-">You Don't Say: Web Speech APIs Part II</h1>
+  <p class="segue">This is part of a series about making the browser speak and listen to speech.  In my last post <a href="/blog/Greetings-Professor-Falken.html">Greetings, Professor Falken: Web Speech APIs Part I</a>, I talked about the existing APIs we "have" for speaking (as well as why the air quotes) and all the many ways that they are wonky today.  In this post I'll share some of my own opinions on that API, as well as how I'm dealing with the <em>speaking</em> part IRL.</p>
 
-    <script src="../prism.js"></script>
-    <link rel="stylesheet" href="../prism.css">
-    <script src="../test/speaking/basic-voice-speaker-ii.js"></script>
-    <style>
-    .note {
-        background-color: rgba(255,255,0,0.24);
-        padding: 1rem;
-        font-style: italic;
-    }
-    .note::before {
-        content: 'Note';
-        font-size: 0.8rem;
-        background-color: black;
-        color: white;
-        padding: 0.25rem;
-        margin-right: 0.5rem;
-    }
-    .output {
-        margin-left: 1rem;
-        font-family: "Courier New", Courier, monospace
-    }
-    .spec-quote {
-        display: block;
-        margin: 1rem;
-    }
-    </style>
-    <script>
-        document.body.addEventListener('click', function (evt) {
-            if (evt.target.classList.contains('run')) {
-                let clone = document.importNode(evt.target.previousElementSibling.content, true)
-                document.body.appendChild(clone)
-            } else if (evt.target.classList.contains('cancel')) {
-                speechSynthesis.cancel()
-                speechSynthesis.speak(new SpeechSynthesisUtterance('normalcy should be restored'))
-            }
-        })
-    </script>
+  
+  
+  
+  <script src="../test/speaking/basic-voice-speaker-ii.js"></script>
 
-    <p>So, we have these wonky APIs implemented inconsistently in a lot of browsers.  We know how to deal with that, we've done it before.  I'd like to review our options to explain how I think it makes sense to approach this:</p>
+  <script>
+    document.body.addEventListener("click", function (evt) {
+      if (evt.target.classList.contains("run")) {
+        let clone = document.importNode(evt.target.previousElementSibling.content, true);
+        document.body.appendChild(clone);
+      } else if (evt.target.classList.contains("cancel")) {
+        speechSynthesis.cancel();
+        speechSynthesis.speak(new SpeechSynthesisUtterance("normalcy should be restored"));
+      }
+    });
+  </script>
 
-    <ul id="options">
-        <li>We could just monkeypatch something which makes these precise APIs (or at least some subset) actually work consistently in all browsers.  It's way too early to consider doing this in my opinion and probably does more harm than good as we begin to eliminate options for real implementations/standards.  Let's not do that.</li>
-        <li>We could develop an alternately named polyfill which does just that - instead of dealing with <code>speechSynthesis</code> for example, you'd deal with <code>_speechSynthesis</code>.  That could be interesting, but I'm not sure the API is actually that great to begin with as I'll explain below, so maybe that's not a great option at this stage either.</li>
-        <li>We could develop a new proposal with its own "speculative polyfill" or "prollyfill" following <a href="https://www.w3.org/2001/tag/doc/polyfills/#advice-for-polyfill-authors">excellent advice by the W3C TAG</a> in how we do that and <a href="https://extensiblewebmanifesto.org">#extendthewebforward</a>. This seems very plausible, but I think we're getting kind of ahead of ourselves even there.</li>
-        <li>We could make some libraries following the same advice that hope to become proposals after initiating a lot of discussion and showing that they are, in fact, pretty well thought out and handy.  This is where I think we are.</li>
-    </ul>
+  <p>So, we have these wonky APIs implemented inconsistently in a lot of browsers.  We know how to deal with that, we've done it before.  I'd like to review our options to explain how I think it makes sense to approach this:</p>
+
+  <ul id="options">
+    <li>We could just monkeypatch something which makes these precise APIs (or at least some subset) actually work consistently in all browsers.  It's way too early to consider doing this in my opinion and probably does more harm than good as we begin to eliminate options for real implementations/standards.  Let's not do that.</li>
+    <li>We could develop an alternately named polyfill which does just that - instead of dealing with <code>speechSynthesis</code> for example, you'd deal with <code>_speechSynthesis</code>.  That could be interesting, but I'm not sure the API is actually that great to begin with as I'll explain below, so maybe that's not a great option at this stage either.</li>
+    <li>We could develop a new proposal with its own "speculative polyfill" or "prollyfill" following <a href="https://www.w3.org/2001/tag/doc/polyfills/#advice-for-polyfill-authors">excellent advice by the W3C TAG</a> in how we do that and <a href="https://extensiblewebmanifesto.org">#extendthewebforward</a>. This seems very plausible, but I think we're getting kind of ahead of ourselves even there.</li>
+    <li>We could make some libraries following the same advice that hope to become proposals after initiating a lot of discussion and showing that they are, in fact, pretty well thought out and handy.  This is where I think we are.</li>
+  </ul>
+
+  <section class="sectioning">
+    <h2 class="h-">What's wrong with the current API?</h2>
+    <p><em>Note: These are just my personal opinions after using it a lot for the past couple of months.</em></p>
+    <p>Let's assume that the API worked consistently, as advertised by the existing draft, across browsers and devices.  Would it be what we really want or need.  I think that, actually, the answer is no.  </p>
 
     <section class="sectioning">
-        <h2 class="contextual-heading">What's wrong with the current API?</h2>
-        <p><em>Note: These are just my personal opinions after using it a lot for the past couple of months.</em></p>
-        <p>Let's assume that the API worked consistently, as advertised by the existing draft, across browsers and devices.  Would it be what we really want or need.  I think that, actually, the answer is no.  </p>
+      <h3 class="h-">How low can you go?</h3>
+      <p>On the one hand, it's intending to be a low level API, but here I feel like it still falls a little short.  Speech is sound, and yet it's not clear to me how this really fits into the audio architecture.  There was very brief disussion of this, but to not seems like a failure to me.  For example, here's a nifty demo from MDN that allows you to <a href="https://mdn.github.io/voice-change-o-matic/">add effects to your voice with input from the mic</a> by connecting it to an audio stream which gets processed to add things like reverb.  However, the draft nor implementation seem to have no way to intercept the audio stream generated by <code>speechSynthesis</code>.  This seems like a shame because the set of things that you could do there is nearly unbounded, whereas the set of things you can do with the existing levers is exceptionally finite.  In my own use cases, I really wanted those abilitites.  Similarly, the most handy of them (pitch, rate, volume) overlap.  Surely there is something 'down there' that deserves explanation.  If these were done 'in post' there's no reason that any voice shouldn't support those.  So, I think we need more there.</p>
 
-        <section class="sectioning">
-            <h3 class="contextual-heading">How low can you go?</h3>
-            <p>On the one hand, it's intending to be a low level API, but here I feel like it still falls a little short.  Speech is sound, and yet it's not clear to me how this really fits into the audio architecture.  There was very brief disussion of this, but to not seems like a failure to me.  For example, here's a nifty demo from MDN that allows you to <a href="https://mdn.github.io/voice-change-o-matic/">add effects to your voice with input from the mic</a> by connecting it to an audio stream which gets processed to add things like reverb.  However, the draft nor implementation seem to have no way to intercept the audio stream generated by <code>speechSynthesis</code>.  This seems like a shame because the set of things that you could do there is nearly unbounded, whereas the set of things you can do with the existing levers is exceptionally finite.  In my own use cases, I really wanted those abilitites.  Similarly, the most handy of them (pitch, rate, volume) overlap.  Surely there is something 'down there' that deserves explanation.  If these were done 'in post' there's no reason that any voice shouldn't support those.  So, I think we need more there.</p>
+      <p>It seems to me there could easily be an 'audiocreated' callback or something which gave you a chance to deal with the audio itself instead of just piping it to the speakers.</p>
+    </section>
 
-            <p>It seems to me there could easily be an 'audiocreated' callback or something which gave you a chance to deal with the audio itself instead of just piping it to the speakers.</p>
-        </section>
+    <section class="sectioning">
+      <h3 class="h-">Off to the races</h3>
+      <p>Ok, so it's not the low-level API I'd like it to be, but there's a lot of room for improvement at higher levels too...</p>
+      <p>As I explained, <code>.getVoices</code> is weird.  It's kind of typical Web weird in that listeners for events like <code>DOMContentLoaded</code> are also historically racey.  The rationale, I believe, is that remote voices may or may not be available and that can actually change through the duration of your program.  If you've ever used Google Maps Navigation you might have heard the speech change - I beleive that's what's going on there.  But it feels like we should be past this as we have had <code>Promises</code> for some time and the two can co-exist.  Most of the time what we really want to know is "have some voices loaded or not" and managing and guarding against that seems unnecessarily complicated.  You can't put something into the queue with <code>speechSynthesis.speak()</code> until you have an utterance.  You can't create an utterance until you have voices.  You can't simply grab voices because they might not be loaded yet, you can't listen for voices to change if they <em>are</em> already loaded and, in theory, even once something is queued you could lose it before it is actually processed.</p>
+      <p>This is a lot to ask the average author to understand how to get right in my opinion.</p>
+      <p>It seems to me that since we can't 'speak' without a voice, whatever logic you are going to use to choose a voice from the available set should be available to the queue itself so that it can choose at the moment just before creating the audio.  This would solve a whole lot.  It also seems to me that <code>speechSynthesis.speak()</code> should return a promise representing completion or failure of the whole transaction (basically, end or error).  For many common cases, this is all we really care about and is kind of analogus to the fact that XHR contains many 'shades of gray' status changes, but the most successful AJAX abstractions had a simpler pass/fail promise on the entire transaction.</p>
+    </section>
 
-        <section class="sectioning">
-            <h3 class="contextual-heading">Off to the races</h3>
-            <p>Ok, so it's not the low-level API I'd like it to be, but there's a lot of room for improvement at higher levels too...</p>
-            <p>As I explained, <code>.getVoices</code> is weird.  It's kind of typical Web weird in that listeners for events like <code>DOMContentLoaded</code> are also historically racey.  The rationale, I believe, is that remote voices may or may not be available and that can actually change through the duration of your program.  If you've ever used Google Maps Navigation you might have heard the speech change - I beleive that's what's going on there.  But it feels like we should be past this as we have had <code>Promises</code> for some time and the two can co-exist.  Most of the time what we really want to know is "have some voices loaded or not" and managing and guarding against that seems unnecessarily complicated.  You can't put something into the queue with <code>speechSynthesis.speak()</code> until you have an utterance.  You can't create an utterance until you have voices.  You can't simply grab voices because they might not be loaded yet, you can't listen for voices to change if they <em>are</em> already loaded and, in theory, even once something is queued you could lose it before it is actually processed.</p>
-            <p>This is a lot to ask the average author to understand how to get right in my opinion.</p>
-            <p>It seems to me that since we can't 'speak' without a voice, whatever logic you are going to use to choose a voice from the available set should be available to the queue itself so that it can choose at the moment just before creating the audio.  This would solve a whole lot.  It also seems to me that <code>speechSynthesis.speak()</code> should return a promise representing completion or failure of the whole transaction (basically, end or error).  For many common cases, this is all we really care about and is kind of analogus to the fact that XHR contains many 'shades of gray' status changes, but the most successful AJAX abstractions had a simpler pass/fail promise on the entire transaction.</p>
-        </section>
+    <section class="sectioning">
+      <h3 class="h-">Immutable?</h3>
+      <p>The fact that you create an instance of an utterance and then set properties seems to lead to a lot of confusion, it's kind of hard to read too.  It definitely seems to me that it would be very handy for it to take an options/config object like <code>MutationObserver</code> and then be immutable properties. Generally speaking, I'm not sure what you would hope to 'do' with an utterance once it has been created except put it in the queue or take it out of the queue and having it present you with an API that throws at some times and not others seems to be begging for classes of problems we don't really neeed.</p>
+    </section>
 
-        <section class="sectioning">
-            <h3 class="contextual-heading">Immutable?</h3>
-            <p>The fact that you create an instance of an utterance and then set properties seems to lead to a lot of confusion, it's kind of hard to read too.  It definitely seems to me that it would be very handy for it to take an options/config object like <code>MutationObserver</code> and then be immutable properties. Generally speaking, I'm not sure what you would hope to 'do' with an utterance once it has been created except put it in the queue or take it out of the queue and having it present you with an API that throws at some times and not others seems to be begging for classes of problems we don't really neeed.</p>
-        </section>
+    <section class="sectioning">
+      <h3 class="h-">Reuse</h3>
+      <p>Think for a moment of the choice of voice, the pitch, rate and volume as a "speaker".  In my own
+        uses I found that I wanted to reuse these - either to have a single speaker I used all the time, or
+        a few speakers that I wanted to variously "say" things. In the current incarnation, this was kind of more painful than I would like because I had to build up things aware of all the quirks above.</p>
+    </section>
 
-        <section class="sectioning">
-            <h3 class="contextual-heading">Reuse</h3>
-            <p>Think for a moment of the choice of voice, the pitch, rate and volume as a "speaker".  In my own
-            uses I found that I wanted to reuse these - either to have a single speaker I used all the time, or
-            a few speakers that I wanted to variously "say" things. In the current incarnation, this was kind of more painful than I would like because I had to build up things aware of all the quirks above.</p>
-        </section>
+    <section class="sectioning">
+      <h3 class="h-">What I did</h3>
+      <p>So, for me, I ended up building something very close to the above that allows me to do simple things simply... Here are some examples.
+      </p>
 
-        <section class="sectioning">
-            <h3 class="contextual-heading">What I did</h3>
-            <p>So, for me, I ended up building something very close to the above that allows me to do simple things simply... Here are some examples.
-            </p>
-
-            <section class="sectioning">
-                <h4 class="contextual-heading">Look, just say something...</h4>
-                <p>The simplest case is that you just want to say something and you don't care about anything else.  To be honest, that was pretty simple before too, unless you wanted to say something long, because there were problems with that, or you cared that it might be defaulting you to some voice that wasn't even in the right language.. but here's what it looks like for me, and it works with long text by chopping it up at hopefully sensible points and chaining them together, selecting
-                a voice by default that is at least in the same major language as the document.</p>
-                <pre><code class="language-javascript">
+      <section class="sectioning">
+        <h4 class="h-">Look, just say something...</h4>
+        <p>The simplest case is that you just want to say something and you don't care about anything else.  To be honest, that was pretty simple before too, unless you wanted to say something long, because there were problems with that, or you cared that it might be defaulting you to some voice that wasn't even in the right language.. but here's what it looks like for me, and it works with long text by chopping it up at hopefully sensible points and chaining them together, selecting
+          a voice by default that is at least in the same major language as the document.</p>
+        <pre><code class="language-javascript">
 new BasicVoiceSpeaker().say(`
     To be, or not to be, that is the question:
     Whether 'tis nobler in the mind to suffer
@@ -572,8 +803,9 @@ new BasicVoiceSpeaker().say(`
     To sleep, perchance to Dream; aye, there's the rub.
 `)
                 </code></pre>
-                <template>
-                    <script>new BasicVoiceSpeaker().say(`
+        <template>
+          <script>
+new BasicVoiceSpeaker().say(`
     To be, or not to be, that is the question:
     Whether 'tis nobler in the mind to suffer
     The slings and arrows of outrageous fortune,
@@ -584,15 +816,16 @@ new BasicVoiceSpeaker().say(`
     that Flesh is heir to? 'Tis a consummation
     devoutly to be wished. To die, to sleep,
     To sleep, perchance to Dream; aye, there's the rub.
-`)</script>
-                </template>
-                <button class="run">Run this</button>
-            </section>
+`);
+          </script>
+        </template>
+        <button class="run">Run this</button>
+      </section>
 
-            <section class="sectioning">
-                <h4 class="contextual-heading">Can you take me higher?</h4>
-                <p>But I can configure my speaker as described above, and reuse it.  They queue in order.</p>
-                <pre><code class="language-javascript">
+      <section class="sectioning">
+        <h4 class="h-">Can you take me higher?</h4>
+        <p>But I can configure my speaker as described above, and reuse it.  They queue in order.</p>
+        <pre><code class="language-javascript">
 let speaker = new BasicVoiceSpeaker({
     rate: 0.8,
     pitch: 1.2
@@ -600,29 +833,30 @@ let speaker = new BasicVoiceSpeaker({
 speaker.say(`Greetings, Professor Faulken.`)
 speaker.say(`Would you like to play a game?`)
                 </code></pre>
-                <template>
-                    <script>let speaker = new BasicVoiceSpeaker({
-    rate: 0.8,
-    pitch: 1.2
-})
-speaker.say(`Greetings, Professor Faulken.`)
-speaker.say(`Would you like to play a game?`)
-</script>
-                </template>
-                <button class="run">Run this</button>
-            </section>
-        </section>
+        <template>
+          <script>
+let speaker = new BasicVoiceSpeaker({
+  rate: 0.8,
+  pitch: 1.2,
+});
+speaker.say(`Greetings, Professor Faulken.`);
+speaker.say(`Would you like to play a game?`);
+          </script>
+        </template>
+        <button class="run">Run this</button>
+      </section>
+    </section>
 
-        <section class="sectioning">
-            <h3 class="contextual-heading">Voices</h3>
-            <p>Of course, all the crap with loading the voices/finding one
-            are what you really want to be easier, so there is a <code>.filter</code>
-            property that passes you the voices at the right time and lets you
-            use whatever means you like to find one and return the one you want.
-            If it doesn't return anything, it'll just use the first voice in voices that
-            matches the preferred language of the document. If it can't find even that,
-            It'll just pick the first voice.</p>
-            <pre><code class="language-javascript">let joshua = new BasicVoiceSpeaker({
+    <section class="sectioning">
+      <h3 class="h-">Voices</h3>
+      <p>Of course, all the crap with loading the voices/finding one
+        are what you really want to be easier, so there is a <code>.filter</code>
+        property that passes you the voices at the right time and lets you
+        use whatever means you like to find one and return the one you want.
+        If it doesn't return anything, it'll just use the first voice in voices that
+        matches the preferred language of the document. If it can't find even that,
+        It'll just pick the first voice.</p>
+      <pre><code class="language-javascript">let joshua = new BasicVoiceSpeaker({
     rate: 0.8,
     pitch: 1.2,
     filter: (voices) =&gt; {
@@ -634,39 +868,42 @@ joshua.say('A strange game.')
 joshua.say('The only winning move is not to play...')
 joshua.say('How about a nice game of chess?')
 </code></pre>
-            <template>
-                <script>(function () {
-                    let joshua = new BasicVoiceSpeaker({
-                        rate: 0.8,
-                        pitch: 1.2,
-                        filter: (voices) => {
-                            // In here you can do whatever complex stuff you like
-                            // to find the voice you're going to use... I'm
-                            // keeping it simple here for the example.  If this
-                            // voice isn't found, it will just use the first voice
-                            // in voices
-                            return voices.find((v) => { return /vox/.test(v.name) })
-                        }
-                    })
-                    joshua.say('A strange game.')
-                    joshua.say('The only winning move is not to play...')
-                    joshua.say('How about a nice game of chess?')
+      <template>
+        <script>
+          (function () {
+            let joshua = new BasicVoiceSpeaker({
+              rate: 0.8,
+              pitch: 1.2,
+              filter: (voices) => {
+                // In here you can do whatever complex stuff you like
+                // to find the voice you're going to use... I'm
+                // keeping it simple here for the example.  If this
+                // voice isn't found, it will just use the first voice
+                // in voices
+                return voices.find((v) => {
+                  return /vox/.test(v.name);
+                });
+              },
+            });
+            joshua.say("A strange game.");
+            joshua.say("The only winning move is not to play...");
+            joshua.say("How about a nice game of chess?");
+          })();
+        </script>
+      </template>
+      <button class="run">Run this</button>
 
-                    }())</script>
-            </template>
-            <button class="run">Run this</button>
 
-
-            <p>For what it's worth though, I found that most of the time what I really want
-                 to do is test against a number of regexps in preferential order searching
-                 for something and it's verbose and redundant... To be honest, I'm not
-                 really sure what else you <em>could do</em>.  Because of this, I added some
-                 sugar where you can pass an array of objects with critera about
-                 which property (name or lang) you want to check and a regular expressions.
-                 It uses these to search, in order and just avoids all that redundant/potentially
-                 complicated/verbose function writing. What I'd really
-                 write, most of the time, is something more like this..</p>
-                 <pre><code class="language-javascript">
+      <p>For what it's worth though, I found that most of the time what I really want
+        to do is test against a number of regexps in preferential order searching
+        for something and it's verbose and redundant... To be honest, I'm not
+        really sure what else you <em>could do</em>.  Because of this, I added some
+        sugar where you can pass an array of objects with critera about
+        which property (name or lang) you want to check and a regular expressions.
+        It uses these to search, in order and just avoids all that redundant/potentially
+        complicated/verbose function writing. What I'd really
+        write, most of the time, is something more like this..</p>
+      <pre><code class="language-javascript">
 let speaker = new BasicVoiceSpeaker({
     // Here are several options, in order
     filter: [{name: /vox/}, {name: /noids/}, {name: /en-us/i}],
@@ -675,31 +912,34 @@ let speaker = new BasicVoiceSpeaker({
 speaker.say(`D.O.D. pension files indicate current mailing as:`)
 speaker.say(`Dr. Robert Hume, a.k.a. Stephen W. Falken, 5 Tall Cedar Road, Goose Island, Oregon 97`)
                 </code></pre>
-                <template>
-                    <script>(function () {
-let speaker = new BasicVoiceSpeaker({
+      <template>
+        <script>
+(function () {
+  let speaker = new BasicVoiceSpeaker({
     // Here are several options, in order
-    filter: [{name: /vox/}, {name: /noids/}, {name: /en-us/i}],
-    pitch: 1.2
-})
-speaker.say(`D.O.D. pension files indicate current mailing as:`)
-speaker.say(`Dr. Robert Hume, a.k.a. Stephen W. Falken, 5 Tall Cedar Road, Goose Island, Oregon 97`)
-}())
-                   </script>
-                </template>
-                <button class="run">Run this</button>
+    filter: [{ name: /vox/ }, { name: /noids/ }, { name: /en-us/i }],
+    pitch: 1.2,
+  });
+  speaker.say(`D.O.D. pension files indicate current mailing as:`);
+  speaker.say(
+    `Dr. Robert Hume, a.k.a. Stephen W. Falken, 5 Tall Cedar Road, Goose Island, Oregon 97`,
+  );
+})();
+        </script>
+      </template>
+      <button class="run">Run this</button>
 
-        </section>
+    </section>
 
-        <section class="sectioning">
-            <h3 class="contextual-heading">Queing and Promises</h3>
-            <p>Each call to <code>.say(..)</code> also returns a promise, which is
-            resolved when the entire text is spoken (even if it had to be chopped up),
-            so you can kind of mostly have a synchronous looking block of calls that
-            do what you expect them to do, but do it async, and you can still
-            then do whatever larger coordination with those promises too...</p>
+    <section class="sectioning">
+      <h3 class="h-">Queing and Promises</h3>
+      <p>Each call to <code>.say(..)</code> also returns a promise, which is
+        resolved when the entire text is spoken (even if it had to be chopped up),
+        so you can kind of mostly have a synchronous looking block of calls that
+        do what you expect them to do, but do it async, and you can still
+        then do whatever larger coordination with those promises too...</p>
 
-              <pre><code class="language-javascript">
+      <pre><code class="language-javascript">
 // Just a simple conversation back and forth between
 // two actors: An en-US person and one I've given
 // several acceptable voices to search for, in order
@@ -728,71 +968,74 @@ Promise.all([
     document.querySelector('#convo-sample-out').innerText = 'All done speaking'
 })
               </code></pre>
-              <template><script>
-                (function () {
-                    let englishSpeaker = new BasicVoiceSpeaker({
-                        filter: (voices) => {
-                            // this one just has to be en-US
-                            return voices.find((v) => { return /en-US/.test(v.lang) })
-                        }
-                    })
-                    let italianSpeaker = new BasicVoiceSpeaker({
-                        filter: (voices) => {
-                            // Mostly, I just want an italian voice
-                            let italianVoice = voices.find((v) => {
-                                return /it/.test(v.lang)
-                            })
-                            // If I can't have that, here are some fallbacks..
-                            if (!italianVoice) {
-                                italianVoice = voices.find((v) => {
-                                    return /vicki|victoria|female/i.test(v.name)
-                                })
-                            }
-                            return italianVoice
-                        }
-                    })
-                    Promise.all([
-                        englishSpeaker.say(`How do you say "Good evening" in Italian?`),
-                        italianSpeaker.say(`We say "Buonasera"`),
-                        englishSpeaker.say(`Baynostera?`),
-                        italianSpeaker.say(`No, "Buonasera", try again.`),
-                        englishSpeaker.say(`Bwohnah sehrah?`),
-                        italianSpeaker.say(`si!! Molto bene!! Very good!!`)
-                    ]).then(() => {
-                        document.querySelector('#convo-sample-out').innerText = 'All done speaking'
-                    })
-
-                }())
-              </script></template>
-              <button class="run">Run this</button><span class="output" id="convo-sample-out">Some output should show here</span>
-
-        </section>
-
-        <section class="sectioning">
-            <h3 class="contextual-heading">Wrapping up</h3>
-            <p>So, this is 'at the bottom' of what I'm using and why.
-            It still doesn't even attempt to deal with the
-            whole audio stream thing. I'm not sure how to deal with that, but one thing I considered
-            through all this is that you could probably record from the mic and then also offer the
-            ability to capture that as bits you could then write out and save and then reload
-            as simple sound.  This might have uses if you have a tight script and really want to
-            guarantee the voices are what you want them to be and even have the ability to
-            mix or post process them, but... meh.</p>
-
-            <p>The <a href="https://gist.github.com/bkardell/abd9edf8ae80ec06eef13ee2d63b3b61">code</a> is still early, it's not a 'finished piece'.  It's still rough around the edges and evolving, but that's ok because I'm really just trying to start a conversation and get people thinking and
-            talking about speech again.  In my <a href="https://bkardell.com/blog/Listen-Up.html">next post</a> I'll start dissussing the more complex
-            end of all this, <em>listening</em> and how that actually also potentially complicates this
-            problem in intersting way.</p>
-
-
-        </section>
+      <template>
+        <script>
+(function () {
+  let englishSpeaker = new BasicVoiceSpeaker({
+    filter: (voices) => {
+      // this one just has to be en-US
+      return voices.find((v) => {
+        return /en-US/.test(v.lang);
+      });
+    },
+  });
+  let italianSpeaker = new BasicVoiceSpeaker({
+    filter: (voices) => {
+      // Mostly, I just want an italian voice
+      let italianVoice = voices.find((v) => {
+        return /it/.test(v.lang);
+      });
+      // If I can't have that, here are some fallbacks..
+      if (!italianVoice) {
+        italianVoice = voices.find((v) => {
+          return /vicki|victoria|female/i.test(v.name);
+        });
+      }
+      return italianVoice;
+    },
+  });
+  Promise.all([
+    englishSpeaker.say(`How do you say "Good evening" in Italian?`),
+    italianSpeaker.say(`We say "Buonasera"`),
+    englishSpeaker.say(`Baynostera?`),
+    italianSpeaker.say(`No, "Buonasera", try again.`),
+    englishSpeaker.say(`Bwohnah sehrah?`),
+    italianSpeaker.say(`si!! Molto bene!! Very good!!`),
+  ]).then(() => {
+    document.querySelector("#convo-sample-out").innerText = "All done speaking";
+  });
+})();
+        </script>
+      </template>
+      <button class="run">Run this</button><span class="output" id="convo-sample-out">Some output should show here</span>
 
     </section>
-    <p class="thanksTo">Special thanks to my friend, the great Chris Wilson for proofing/commenting on pieces in this series.</p>
+
+    <section class="sectioning">
+      <h3 class="h-">Wrapping up</h3>
+      <p>So, this is 'at the bottom' of what I'm using and why.
+        It still doesn't even attempt to deal with the
+        whole audio stream thing. I'm not sure how to deal with that, but one thing I considered
+        through all this is that you could probably record from the mic and then also offer the
+        ability to capture that as bits you could then write out and save and then reload
+        as simple sound.  This might have uses if you have a tight script and really want to
+        guarantee the voices are what you want them to be and even have the ability to
+        mix or post process them, but... meh.</p>
+
+      <p>The <a href="https://gist.github.com/bkardell/abd9edf8ae80ec06eef13ee2d63b3b61">code</a> is still early, it's not a 'finished piece'.  It's still rough around the edges and evolving, but that's ok because I'm really just trying to start a conversation and get people thinking and
+        talking about speech again.  In my <a href="/blog/Listen-Up.html">next post</a> I'll start dissussing the more complex
+        end of all this, <em>listening</em> and how that actually also potentially complicates this
+        problem in intersting way.</p>
+
+
+    </section>
+
+  </section>
+  <p class="thanksTo">Special thanks to my friend, the great Chris Wilson for proofing/commenting on pieces in this series.</p>
 
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1304,5 +1547,4 @@ Promise.all([
 
     })
   </script>
-
-</body></html>
+</html>

@@ -1,0 +1,61 @@
+/* Code blocks: the box and colors of the old "prism-dark" theme, drawn by MicroLighter.
+   MicroLighter colors text with the CSS Custom Highlight API, so a highlight can only
+   change color, not weight or style. */
+
+pre:has(> code[class*="language-"]),
+code[class*="language-"] {
+  color: white;
+  text-shadow: 0 -0.1em 0.2em black;
+  font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  line-height: 1.5;
+  tab-size: 4;
+  hyphens: none;
+}
+
+pre:has(> code[class*="language-"]),
+:not(pre) > code[class*="language-"] {
+  background: hsl(30, 20%, 25%);
+}
+
+pre:has(> code[class*="language-"]) {
+  padding: 1em;
+  margin: 0.5em 0;
+  overflow: auto;
+  border: 0.3em solid hsl(30, 20%, 40%);
+  border-radius: 0.5em;
+  box-shadow: 1px 1px 0.5em black inset;
+}
+
+:not(pre) > code[class*="language-"] {
+  padding: 0.15em 0.2em 0.05em;
+  border-radius: 0.3em;
+  border: 0.13em solid hsl(30, 20%, 40%);
+  box-shadow: 1px 1px 0.3em -0.1em black inset;
+  white-space: normal;
+}
+
+@media print {
+  pre:has(> code[class*="language-"]),
+  code[class*="language-"] {
+    text-shadow: none;
+  }
+}
+
+::highlight(comment), ::highlight(quote), ::highlight(doctype) { color: hsl(30, 20%, 50%); }
+::highlight(punctuation) { color: rgb(255 255 255 / 0.7); }
+::highlight(keyword), ::highlight(storage), ::highlight(at-rule), ::highlight(section),
+::highlight(property), ::highlight(key), ::highlight(tag), ::highlight(attribute-value),
+::highlight(numeric), ::highlight(boolean), ::highlight(constant), ::highlight(symbol),
+::highlight(anchor) { color: hsl(350, 40%, 70%); }
+::highlight(string), ::highlight(link), ::highlight(raw), ::highlight(selector),
+::highlight(attribute-name), ::highlight(type), ::highlight(support),
+::highlight(inserted) { color: hsl(75, 70%, 60%); }
+::highlight(operator), ::highlight(variable), ::highlight(interpolation),
+::highlight(entity), ::highlight(character-entity) { color: hsl(40, 90%, 60%); }
+::highlight(regexp), ::highlight(important) { color: #e90; }
+::highlight(deleted) { color: red; }

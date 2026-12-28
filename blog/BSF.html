@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Brian Specific Failures">
-    <meta name="twitter:description" content="Through my work in Interop, I've been I've been learning stuff about WPT.  Part of this has been driven by a desire to really understand the graph on the main page about browser sp">
+    <meta name="twitter:description" content="Through my work in Interop, I&#39;ve been I&#39;ve been learning stuff about WPT. Part of this has been driven by a desire to really understand the graph on the main page about browser spe">
     <meta name="twitter:image" content="https://bkardell.com/media/2024/isthisthedata.jpg">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,158 +716,98 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 05/09/2024</div><article posted-on="05/09/2024" class="sectioning">
-    <h1 class="contextual-heading">Brian Specific Failures</h1>
-    <style>
-    	article table { margin: auto; }
-    	article td, article th { padding: .25rem 1rem; border: 1px solid lightgray; }
-        .note {
-          background-color: rgba(255, 255, 0, 0.24);
-          padding: 1rem;
-          font-style: italic;
-        }
-        .note::before {
-          content: 'Note';
-          font-size: 0.8rem;
-          background-color: black;
-          color: white;
-          padding: 0.25rem;
-          margin-right: 0.5rem;
-        }
-        :not(pre)>code,
-        :not(pre)>code[class*="language-"] {
-            color: maroon;
-            background-color: #f7f3d5c2;
-            padding: 0.15rem 0.5rem;
-            border: 1px dotted #6b1c6d;
-            text-shadow: none;
-        }
-  </style>
-    <p class="segue">Through my work in Interop, I've been I've been learning stuff about WPT.  Part of this has been driven by a desire to really understand the graph on the main page about browser specific failures (like: which tests?). You might think this is stuff I'd already know, but I didn't.  So, I thought I'd share some of the things I learned along the way, just incase you didn't know either.</p>
-
-	<p>Did you know that <a href="https://github.com/web-platform-tests/wpt.fyi/blob/main/api/query/README.md">wpt.fyi has lots of ways to query it</a>? It does!</p>
-
-	<p>You can, for example, type <code>nameOfBrowser: fail</code> (or <code>nameOfBrowser: pass</code>) into the search box - and you can even string together several of them to ask interesting questions!</p>
-  
-    <section class="sectioning">
-    	<h2 class="contextual-heading">What tests <em>fail in every browser</em>?</h2>
-
-    	<p>It seemed like an interesting question:  Are there tests that fail in <em>every single browser?</em></p>  		
- 
-    	<p>A query for that might look like: <code>chrome:fail firefox:fail edge:fail safari:fail</code> (using the browsers that are part of Interop, for example).  And, as of this writing, it tells me...</p>  
-	    <blockquote> 
-	        <p><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20firefox%3Afail%20edge%3Afail%20safari%3Afail%20">There are 2,724 tests (15,718 subtests) which fail in <em>every single browser</em></a>!</p>
-	    </blockquote>
-
-    	<p>Wow.  I didn't expect there to be zero, but that feels like kind of a lot of tests to fail in every browser, doesn't it? How can that even happen? To be totally honest, I don't know! </p>
-
-    	<section class="sectioning">
-    		<h3 class="contextual-heading">A chicken and egg problem?</h3>
-
-    		<p>The purpose of WPT is to test conformance to a standard, but this is... tricky.  Tests can be used to discuss specs as they are being written - or highlight things that are yet to be implemented, and WPT doesn't have the same kind of guardrails as specs. Things can get committed there that aren't "real" or yet agreed upon. Frequently the first implementers and experimenters write tests. And, it's not uncommon that then things change - or sometimes the specs just never go anywhere. Maybe those tests sit in a limbo "hoping" to advance?</p>
-
-    		<p><a href="https://web-platform-tests.org/writing-tests/file-names.html">WPT asks</a> that files of early things like this be placed in a <code>/tentative</code> directory or have a <code>.tentative</code> in the names of early things like that which don't have agreement.</p>
-
-    		<p>Luckily thanks to the query API we can see which of the tests above fall into that category by adding <code>is:tentative</code> to our query: <code>chrome:fail firefox:fail edge:fail safari:fail is:tentative</code>). We can see that indeed </p>
-
-    <blockquote>
-        <p><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20firefox%3Afail%20edge%3Afail%20safari%3Afail%20is%3Atentative">348 of the tests (1,911 subtests) that fail in every single browser are marked as tentative</a>. </p>
-    </blockquote>
-    <p>The query language supports negating parameters with an exclamation, so we can adjust the query (<code>chrome:fail firefox:fail edge:fail safari:fail <em>!is:tentative</em></code>) and see...</p>
-    <blockquote>
-        <p><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20firefox%3Afail%20edge%3Afail%20safari%3Afail%20%21is%3Atentative">2,372 tests (13,797 subtests) of the tests that fail in every single browser are not marked as tentative</a>. </p>
-    </blockquote>
-
-    <p>So, I guess <code>.tentative</code> doesn't explain most of it (or maybe some of those just didn't follow that guidance). What does? I don't know!</p>
-
-    <p>Poking around, I see there's even 1 ACID test that literally everyone fails. Maybe that's just a bad test at this point? Maybe all of the tests that match this query need reviewed? I don't know!</p>
-	</section>
-
-    <p class="note">
-        You can also query simply <code>all(status:fail)</code> which will show pretty much the same thing for whatever browsers you happen to be showing.  I like the explicit version for introducing this though as it's very clear from the query itself which "all" I'm referring to about.
-    </p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Are there any tests that <em>only pass in one browser?</em></h2>
-
-		<p>I also wondered: Hmm... If there are tests that <em>fail in exactly one browser</em>, and we've just shown there's a bunch that <em>pass in none</em>, how many are there that <em>pass in <em>exactly</em> one</em>? That's pretty interesting to look at too:</p>
-	    <ul>
-	        <li>5,037 tests (36,446 subtests) which <a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Apass%20safari%3Afail%20firefox%3Afail">pass in Chrome, but not in WebKit or Firefox</a>, </li> 
-	        <li>1,769 tests (14,273 subtests) which <a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20safari%3Afail%20firefox%3Apass">pass only in Firefox</a> </li>
-	        <li>545 tests (3,389 subtests) which pass only in Safari(<a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20safari%3Apass%20firefox%3Afail">https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20safari%3Apass%20firefox%3Afail</a>)</li>
-	    </ul>
-	    <section class="sectioning">
-	    	<h3 class="contextual-heading">Engines and Browsers: Tricky</h3> 
-    		
-    		<p><em>Often</em> when we're showing results we're using the 3 flagship browsers as a proxy for engine capabilies. We do that a lot - like in the Browsers Specific Failures (BSF) graph at the top of wpt.fyi - but... It's an imperfect proxy.</p>
-
-    		<p>For example, there are also <a href="https://wpt.fyi/results/?label=experimental&amp;label=master&amp;aligned&amp;q=chrome%3Apass%20firefox%3Apass%20edge%3Afail%20safari%3Apass%20">tests that only fail in Edge</a>. As of this writing 1,456 tests (1,727 subtests) of them. </p>
-
-    		<p>Or, there's also <a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;product=chrome&amp;product=edge&amp;product=firefox&amp;product=safari&amp;product=webkitgtk&amp;aligned&amp;q=chrome%3Apass%20firefox%3Apass%20edge%3Apass%20safari%3Apass%20gtk%3Afail">tests that fail uniquely in WebKit GTK</a> - 1,459 tests (1,740 subtests) of those.</p>
-
-    		<p>Here's where there's a bit of a catch-22 though.  BSF is really useful for the browser teams, so links like the above are actually very handy if you're on the Edge or GTK teams.  But we can't add those to the BSF chart because it kind of really changes the meaning of the whole thing.  What that kind of wants to be is "Engine Specific Failures", but that's not actually directly measurable.</p>
-    	</section>
-    </section>
-    <section class="sectioning">
-    	<h2 class="contextual-heading">Brian Specific Failures...</h2>
-    	
-    	<p>Below is an interesting table which links to query results that show actual tests that report as failing in only one of the three flagship browsers.</p>
-    <table>
-        <thead>
-            <tr>
-                <th align="left">Browser</th>
-                <th align="left">Non-tentative Subtests which uniquely fail among these browsers</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td align="left">Chrome</td>
-                <td align="left"><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;product=chrome&amp;product=firefox&amp;product=safari&amp;aligned&amp;q=chrome%3Afail%20firefox%3Apass%20safari%3Apass">1,345 tests (12,091 subtests)</a></td>
-            </tr>
-            <tr>
-                <td align="left">Firefox</td>
-                <td align="left"><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;product=chrome&amp;product=firefox&amp;product=safari&amp;aligned&amp;q=chrome%3Apass%20firefox%3Afail%20safari%3Apass%20%21is%3Atentative">2,290 tests (16,791 subtests)</a></td>
-            </tr>
-            <tr>
-                <td align="left">Safari</td>
-                <td align="left"><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;product=chrome&amp;product=firefox&amp;product=safari&amp;aligned&amp;q=chrome%3Apass%20firefox%3Apass%20safari%3Afail">4,263 tests (14,867 subtests)</a></td>
-            </tr>
-        </tbody>
-    </table>
-
-    <p>If that sounds like the data for the Browser Specific Failures (BSF) graph on the front page of wpt.fyi, yes.  And no.  I call this the "Brian Specific Failures" (BSF) table.</p>
-
-    <figure class="captioned-image">
-    	<img src="/media/2024/isthisthedata.jpg">
-    </figure>
-
-    <p>I think that this is about as close as we're probably going to get in the short term to a linkable set of tests that fail, if you'd like to explore them.  The BSF graph is also, I believe, more disciminating than just "pass" and "fail" that we're showing here.  Like, what do you do if a test times out? Are there intermediate or currently unknown statuses?</p>
-
-    <p>It was also kind of interesting, for me at least, while looking at the data, to realize just how different the situation looks depending on whether you are looking at tests, or subtests. Firefox fails the most subtests, but Safari fails the most tests.  BSF "scores" subtests as decimal values of a whole test.</p>
-
-    <p>It's pretty complicated to pull any of this off actually. Things go wrong with tests and runs, and so on. I also realized that all of these scores are inherently a little imperfect.</p>
-
-	<p>For example, if you at the top of the page, it says (as I am writing this) there are 55,176 tests (1,866,346 subtests)</p>
-
-    <figure class="captioned-image">
-    	<img src="/media/2024/wpt-1.png" alt="&quot;Showing 55176 tests (1866346 subtests)&quot;">
-    </figure>
-    
-    <p>But if you look to the bottom of the screen, the table has a summary with the passing/total subtests for each browser. As I am writing this it says: </p>
-    
-    <figure class="captioned-image"><img src="/media/2024/wpt-2.png" alt="chrome: 1836812 / 1890027, edge: 1834777 / 1887771, firefox: 1786949 / 1868316, safari: 1787112 / 1879926">
-    </figure>
-
-    <p>You might note that <em>none of those lists the same number of subtests</em>!</p>
-
-	</section>
-
-	<p>Anyway, it was an interesting rabbit hole to dive into!  I have further thoughts on the WPT.fyi dashboard page which I'll share in another post, but I'd love to hear of any interesting queries that you come up with or questions you have. I probably don't know the answers, but I'll try to help find them!</p>
-
+    <main><div class="posted-on">Posted on 05/09/2024</div><article posted-on="05/09/2024" class="sectioning"><h1 class="h-">Brian Specific Failures</h1>
+<p class="segue">Through my work in Interop, I've been I've been learning stuff about WPT. Part of this has been driven by a desire to really understand the graph on the main page about browser specific failures (like: which tests?). You might think this is stuff I'd already know, but I didn't. So, I thought I'd share some of the things I learned along the way, just incase you didn't know either.</p>
+<p>Did you know that <a href="https://github.com/web-platform-tests/wpt.fyi/blob/main/api/query/README.md">wpt.fyi has lots of ways to query it</a>? It does!</p>
+<p>You can, for example, type <code>nameOfBrowser: fail</code> (or <code>nameOfBrowser: pass</code>) into the search box - and you can even string together several of them to ask interesting questions!</p>
+<section class="sectioning">
+  <h2 class="h-">What tests <em>fail in every browser</em>?</h2>
+<p>It seemed like an interesting question: Are there tests that fail in <em>every single browser?</em></p>
+<p>A query for that might look like: <code>chrome:fail firefox:fail edge:fail safari:fail</code> (using the browsers that are part of Interop, for example). And, as of this writing, it tells me...</p>
+<blockquote>
+<p><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20firefox%3Afail%20edge%3Afail%20safari%3Afail%20">There are 2,724 tests (15,718 subtests) which fail in <em>every single browser</em></a>!</p>
+</blockquote>
+<p>Wow. I didn't expect there to be zero, but that feels like kind of a lot of tests to fail in every browser, doesn't it? How can that even happen? To be totally honest, I don't know!</p>
+<section class="sectioning">
+  <h3 class="h-">A chicken and egg problem?</h3>
+<p>The purpose of WPT is to test conformance to a standard, but this is... tricky. Tests can be used to discuss specs as they are being written - or highlight things that are yet to be implemented, and WPT doesn't have the same kind of guardrails as specs. Things can get committed there that aren't "real" or yet agreed upon. Frequently the first implementers and experimenters write tests. And, it's not uncommon that then things change - or sometimes the specs just never go anywhere. Maybe those tests sit in a limbo "hoping" to advance?</p>
+<p><a href="https://web-platform-tests.org/writing-tests/file-names.html">WPT asks</a> that files of early things like this be placed in a <code>/tentative</code> directory or have a <code>.tentative</code> in the names of early things like that which don't have agreement.</p>
+<p>Luckily thanks to the query API we can see which of the tests above fall into that category by adding <code>is:tentative</code> to our query: <code>chrome:fail firefox:fail edge:fail safari:fail is:tentative</code>). We can see that indeed</p>
+<blockquote>
+<p><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20firefox%3Afail%20edge%3Afail%20safari%3Afail%20is%3Atentative">348 of the tests (1,911 subtests) that fail in every single browser are marked as tentative</a>.</p>
+</blockquote>
+<p>The query language supports negating parameters with an exclamation, so we can adjust the query (<code>chrome:fail firefox:fail edge:fail safari:fail <em>!is:tentative</em></code>) and see...</p>
+<blockquote>
+<p><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20firefox%3Afail%20edge%3Afail%20safari%3Afail%20%21is%3Atentative">2,372 tests (13,797 subtests) of the tests that fail in every single browser are not marked as tentative</a>.</p>
+</blockquote>
+<p>So, I guess <code>.tentative</code> doesn't explain most of it (or maybe some of those just didn't follow that guidance). What does? I don't know!</p>
+<p>Poking around, I see there's even 1 ACID test that literally everyone fails. Maybe that's just a bad test at this point? Maybe all of the tests that match this query need reviewed? I don't know!</p>
+</section>
+<p class="note">
+  You can also query simply <code>all(status:fail)</code> which will show pretty much the same thing for whatever browsers you happen to be showing.  I like the explicit version for introducing this though as it's very clear from the query itself which "all" I'm referring to about.
+</p>
+</section>
+<section class="sectioning">
+  <h2 class="h-">Are there any tests that <em>only pass in one browser?</em></h2>
+<p>I also wondered: Hmm... If there are tests that <em>fail in exactly one browser</em>, and we've just shown there's a bunch that <em>pass in none</em>, how many are there that <em>pass in <em>exactly</em> one</em>? That's pretty interesting to look at too:</p>
+<ul>
+<li>5,037 tests (36,446 subtests) which <a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Apass%20safari%3Afail%20firefox%3Afail">pass in Chrome, but not in WebKit or Firefox</a>,</li>
+<li>1,769 tests (14,273 subtests) which <a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20safari%3Afail%20firefox%3Apass">pass only in Firefox</a></li>
+<li>545 tests (3,389 subtests) which pass only in Safari(<a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20safari%3Apass%20firefox%3Afail">https://wpt.fyi/results/?label=master&amp;label=experimental&amp;aligned&amp;q=chrome%3Afail%20safari%3Apass%20firefox%3Afail</a>)</li>
+</ul>
+<section class="sectioning">
+  <h3 class="h-">Engines and Browsers: Tricky</h3>
+<p><em>Often</em> when we're showing results we're using the 3 flagship browsers as a proxy for engine capabilies. We do that a lot - like in the Browsers Specific Failures (BSF) graph at the top of wpt.fyi - but... It's an imperfect proxy.</p>
+<p>For example, there are also <a href="https://wpt.fyi/results/?label=experimental&amp;label=master&amp;aligned&amp;q=chrome%3Apass%20firefox%3Apass%20edge%3Afail%20safari%3Apass%20">tests that only fail in Edge</a>. As of this writing 1,456 tests (1,727 subtests) of them.</p>
+<p>Or, there's also <a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;product=chrome&amp;product=edge&amp;product=firefox&amp;product=safari&amp;product=webkitgtk&amp;aligned&amp;q=chrome%3Apass%20firefox%3Apass%20edge%3Apass%20safari%3Apass%20gtk%3Afail">tests that fail uniquely in WebKit GTK</a> - 1,459 tests (1,740 subtests) of those.</p>
+<p>Here's where there's a bit of a catch-22 though. BSF is really useful for the browser teams, so links like the above are actually very handy if you're on the Edge or GTK teams. But we can't add those to the BSF chart because it kind of really changes the meaning of the whole thing. What that kind of wants to be is "Engine Specific Failures", but that's not actually directly measurable.</p>
+</section>
+</section>
+<section class="sectioning">
+  <h2 class="h-">Brian Specific Failures...</h2>
+<p>Below is an interesting table which links to query results that show actual tests that report as failing in only one of the three flagship browsers.</p>
+<table>
+  <thead>
+    <tr>
+      <th align="left">Browser</th>
+      <th align="left">Non-tentative Subtests which uniquely fail among these browsers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">Chrome</td>
+      <td align="left"><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;product=chrome&amp;product=firefox&amp;product=safari&amp;aligned&amp;q=chrome%3Afail%20firefox%3Apass%20safari%3Apass">1,345 tests (12,091 subtests)</a></td>
+    </tr>
+    <tr>
+      <td align="left">Firefox</td>
+      <td align="left"><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;product=chrome&amp;product=firefox&amp;product=safari&amp;aligned&amp;q=chrome%3Apass%20firefox%3Afail%20safari%3Apass%20%21is%3Atentative">2,290 tests (16,791 subtests)</a></td>
+    </tr>
+    <tr>
+      <td align="left">Safari</td>
+      <td align="left"><a href="https://wpt.fyi/results/?label=master&amp;label=experimental&amp;product=chrome&amp;product=firefox&amp;product=safari&amp;aligned&amp;q=chrome%3Apass%20firefox%3Apass%20safari%3Afail">4,263 tests (14,867 subtests)</a></td>
+    </tr>
+  </tbody>
+</table>
+<p>If that sounds like the data for the Browser Specific Failures (BSF) graph on the front page of wpt.fyi, yes. And no. I call this the "Brian Specific Failures" (BSF) table.</p>
+<figure class="captioned-image">
+  <img src="/media/2024/isthisthedata.jpg">
+</figure>
+<p>I think that this is about as close as we're probably going to get in the short term to a linkable set of tests that fail, if you'd like to explore them. The BSF graph is also, I believe, more disciminating than just "pass" and "fail" that we're showing here. Like, what do you do if a test times out? Are there intermediate or currently unknown statuses?</p>
+<p>It was also kind of interesting, for me at least, while looking at the data, to realize just how different the situation looks depending on whether you are looking at tests, or subtests. Firefox fails the most subtests, but Safari fails the most tests. BSF "scores" subtests as decimal values of a whole test.</p>
+<p>It's pretty complicated to pull any of this off actually. Things go wrong with tests and runs, and so on. I also realized that all of these scores are inherently a little imperfect.</p>
+<p>For example, if you at the top of the page, it says (as I am writing this) there are 55,176 tests (1,866,346 subtests)</p>
+<figure class="captioned-image">
+  <img src="/media/2024/wpt-1.png" alt="&quot;Showing 55176 tests (1866346 subtests)&quot;">
+</figure>
+<p>But if you look to the bottom of the screen, the table has a summary with the passing/total subtests for each browser. As I am writing this it says:</p>
+<figure class="captioned-image"><img src="/media/2024/wpt-2.png" alt="chrome: 1836812 / 1890027, edge: 1834777 / 1887771, firefox: 1786949 / 1868316, safari: 1787112 / 1879926">
+</figure>
+<p>You might note that <em>none of those lists the same number of subtests</em>!</p>
+</section>
+<p>Anyway, it was an interesting rabbit hole to dive into! I have further thoughts on the WPT.fyi dashboard page which I'll share in another post, but I'd love to hear of any interesting queries that you come up with or questions you have. I probably don't know the answers, but I'll try to help find them!</p>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1129,5 +1319,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

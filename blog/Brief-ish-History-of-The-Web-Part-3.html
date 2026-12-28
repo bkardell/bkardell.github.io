@@ -1,7 +1,9 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,103 +716,54 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 2/5/2016</div><article posted-on="2/5/2016" class="sectioning">
-	<h1 class="contextual-heading">A Brief(ish) History of the Web Universe - Part III: The Early Web</h1> 
-	<p class="segue">
-	<a href="/blog/Brief-ish-History-of-The-Web-Part-1.html">Part I: The Pre-Web</a> and <a href="/blog/Brief-ish-History-of-The-Web-Part-2.html">Part II: Time</a> of this series attempt to set the creation of the Web, the first Web browser and early attempts to publicly share Sir Tim Berners-Lee’s idea of “the Web” into some historical context.  They attempt to illustrate that there were ideas and forks of ideas along the way, each  considering different aspects of different problems; and that each had varying degrees of success. Some were popular and increasingly mature desktop products, others created standards upon which many products would be built.  Some were technically interesting but completely failed to take off and some which were academically fascinating but were largely vapor.   All of these were still “in motion” at the time that the Web was being conceived and it’s important to realize that they didn’t stop just because Tim said “wait, I’ve got it.”.  Those posts also attempt to explain how Tim really wanted the Web to be read/write, wanted to tap into existing mature products and which bits he imagined were most and least important.  I described the landscape of deployed hardware and technology at the time – the world was close, but not yet “ready” to be wired in richer form/  We weren’t connected by and large – In fact, the entire amount of information sent across the Internet monthly at that time would easily fit on a single sub $100 (US) external USB hard-drive in 2016.    All of this led helped shape the Web.</p>
-
-	<p>It would be an understatement to say that early on, the vast majority of folks in the mature bits of the industry didn't really take the Web&nbsp;seriously yet. &nbsp;As explained in previous posts, the authors of mature hypertext products turned down early opportunities to integrate the Web outright. &nbsp;In 1992 Tim's&nbsp;talk proposal for&nbsp;the Hypertext Conference was actually rejected. &nbsp;Even in terms of new "Internet ideas" the Web didn't seem like the popular&nbsp;winner. SGML enthusiasts by and large shunned it as a crude interpretation of a much better idea with little hope of success. &nbsp;<a href="https://en.wikipedia.org/wiki/Gopher_(protocol)" target="_blank">Gopher</a>, which&nbsp;was created at almost exactly the same time, was gaining users far&nbsp;faster than this "World Wide Web". What did happen for the Web, however, is that a <em>huge percentage of the&nbsp;</em>small number of early enthusiasts involved started building browsers... Meanwhile,&nbsp;<em>existing ideas&nbsp;kept evolving independently</em>, and <em>new&nbsp;ideas started</em>&nbsp;emerging&nbsp;too and these would continue to help shape and inspire.</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">1992-1993: &nbsp;WWWWI</h2>
-		<p>1992 saw the birth of a <em>lot</em> of browsers and little actual hypertext. &nbsp;For perspective, by the end of 1992 there were&nbsp;<em>seven</em>&nbsp;web browsers which allowed users to surf the vast ocean of what was at the time <em>only 22 known Websites</em>. &nbsp;As each browser came online they built on Tim's original idea that the parser&nbsp;could just ignore tags it didn't understand and each attempted to "adjust" what we might call the political map of the Web's features. &nbsp;Each brought with it it's own ideas, innovations, bugs and so on. &nbsp;Effectively, this was the first "Browser War" or what I'll call "World Wide Web War I".</p>
-
-		<p>There is one in particular, worth calling&nbsp;out: &nbsp;ViolaWWW. It was created by a student named Pei Wei and it included innovations like stylesheets, tables, inline images, a scripting language and even the ability to <em>embed</em> small applications. &nbsp;Remember that nearly all the popular non-Web, desktop hypertext and hypermedia products of the time had many these features. &nbsp;What made ViolaWWW different was that it was so much more than text. &nbsp;Viola (not ViolaWWW)&nbsp;was&nbsp;an Object Oriented programming language and a bytecode VM. &nbsp; The ViolaWWW&nbsp;browser was&nbsp;a just VM application (though, it was the killer one that made most people care about it) - this made it possible to do all sorts of incredibly interesting things.</p>
-
-		<div class="captioned-image p-attached p-attached-left" style="margin-top:0">
-			<img src="/media/viola-www-screenshots.png" target="_blank">viola.org
-		</div>
-
-
-		<p>Some&nbsp;people reading this in 2016 (or later) are likely simultaneously impressed and a perhaps just a little horrified by the idea that attempts to "move away from"&nbsp;nice clean declarative, semantic markup with scripts and programs came so early on. &nbsp;Tim must have been absolutely horrified, right?</p>
-
-		<p>Well, no that doesn't seem to be quite accurate - at least from what I read from the record. &nbsp;History is a&nbsp;lot more nuanced than we frequently tend to present it. &nbsp;Ideas are complex. &nbsp;Understanding nuances can be hard, but I'd like to try.</p>
-
-		<p>As I described in Part II, Tim didn't imagine HTML would be "<em>the</em> solution" for content but rather</p>
-
-		<blockquote><em>I expected HTML to be the basic waft and weft of the Web but documents of all types: video, computer aided design, sound, animation and executable programs to be the colored threads that would contain much of the content. - Tim Berners-Lee in Weaving the Web</em></blockquote>
-
-
-		<p>In fact, regarding Pei and Viola, he spoke in generally glowing terms in&nbsp;<em>Weaving the Web, </em>and numerous interviews. &nbsp;In his address at CERN in 1998, upon accepting a fellowship, he said</p>
-
-
-		<blockquote>It's worth saying that I feel a little embarrassed accepting a fellowship when there are people like Pei Wei ...[who] read about the World Wide Web on a newsgroup somewhere and had some interesting software of his own; an interpreted language which could be moved across the NET and could talk to a screen.. in fact what he did was really ahead of his time.</blockquote>
-
-		<p>As questions came in related to similar ideas on the www-talk mailing list Tim&nbsp;answered and explained a number of related concepts. &nbsp;<a href="http://1997.webhistory.org/www.lists/www-talk.1992/0065.html" target="_blank">Here's one that <em>might</em> capture his feelings at the time from May 1992</a>&nbsp;(Tim's is the reply):</p>
-
-		<blockquote><i>&gt; I would like to know, whether anybody has extended WWW such, that it is possible</i><i>&nbsp;to start arbitrary programs by hitting a button in a WWW browser.
-		</i>
-		<div style="margin-top: 1.5rem;">Very good question. The problem is that of programming language. You need something really powerful, but at the same time ubiquitous. Remember a facet of the web is universal readership. There is no universal interptreted [sic] programming language. But there are some close tries. (lisp, sh). You also need something which can run in a very safe mode, to prevent virus attacks.... [It should be] public domain. A pre-compiled standard binary form would be cool too. &nbsp;It isn't here yet.</div></blockquote>
-
-		<p>While I don't know <em>precisely&nbsp;</em>what Tim was thinking in the early 1990's I do think it is worth&nbsp;noting the description, his the use of the words "<em>cool"&nbsp;</em> and "<em>yet"&nbsp;</em>as well as the absence of any sort of all caps/head exploding response. &nbsp;In fact, if you wade through the archives, it turns out that a lot of early talk and efforts in 1991-1992 were <em>already</em> specifically surrounding this weird line between documents and applications or HyperText and HyperMedia. &nbsp;Traditional desktop system makers had recognized the gap and early&nbsp;Web enthusiasts&nbsp;did too.</p>
-
-		<p>The point of this observation is simple:<em>&nbsp; "We" didn't really fully know what we were doing then, and in many ways we're still figuring it out today.</em>..&nbsp;and that's ok.</p>
-
-		<p>Even the inclusion of inline images brought new questions - MIME wasn't a given, content-negotiation was still kind of a rough dream and requests were very expensive.</p>
-
-		<p>Others were starting to add things like <code tag-esc="">input</code> and annotation and comment systems and variable 'slots' into the markup for some rough idea of 'templating' to help flesh out the problem that a whole lot of a sites, even then, would have to be concerned with repeating things.</p>
-
-		<p>Some people wanted to make servers really smart. &nbsp;They saw the investment in a server as a thing which could query databases, convert document types on the fly, run business logic, etc. &nbsp;These folks thought that modifying HTML would give them something akin to the IBM 3270 model which allowed the pushing of values and the pulling of page-based responses. &nbsp;Others, like Pei, wanted to make clients smarter, or at least the cooperation between the two. &nbsp;At some level, these are conversations nearly as old as computing itself and we're still having them today.</p>
-
-		<p>Tim continues in that same post above to say that:</p>
-
-		<blockquote>In reality, what we would be able to offer you real soon now with document format negotiation is the ability to return a document in some language for execution.</blockquote>
-
-		<p>Viola script by way of&nbsp;negotiation - which he explains would "cover <em>most</em> Unix systems". For Tim it seems (from my reading) that the <em>first</em> problem was that there wasn't a standard language, the <em>second</em> was that it might not be safe, the <em>third</em> was that if there was one it should be in the public domain. &nbsp;If you were on a Unix machine you'd be covered. &nbsp;If you had Viola, you'd be covered. &nbsp;If you had neither... well... it's complicated. &nbsp;But Viola had already begun tackling the safety issue too.</p>
-
-		<p>But even this early on - it&nbsp;didn't seem to be a question of&nbsp;<em>whether</em> applications should be part of the Web, but more like&nbsp;<em>how they should be. &nbsp;S</em>hould be&nbsp;<em>one&nbsp;</em>way or maybe a few?</p>
-
-		<p>There was so much innovation and variance in browsers themselves that in December 1992 Tim sent an email entitled "Let's keep the web together" simultaneously praising the wealth of ideas and innovations and stressing that they should work to begin the process of future standardization/alignment lest the Web fragment too far.</p>
-	</section>
-
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">1993-1994: The Perfect Storm</h2>
-		<p>When Marc Andreessen, was shown <em>Viola</em> it helped inspire him to start an&nbsp;effort at NSCA - at least that's one story.</p>
-
-		<p>For all its value Viola had what turned out to be a critical flaw: &nbsp;It was hard to get it working. &nbsp;Despite all of its advantages, you had to install the runtime itself (the VM) and then run the browser in the runtime. Getting it setup and running proved problematic, even for a number of pretty technically savvy people. There were issues with permissions and bugs and Pei was kind of alone in building and maintaining it.</p>
-
-		<p>But this wasn't unique. &nbsp;Browsing the Web in 1993 was still a&nbsp;kind of&nbsp;painful endeavor to get going. The line mode browser was placed into the public domain in May 1993. There wasn't a terribly lot there to browse either - even by the end of that year&nbsp;there were only&nbsp;130 known websites. Setup was difficult and things were generally very slow. &nbsp;Even finding something on that small number of sites was hard - forget searching Google, even Yahoo wasn't a thing yet. Even if you <em>could</em> get something working with one browser, chances were pretty decent that you might come across something where it wasn't the <em>right</em> browser for you to get the whole experience.</p>
-
-		<p>Marc Andreessen was the first one to start treating the browser like a modern product -&nbsp;really taking in feedback and smoothing out the bumps. &nbsp;The team at NCSA quickly ported his UNIX work to Mac and PC, there was even one for the Commodore Amiga. &nbsp;Mosaic was a good browser, but feature-wise, it probably wasn't even the&nbsp;<em>best</em>. &nbsp;Aside from ViolaWWW's notable work, some browsers already had pioneered forms, for example, and Mosaic initially didn't support forms.&nbsp;&nbsp;But&nbsp;there was at least one thing they <em>nailed: &nbsp;&nbsp;</em>They created&nbsp;an <em>easy to install and setup</em> browser on many platforms and drove the barrier to entry way down.</p>
-
-		<p>Moore's Law had finally created faster and cheaper machines <em>with modems</em> entering a more mainstream market; some notable regulation changes happened; when the makers of Gopher announced that&nbsp;<em>maybe just possibly in some circumstances you might be charged a very small fee</em> Tim convinced CERN to make a statement that the Web wouldn't do that.</p>
-
-		<p>In other words:&nbsp;<em>When Mosaic was released publicly in late 1993 "free for non-commercial use" it was in the midst of the perfect storm.</em> &nbsp;Timing matters.</p>
-
-		<p>Suddenly the Web&nbsp;<em>really started</em> to hit and growth began to really explode. &nbsp;By 1994, there were an estimated 2800 sites. &nbsp;Regular People<sup>TM</sup> were being introduced to the Web for the first time and they were using Mosaic. &nbsp; After only&nbsp;roughly a year since&nbsp;being placed in the public domain, it is &nbsp;estimated that<em> less than 2% of Web users (still a comparatively small total by today's measures) were getting around&nbsp;using the line mode browser</em>. In April of that year, James Clark and Marc Andreessen established what would become Netscape.</p>
-
-		<p>Previous efforts to standardize didn't get there - It wasn't until November 28, 1994 that RFC-1886 was finally sent to the IETF to begin to create an HTML "standard" which we'll talk about in Part IV, but wouldn't ultimately arrive for another year and then in debatable form.</p>
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">The VM</h3>
-			<p>Pei wasn't the only one thinking about a runtime VM, Sun Microsystems was too.&nbsp;&nbsp;As described in <a href="/blog/Brief-ish-History-of-The-Web-Part-2.html">Part II</a>,&nbsp;Project Green spawned Oak thinking they'd found the next big market in consumer devices with embedded systems. &nbsp;By&nbsp;1992 they had a working demo for set-top boxes which created a read/write interactive internet-<em>like</em> experience for television - MovieWood which they had hoped to sell to cable companies. &nbsp;But the cable companies didn't bite.</p>
-
-			<p>This confluence of timing and ideas left the Green Team at Sun wondering what to do with the rest of their&nbsp;lives and their ideas. &nbsp;Over the course of 3 days they discussed the success of Mosaic and decided their future.&nbsp; As James Gosling would later describe:</p>
-
-			<blockquote>Mosaic...&nbsp;revolutionized people's perceptions. The Internet was being transformed into exactly the network that we had been trying to convince the cable companies they ought to be building. All the stuff we had wanted to do, in generalities, fit perfectly with the way applications were written, delivered, and used on the Internet. It was just an incredible accident. And it was patently obvious that the Internet and Java were a match made in heaven.</blockquote>
-
-			<p>So the Sun team went back to the drawing board to build a browser like Mosaic - but in Java (which was a lot like Pei's approach) and in 1994 they had a demo called "WebRunner", which would later be renamed "HotJava<sup>TM</sup>. Within just a few months everyone, not just techies, were going crazy imagining the possibilities.</p>
-
-			<p>Nearly everyone seemed to think that this would change the world. As we'll see in Part IV, they might have been right, but not how they thought....</p>
-		</section>
-
-	</section>
-
-
-</article></main>
+    <main><div class="posted-on">Posted on 2/5/2016</div><article posted-on="2/5/2016" class="sectioning"><h1 class="h-">A Brief(ish) History of the Web Universe - Part III: The Early Web</h1>
+<p class="segue"><a href="/blog/Brief-ish-History-of-The-Web-Part-1.html">Part I: The Pre-Web</a> and <a href="/blog/Brief-ish-History-of-The-Web-Part-2.html">Part II: Time</a> of this series attempt to set the creation of the Web, the first Web browser and early attempts to publicly share Sir Tim Berners-Lee’s idea of “the Web” into some historical context. They attempt to illustrate that there were ideas and forks of ideas along the way, each considering different aspects of different problems; and that each had varying degrees of success. Some were popular and increasingly mature desktop products, others created standards upon which many products would be built. Some were technically interesting but completely failed to take off and some which were academically fascinating but were largely vapor. All of these were still “in motion” at the time that the Web was being conceived and it’s important to realize that they didn’t stop just because Tim said “wait, I’ve got it.”. Those posts also attempt to explain how Tim really wanted the Web to be read/write, wanted to tap into existing mature products and which bits he imagined were most and least important. I described the landscape of deployed hardware and technology at the time – the world was close, but not yet “ready” to be wired in richer form/ We weren’t connected by and large – In fact, the entire amount of information sent across the Internet monthly at that time would easily fit on a single sub $100 (US) external USB hard-drive in 2016. All of this led helped shape the Web.</p>
+<p>It would be an understatement to say that early on, the vast majority of folks in the mature bits of the industry didn't really take the Web&nbsp;seriously yet. &nbsp;As explained in previous posts, the authors of mature hypertext products turned down early opportunities to integrate the Web outright. &nbsp;In 1992 Tim's&nbsp;talk proposal for&nbsp;the Hypertext Conference was actually rejected. &nbsp;Even in terms of new "Internet ideas" the Web didn't seem like the popular&nbsp;winner. SGML enthusiasts by and large shunned it as a crude interpretation of a much better idea with little hope of success. &nbsp;<a href="https://en.wikipedia.org/wiki/Gopher_(protocol)" target="_blank">Gopher</a>, which&nbsp;was created at almost exactly the same time, was gaining users far&nbsp;faster than this "World Wide Web". What did happen for the Web, however, is that a <em>huge percentage of the&nbsp;</em>small number of early enthusiasts involved started building browsers... Meanwhile,&nbsp;<em>existing ideas&nbsp;kept evolving independently</em>, and <em>new&nbsp;ideas started</em>&nbsp;emerging&nbsp;too and these would continue to help shape and inspire.</p>
+<section class="sectioning"><h2 class="h-">1992-1993: &nbsp;WWWWI</h2>
+<p>1992 saw the birth of a <em>lot</em> of browsers and little actual hypertext. &nbsp;For perspective, by the end of 1992 there were&nbsp;<em>seven</em>&nbsp;web browsers which allowed users to surf the vast ocean of what was at the time <em>only 22 known Websites</em>. &nbsp;As each browser came online they built on Tim's original idea that the parser&nbsp;could just ignore tags it didn't understand and each attempted to "adjust" what we might call the political map of the Web's features. &nbsp;Each brought with it it's own ideas, innovations, bugs and so on. &nbsp;Effectively, this was the first "Browser War" or what I'll call "World Wide Web War I".</p>
+<p>There is one in particular, worth calling&nbsp;out: &nbsp;ViolaWWW. It was created by a student named Pei Wei and it included innovations like stylesheets, tables, inline images, a scripting language and even the ability to <em>embed</em> small applications. &nbsp;Remember that nearly all the popular non-Web, desktop hypertext and hypermedia products of the time had many these features. &nbsp;What made ViolaWWW different was that it was so much more than text. &nbsp;Viola (not ViolaWWW)&nbsp;was&nbsp;an Object Oriented programming language and a bytecode VM. &nbsp; The ViolaWWW&nbsp;browser was&nbsp;a just VM application (though, it was the killer one that made most people care about it) - this made it possible to do all sorts of incredibly interesting things.</p>
+<div class="captioned-image p-attached p-attached-left" style="margin-top:0">
+  <img src="/media/viola-www-screenshots.png" target="_blank">viola.org
+</div>
+<p>Some&nbsp;people reading this in 2016 (or later) are likely simultaneously impressed and a perhaps just a little horrified by the idea that attempts to "move away from"&nbsp;nice clean declarative, semantic markup with scripts and programs came so early on. &nbsp;Tim must have been absolutely horrified, right?</p>
+<p>Well, no that doesn't seem to be quite accurate - at least from what I read from the record. &nbsp;History is a&nbsp;lot more nuanced than we frequently tend to present it. &nbsp;Ideas are complex. &nbsp;Understanding nuances can be hard, but I'd like to try.</p>
+<p>As I described in Part II, Tim didn't imagine HTML would be "<em>the</em> solution" for content but rather</p>
+<blockquote><em>I expected HTML to be the basic waft and weft of the Web but documents of all types: video, computer aided design, sound, animation and executable programs to be the colored threads that would contain much of the content. - Tim Berners-Lee in Weaving the Web</em></blockquote>
+<p>In fact, regarding Pei and Viola, he spoke in generally glowing terms in&nbsp;<em>Weaving the Web, </em>and numerous interviews. &nbsp;In his address at CERN in 1998, upon accepting a fellowship, he said</p>
+<blockquote>It's worth saying that I feel a little embarrassed accepting a fellowship when there are people like Pei Wei ...[who] read about the World Wide Web on a newsgroup somewhere and had some interesting software of his own; an interpreted language which could be moved across the NET and could talk to a screen.. in fact what he did was really ahead of his time.</blockquote>
+<p>As questions came in related to similar ideas on the www-talk mailing list Tim&nbsp;answered and explained a number of related concepts. &nbsp;<a href="http://1997.webhistory.org/www.lists/www-talk.1992/0065.html" target="_blank">Here's one that <em>might</em> capture his feelings at the time from May 1992</a>&nbsp;(Tim's is the reply):</p>
+<blockquote><i>&gt; I would like to know, whether anybody has extended WWW such, that it is possible</i><i>&nbsp;to start arbitrary programs by hitting a button in a WWW browser.
+  </i>
+  <div style="margin-top: 1.5rem;">Very good question. The problem is that of programming language. You need something really powerful, but at the same time ubiquitous. Remember a facet of the web is universal readership. There is no universal interptreted [sic] programming language. But there are some close tries. (lisp, sh). You also need something which can run in a very safe mode, to prevent virus attacks.... [It should be] public domain. A pre-compiled standard binary form would be cool too. &nbsp;It isn't here yet.</div>
+</blockquote>
+<p>While I don't know <em>precisely&nbsp;</em>what Tim was thinking in the early 1990's I do think it is worth&nbsp;noting the description, his the use of the words "<em>cool"&nbsp;</em> and "<em>yet"&nbsp;</em>as well as the absence of any sort of all caps/head exploding response. &nbsp;In fact, if you wade through the archives, it turns out that a lot of early talk and efforts in 1991-1992 were <em>already</em> specifically surrounding this weird line between documents and applications or HyperText and HyperMedia. &nbsp;Traditional desktop system makers had recognized the gap and early&nbsp;Web enthusiasts&nbsp;did too.</p>
+<p>The point of this observation is simple:<em>&nbsp; "We" didn't really fully know what we were doing then, and in many ways we're still figuring it out today.</em>..&nbsp;and that's ok.</p>
+<p>Even the inclusion of inline images brought new questions - MIME wasn't a given, content-negotiation was still kind of a rough dream and requests were very expensive.</p>
+<p>Others were starting to add things like <code tag-esc="">input</code> and annotation and comment systems and variable 'slots' into the markup for some rough idea of 'templating' to help flesh out the problem that a whole lot of a sites, even then, would have to be concerned with repeating things.</p>
+<p>Some people wanted to make servers really smart. &nbsp;They saw the investment in a server as a thing which could query databases, convert document types on the fly, run business logic, etc. &nbsp;These folks thought that modifying HTML would give them something akin to the IBM 3270 model which allowed the pushing of values and the pulling of page-based responses. &nbsp;Others, like Pei, wanted to make clients smarter, or at least the cooperation between the two. &nbsp;At some level, these are conversations nearly as old as computing itself and we're still having them today.</p>
+<p>Tim continues in that same post above to say that:</p>
+<blockquote>In reality, what we would be able to offer you real soon now with document format negotiation is the ability to return a document in some language for execution.</blockquote>
+<p>Viola script by way of&nbsp;negotiation - which he explains would "cover <em>most</em> Unix systems". For Tim it seems (from my reading) that the <em>first</em> problem was that there wasn't a standard language, the <em>second</em> was that it might not be safe, the <em>third</em> was that if there was one it should be in the public domain. &nbsp;If you were on a Unix machine you'd be covered. &nbsp;If you had Viola, you'd be covered. &nbsp;If you had neither... well... it's complicated. &nbsp;But Viola had already begun tackling the safety issue too.</p>
+<p>But even this early on - it&nbsp;didn't seem to be a question of&nbsp;<em>whether</em> applications should be part of the Web, but more like&nbsp;<em>how they should be. &nbsp;S</em>hould be&nbsp;<em>one&nbsp;</em>way or maybe a few?</p>
+<p>There was so much innovation and variance in browsers themselves that in December 1992 Tim sent an email entitled "Let's keep the web together" simultaneously praising the wealth of ideas and innovations and stressing that they should work to begin the process of future standardization/alignment lest the Web fragment too far.</p>
+</section><section class="sectioning"><h2 class="h-">1993-1994: The Perfect Storm</h2>
+<p>When Marc Andreessen, was shown <em>Viola</em> it helped inspire him to start an&nbsp;effort at NSCA - at least that's one story.</p>
+<p>For all its value Viola had what turned out to be a critical flaw: &nbsp;It was hard to get it working. &nbsp;Despite all of its advantages, you had to install the runtime itself (the VM) and then run the browser in the runtime. Getting it setup and running proved problematic, even for a number of pretty technically savvy people. There were issues with permissions and bugs and Pei was kind of alone in building and maintaining it.</p>
+<p>But this wasn't unique. &nbsp;Browsing the Web in 1993 was still a&nbsp;kind of&nbsp;painful endeavor to get going. The line mode browser was placed into the public domain in May 1993. There wasn't a terribly lot there to browse either - even by the end of that year&nbsp;there were only&nbsp;130 known websites. Setup was difficult and things were generally very slow. &nbsp;Even finding something on that small number of sites was hard - forget searching Google, even Yahoo wasn't a thing yet. Even if you <em>could</em> get something working with one browser, chances were pretty decent that you might come across something where it wasn't the <em>right</em> browser for you to get the whole experience.</p>
+<p>Marc Andreessen was the first one to start treating the browser like a modern product -&nbsp;really taking in feedback and smoothing out the bumps. &nbsp;The team at NCSA quickly ported his UNIX work to Mac and PC, there was even one for the Commodore Amiga. &nbsp;Mosaic was a good browser, but feature-wise, it probably wasn't even the&nbsp;<em>best</em>. &nbsp;Aside from ViolaWWW's notable work, some browsers already had pioneered forms, for example, and Mosaic initially didn't support forms.&nbsp;&nbsp;But&nbsp;there was at least one thing they <em>nailed: &nbsp;&nbsp;</em>They created&nbsp;an <em>easy to install and setup</em> browser on many platforms and drove the barrier to entry way down.</p>
+<p>Moore's Law had finally created faster and cheaper machines <em>with modems</em> entering a more mainstream market; some notable regulation changes happened; when the makers of Gopher announced that&nbsp;<em>maybe just possibly in some circumstances you might be charged a very small fee</em> Tim convinced CERN to make a statement that the Web wouldn't do that.</p>
+<p>In other words:&nbsp;<em>When Mosaic was released publicly in late 1993 "free for non-commercial use" it was in the midst of the perfect storm.</em> &nbsp;Timing matters.</p>
+<p>Suddenly the Web&nbsp;<em>really started</em> to hit and growth began to really explode. &nbsp;By 1994, there were an estimated 2800 sites. &nbsp;Regular People<sup>TM</sup> were being introduced to the Web for the first time and they were using Mosaic. &nbsp; After only&nbsp;roughly a year since&nbsp;being placed in the public domain, it is &nbsp;estimated that<em> less than 2% of Web users (still a comparatively small total by today's measures) were getting around&nbsp;using the line mode browser</em>. In April of that year, James Clark and Marc Andreessen established what would become Netscape.</p>
+<p>Previous efforts to standardize didn't get there - It wasn't until November 28, 1994 that RFC-1886 was finally sent to the IETF to begin to create an HTML "standard" which we'll talk about in Part IV, but wouldn't ultimately arrive for another year and then in debatable form.</p>
+<section class="sectioning"><h3 class="h-">The VM</h3>
+<p>Pei wasn't the only one thinking about a runtime VM, Sun Microsystems was too.&nbsp;&nbsp;As described in <a href="/blog/Brief-ish-History-of-The-Web-Part-2.html">Part II</a>,&nbsp;Project Green spawned Oak thinking they'd found the next big market in consumer devices with embedded systems. &nbsp;By&nbsp;1992 they had a working demo for set-top boxes which created a read/write interactive internet-<em>like</em> experience for television - MovieWood which they had hoped to sell to cable companies. &nbsp;But the cable companies didn't bite.</p>
+<p>This confluence of timing and ideas left the Green Team at Sun wondering what to do with the rest of their&nbsp;lives and their ideas. &nbsp;Over the course of 3 days they discussed the success of Mosaic and decided their future.&nbsp; As James Gosling would later describe:</p>
+<blockquote>Mosaic...&nbsp;revolutionized people's perceptions. The Internet was being transformed into exactly the network that we had been trying to convince the cable companies they ought to be building. All the stuff we had wanted to do, in generalities, fit perfectly with the way applications were written, delivered, and used on the Internet. It was just an incredible accident. And it was patently obvious that the Internet and Java were a match made in heaven.</blockquote>
+<p>So the Sun team went back to the drawing board to build a browser like Mosaic - but in Java (which was a lot like Pei's approach) and in 1994 they had a demo called "WebRunner", which would later be renamed "HotJava<sup>TM</sup>. Within just a few months everyone, not just techies, were going crazy imagining the possibilities.</p>
+<p>Nearly everyone seemed to think that this would change the world. As we'll see in Part IV, they might have been right, but not how they thought....</p>
+</section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1074,5 +1275,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

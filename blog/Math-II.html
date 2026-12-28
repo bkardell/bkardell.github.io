@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Harold Crick and the Web Platform">
-    <meta name="twitter:description" content="In this piece I'll talk about MathML's Stranger than Fiction history and why I think that it is especially unique and intersting.  Stranger than Fiction is a movie about a very com">
+    <meta name="twitter:description" content="In this piece I&#39;ll talk about MathML&#39;s Stranger than Fiction history and why I think that it is especially unique and intersting. Stranger than Fiction is a movie about a very comp">
     <meta name="twitter:image" content="https://www.w3.org/MarkUp/htmlplus_paper/math2.gif">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,227 +716,81 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on null</div><article class="sectioning">
-	<h1 class="contextual-heading">Harold Crick and the Web Platform</h1>
-	<style>
-	.note {
-        background-color: rgba(255,255,0,0.24);
-        padding: 1rem;
-        font-style: italic;
-    }
-    .note::before {
-        content: 'Note';
-        font-size: 0.8rem;
-        background-color: black;
-        color: white;
-        padding: 0.25rem;
-        margin-right: 0.5rem;
-    }
-    blockquote {
-	    font-family: serif;
-	    background: white;
-	    border-left: none;
-	    margin: 1.5em 10%;
-	    padding: 0.5em 10px;
-	}
-	</style>
-	<p class="segue">
-		In this piece I'll talk about MathML's Stranger than Fiction history and why I think that it is especially unique and intersting.  Stranger than Fiction is a movie about a very competant and number-obsessed  accountant named Harold Crick who suddenly begins to hear his life being narrated, and learns that a seemingly innocuous event one Wednesday will ultimately change his life and lead to his demise, and what happens next.
-	</p>
-
-	<blockquote>
-		<em>Narrator:</em>  This is the story of <strike>Harold Crick</strike> MathML... 
-	</blockquote>
-
-	<p>
-		When Tim Berners-Lee created HTML, he drew the original elements from the corpus of SGML documents on hand at CERN. Tim picked the most <em>common</em> ones that he found as the original set.  They are, effectively, semantics about text itself - and even in that, not necessarily especially good ones.
-	</p>
-	<p>
-		Given this, it is perhaps not surprising that almost immediately after it's creation, discussions began arguing about what <em>other</em> tags should become part of HTML.
-	</p>
-	<p>
-		Since the Web was originally pitched as an idea about sharing information among researchers, particularly at CERN, it is probably also not surprising that two gaps that came up very quickly were "graphics" and "math":  Researchers frequently need both.
-	</p>
-
-	<p>
-		Within a very short window of time, Dave Ragget had assemebled a number of ideas for what he called "HTML+" which took (believe it or not) only a fraction of those ideas and <em>would have created roughly five times as many elements as Tim's original browser supported.</em>
-	</p>
-
-	<p>
-		Notably among those, <a href="https://www.w3.org/MarkUp/HTMLPlus/htmlplus_45.html">Section 12 of HTML+  included a <code tag-esc="">math</code> element</a> and they had experimental browser support at CERN.
-	</p>
-
-	<div class="captioned-image">
-		<img src="https://www.w3.org/MarkUp/htmlplus_paper/math2.gif" alt="">
-		A screenshot of the experimental browser at CERN rendering the proposed <code tag-esc="">math</code> element in 1993.
-	</div>
-	<p>
-		That proposal wasn't accepted.  But it wasn't the end of the conversation, or the need, either.
-	</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">For many years</h2>
-
-		<p>
-		  And so, for many years, two communities continued to work on these problems outside of HTML itself: In the case of graphics this would become SVG, and in the case of formulae, MathML.  
-		</p> 
-
-		<blockquote>Narrator: <strike>Harold Crick was a man</strike> MathML was a markup of infinite numbers, endless calculations, and remarkably few words. </blockquote>
-
-		<p>   
-			Little by little, bit by bit, they made progress.  By the time the WHATWG/HTML5 era rolled along, there was some degree of maturity and the new standard would come to include at least some degree of answer for both of these asks by reference to the work that these communities did.  Its section on <a href="https://html.spec.whatwg.org/multipage/embedded-content-other.html">Other Embedded Content</a> mentions only two - these two, specifically.
-		</p>
-
-		<blockquote>Narrator: That was, of course, before Wednesday.<br>
-		(pause.)<br>
-		On Wednesday, <strike>Harold's wristwatch</strike> Chrome changed everything.</blockquote>
-
-		<p>
-			Work continued and Firefox shipped some kind of MathML support as early as 2006 and, for a time just about every browser had <em>someone</em> either working on implmentations or already shipped.  IE was sort of the last major holdout.
-		</p>
-
-		<blockquote>Narrator: If one had asked Harold, he would have said that this Wednesday was exactly like all the Wednesdays prior.  And he began it the same way he--</blockquote>
-
-		<p>
-			By 2013, all in all, things were looking pretty good for the MathML community.  
-		</p>
-
-
-		<blockquote>Harold: Hello?... Hello? Is someone there?</blockquote>
-
-		<p>
-			Then, there was something of a shakeup in terms of browser engines: That February, Opera retired Presto and joined Google and Safari as "WebKit" browsers. Some worried about the loss of diversity in browser enginers.  Then, a few months later, Google announced that it would fork WebKit and create "Blink" and, very quickly, Opera announced it would use Blink too.
-		</p>
-
-		<blockquote>Narrator: Little did he know that this simple, seemingly innocuous act would result in his imminent death.<br>
- 
-		Harold Crick: What? What? Hey! HELLOOO! What? Why? Why MY death? HELLO? Excuse me? WHEN?</blockquote>
-		
-
-	</section>
-
-			
-	<section class="sectioning">
-		<h2 class="contextual-heading">Little did he know</h2>		
-		<p>
-			In the process of forking, the Blink teams intent was to do a lot of refactoring and really focus on performance.  Along the way, they reviewed code and found that the newly landed contribution of MathML had a lot of complexity.  They found that it had several issues, including a security flaw.  It had no long-term owner on the team and would make refactoring a lot harder, so, they debated what to do with it.</p>
-
-
-		<blockquote>Professor Hilbert: I've written papers on "Little did he know." I've taught classes on "Little did he know." I once gave an entire seminar based upon "Little did he know." Sonofabitch, Harold... "Little did he know." That means there's something he doesn't know, which means there's something you don't know... Did you know that?</blockquote>
-
-		<p>
-			 On Wednesday, October 30, 2013, Google announced their decision: They would remove support for it in Blink, for now at least, and instead recommend use of a polyfill of sorts called MathJax.  
-		</p>
-			
-		<p>
-			I think that it would be a mistake to read too much into this.  I don't think that Google was as much unified in a desire to kill <strike>Harold Crick</strike> MathML as they were in having to make a move and thinking that perhaps that was a reasonable choice at the time.   
-		</p>
-
-		<p>
-			 Judgements about the quality of that choice aside,this meant that by 2013 estimates, the  projected native support of MathML was suddenly around <em>a billion users less than it had been just a day before.</em> 
-		</p>
-
-		<blockquote>
-			Karen Eiffel: I went out... to buy cigarettes and I figured out how to kill Harold Crick.
-		</blockquote>
-
-
+    <main><div class="posted-on">Posted on null</div><article class="sectioning"><h1 class="h-">Harold Crick and the Web Platform</h1>
+<p class="segue">In this piece I'll talk about MathML's Stranger than Fiction history and why I think that it is especially unique and intersting. Stranger than Fiction is a movie about a very competant and number-obsessed accountant named Harold Crick who suddenly begins to hear his life being narrated, and learns that a seemingly innocuous event one Wednesday will ultimately change his life and lead to his demise, and what happens next.</p>
+<blockquote class="p-dialogue">
+  <em>Narrator:</em>  This is the story of <strike>Harold Crick</strike> MathML...
+</blockquote>
+<p>When Tim Berners-Lee created HTML, he drew the original elements from the corpus of SGML documents on hand at CERN. Tim picked the most <em>common</em> ones that he found as the original set. They are, effectively, semantics about text itself - and even in that, not necessarily especially good ones.</p>
+<p>Given this, it is perhaps not surprising that almost immediately after it's creation, discussions began arguing about what <em>other</em> tags should become part of HTML.</p>
+<p>Since the Web was originally pitched as an idea about sharing information among researchers, particularly at CERN, it is probably also not surprising that two gaps that came up very quickly were "graphics" and "math": Researchers frequently need both.</p>
+<p>Within a very short window of time, Dave Ragget had assemebled a number of ideas for what he called "HTML+" which took (believe it or not) only a fraction of those ideas and <em>would have created roughly five times as many elements as Tim's original browser supported.</em></p>
+<p>Notably among those, <a href="https://www.w3.org/MarkUp/HTMLPlus/htmlplus_45.html">Section 12 of HTML+ included a <code tag-esc="">math</code> element</a> and they had experimental browser support at CERN.</p>
+<div class="captioned-image">
+  <img src="https://www.w3.org/MarkUp/htmlplus_paper/math2.gif" alt="">
+  A screenshot of the experimental browser at CERN rendering the proposed <code tag-esc="">math</code> element in 1993.
+</div>
+<p>That proposal wasn't accepted. But it wasn't the end of the conversation, or the need, either.</p>
+<section class="sectioning"><h2 class="h-">For many years</h2>
+<p>And so, for many years, two communities continued to work on these problems outside of HTML itself: In the case of graphics this would become SVG, and in the case of formulae, MathML.</p>
+<blockquote class="p-dialogue">Narrator: <strike>Harold Crick was a man</strike> MathML was a markup of infinite numbers, endless calculations, and remarkably few words. </blockquote>
+<p>Little by little, bit by bit, they made progress. By the time the WHATWG/HTML5 era rolled along, there was some degree of maturity and the new standard would come to include at least some degree of answer for both of these asks by reference to the work that these communities did. Its section on <a href="https://html.spec.whatwg.org/multipage/embedded-content-other.html">Other Embedded Content</a> mentions only two - these two, specifically.</p>
+<blockquote class="p-dialogue">Narrator: That was, of course, before Wednesday.<br>
+  (pause.)<br>
+  On Wednesday, <strike>Harold's wristwatch</strike> Chrome changed everything.</blockquote>
+<p>Work continued and Firefox shipped some kind of MathML support as early as 2006 and, for a time just about every browser had <em>someone</em> either working on implmentations or already shipped. IE was sort of the last major holdout.</p>
+<blockquote class="p-dialogue">Narrator: If one had asked Harold, he would have said that this Wednesday was exactly like all the Wednesdays prior.  And he began it the same way he--</blockquote>
+<p>By 2013, all in all, things were looking pretty good for the MathML community.</p>
+<blockquote class="p-dialogue">Harold: Hello?... Hello? Is someone there?</blockquote>
+<p>Then, there was something of a shakeup in terms of browser engines: That February, Opera retired Presto and joined Google and Safari as "WebKit" browsers. Some worried about the loss of diversity in browser enginers. Then, a few months later, Google announced that it would fork WebKit and create "Blink" and, very quickly, Opera announced it would use Blink too.</p>
+<blockquote class="p-dialogue">Narrator: Little did he know that this simple, seemingly innocuous act would result in his imminent death.<br>
+  Harold Crick: What? What? Hey! HELLOOO! What? Why? Why MY death? HELLO? Excuse me? WHEN?</blockquote>
+</section><section class="sectioning"><h2 class="h-">Little did he know</h2>
+<p>In the process of forking, the Blink teams intent was to do a lot of refactoring and really focus on performance. Along the way, they reviewed code and found that the newly landed contribution of MathML had a lot of complexity. They found that it had several issues, including a security flaw. It had no long-term owner on the team and would make refactoring a lot harder, so, they debated what to do with it.</p>
+<blockquote class="p-dialogue">Professor Hilbert: I've written papers on "Little did he know." I've taught classes on "Little did he know." I once gave an entire seminar based upon "Little did he know." Sonofabitch, Harold... "Little did he know." That means there's something he doesn't know, which means there's something you don't know... Did you know that?</blockquote>
+<p>On Wednesday, October 30, 2013, Google announced their decision: They would remove support for it in Blink, for now at least, and instead recommend use of a polyfill of sorts called MathJax.</p>
+<p>I think that it would be a mistake to read too much into this. I don't think that Google was as much unified in a desire to kill <strike>Harold Crick</strike> MathML as they were in having to make a move and thinking that perhaps that was a reasonable choice at the time.</p>
+<p>Judgements about the quality of that choice aside,this meant that by 2013 estimates, the projected native support of MathML was suddenly around <em>a billion users less than it had been just a day before.</em></p>
+<blockquote class="p-dialogue">
+  Karen Eiffel: I went out... to buy cigarettes and I figured out how to kill Harold Crick.
+</blockquote>
 <!--
 		<div class="captioned-image">
 			<img src="/media/fixed-it.gif" alt="">
 		</div>
 -->
-		<p>
-			This has had some pretty complex effects on the status of MathML: It is left as one of a very small group of things in the platform which are in a very strange place in history. This situation has even been the <a href="https://github.com/w3ctag/design-reviews/issues/313">topic of some discussion in the W3C Technical Architecture Group (TAG) recently</a> (and elsewhere).  Like Harold Crick, we're unsure quite which kind of story they are in.
-		</p>  
-
-
-		<blockquote>
-		Professor Hilbert: ..The only way to find out what story you're in is to determine what stories you're not in. Odd as it may seem, I've just ruled out half of Greek literature, seven fairy tales, ten Chinese fables, and determined conclusively that you are not King Hamlet, Scout Finch, Miss Marple, Frankenstein's monster, or a golem. Hmm? Aren't you relieved to know you're not a golem?
-		</blockquote>
-
-
-	</section>
-
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Aren't you relieved to know you're not a golem?</h2>
-		<p>
-			Along the way we began trying to collectively find new ways to think about how we go about evolving the whole <em>platform</em> in healtier ways than the past and explaining how we deal with where we are, and how we move forward - but this has actually not been great for MathML.
-		</p>
-		<p>
-			While we generally accept the starting point of existing standards, because of the above, MathML doesn't fit neatly into this camp in the minds of some.
-		</p>
-		<p>
-			While we say that the potential path to standardization of <em>new</em> elements lies in experimentation and proving need and use via Custom Elements, MathML predates custom elements by a long time.
-		</p>
-		<p>
-			Where does this leave MathML?  Asking that  community to be relieved that we now have custom elements seems a bit like asking them to be relieved that they aren't a golem.  
-		</p>
-
-		<blockquote>Harold: You have to understand that this isn't a philosophy or a literary theory or a story to me. It's my life.</blockquote>
-
-		<p>
-			So, now what?
-		</p>
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">Earned Credits</h3>
-			<p>
-				As I explained earlier, because of where it fit in history, I think MathML is an exceptional case.  I would argue that we should 'credit' MathML as if they'd used Custom Elements all along and just shortcut that whole aspect of the conversation.  But, then what?
-			</p>
-
-			<p>
-				Thinking through this is part of what led me to write <a href="https://bkardell.com/blog/Crisis.html">Standards Crisis on Earth-1</a> and propose a thought excersize about experimentation and data and ask "then what"?  Because, in this light, I have to wonder what kind of message we are sending with how we choose to deal with it.
-			</p>
-		
-
-		<p>Imagine another universe in which a community works for 30 years.  They experiment.  After a while, they come up with a solution.  It's imperfect, like all solutions, but they manage to build a base.  They build an ecosystem around it.  They even manage to get some native implementation.  Despite lack of widespread native support, or even a super clear way to go from 'here' to 'there', their base has managed to expand to millions of documents.  
-		</p>  
-		
-		<p>That is an <em>exceptionally</em> high bar that I think we cannot expect of another community again.  But imagine that's what happened, because it's pretty close to reality here... Then what?  How do we standardize it, or why don't we?  Why?
-		</p>
-		
-		<blockquote>
-		Professor Hilbert: Harold, if you want to stay alive, you have to try something else.
-		Harold: What?
-		Professor Hilbert: Nothing.
-		</blockquote>
-	
-	</section>
-
-
-
-	<section class="sectioning">
-		<h3 class="contextual-heading">I Can't Kill Harold Crick</h3>
-		<p>
-			But, it's not just a general feeling of "we have a duty to any community who did that much to give them some answers" that is bothering me. It's  pressed further by who these groups are.  The groups who have invested in and continue to need MathML have names like the "<em>National Science Foundation</em>".  They serve alruitistic purposes like Higher Education and cancer research.  They aren't just important - they are literally among the very group of folks that the Web proposed to help from the very beginning.
-			</p>
-			<p>
-				Given this, it feels almost  fundamental to the spirit of the Web, and good for us all, that we make some extra effort here to help close an important gap after nearly three decades.
-			</p>
-	</section>
-	<section class="sectioning">
-		<h3 class="contextual-heading">Solutions</h3>
-		<p>
-			As for myself, I believe that any suggestion of 'starting over' here is problematic.  It's not that there might not be 'better', but we need a starting point and to not largely accept the one that has this much success and investment already seems really bad.  I believe we have to find a "standard way" to ship MathML in some way that is better than the situation today. The polyfills are better than nothing, but they introduce many new challenges from performance to accessibility.
-		</p>
-
-		<p>
-			I believe that the best hope is through current work being done by Igalia.
-			If you aren't familliar with Igalia, they're very interesting and unique.  Most organizations involved in standards fit neatly into are either "are a browser vendor", or "doesn't write browser implementations".  The latter are at something of a disadvantage.  Each vendor already has their own priorities and budgets and so on and that frequently can gum things up for reasons that are more practical than political or idealistic.  But Igalia provides a bridge.  They don't make a browser, but they do contribute code and work to browser codebases, and have developed relationships and trust at both ends.
-		</p>
-		<p> 
-			Efforts are being funded by communities who really need MathML and current proposals involve using some new underlying primitives to help not only get MathML implmented in blink, but also to do so in a way that introduces no or minimal "new magic", but rather is well explained by common foundations.
-			This really seems like just about as good an outcome to me as I can imagine and I really hope it succeeeds.
-		</p>
-		<p>
-			If you think think this is a valuable and worthwhile effort, be sure to speak up.  If you work for someone who might think that this is important, tell them about it.  <a href="https://mathml.igalia.com/">You can help fund the efforts too</a>. 
-		</p>
-	</section>
-</section></article></main>
+<p>This has had some pretty complex effects on the status of MathML: It is left as one of a very small group of things in the platform which are in a very strange place in history. This situation has even been the <a href="https://github.com/w3ctag/design-reviews/issues/313">topic of some discussion in the W3C Technical Architecture Group (TAG) recently</a> (and elsewhere). Like Harold Crick, we're unsure quite which kind of story they are in.</p>
+<blockquote class="p-dialogue">
+  Professor Hilbert: ..The only way to find out what story you're in is to determine what stories you're not in. Odd as it may seem, I've just ruled out half of Greek literature, seven fairy tales, ten Chinese fables, and determined conclusively that you are not King Hamlet, Scout Finch, Miss Marple, Frankenstein's monster, or a golem. Hmm? Aren't you relieved to know you're not a golem?
+</blockquote>
+</section><section class="sectioning"><h2 class="h-">Aren't you relieved to know you're not a golem?</h2>
+<p>Along the way we began trying to collectively find new ways to think about how we go about evolving the whole <em>platform</em> in healtier ways than the past and explaining how we deal with where we are, and how we move forward - but this has actually not been great for MathML.</p>
+<p>While we generally accept the starting point of existing standards, because of the above, MathML doesn't fit neatly into this camp in the minds of some.</p>
+<p>While we say that the potential path to standardization of <em>new</em> elements lies in experimentation and proving need and use via Custom Elements, MathML predates custom elements by a long time.</p>
+<p>Where does this leave MathML? Asking that community to be relieved that we now have custom elements seems a bit like asking them to be relieved that they aren't a golem.</p>
+<blockquote class="p-dialogue">Harold: You have to understand that this isn't a philosophy or a literary theory or a story to me. It's my life.</blockquote>
+<p>So, now what?</p>
+<section class="sectioning"><h3 class="h-">Earned Credits</h3>
+<p>As I explained earlier, because of where it fit in history, I think MathML is an exceptional case. I would argue that we should 'credit' MathML as if they'd used Custom Elements all along and just shortcut that whole aspect of the conversation. But, then what?</p>
+<p>Thinking through this is part of what led me to write <a href="/blog/Crisis.html">Standards Crisis on Earth-1</a> and propose a thought excersize about experimentation and data and ask "then what"? Because, in this light, I have to wonder what kind of message we are sending with how we choose to deal with it.</p>
+<p>Imagine another universe in which a community works for 30 years. They experiment. After a while, they come up with a solution. It's imperfect, like all solutions, but they manage to build a base. They build an ecosystem around it. They even manage to get some native implementation. Despite lack of widespread native support, or even a super clear way to go from 'here' to 'there', their base has managed to expand to millions of documents.</p>
+<p>That is an <em>exceptionally</em> high bar that I think we cannot expect of another community again. But imagine that's what happened, because it's pretty close to reality here... Then what? How do we standardize it, or why don't we? Why?</p>
+<blockquote class="p-dialogue">
+  Professor Hilbert: Harold, if you want to stay alive, you have to try something else.
+  Harold: What?
+  Professor Hilbert: Nothing.
+</blockquote>
+</section><section class="sectioning"><h3 class="h-">I Can't Kill Harold Crick</h3>
+<p>But, it's not just a general feeling of "we have a duty to any community who did that much to give them some answers" that is bothering me. It's pressed further by who these groups are. The groups who have invested in and continue to need MathML have names like the "<em>National Science Foundation</em>". They serve alruitistic purposes like Higher Education and cancer research. They aren't just important - they are literally among the very group of folks that the Web proposed to help from the very beginning.</p>
+<p>Given this, it feels almost fundamental to the spirit of the Web, and good for us all, that we make some extra effort here to help close an important gap after nearly three decades.</p>
+</section><section class="sectioning"><h3 class="h-">Solutions</h3>
+<p>As for myself, I believe that any suggestion of 'starting over' here is problematic. It's not that there might not be 'better', but we need a starting point and to not largely accept the one that has this much success and investment already seems really bad. I believe we have to find a "standard way" to ship MathML in some way that is better than the situation today. The polyfills are better than nothing, but they introduce many new challenges from performance to accessibility.</p>
+<p>I believe that the best hope is through current work being done by Igalia. If you aren't familliar with Igalia, they're very interesting and unique. Most organizations involved in standards fit neatly into are either "are a browser vendor", or "doesn't write browser implementations". The latter are at something of a disadvantage. Each vendor already has their own priorities and budgets and so on and that frequently can gum things up for reasons that are more practical than political or idealistic. But Igalia provides a bridge. They don't make a browser, but they do contribute code and work to browser codebases, and have developed relationships and trust at both ends.</p>
+<p>Efforts are being funded by communities who really need MathML and current proposals involve using some new underlying primitives to help not only get MathML implmented in blink, but also to do so in a way that introduces no or minimal "new magic", but rather is well explained by common foundations. This really seems like just about as good an outcome to me as I can imagine and I really hope it succeeeds.</p>
+<p>If you think think this is a valuable and worthwhile effort, be sure to speak up. If you work for someone who might think that this is important, tell them about it. <a href="https://mathml.igalia.com/">You can help fund the efforts too</a>.</p>
+</section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1198,5 +1302,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

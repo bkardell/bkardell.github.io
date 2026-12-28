@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Performance: Shame, Hope, Nuance and Interesting Problems">
-    <meta name="twitter:description" content="My free account on Wordpress.com has served me pretty well over the years by most measures.  I didn't have to set anything up, I use it, people all over the world read it - and did">
+    <meta name="twitter:description" content="My free account on Wordpress.com has served me pretty well over the years by most measures. I didn&#39;t have to set anything up, I use it, people all over the world read it - and did ">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,144 +716,95 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 11/22/2016</div><article posted-on="11/22/2016" class="sectioning">
-	<h1 class="contextual-heading">Performance: Shame, Hope, Nuance and Interesting Problems</h1>
-	<p class="segue">My free account on Wordpress.com has served me pretty well over the years by most measures.  I didn't have to set anything up, I use it, people all over the world read it - and did I mention it was free?  What else is there really?  But I've always wanted more control, and ownership of your own content is a really good thing, so couple of weeks ago, I broke down and bought <a href="https://bkardell.com">bkardell.com</a>. Given a domain, I decided that now that moving lots of legacy content there would be an interesting and fun exercise. I'd like to tell you about some things it's made me think about...</p>
-
-	<p>Being a nerd with a new green field pet project with no deadline is fun, so when I decided to move my legacy posts to my new domain I decided not to just install some blogging software.  I'll take it slow, build it out from nothing - try to have no preconceived notions and re-experience pain (or not).  So, every morning for the past week, instead of reading twitter I while I drank my coffee, I worked on my site for half an hour.  I made some HTML and CSS and setup a home page.  Then I added a build so that I can generate pages from templates and a few other things.  Then, for most of the week, each morning I opened the wordpress editor and copied a post into my new little system, made a few tweaks, and moved on. For now, I'd just leave the image hosting to wordpress until I got the all content up, then maybe I'll write a little tool to download them all and update their URLs automatically.  That was the plan.  Fun.  Each day, I'd pat myself on the back and think "Well done Brian, well done."</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">And then I saw it</h2>
-		<p>Friday morning, after I had already closed the Wordpress editor containing the post that I was moving, I realized that I'd messed up a URL for an image during editing.  Instead of re-opening the editor, I just went to the post and opened devtools to grab it. Then I noticed it: <em>My simple blog post on wordpress.com had been making over a hundred HTTP requests and weighing in at 4.3Mb!</em> </p>
-
-		<p>Wait.... What?  How???  I recoiled in horror.  How had they not taken away my nerd license??  My immediate reaction was to do some more analysis - just in order to properly deepen my feelings of shame.  I setup devtools to emulate 3g and a low end device and pulled the blog post up again.  It took almost 16 seconds to reach DOMContentLoaded and 48 seconds to reach Loaded. In reality, about 20 seconds before I had usefully readable content.  I fed it to <a href="https://www.webpagetest.org">https://www.webpagetest.org</a> - it choked before giving me a report, twice. (There were a lot of accessibility issues too, but that's another post)</p>
-
-		<p>Clearly, this was terrible.</p>
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">A timeout for nuance</h3>
-			<p>Apologies for this long caveat, but I feel like it is necessary in our industry... Look, everything has nuance. Lest someone take the observations this post out of context, and go start beating one another over the head, I want to ask:  Is this really a catastrophic problem?</p>
-
-			<p>It feels bad to a developer to see this, for sure.  But it seems that it was not, in fact, a problem of epic proportions.  Many people, from all around the world read my blog. Not a single person ever commented on this.  Further, I frequently proof my own posts and even go back and find them when I'm in some distant location trying to remember something - and in all the years that I had it, I have never once noticed it to be a problem.  "Yes, but.." you think "you are tech guy in a wealthy country with unlimited speed - you wouldn't notice it".  Except that in this case that's not entirely true.</p>
-
-			<p>You see, I recently spent 2 years living with a very low-end Android phone that you can buy (not with a plan, brand new) for $20 retail.  I live in and regularly visit areas with some pretty terrible sketchy/slow mobile service. Why?  Because I am a real person.  Real people run the gambit of situations and mine briefly made this a choice I was willing to live with for a time.  Even under these conditions, I never noticed.  You might wonder how that is possible, so I'll explain...</p>
-
-			<section class="sectioning">
-				<h4 class="contextual-heading">Real People, Real Cases</h4>
-				<p>How fast should your site load? How many bytes should it be? I believe the answer is not a number any more definititely quantifiable than the question "what kind of car should I buy?".  The answer is frequently circumstantial - it depends on what you need to do with it, how much you have to invest, the climate that you live in and so on.  This is no different.  Everything you view in a Web browser is not equal simply because it is in a Web browser, it's a negotiation of a lot of complex factors in real life for both you and your users.</p>
-
-				<p>When I'm on 3g, I know things are going to take longer.  When I'm on shitty hardware, I know my hardware is shitty. In these conditions, I won't leave your site in 2 seconds if it doesn't load.  Why?  Because nothing loads in 2 seconds in those conditions.  Literally nothing.  Opening twitter on that device could take, in some cases, 10 seconds.  I'm willing to wait, in fact, I don't even notice the wait time after a while because I know that it is my situation.  It was my norm.  Further, in this  case (the native Twitter app), I know that I am paying a startup cost and that once it's all loaded and primed it'll be absolutely fine.</p>
-
-				<p>I develop lots of apps that have all sorts of different concerns.  Sometimes they are on an internal network where we control the browsers and once logged in people are in it pretty much all day every day.  In those kinds of cases, I don't worry about these sorts of things so much.  Loading 2 or 3Mb isn't a huge concern in those cases, especially if you can heavily cache and reduce those payments to be very infrequent things.  Spending an inordinate amount of time and money catering to an audience we don't have would be wasteful.  Sure, we might save our company users a fraction of a second once a day, maybe even a whole second.  But... They're not going anywhere.</p>
-
-				<p>The time that influences the bounce rate for online banking is probably much much higher than it is for an article that you only kinda sorta wanted to read in the first place, and everything else lives on a scale somewhere in between.</p>
-
-				<p>So, please - read this all with nuance.  I am not making a hard-line argument that everything needs to be infinitely tweaked. How lean is lean enough? How fast is fast enough? It's debatable... Obviously, lighter and faster is always better, but there is a point of diminishing return that you'll have to decide for yourself.</p>
-
-			</section>
-		</section>
-
-
-
-		<section class="sectioning">
-			<h3 class="contextual-heading">For <em>me</em>, this is unacceptable</h3>
-			<p>All those caveats aside, this is still unacceptable to me and here's why:  As I said, articles are not special in any way.  I'm not going to get a lot of good will because a user really wants to or needs to read my post.  I'm not providing a service.  Users don't want to "spend time" with my blog.  We're not building relationships there or achieving tasks to our complete work.  For a number of people, it might be the only time they ever visit my site.  They're not playing a game or conferencing.  Maybe they just <em>kind of</em> want to read some fucking content. In my experience, this is precisely the kind of thing that I would give up on if it took too long.  Further, I really really <em>want</em> them to read my content.  For me, I have another concern:  Metered connections.  I have a whole lot of readers who travel internationally and have metered plans while traveling.  It's awfully nice if they read my post, but it feels a little thoughtless if I take a noticable hunk of their plan if I can avoid it.</p>
-
-			<section class="sectioning">
-				<h4 class="contextual-heading">So now what?</h4>
-				<p>Well, at least now I was in control and - I know that <em>I</em> did not require 100 HTTP requests, so I opened my new post to compare:</p>
-
-				<p><em>Number of requests</em>: 13.  Yes, much much better. <em>DOMContentLoaded</em> in milliseconds, not seconds.  Much better.  <em>Size?</em>  Still megabytes large.</p>
-
-				<p><em>Let me put this into perspective:  The HTML, CSS and even my avatar all combined weigh in at a whopping 20k.</em></p>
-
-				<p>So where were all these megabytes coming from?  JavaScript?  Nope, I didn't have any yet. None. The answer is images.  Another post was even worse - 21mb and mostly because of a single animated gif.</p>
-
-				<section class="sectioning">
-					<h5 class="contextual-heading">Enter: suprisingly interesting problem</h5>
-					<p>This raises an interesting challenge that I don't frequently get to spend a lot of time thinking about... The traditional CMS and "page oriented" web and content with graphics.</p>
-
-					<section class="sectioning">
-						<h6 class="contextual-heading">The scary thing</h6>
-						<p>On some level, the truly scary thing is how it got that way:  After all, I'm not the average Joe who you give a CMS to in order to create content.  I am savvy.  I do this for a living.  But CMS's have been around for a long, long time and there are lots of products and when it comes to a problem that is easily handled with a CMS, my attitude is often just "well, let's just use a CMS for that, there are more interesting problems to solve".  It's unlike me to just assume things, but I assumed that Wordpress.com was really doing a lot more for me than it was.  The brand, the interface, and the ease with which I could setup and publish content made me essentially 'forget' to really care about any of this stuff.  My first thought was that if I am writing huge pages as someone with skills, I wonder what happens to people who walk into this without any knowledge?  I'll bet there are some truly gnarly blog pages out there.</p>
-
-						<p>The good news is that simply optimizing even <em>some of</em> my images, turning some animated gifs into video and choosing better image formats for some things and the image weight went from megabytes to a few hundreds of kilobytes.  But, is that good enough?  Maybe.  At least it isn't blatantly disrespectful of their plans and bandwidth, but it led me to an interesting bit of thought...</p>
-
-
-						<p>I frequently write my blog posts with themes and images for no "real" reason other than that I happen to like that.  I spent some time finding an acceptable way to make the same images look good, size and layout well on any device.  It's my style.  I find it more engaging. I think that my readers usually do too.  I don't have data to back that up beyond that I continue to have readers and that often people comment in relation to that aspect as much as the content itself.  I'd really prefer not to change that.  It's my style.  So I'm left with an interesting choice:  Stop being me, or conceed that I'm unwilling to give you content without the images... Just serve the less engaging content to everyone.  Am I?  Sometimes perhaps?</p>
-					</section>
-
-					<section class="sectioning">
-						<h6 class="contextual-heading">Optional Images and a budget</h6>
-						<p>Here's why this is an interesting problem to me:  Images aren't new, we've had them since 1996 and this has kind of always been the case, but the truth is that our approach doesn't take a lot into account.  Whether I am willing to give you content without images or content with images or content with fewer images has a lot to do with the role of the image.  Sometimes, images are really important.  As an amature painter, I can tell you that I have posts in which the image <em>is</em> the primary content. I have other cases where there's an important illustration and then I have a bunch of stuff that is less so. It's more than just visual decoration, but less than absolutely critical.  Thus far, I haven't seen any realy interesting ways of dealing with this as a <em>set of problems</em>...</p>
-
-						<p>Every 6 months or so, someone floats an idea about being able to make media queries based on connection speed or whether your connection is metered or not, but these are always problematic and quickly shot down.  The browser just really has no excellent way of knowing - bandwidth fluctuates, there are privacy concerns, people tether and use all kinds of weird setups. Further, I'm not sure it should be <em>only</em> my decision.  As I said earlier, what you're willing to read or wait for is a negotiation of sorts - but how can we negotiate this?</p>
-
-						<p>This has me thinking it might be worth running some experiments with UI.  I'm beginning to mark my images as essential or optional, I'm collecting the weight of optional images and setting up some rules around it in my build such that when I have scenarios that might be costly but are mostly due to my writing flare, I can ask you whether that's ok and give you the option of skipping them and saving that choice on that device so that I don't annoy you if you're never in that situation (or always are).  This approach should really limit the amount of time I spend pestering 99% of users to somewhere between 0 (if they never encounter a themed post with a size beyond my totally arbitrary limit of 200k for my own assets) and 1 (the first time they hit one).  Will this cause a big bounce rate increase and actually be counter productive?  I honestly don't know... Let's see.</p>
-
-						<p>Here are a smattering of results to illustrate...</p>
-
-						<table style="width: 100%; border-spacing: 2rem; font-size: 0.8rem">
-							<tbody><tr>
-								<th>Post</th>
-								<th>Wordpress</th>
-								<th>bkardell.com <br> (w/optional)</th>
-								<th>bkardell.com <br> (w/o optional)</th>
-							</tr>
-							<tr>
-								<td>X-Web Days of Future Past
-									<br>
-									<a href="https://briankardell.wordpress.com/2016/06/02/x-web-days-of-future-past/">old</a> |
-									<a href="/blog/X-Web-Days-of-Future-Past.html">new</a>
-								</td>
-								<td>102 requests / 21.4 MB</td>
-								<td>8 requests / 957k</td>
-								<td>4 requests / 45.3k</td>
-							</tr>
-							<tr>
-								<td>The Future Web Wants You
-								<br>
-									<a href="https://briankardell.wordpress.com/2016/08/24/the-future-web-wants-you/">old</a> |
-									<a href="/blog/The-Future-Web-Wants-You.html">new</a>
-								</td>
-								<td>109 requests / 4.3 MB</td>
-								<td>12 requests / 431k</td>
-								<td>4 requests / 49k</td>
-							</tr>
-							<tr>
-								<td>Prognostication and the Failure of the Web
-									<br>
-									<a href="https://briankardell.wordpress.com/2016/05/06/prognostication-the-failure-of-the-web/">old</a> |
-									<a href="/blog/Prognostication-And-The-Failure-Of-The-Web.html">new</a>
-								</td>
-								<td>117 requests / 966k</td>
-								<td>18 requests / 176k</td>
-								<td><em>Doesn't exceed 200k, no prefs applied</em></td>
-							</tr>
-							<tr>
-								<td>A Brief(ish) History of the Web Universe - Part I: The Pre-Web
-									<br>
-									<a href="https://briankardell.wordpress.com/2015/11/22/a-briefish-history-of-the-web-universe-part-i-the-pre-web/">old</a> |
-									<a href="/blog/Brief-ish-History-of-The-Web-Part-1.html">new</a>
-								</td>
-								<td>105 requests / 1.2Mb</td>
-								<td>9 requests / 194k</td>
-								<td><em>Doesn't exceed 200k, no prefs applied</em></td>
-							</tr>
-						</tbody></table>
-
-
-						<p>Is it a good idea? I don't know.  What are the right thresholds, how do I let you know, etc - these are things I'll continue to toy with as I collect data.  In the meantime, if you have thoughts, I'm interested to hear them.</p>
-				</section>
-			</section>
-
-		</section>
-
-
-
-</section></section></article></main>
+    <main><div class="posted-on">Posted on 11/22/2016</div><article posted-on="11/22/2016" class="sectioning"><h1 class="h-">Performance: Shame, Hope, Nuance and Interesting Problems</h1>
+<p class="segue">My free account on Wordpress.com has served me pretty well over the years by most measures. I didn't have to set anything up, I use it, people all over the world read it - and did I mention it was free? What else is there really? But I've always wanted more control, and ownership of your own content is a really good thing, so couple of weeks ago, I broke down and bought <a href="/">bkardell.com</a>. Given a domain, I decided that now that moving lots of legacy content there would be an interesting and fun exercise. I'd like to tell you about some things it's made me think about...</p>
+<p>Being a nerd with a new green field pet project with no deadline is fun, so when I decided to move my legacy posts to my new domain I decided not to just install some blogging software. I'll take it slow, build it out from nothing - try to have no preconceived notions and re-experience pain (or not). So, every morning for the past week, instead of reading twitter I while I drank my coffee, I worked on my site for half an hour. I made some HTML and CSS and setup a home page. Then I added a build so that I can generate pages from templates and a few other things. Then, for most of the week, each morning I opened the wordpress editor and copied a post into my new little system, made a few tweaks, and moved on. For now, I'd just leave the image hosting to wordpress until I got the all content up, then maybe I'll write a little tool to download them all and update their URLs automatically. That was the plan. Fun. Each day, I'd pat myself on the back and think "Well done Brian, well done."</p>
+<section class="sectioning"><h2 class="h-">And then I saw it</h2>
+<p>Friday morning, after I had already closed the Wordpress editor containing the post that I was moving, I realized that I'd messed up a URL for an image during editing. Instead of re-opening the editor, I just went to the post and opened devtools to grab it. Then I noticed it: <em>My simple blog post on wordpress.com had been making over a hundred HTTP requests and weighing in at 4.3Mb!</em></p>
+<p>Wait.... What? How??? I recoiled in horror. How had they not taken away my nerd license?? My immediate reaction was to do some more analysis - just in order to properly deepen my feelings of shame. I setup devtools to emulate 3g and a low end device and pulled the blog post up again. It took almost 16 seconds to reach DOMContentLoaded and 48 seconds to reach Loaded. In reality, about 20 seconds before I had usefully readable content. I fed it to <a href="https://www.webpagetest.org">https://www.webpagetest.org</a> - it choked before giving me a report, twice. (There were a lot of accessibility issues too, but that's another post)</p>
+<p>Clearly, this was terrible.</p>
+<section class="sectioning"><h3 class="h-">A timeout for nuance</h3>
+<p>Apologies for this long caveat, but I feel like it is necessary in our industry... Look, everything has nuance. Lest someone take the observations this post out of context, and go start beating one another over the head, I want to ask: Is this really a catastrophic problem?</p>
+<p>It feels bad to a developer to see this, for sure. But it seems that it was not, in fact, a problem of epic proportions. Many people, from all around the world read my blog. Not a single person ever commented on this. Further, I frequently proof my own posts and even go back and find them when I'm in some distant location trying to remember something - and in all the years that I had it, I have never once noticed it to be a problem. "Yes, but.." you think "you are tech guy in a wealthy country with unlimited speed - you wouldn't notice it". Except that in this case that's not entirely true.</p>
+<p>You see, I recently spent 2 years living with a very low-end Android phone that you can buy (not with a plan, brand new) for $20 retail. I live in and regularly visit areas with some pretty terrible sketchy/slow mobile service. Why? Because I am a real person. Real people run the gambit of situations and mine briefly made this a choice I was willing to live with for a time. Even under these conditions, I never noticed. You might wonder how that is possible, so I'll explain...</p>
+<section class="sectioning"><h4 class="h-">Real People, Real Cases</h4>
+<p>How fast should your site load? How many bytes should it be? I believe the answer is not a number any more definititely quantifiable than the question "what kind of car should I buy?". The answer is frequently circumstantial - it depends on what you need to do with it, how much you have to invest, the climate that you live in and so on. This is no different. Everything you view in a Web browser is not equal simply because it is in a Web browser, it's a negotiation of a lot of complex factors in real life for both you and your users.</p>
+<p>When I'm on 3g, I know things are going to take longer. When I'm on shitty hardware, I know my hardware is shitty. In these conditions, I won't leave your site in 2 seconds if it doesn't load. Why? Because nothing loads in 2 seconds in those conditions. Literally nothing. Opening twitter on that device could take, in some cases, 10 seconds. I'm willing to wait, in fact, I don't even notice the wait time after a while because I know that it is my situation. It was my norm. Further, in this case (the native Twitter app), I know that I am paying a startup cost and that once it's all loaded and primed it'll be absolutely fine.</p>
+<p>I develop lots of apps that have all sorts of different concerns. Sometimes they are on an internal network where we control the browsers and once logged in people are in it pretty much all day every day. In those kinds of cases, I don't worry about these sorts of things so much. Loading 2 or 3Mb isn't a huge concern in those cases, especially if you can heavily cache and reduce those payments to be very infrequent things. Spending an inordinate amount of time and money catering to an audience we don't have would be wasteful. Sure, we might save our company users a fraction of a second once a day, maybe even a whole second. But... They're not going anywhere.</p>
+<p>The time that influences the bounce rate for online banking is probably much much higher than it is for an article that you only kinda sorta wanted to read in the first place, and everything else lives on a scale somewhere in between.</p>
+<p>So, please - read this all with nuance. I am not making a hard-line argument that everything needs to be infinitely tweaked. How lean is lean enough? How fast is fast enough? It's debatable... Obviously, lighter and faster is always better, but there is a point of diminishing return that you'll have to decide for yourself.</p>
+</section></section><section class="sectioning"><h3 class="h-">For <em>me</em>, this is unacceptable</h3>
+<p>All those caveats aside, this is still unacceptable to me and here's why: As I said, articles are not special in any way. I'm not going to get a lot of good will because a user really wants to or needs to read my post. I'm not providing a service. Users don't want to "spend time" with my blog. We're not building relationships there or achieving tasks to our complete work. For a number of people, it might be the only time they ever visit my site. They're not playing a game or conferencing. Maybe they just <em>kind of</em> want to read some fucking content. In my experience, this is precisely the kind of thing that I would give up on if it took too long. Further, I really really <em>want</em> them to read my content. For me, I have another concern: Metered connections. I have a whole lot of readers who travel internationally and have metered plans while traveling. It's awfully nice if they read my post, but it feels a little thoughtless if I take a noticable hunk of their plan if I can avoid it.</p>
+<section class="sectioning"><h4 class="h-">So now what?</h4>
+<p>Well, at least now I was in control and - I know that <em>I</em> did not require 100 HTTP requests, so I opened my new post to compare:</p>
+<p><em>Number of requests</em>: 13. Yes, much much better. <em>DOMContentLoaded</em> in milliseconds, not seconds. Much better. <em>Size?</em> Still megabytes large.</p>
+<p><em>Let me put this into perspective: The HTML, CSS and even my avatar all combined weigh in at a whopping 20k.</em></p>
+<p>So where were all these megabytes coming from? JavaScript? Nope, I didn't have any yet. None. The answer is images. Another post was even worse - 21mb and mostly because of a single animated gif.</p>
+<section class="sectioning"><h5 class="h-">Enter: suprisingly interesting problem</h5>
+<p>This raises an interesting challenge that I don't frequently get to spend a lot of time thinking about... The traditional CMS and "page oriented" web and content with graphics.</p>
+<section class="sectioning"><h6 class="h-">The scary thing</h6>
+<p>On some level, the truly scary thing is how it got that way: After all, I'm not the average Joe who you give a CMS to in order to create content. I am savvy. I do this for a living. But CMS's have been around for a long, long time and there are lots of products and when it comes to a problem that is easily handled with a CMS, my attitude is often just "well, let's just use a CMS for that, there are more interesting problems to solve". It's unlike me to just assume things, but I assumed that Wordpress.com was really doing a lot more for me than it was. The brand, the interface, and the ease with which I could setup and publish content made me essentially 'forget' to really care about any of this stuff. My first thought was that if I am writing huge pages as someone with skills, I wonder what happens to people who walk into this without any knowledge? I'll bet there are some truly gnarly blog pages out there.</p>
+<p>The good news is that simply optimizing even <em>some of</em> my images, turning some animated gifs into video and choosing better image formats for some things and the image weight went from megabytes to a few hundreds of kilobytes. But, is that good enough? Maybe. At least it isn't blatantly disrespectful of their plans and bandwidth, but it led me to an interesting bit of thought...</p>
+<p>I frequently write my blog posts with themes and images for no "real" reason other than that I happen to like that. I spent some time finding an acceptable way to make the same images look good, size and layout well on any device. It's my style. I find it more engaging. I think that my readers usually do too. I don't have data to back that up beyond that I continue to have readers and that often people comment in relation to that aspect as much as the content itself. I'd really prefer not to change that. It's my style. So I'm left with an interesting choice: Stop being me, or conceed that I'm unwilling to give you content without the images... Just serve the less engaging content to everyone. Am I? Sometimes perhaps?</p>
+</section><section class="sectioning"><h6 class="h-">Optional Images and a budget</h6>
+<p>Here's why this is an interesting problem to me: Images aren't new, we've had them since 1996 and this has kind of always been the case, but the truth is that our approach doesn't take a lot into account. Whether I am willing to give you content without images or content with images or content with fewer images has a lot to do with the role of the image. Sometimes, images are really important. As an amature painter, I can tell you that I have posts in which the image <em>is</em> the primary content. I have other cases where there's an important illustration and then I have a bunch of stuff that is less so. It's more than just visual decoration, but less than absolutely critical. Thus far, I haven't seen any realy interesting ways of dealing with this as a <em>set of problems</em>...</p>
+<p>Every 6 months or so, someone floats an idea about being able to make media queries based on connection speed or whether your connection is metered or not, but these are always problematic and quickly shot down. The browser just really has no excellent way of knowing - bandwidth fluctuates, there are privacy concerns, people tether and use all kinds of weird setups. Further, I'm not sure it should be <em>only</em> my decision. As I said earlier, what you're willing to read or wait for is a negotiation of sorts - but how can we negotiate this?</p>
+<p>This has me thinking it might be worth running some experiments with UI. I'm beginning to mark my images as essential or optional, I'm collecting the weight of optional images and setting up some rules around it in my build such that when I have scenarios that might be costly but are mostly due to my writing flare, I can ask you whether that's ok and give you the option of skipping them and saving that choice on that device so that I don't annoy you if you're never in that situation (or always are). This approach should really limit the amount of time I spend pestering 99% of users to somewhere between 0 (if they never encounter a themed post with a size beyond my totally arbitrary limit of 200k for my own assets) and 1 (the first time they hit one). Will this cause a big bounce rate increase and actually be counter productive? I honestly don't know... Let's see.</p>
+<p>Here are a smattering of results to illustrate...</p>
+<table style="width: 100%; border-spacing: 2rem; font-size: 0.8rem">
+  <tbody>
+    <tr>
+      <th>Post</th>
+      <th>Wordpress</th>
+      <th>bkardell.com <br> (w/optional)</th>
+      <th>bkardell.com <br> (w/o optional)</th>
+    </tr>
+    <tr>
+      <td>X-Web Days of Future Past
+        <br>
+        <a href="https://briankardell.wordpress.com/2016/06/02/x-web-days-of-future-past/">old</a> |
+        <a href="/blog/X-Web-Days-of-Future-Past.html">new</a>
+      </td>
+      <td>102 requests / 21.4 MB</td>
+      <td>8 requests / 957k</td>
+      <td>4 requests / 45.3k</td>
+    </tr>
+    <tr>
+      <td>The Future Web Wants You
+        <br>
+        <a href="https://briankardell.wordpress.com/2016/08/24/the-future-web-wants-you/">old</a> |
+        <a href="/blog/The-Future-Web-Wants-You.html">new</a>
+      </td>
+      <td>109 requests / 4.3 MB</td>
+      <td>12 requests / 431k</td>
+      <td>4 requests / 49k</td>
+    </tr>
+    <tr>
+      <td>Prognostication and the Failure of the Web
+        <br>
+        <a href="https://briankardell.wordpress.com/2016/05/06/prognostication-the-failure-of-the-web/">old</a> |
+        <a href="/blog/Prognostication-And-The-Failure-Of-The-Web.html">new</a>
+      </td>
+      <td>117 requests / 966k</td>
+      <td>18 requests / 176k</td>
+      <td><em>Doesn't exceed 200k, no prefs applied</em></td>
+    </tr>
+    <tr>
+      <td>A Brief(ish) History of the Web Universe - Part I: The Pre-Web
+        <br>
+        <a href="https://briankardell.wordpress.com/2015/11/22/a-briefish-history-of-the-web-universe-part-i-the-pre-web/">old</a> |
+        <a href="/blog/Brief-ish-History-of-The-Web-Part-1.html">new</a>
+      </td>
+      <td>105 requests / 1.2Mb</td>
+      <td>9 requests / 194k</td>
+      <td><em>Doesn't exceed 200k, no prefs applied</em></td>
+    </tr>
+  </tbody>
+</table>
+<p>Is it a good idea? I don't know. What are the right thresholds, how do I let you know, etc - these are things I'll continue to toy with as I collect data. In the meantime, if you have thoughts, I'm interested to hear them.</p>
+</section></section></section></section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1115,5 +1316,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

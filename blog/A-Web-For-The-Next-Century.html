@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="A Web for the Next Century">
-    <meta name="twitter:description" content="If you've read any of the numerous articles about The Extensible Web or heard about it in conference presentations, or seen The Extensible Web Manifesto you've likely seen (or hear">
+    <meta name="twitter:description" content="If you&#39;ve read any of the numerous articles about The Extensible Web or heard about it in conference presentations, or seen The Extensible Web Manifesto you&#39;ve likely seen (or hear">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,88 +716,63 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 10/08/2013</div><article posted-on="10/08/2013" class="sectioning">
-	<h1 class="contextual-heading">A Web for the Next Century</h1>
-	<div id="scripture">
-		<strong>The Web Platform</strong><br>
-		Chapter 1.
-		<div style="white-space: pre-wrap">
-1. In the beginning, Tim created the Web.
-2: And the platform was without form, and void; and confusion was upon the face of the Internet. And the mind of Tim moved upon the face of the problem.
-3: And Tim said, Let there be a new protocol: and there was HTTP.
-4: And Tim saw the protocol, that it was good: and he divided the network by domains and subdomains.
-5: And he called the network the World Wide Web.
-6: And Tim said, Let there be a browser for viewing pages delivered by this Web that they might be viewed.
-7. And it was so.
-8: And Tim separated the structure of the content from its style.
-9: And the structured content he called HTML and the means of styling he called CSS. And he saw that it was good.
-10. And Tim said, let us describe this structured content in the form of a tree and make it scriptable, and it was so.
-11. And from the dust of the Interwebs were created developers, whom he gave dominion over the platform.
-		</div>
-		<style>
+    <main><div class="posted-on">Posted on 10/08/2013</div><article posted-on="10/08/2013" class="sectioning"><h1 class="h-">A Web for the Next Century</h1>
+<div id="scripture">
+  <strong>The Web Platform</strong><br>
+  Chapter 1.
+  <div style="white-space: pre-wrap">
+    1. In the beginning, Tim created the Web.
+    2: And the platform was without form, and void; and confusion was upon the face of the Internet. And the mind of Tim moved upon the face of the problem.
+    3: And Tim said, Let there be a new protocol: and there was HTTP.
+    4: And Tim saw the protocol, that it was good: and he divided the network by domains and subdomains.
+    5: And he called the network the World Wide Web.
+    6: And Tim said, Let there be a browser for viewing pages delivered by this Web that they might be viewed.
+    7. And it was so.
+    8: And Tim separated the structure of the content from its style.
+    9: And the structured content he called HTML and the means of styling he called CSS. And he saw that it was good.
+    10. And Tim said, let us describe this structured content in the form of a tree and make it scriptable, and it was so.
+    11. And from the dust of the Interwebs were created developers, whom he gave dominion over the platform.
+  </div>
+<style>
+  #scripture {
+    background-color: light-dark(#f5eeee, #3a3030);
+    margin: 1rem;
+    width: 40%;
+    float: left;
+    padding: 1em;
+    font-family: "Pirata One", cursive;
+  }
 
-			#scripture {
-				background-color: #f5eeee;
-    			margin: 1rem;
-    			width: 40%;
-    			float: left;
-    			padding: 1em;
-    			font-family: 'Pirata One', cursive;"
-
-    		}
-
-			@media (max-width: 600px) {
-				#scripture {
-					display: block !important;
-					clear: both;
-					width: auto !important;
-					float: none;
-				}
-			}
-
-		</style>
-	</div>
-
-	<p class="segue">If you've <a href="http://yehudakatz.com/2013/05/21/extend-the-web-forward/" target="_blank">read</a> <a href="http://www.creativebloq.com/net/creative-bloq-welcomes-readers-net-magazine-9134344?ns_campaign=mobile-yml&amp;ns_mchannel=mobile-site&amp;ns_source=net&amp;ns_linkname=0&amp;ns_fee=0" target="_blank">any</a> of <a href="http://www.webdirections.org/blog/towards-an-extensible-web/" target="_blank">the</a> <a href="http://domenic.me/2013/06/10/explaining-away-the-webs-magic/" target="_blank">numerous</a> <a href="http://css-tricks.com/an-intro-to-hitch-js-and-the-extensible-web/" target="_blank">articles</a> <a href="http://smus.com/installable-webapps/" target="_blank">about</a> <a href="http://blog.mediumequalsmessage.com/moving-the-web-forward-together" target="_blank">The</a> <a href="http://infrequently.org/2013/07/why-javascript/" target="_blank">Extensible</a> <a href="http://domenic.me/2013/10/07/the-extensible-web/" target="_blank">Web</a> or heard about it in conference presentations, or seen The <a title="The Extensible Web Manifesto" href="http://extensiblewebmanifesto.org" target="_blank">Extensible Web Manifesto</a> you've likely seen (or heard) three phrases repeated: "Explain the magic," "fundamental primitives" and "evolution of the platform". I thought it might be worth (another) piece explaining why&nbsp;<strong>I think</strong>&nbsp;these are at the heart of it all...</p>
-
-
-	<p>For thousands of years the commonly accepted answer to the question ”where did dolphins come from” (or sharks or giraffes or people) was essentially that they were specially created in their current form, by a deity as part of a complex and perfect plan. &nbsp;Almost all cultures had some kind of creation myth to explain the complex, high level things they couldn't understand.</p>
-
-	<p>Turns out that this very simplified view was wrong (as is much of the cute creation myth I've created for the Web Platform) and I'd like to use this metaphor a bit to explain...</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Creation and Evolution: Concrete and Abstract</h2>
-		<p>It's certainly clear that Sir Tim's particular mix of ideas became the dominant paradigm: &nbsp;We don't spend a lot of time talking about SGML or Gopher.</p>
-
-		<p>It seems straightforward enough to think of the mix of ideas that made up the original Web as being evolutionary raw materials and to think of users as providing some kind of fitness function in which it became the dominant species/paradigm, but that is&nbsp;is a pretty abstract thing and misses a subtle, but I think important distinction.</p>
-
-		<p><em>The Web Platform/Web browsers are not an idea, they are now a concrete thing.</em> &nbsp;The initial creation of the Web was act of special creation - engineering that introduced not just new ideas, but new software and infrastructure. &nbsp;The&nbsp;Web is probably the most grand effort in the history of mankind - browsers as a technology outstrip any operating system or virtual machine in terms of ubiquity and they &nbsp;are increasingly capable systems. &nbsp;There are many new systems with concrete ideas to supplant the Web browser and replace it with something new. &nbsp;People are asking themselves: &nbsp;Is it even&nbsp;<em>possible&nbsp;</em>&nbsp;for the Web to hang on? &nbsp;<em>Replacing it is no easy task: technically or socially -&nbsp;</em>This is a huge advantage to the Web. &nbsp;So how do we make it <em>thrive</em>? &nbsp;Not just today, but years from now?</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Some more history...</h2>
-		<p>In Tim's original creation, HTTP supported only GET; In HTML there were no forms, no images, no separate idea of style. &nbsp;There was no DOM or async requests - as - indeed there was no script. Style was a pretty loosely defined thing - there wasn't much of it, and it was mostly 'separated' more by accident than by purpose.- CSS wasn't a thing. &nbsp;There was just GET me that very simple HTML document markup which is mediocre at displaying text - and display it - when I give you a URL and make sure there is this special concept of a "link".</p>
-
-		<p><em>This is at the heart of what we have today, but it is not nearly all of it: &nbsp;What we have today has become an advanced <em>Platform</em> - so how did we get here? &nbsp;Interestingly, there are two roads we've followed at different times - and it is worth contrasting them.</em></p>
-
-		<p>In some cases, we've gone off and created entirely new high level ideas like CSS or AppCache which were, well, magic. &nbsp;That is, they did very, very complex things and provided a high-level, declarative API which was highly designed to solve very specific use-cases. &nbsp;And at other times (like DOM, XMLHttpRequest and CSSOM) we have&nbsp;<em>explained some of the underlying magic&nbsp;</em>by taking some of those high-level APIs and providing some imperative APIs.</p>
-
-		<p>Looking at those lists, it seems to me that were it not for those small efforts to <em>explain some of the magic</em>, the Web would already be lost by now.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Creating a Platform for the Next 100 Years</h2>
-		<p>The&nbsp;real strength of life itself is derived from the fact that it is&nbsp;<em>not</em>&nbsp;specifically designed to perfectly fill a very niche, but because complex pressures a high level judge <em>relatively minor variance at a low level&nbsp;</em>and this simple process&nbsp;inevitably yields the spread of things that are&nbsp;<em>highly adaptive and able to survive changes in the complex pressures.</em></p>
-
-		<p>Sir Tim Berners-Lee couldn't have forseen iPhones and Retina displays, and had he been able to account for them in his original designs, the environment itself (that is, users who choose to use or author for the Web) would likely have rejected it. &nbsp; Such are the complex pressures changing our system and we could learn something from nature and from the history of technology here: &nbsp;Perfectly designed things are often not the same as "really widely used" things and either can be really inflexible to change.</p>
-
-		<p>Explaining the magic means digging away at the capabilities that underly this amazing system and describing their relationships to one another to add adaptability (extensibility). &nbsp; At the bottom are a number of necessary and fundamental primitives that only the platform (the browser, generally) can provide. &nbsp;When we think about adding something new, let's try to explain it "all the way down" until we reach a fundamental primitive and then work up.</p>
-
-		<p>All of this allows for small&nbsp;<em>mutations - new things which can compete for a niche in the very real world -</em>&nbsp;and unlike academic and closed committees can&nbsp;help create new, high-level abstractions based on real, verified shared need and acceptance and shared understanding. &nbsp;In other words, we will have a Platform which, like life itself, is highly adaptive and able to survive complex changes in pressures and last beyond any of our lifetimes.</p>
-	</section>
-</article></main>
+  @media (max-width: 600px) {
+    #scripture {
+      display: block !important;
+      clear: both;
+      width: auto !important;
+      float: none;
+    }
+  }
+</style>
+</div>
+<p class="segue">If you've <a href="http://yehudakatz.com/2013/05/21/extend-the-web-forward/" target="_blank">read</a> <a href="http://www.creativebloq.com/net/creative-bloq-welcomes-readers-net-magazine-9134344?ns_campaign=mobile-yml&amp;ns_mchannel=mobile-site&amp;ns_source=net&amp;ns_linkname=0&amp;ns_fee=0" target="_blank">any</a> of <a href="http://www.webdirections.org/blog/towards-an-extensible-web/" target="_blank">the</a> <a href="http://domenic.me/2013/06/10/explaining-away-the-webs-magic/" target="_blank">numerous</a> <a href="http://css-tricks.com/an-intro-to-hitch-js-and-the-extensible-web/" target="_blank">articles</a> <a href="http://smus.com/installable-webapps/" target="_blank">about</a> <a href="http://blog.mediumequalsmessage.com/moving-the-web-forward-together" target="_blank">The</a> <a href="http://infrequently.org/2013/07/why-javascript/" target="_blank">Extensible</a> <a href="http://domenic.me/2013/10/07/the-extensible-web/" target="_blank">Web</a> or heard about it in conference presentations, or seen The <a title="The Extensible Web Manifesto" href="http://extensiblewebmanifesto.org" target="_blank">Extensible Web Manifesto</a> you've likely seen (or heard) three phrases repeated: "Explain the magic," "fundamental primitives" and "evolution of the platform". I thought it might be worth (another) piece explaining why&nbsp;<strong>I think</strong>&nbsp;these are at the heart of it all...</p>
+<p>For thousands of years the commonly accepted answer to the question ”where did dolphins come from” (or sharks or giraffes or people) was essentially that they were specially created in their current form, by a deity as part of a complex and perfect plan. &nbsp;Almost all cultures had some kind of creation myth to explain the complex, high level things they couldn't understand.</p>
+<p>Turns out that this very simplified view was wrong (as is much of the cute creation myth I've created for the Web Platform) and I'd like to use this metaphor a bit to explain...</p>
+<section class="sectioning"><h2 class="h-">Creation and Evolution: Concrete and Abstract</h2>
+<p>It's certainly clear that Sir Tim's particular mix of ideas became the dominant paradigm: &nbsp;We don't spend a lot of time talking about SGML or Gopher.</p>
+<p>It seems straightforward enough to think of the mix of ideas that made up the original Web as being evolutionary raw materials and to think of users as providing some kind of fitness function in which it became the dominant species/paradigm, but that is&nbsp;is a pretty abstract thing and misses a subtle, but I think important distinction.</p>
+<p><em>The Web Platform/Web browsers are not an idea, they are now a concrete thing.</em> &nbsp;The initial creation of the Web was act of special creation - engineering that introduced not just new ideas, but new software and infrastructure. &nbsp;The&nbsp;Web is probably the most grand effort in the history of mankind - browsers as a technology outstrip any operating system or virtual machine in terms of ubiquity and they &nbsp;are increasingly capable systems. &nbsp;There are many new systems with concrete ideas to supplant the Web browser and replace it with something new. &nbsp;People are asking themselves: &nbsp;Is it even&nbsp;<em>possible&nbsp;</em>&nbsp;for the Web to hang on? &nbsp;<em>Replacing it is no easy task: technically or socially -&nbsp;</em>This is a huge advantage to the Web. &nbsp;So how do we make it <em>thrive</em>? &nbsp;Not just today, but years from now?</p>
+</section><section class="sectioning"><h2 class="h-">Some more history...</h2>
+<p>In Tim's original creation, HTTP supported only GET; In HTML there were no forms, no images, no separate idea of style. &nbsp;There was no DOM or async requests - as - indeed there was no script. Style was a pretty loosely defined thing - there wasn't much of it, and it was mostly 'separated' more by accident than by purpose.- CSS wasn't a thing. &nbsp;There was just GET me that very simple HTML document markup which is mediocre at displaying text - and display it - when I give you a URL and make sure there is this special concept of a "link".</p>
+<p><em>This is at the heart of what we have today, but it is not nearly all of it: &nbsp;What we have today has become an advanced <em>Platform</em> - so how did we get here? &nbsp;Interestingly, there are two roads we've followed at different times - and it is worth contrasting them.</em></p>
+<p>In some cases, we've gone off and created entirely new high level ideas like CSS or AppCache which were, well, magic. &nbsp;That is, they did very, very complex things and provided a high-level, declarative API which was highly designed to solve very specific use-cases. &nbsp;And at other times (like DOM, XMLHttpRequest and CSSOM) we have&nbsp;<em>explained some of the underlying magic&nbsp;</em>by taking some of those high-level APIs and providing some imperative APIs.</p>
+<p>Looking at those lists, it seems to me that were it not for those small efforts to <em>explain some of the magic</em>, the Web would already be lost by now.</p>
+</section><section class="sectioning"><h2 class="h-">Creating a Platform for the Next 100 Years</h2>
+<p>The&nbsp;real strength of life itself is derived from the fact that it is&nbsp;<em>not</em>&nbsp;specifically designed to perfectly fill a very niche, but because complex pressures a high level judge <em>relatively minor variance at a low level&nbsp;</em>and this simple process&nbsp;inevitably yields the spread of things that are&nbsp;<em>highly adaptive and able to survive changes in the complex pressures.</em></p>
+<p>Sir Tim Berners-Lee couldn't have forseen iPhones and Retina displays, and had he been able to account for them in his original designs, the environment itself (that is, users who choose to use or author for the Web) would likely have rejected it. &nbsp; Such are the complex pressures changing our system and we could learn something from nature and from the history of technology here: &nbsp;Perfectly designed things are often not the same as "really widely used" things and either can be really inflexible to change.</p>
+<p>Explaining the magic means digging away at the capabilities that underly this amazing system and describing their relationships to one another to add adaptability (extensibility). &nbsp; At the bottom are a number of necessary and fundamental primitives that only the platform (the browser, generally) can provide. &nbsp;When we think about adding something new, let's try to explain it "all the way down" until we reach a fundamental primitive and then work up.</p>
+<p>All of this allows for small&nbsp;<em>mutations - new things which can compete for a niche in the very real world -</em>&nbsp;and unlike academic and closed committees can&nbsp;help create new, high-level abstractions based on real, verified shared need and acceptance and shared understanding. &nbsp;In other words, we will have a Platform which, like life itself, is highly adaptive and able to survive complex changes in pressures and last beyond any of our lifetimes.</p>
+</section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1059,5 +1284,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

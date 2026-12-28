@@ -1,7 +1,9 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,112 +716,79 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 4/23/2013</div><article posted-on="4/23/2013" class="sectioning">
-	<style>
-        section { clear: both; }
-		.captioned-image {
-		  background-color: transparent;
-		}
-		.edit {
-			font-style: italic;
-		}
-		.alice {
-			font-family: Georgia, "Bitstream Charter", serif;
-			font-style: italic;
-			margin: 1rem auto;
-			padding: 1rem 3rem;
-			width: auto;
-			font-size: 0.9rem;
-			background-color: transparent;
-			border-left: none;
-		}
-		.alice::before, .alice::after {
-			content: '';
-		}
-	</style>
-	<h1 class="contextual-heading">Off With Their Heads: Disband the W3C?</h1>
-	<div class="captioned-image p-attached p-attached-left">
-		<img src="/media/Tenniel_red_queen_with_alice.jpg" alt="Tenniel illustration of red queen with alice">
-	</div>
-	<p class="segue">Just a few days ago, Matthew Butterick presented a talk entited "<a href="http://unitscale.com/mb/bomb-in-the-garden/" target="_blank">The Bomb in the Garden</a>" at TYPO in San Francisco (poor title timing given recent events in Boston). In it, he concludes "<em>the misery exists because of the W3C—the World Wide Web Consortium... So, respectfully, but quite seriously, I suggest: let’s Disband the W3C</em>". Ultimately he suggests that ".<em>..the alternative is a web that’s organized entirely as a set of open-source software projects.</em></p>
-
-	<p style="font-weight: bolder;">In his recent talk/post, Matthew Butterick raises several points:</p>
-	<ul>
-		<li><span style="font-style:inherit;line-height:1.625;">It takes a really long time for standards to reach Recommendation Status ("the Web is 20 years old)</span></li>
-		<li>The W3C doesn't enforce standards</li>
-		<li>Browser vendors eventually implement the same standards differently</li>
-		<li>We fill pages with hacks and black magic to make it work</li>
-		<li>Ultimately, what we wind up with still isn't nearly good enough</li>
-		<li>There is no good revenue model</li>
-		<li>Newspaper and magazine sites all look roughly the same and are somewhat 'low design'.</li>
-	</ul>
-
-	<p>His presentation is definitely interesting and worth a read/view. In general, if you have been working on the Web a long time, you will probably experience at least some moments where you can completely relate to what he is saying.</p>
-
-	<p>Still, it seems a little Red Queen/over-the-top to me so I hope you'll humor a little Alice in Wonderland themed commentary...</p>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Why is a Raven Like a Writing Desk?</h2>
-		<p>Michael Smith (@sideshowbarker to some) replied with some thoughts on it on the W3C Blog with a post entiteled "<a style="font-style:inherit;line-height:1.625;" href="http://www.w3.org/QA/2013/04/getting_agreements_is_hard_som.html" target="_blank">Getting agreements is hard (some thoughts on Matthew Butterick’s “The Bomb in the Garden” talk at TYPO San Francisco</a><span style="font-style:inherit;line-height:1.625;">)" in which he points out in short, bullet-list form, several problems with Butterick's statements about how W3C is misportrayed. The post is short enough and already bulleted so I won't summarize here, instead I encourage you to go have a read yourself. &nbsp;He&nbsp;closes up with the point that "Nowhere in Matthew Butterick’s talk is there a&nbsp;<em>real</em>&nbsp;proposal for how we could get agreements any quicker or easier or less painfully than we do now by following the current standards-development process." (emphasis mine).</span>
-		</p>
-
-		<p>Indeed, the open source projects mentioned by Butterick are about as much like standards as a raven is like a writing desk and, in my opinion, to replace a standards body with a vague "bunch of open source projects" would send us down a nasty rabbit hole (or through the looking glass) into a confusing and disorienting world: Curiouser and curiouser.</p>
-
-		<blockquote class="alice">“Would you tell me, please, which way I ought to go from here?"<br>
-"That depends a good deal on where you want to get to."<br>
-"I don't much care where –"<br>
-"Then it doesn't matter which way you go.”
-<div>―&nbsp;<a href="http://www.goodreads.com/author/show/8164.Lewis_Carroll">Lewis Carroll</a>,&nbsp;<em><a href="http://www.goodreads.com/work/quotes/2933712">Alice in Wonderland</a></em></div>
-		</blockquote>
-
-		<p>Still, I don't think Butterick really means it quite so literally. &nbsp;After all, &nbsp;he&nbsp;holds up PDF as an ISO standard that "just works" and ISO is anything but an open source project 'like Wordpress'. &nbsp;In fact, PDF and ISO could have some of the same challenges laid against them. For example, from the ISO website:</p>
-
-		<blockquote>
-			<div style="font-weight: bolder;">Are ISO standards mandatory?</div>
-	ISO standards are voluntary. ISO is a non-governmental organization and it has no power to enforce the implementation of the standards it develops.
-		</blockquote>
-
-		<p>It seems to me that ISO and W3C have a whole lot more in common than they differ IMO: &nbsp;Standards are proposed by stakeholders, they go before technical committees, they have mailing lists and working groups, they have to reach&nbsp;consensus, etc. &nbsp;Most of this is stated in Michael's post. &nbsp;Additionally though, all PDF readers are not alike either: Different readers have different level of support for reflow and there is a separate thing called "PDF/A" which extends the standard (they aren't the only ones) and adds DRM (make it expensive?).&nbsp;&nbsp;Some readers/authors can accept links to places outside the file, some can't. &nbsp;Some can contain comments added by reviewers or markings, others can't. &nbsp; Etc.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">You used to be much more..."muchier."</h2>
-		<p>I think that instead, Butterick is simply (over) expressing his frustration and loss of hope in the W3C: &nbsp;"They've lost their "muchness". &nbsp;You know what? &nbsp;It&nbsp;<em>really does <strong>suck</strong> that we have experienced all of this pain, a</em>nd to be honest, Butterick's technical examples aren't even scratching the surface. &nbsp;After 20 years, you really really think we'd be a little further along.</p>
-
-		<blockquote class="alice">“I can't go back to yesterday because I was a different person then.”
-<div>―&nbsp;<a href="http://www.goodreads.com/author/show/8164.Lewis_Carroll">Lewis Carroll</a>,&nbsp;<em><a href="http://www.goodreads.com/work/quotes/2933712">Alice in Wonderland</a></em></div></blockquote>
-
-		<p>A lot of the pain we've experienced has taken place due to really big detour in the history of Internet standards: The ones we really use and care about were basically sort of put on hold and efforts mostly put toward a "something else". &nbsp;Precisely which something else would have made the Web super awesome is a little fuzzy, but whatever it was you could bet that it would have contained at least one of the letters "x" "m" or "l" and have contained lots of "&lt;" and "&gt;"'s. &nbsp;The browser maker with the largest market share disbanded their team and another major one split up. &nbsp;It got so contentious at one point that the WHATWG was established to carry on the specs that the W3C were abandoning.</p>
-	</section>
-
-	<section class="sectioning">
-		<h2 class="contextual-heading">Re-muchifying...</h2>
-		<p>While we can't go back and fix that now, the question is: &nbsp;Can we prevent the problems from happening again and work together to make the Web a better place? &nbsp;I think we can.</p>
-
-		<blockquote class="alice">“Why, sometimes I've believed as many as six impossible things before breakfast.”
-<div>―&nbsp;<a href="http://www.goodreads.com/author/show/8164.Lewis_Carroll">Lewis Carroll</a>,&nbsp;<em><a href="http://www.goodreads.com/work/quotes/2933712">Alice in Wonderland</a></em></div></blockquote>
-
-		<p>The W3C is an established standards body with a great infrastructure and all of the members you'd really need to make something happen. &nbsp;Mozilla CTO Brendan Eich had <a href="http://brendaneich.com/2004/06/the-non-world-non-wide-non-web/" target="_blank">some good advice in 2004</a>:</p>
-
-		<blockquote>What matters to web content authors is user agent market share. The way to crack that nut is not to encourage a few government and big company “easy marks” to go off on a new&nbsp;<em>de-jure</em>&nbsp;standards bender. That will only add to the mix of formats hiding behind firewalls and threatening to leak onto the Internet.</blockquote>
-
-		<p>More has happened to drive Web standards and browser development/interoperability forward in the past 2-3 years than happened in the 6-7 years combined and more is queued up than I can even wrap my head around. &nbsp;We have lots of new powers in HTML and lots of new APIs in the DOM and CSS. &nbsp;We have efforts like <a href="http://testthewebforward.org/" target="_blank">Test the Web Forward</a>&nbsp;uncovering problems with interoperability and nearly all browsers becoming&nbsp;<em>evergreen</em> - pushing out improvements and fixes all the time. &nbsp;We also managed to get some great reformers elected to the W3C Technical Architecture Group recently who are presenting some great ideas and partnership and cooperation between W3C and other standards bodies like ECMA/TC-39 (also making excellent progress) are beginning. &nbsp; I believe that we can all win with community&nbsp;participation&nbsp;and evolution through ideas like <strike><a href="http://www.prollyfill.org" target="_blank">prollyfill.org</a></strike> (<span class="edit">edit: unfortunately we lost that domain to a speculator, but <a href="https://extensiblewebmanifesto.org">The Extensble Web Manifesto</a> came out of this, and <a href="https://chapters.io">chapters.io</a> and <a href="https://wicg.io">wicg.io</a> now play the respective roles it was advocating</span>)&nbsp;which is trying to team up the community with standards groups and implementers to create a more nimble and natural process based on evolutionary and open ideas... Perhaps that might sound like a marriage of open source ideas and standards that Matthew Butterick would be more happy with... Maybe I should send him an email.</p>
-
-		<p>So what do you think?</p>
-
-		<blockquote class="alice">“Do you think I've gone round the bend?"<br>
-"I'm afraid so. You're mad, bonkers, completely off your head. But I'll tell you a secret. All the best people are.”
-		<div>―&nbsp;<a href="http://www.goodreads.com/author/show/8164.Lewis_Carroll">Lewis Carroll</a>,&nbsp;<em><a href="http://www.goodreads.com/work/quotes/2933712">Alice in Wonderland</a></em></div></blockquote>
-
-	</section>
-
-
-
-
-
-</article></main>
+    <main><div class="posted-on">Posted on 4/23/2013</div><article posted-on="4/23/2013" class="sectioning"><style>
+  .edit {
+    font-style: italic;
+  }
+  .alice {
+    font-family: Georgia, "Bitstream Charter", serif;
+    font-style: italic;
+    margin: 1rem auto;
+    padding: 1rem 3rem;
+    width: auto;
+    font-size: 0.9rem;
+    background-color: transparent;
+    border-left: none;
+  }
+  .alice::before,
+  .alice::after {
+    content: "";
+  }
+</style>
+<h1 class="h-">Off With Their Heads: Disband the W3C?</h1>
+<div class="captioned-image p-transparent p-attached p-attached-left">
+  <img src="/media/Tenniel_red_queen_with_alice.jpg" alt="Tenniel illustration of red queen with alice">
+</div>
+<p class="segue">Just a few days ago, Matthew Butterick presented a talk entited "<a href="http://unitscale.com/mb/bomb-in-the-garden/" target="_blank">The Bomb in the Garden</a>" at TYPO in San Francisco (poor title timing given recent events in Boston). In it, he concludes "<em>the misery exists because of the W3C—the World Wide Web Consortium... So, respectfully, but quite seriously, I suggest: let’s Disband the W3C</em>". Ultimately he suggests that ".<em>..the alternative is a web that’s organized entirely as a set of open-source software projects.</em></p>
+<p style="font-weight: bolder;">In his recent talk/post, Matthew Butterick raises several points:</p>
+<ul>
+<li><span style="font-style:inherit;line-height:1.625;">It takes a really long time for standards to reach Recommendation Status ("the Web is 20 years old)</span></li>
+<li>The W3C doesn't enforce standards</li>
+<li>Browser vendors eventually implement the same standards differently</li>
+<li>We fill pages with hacks and black magic to make it work</li>
+<li>Ultimately, what we wind up with still isn't nearly good enough</li>
+<li>There is no good revenue model</li>
+<li>Newspaper and magazine sites all look roughly the same and are somewhat 'low design'.</li>
+</ul>
+<p>His presentation is definitely interesting and worth a read/view. In general, if you have been working on the Web a long time, you will probably experience at least some moments where you can completely relate to what he is saying.</p>
+<p>Still, it seems a little Red Queen/over-the-top to me so I hope you'll humor a little Alice in Wonderland themed commentary...</p>
+<section class="sectioning"><h2 class="h-">Why is a Raven Like a Writing Desk?</h2>
+<p>Michael Smith (@sideshowbarker to some) replied with some thoughts on it on the W3C Blog with a post entiteled "<a style="font-style:inherit;line-height:1.625;" href="http://www.w3.org/QA/2013/04/getting_agreements_is_hard_som.html" target="_blank">Getting agreements is hard (some thoughts on Matthew Butterick’s “The Bomb in the Garden” talk at TYPO San Francisco</a><span style="font-style:inherit;line-height:1.625;">)" in which he points out in short, bullet-list form, several problems with Butterick's statements about how W3C is misportrayed. The post is short enough and already bulleted so I won't summarize here, instead I encourage you to go have a read yourself. &nbsp;He&nbsp;closes up with the point that "Nowhere in Matthew Butterick’s talk is there a&nbsp;<em>real</em>&nbsp;proposal for how we could get agreements any quicker or easier or less painfully than we do now by following the current standards-development process." (emphasis mine).</span></p>
+<p>Indeed, the open source projects mentioned by Butterick are about as much like standards as a raven is like a writing desk and, in my opinion, to replace a standards body with a vague "bunch of open source projects" would send us down a nasty rabbit hole (or through the looking glass) into a confusing and disorienting world: Curiouser and curiouser.</p>
+<blockquote class="alice">“Would you tell me, please, which way I ought to go from here?"<br>
+  "That depends a good deal on where you want to get to."<br>
+  "I don't much care where –"<br>
+  "Then it doesn't matter which way you go.”
+  <div>―&nbsp;<a href="http://www.goodreads.com/author/show/8164.Lewis_Carroll">Lewis Carroll</a>,&nbsp;<em><a href="http://www.goodreads.com/work/quotes/2933712">Alice in Wonderland</a></em></div>
+</blockquote>
+<p>Still, I don't think Butterick really means it quite so literally. &nbsp;After all, &nbsp;he&nbsp;holds up PDF as an ISO standard that "just works" and ISO is anything but an open source project 'like Wordpress'. &nbsp;In fact, PDF and ISO could have some of the same challenges laid against them. For example, from the ISO website:</p>
+<blockquote>
+  <div style="font-weight: bolder;">Are ISO standards mandatory?</div>
+  ISO standards are voluntary. ISO is a non-governmental organization and it has no power to enforce the implementation of the standards it develops.
+</blockquote>
+<p>It seems to me that ISO and W3C have a whole lot more in common than they differ IMO: &nbsp;Standards are proposed by stakeholders, they go before technical committees, they have mailing lists and working groups, they have to reach&nbsp;consensus, etc. &nbsp;Most of this is stated in Michael's post. &nbsp;Additionally though, all PDF readers are not alike either: Different readers have different level of support for reflow and there is a separate thing called "PDF/A" which extends the standard (they aren't the only ones) and adds DRM (make it expensive?).&nbsp;&nbsp;Some readers/authors can accept links to places outside the file, some can't. &nbsp;Some can contain comments added by reviewers or markings, others can't. &nbsp; Etc.</p>
+</section><section class="sectioning"><h2 class="h-">You used to be much more..."muchier."</h2>
+<p>I think that instead, Butterick is simply (over) expressing his frustration and loss of hope in the W3C: &nbsp;"They've lost their "muchness". &nbsp;You know what? &nbsp;It&nbsp;<em>really does <strong>suck</strong> that we have experienced all of this pain, a</em>nd to be honest, Butterick's technical examples aren't even scratching the surface. &nbsp;After 20 years, you really really think we'd be a little further along.</p>
+<blockquote class="alice">“I can't go back to yesterday because I was a different person then.”
+  <div>―&nbsp;<a href="http://www.goodreads.com/author/show/8164.Lewis_Carroll">Lewis Carroll</a>,&nbsp;<em><a href="http://www.goodreads.com/work/quotes/2933712">Alice in Wonderland</a></em></div>
+</blockquote>
+<p>A lot of the pain we've experienced has taken place due to really big detour in the history of Internet standards: The ones we really use and care about were basically sort of put on hold and efforts mostly put toward a "something else". &nbsp;Precisely which something else would have made the Web super awesome is a little fuzzy, but whatever it was you could bet that it would have contained at least one of the letters "x" "m" or "l" and have contained lots of "&lt;" and "&gt;"'s. &nbsp;The browser maker with the largest market share disbanded their team and another major one split up. &nbsp;It got so contentious at one point that the WHATWG was established to carry on the specs that the W3C were abandoning.</p>
+</section><section class="sectioning"><h2 class="h-">Re-muchifying...</h2>
+<p>While we can't go back and fix that now, the question is: &nbsp;Can we prevent the problems from happening again and work together to make the Web a better place? &nbsp;I think we can.</p>
+<blockquote class="alice">“Why, sometimes I've believed as many as six impossible things before breakfast.”
+  <div>―&nbsp;<a href="http://www.goodreads.com/author/show/8164.Lewis_Carroll">Lewis Carroll</a>,&nbsp;<em><a href="http://www.goodreads.com/work/quotes/2933712">Alice in Wonderland</a></em></div>
+</blockquote>
+<p>The W3C is an established standards body with a great infrastructure and all of the members you'd really need to make something happen. &nbsp;Mozilla CTO Brendan Eich had <a href="http://brendaneich.com/2004/06/the-non-world-non-wide-non-web/" target="_blank">some good advice in 2004</a>:</p>
+<blockquote>What matters to web content authors is user agent market share. The way to crack that nut is not to encourage a few government and big company “easy marks” to go off on a new&nbsp;<em>de-jure</em>&nbsp;standards bender. That will only add to the mix of formats hiding behind firewalls and threatening to leak onto the Internet.</blockquote>
+<p>More has happened to drive Web standards and browser development/interoperability forward in the past 2-3 years than happened in the 6-7 years combined and more is queued up than I can even wrap my head around. &nbsp;We have lots of new powers in HTML and lots of new APIs in the DOM and CSS. &nbsp;We have efforts like <a href="http://testthewebforward.org/" target="_blank">Test the Web Forward</a>&nbsp;uncovering problems with interoperability and nearly all browsers becoming&nbsp;<em>evergreen</em> - pushing out improvements and fixes all the time. &nbsp;We also managed to get some great reformers elected to the W3C Technical Architecture Group recently who are presenting some great ideas and partnership and cooperation between W3C and other standards bodies like ECMA/TC-39 (also making excellent progress) are beginning. &nbsp; I believe that we can all win with community&nbsp;participation&nbsp;and evolution through ideas like <strike><a href="http://www.prollyfill.org" target="_blank">prollyfill.org</a></strike> (<span class="edit">edit: unfortunately we lost that domain to a speculator, but <a href="https://extensiblewebmanifesto.org">The Extensble Web Manifesto</a> came out of this, and <a href="https://chapters.io">chapters.io</a> and <a href="https://wicg.io">wicg.io</a> now play the respective roles it was advocating</span>)&nbsp;which is trying to team up the community with standards groups and implementers to create a more nimble and natural process based on evolutionary and open ideas... Perhaps that might sound like a marriage of open source ideas and standards that Matthew Butterick would be more happy with... Maybe I should send him an email.</p>
+<p>So what do you think?</p>
+<blockquote class="alice">“Do you think I've gone round the bend?"<br>
+  "I'm afraid so. You're mad, bonkers, completely off your head. But I'll tell you a secret. All the best people are.”
+  <div>―&nbsp;<a href="http://www.goodreads.com/author/show/8164.Lewis_Carroll">Lewis Carroll</a>,&nbsp;<em><a href="http://www.goodreads.com/work/quotes/2933712">Alice in Wonderland</a></em></div>
+</blockquote>
+</section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1083,5 +1300,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

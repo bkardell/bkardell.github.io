@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Enter: Wolvic">
-    <meta name="twitter:description" content="Today Igalia announced that we're taking over the browser project formerly known as &quot;Firefox Reality&quot; and re-introducing it with a new browser brand: Wolvic.  You can read more det">
+    <meta name="twitter:description" content="Today Igalia announced that we&#39;re taking over the browser project formerly known as &quot;Firefox Reality&quot; and re-introducing it with a new browser brand: Wolvic. You can read more deta">
     
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,107 +716,55 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 02/03/2022</div><article posted-on="02/03/2022" class="sectioning">
-	<h1 class="contextual-heading" id="Enter-Wolvic">Enter: Wolvic</h1>
-    <p class="segue">
-        Today Igalia announced that we're taking over the browser project formerly known as "Firefox Reality" and re-introducing it with a new browser brand: <a href="https://wolvic.com" target="_blank" rel="noopener">Wolvic</a>.  You can read more details on this (including what the name is about) in 
-        <a href="https://www.igalia.com/2022/02/03/Introducing-Wolvic.html" target="_blank" rel="noopener">Igalia's announcement post</a>
-        , as well as why we're intentionally leaving the door to this browser's evolution pretty wide open.  However, it might surprise you to learn that I am (somewhat newly) 
-        <em>personally really excited</em> 
-         by this as I'm not a long-time XR superfan - let me tell you what changed things for me.
-    </p>
-
-    <p>VR has had a long history of passionate promoters.  Even before the W3C was formed, a web interest group was established to work on bringing VR to the web.  Over the years I've heard a lot, occasionally read a lot, seen videos of demos and tried a few things now and then.  But, to be completely honest, I've also kind of "meh'ed" a lot.  Really, I just never found it personally <em>broadly exciting</em>, and I couldn't understand why others did.</p>
-    <p>However, with some of my peers doing work in this space at Igalia, over the past year I got my hands on an Oculus Quest 2 to check it out and suddenly... Wow.  I get it.</p>
-    <p>
-        Really: There have been 
-        <em>very few things</em>
-         in my life where I've experienced something so different and exciting that I just 
-        <em>had</em>
-         to show people.  This was definitely one.  Each person I've showed so far has been just people taking turns using it and sharing their excitement as they experienced it and watching them reacting...
-    </p>
-    <blockquote>"Wow". "Oh my god". "Get... out.."</blockquote>
-
-    <p>The experience itself has been pretty cool, but there seems to also be a universal agreement with the people I've talked to: We weren't prepared for that - and we can suddenly see why this is exciting as hell.</p>
-
-    <p>On the other hand, in retrospect, I guess this is kind of typical in a way.</p>
-
-    <section class="sectioning">
-    	<h2 class="contextual-heading" id="It-happened-with-the-Web">It happened with the Web, in fact</h2>
-    	<p>
-        In November of 1990, Tim Berners-Lee approached a man named Ian Ritchie and tried to hand the idea of a web browser to him. Ritchie's company made a popular piece of hypermedia software which was 
-        <em>almost exactly a web browser</em>
-         already.  It dealt with networking, multimedia, and had a serialized form for documents. That serialized form was even called called Hypertext Markup Language (.hml).  
-        <em>Literally all that was missing was the URL</em>
-         and Tim tried to convince him what a huge leap URLs would be and convince him to add support, even offering to provide code.  But no dice. He didn't get it.
-    </p>
-    <p>Tim's 1992 paper on the web it was rejected from the world wide Hypertext Conference.  None of them got it.</p>
-    <p>Tim had to build it and show it and build a small community of people to help him do it.  At the hypertext confernce in Seatle in 1993 Ian Ritchie recounts seeing a demo of Mosaic and thinking</p>
-    <blockquote>
-        Yep... that's it.  I get it.
-    </blockquote>
-    <p>He gave a brief TED Talk on the subject, if you'd like to watch...</p>
-
-    <div style="max-width:854px"><div style="position:relative;height:0;padding-bottom:56.25%"><iframe src="https://embed.ted.com/talks/lang/en/ian_ritchie_the_day_i_turned_down_tim_berners_lee" width="854" height="480" style="position:absolute;left:0;top:0;width:100%;height:100%" frameborder="0" scrolling="no" allowfullscreen=""></iframe></div></div>
-
-    <p>That's pretty much how it was for me with the Oculus Quest 2 and XR, and I expect that's how it will be for a lot of people. Like so many other things, many of us will have to experience it first hand. Pictures and videos of XR, or even some not-so-long ago tries give you entirely the wrong impression. Additionally, XR is a big space so descriptions aren't universal even, so let me tell you what I think is pretty key for me and why devices like the Quest 2 (though not exclusively that at all) that really convince me that there's something big and exciting here.</p>
-
-    <section>
-    <h3 id="The-Immersive-OS">The Immersive OS</h3>
-    <p>
-        Probably the biggest thing I failed to imagine the most is that when you're putting on a lot of these standalone headsets, what you're really doing is entering an 
-        <em>immersive operating system</em>
-        .
-    </p>
-    <p>
-	        The initial <em>appeal</em>of this, of course, is the stuff that is relatively easier to imagine: A game where you can swing light sabers, shoot targets, box, ski or, whatever, and it 
-	        <em>feels</em>
-	         pretty real.  That is a thing you really just have to experience, there's really no subsitute.
-	    </p>
-	    <p>
-	        <em>But what really surprised me was how interesting it was for stuff that isn't that.</em>
-	    </p>
-	    <p>But, again, in resospect, I guess this isn't the first time it was just hard to see from where we were sitting.  We've done "Why would someone choose to read the web on their tiny little phone?" or "Why would someone watch videos on their phone?".  But... Then you try it and after a while, you realize: Wow, yeah... There are, of course, tons of reasons.  Literally tons.  So many that they sometimes eclipse the old ways of consuming.</p>
-	    <p>It was really the same with both points here for me.  I mean,  "Why would someone choose to watch a non-immersive movie with this headset on their face?" seemed like a pretty obvious question to me. I was incredibly dubious.</p>
-	    <p>
-	        But now that I've seen it - I can definitely see that there are plenty of use cases where this is really compelling.  Watching a movie in a small, cluttered and overly bright room was... amazing.  It made me see a massive theatrical sized screen, where I had the perfect seat, without challenges of ambient light, angle or glare.  You could have a nearly perfect viewing experience, from a cramped airplane seat.  You can also attend a watch party with friends you can't meet up with becase, for example, there is a global panemic or because they live thousands of miles away and share something 
-	        <em>very much</em>
-	         like the movie theater experience.
-	    </p>
-	    <p>And, really, that's the case with lots of apps in that kind of OS.  You can get all kinds of interesting new UI mechanisms too - heads up display features and so on.  There's still a lot being sorted out, but you can easily see where this is going and the potential.</p>
-	</section>
-	<section class="sectioning">
-		<h3 class="contextual-heading" id="The-Web-in-XR">The Web, in XR</h3>
-		    <p>
-		        Even more amazing to me was how obvious, in retrospect, the need for the web is here - I mean, even the regular old 2d, non-immersive web. 
-		        <em>Just think about how much you turn to the web</em>
-		        .   I found myself using the the browser 
-		        <em>constantly</em>
-		         while doing things like reporting bugs, checking out links, quickly replying to a message, looking something up - all without leaving the immersive OS.
-		    </p>
-		    <p>
-		        Of course that's just the start - because things get 
-		        <em>even more interesting</em>
-		         when we mash these two superpowers together with WebXR.  Suddenly we can have non-app store links 
-		        <em>to</em>
-		         XR experiences and jump 
-		        <em>into</em>
-		         immersive experiences from the web.  Suddenly we have a way of getting to them and sharing them across platforms, without stores, and embedding them, or using them as enhancements.
-		        . Amazing, really.
-		    </p>
-		    <p>The basic usefulness of the web in XR seems to be lost on no one who makes such a device: Each one ships with a default browser.  Stats seem to suggest that I'm not alone in that:  People spend a lot of time in the browser here.</p>
-	</section>
-    <section class="sectioning">
-    	<h3 class="contextual-heading" id="Enter-Wolvic1">Enter: Wolvic</h3>
-	    <p>The trouble is, there's just not a lot of choice.  I'm not just talking about a a choice of rendering engines, it's even lack of a choice of open source browsers.  In fact, for most of these standalone headsets, without Firefox Reality, there wouldn't any.  We can't let that happen.  Now feels like a critically important moment to make sure the Web has the same kinds of opportunities it does in other, similar ecocystems.</p>
-	    <p>We, at Igalia, been interested for a while in all of the problems and opportunies in the  ecosystem.  Last year we demoed a prototype browser for Android which merged our own WPE WebKit rendering engine with Firefox Reality, and provided some updates and fixes to Firefox Reality itself.   When most of us think about Android, we primarily think about mobile devices - but the truth is that the open part of Android serves as the basis for the OS on most of these standalone devices too.</p>
-	    <p>Our initial focus with Wolvic is toward taking custody of, updating, and nurturing the Firefox Reality codebase.  Our beta today launches with a large number of patches and improvements from Firefox Reality, and surely a few growing pains as well.  Wherever we start, we're chosing a new name, in part to make it clear that this project will will follow its own evolutionary path, wherever that leads, to survive as a choice in bringing another quality browser to these devices.  Looking forward to see where it leads.</p> 
-	</section>
+    <main><div class="posted-on">Posted on 02/03/2022</div><article posted-on="02/03/2022" class="sectioning"><h1 class="h-" id="Enter-Wolvic">
+  Enter: Wolvic
+</h1>
+<p class="segue">Today Igalia announced that we're taking over the browser project formerly known as "Firefox Reality" and re-introducing it with a new browser brand: <a href="https://wolvic.com" target="_blank" rel="noopener">Wolvic</a>. You can read more details on this (including what the name is about) in <a href="https://www.igalia.com/2022/02/03/Introducing-Wolvic.html" target="_blank" rel="noopener">Igalia's announcement post</a> , as well as why we're intentionally leaving the door to this browser's evolution pretty wide open. However, it might surprise you to learn that I am (somewhat newly) <em>personally really excited</em> by this as I'm not a long-time XR superfan - let me tell you what changed things for me.</p>
+<p>VR has had a long history of passionate promoters. Even before the W3C was formed, a web interest group was established to work on bringing VR to the web. Over the years I've heard a lot, occasionally read a lot, seen videos of demos and tried a few things now and then. But, to be completely honest, I've also kind of "meh'ed" a lot. Really, I just never found it personally <em>broadly exciting</em>, and I couldn't understand why others did.</p>
+<p>However, with some of my peers doing work in this space at Igalia, over the past year I got my hands on an Oculus Quest 2 to check it out and suddenly... Wow. I get it.</p>
+<p>Really: There have been <em>very few things</em> in my life where I've experienced something so different and exciting that I just <em>had</em> to show people. This was definitely one. Each person I've showed so far has been just people taking turns using it and sharing their excitement as they experienced it and watching them reacting...</p>
+<blockquote>"Wow". "Oh my god". "Get... out.."</blockquote>
+<p>The experience itself has been pretty cool, but there seems to also be a universal agreement with the people I've talked to: We weren't prepared for that - and we can suddenly see why this is exciting as hell.</p>
+<p>On the other hand, in retrospect, I guess this is kind of typical in a way.</p>
+<section class="sectioning">
+  <h2 class="h-" id="It-happened-with-the-Web">It happened with the Web, in fact</h2>
+<p>In November of 1990, Tim Berners-Lee approached a man named Ian Ritchie and tried to hand the idea of a web browser to him. Ritchie's company made a popular piece of hypermedia software which was <em>almost exactly a web browser</em> already. It dealt with networking, multimedia, and had a serialized form for documents. That serialized form was even called called Hypertext Markup Language (.hml). <em>Literally all that was missing was the URL</em> and Tim tried to convince him what a huge leap URLs would be and convince him to add support, even offering to provide code. But no dice. He didn't get it.</p>
+<p>Tim's 1992 paper on the web it was rejected from the world wide Hypertext Conference. None of them got it.</p>
+<p>Tim had to build it and show it and build a small community of people to help him do it. At the hypertext confernce in Seatle in 1993 Ian Ritchie recounts seeing a demo of Mosaic and thinking</p>
+<blockquote>
+  Yep... that's it.  I get it.
+</blockquote>
+<p>He gave a brief TED Talk on the subject, if you'd like to watch...</p>
+<div style="max-width:854px">
+  <div style="position:relative;height:0;padding-bottom:56.25%"><iframe src="https://embed.ted.com/talks/lang/en/ian_ritchie_the_day_i_turned_down_tim_berners_lee" width="854" height="480" style="position:absolute;left:0;top:0;width:100%;height:100%" frameborder="0" scrolling="no" allowfullscreen=""></iframe></div>
+</div>
+<p>That's pretty much how it was for me with the Oculus Quest 2 and XR, and I expect that's how it will be for a lot of people. Like so many other things, many of us will have to experience it first hand. Pictures and videos of XR, or even some not-so-long ago tries give you entirely the wrong impression. Additionally, XR is a big space so descriptions aren't universal even, so let me tell you what I think is pretty key for me and why devices like the Quest 2 (though not exclusively that at all) that really convince me that there's something big and exciting here.</p>
+<section>
+<h3 id="The-Immersive-OS">The Immersive OS</h3>
+<p>Probably the biggest thing I failed to imagine the most is that when you're putting on a lot of these standalone headsets, what you're really doing is entering an <em>immersive operating system</em> .</p>
+<p>The initial <em>appeal</em>of this, of course, is the stuff that is relatively easier to imagine: A game where you can swing light sabers, shoot targets, box, ski or, whatever, and it <em>feels</em> pretty real. That is a thing you really just have to experience, there's really no subsitute.</p>
+<p><em>But what really surprised me was how interesting it was for stuff that isn't that.</em></p>
+<p>But, again, in resospect, I guess this isn't the first time it was just hard to see from where we were sitting. We've done "Why would someone choose to read the web on their tiny little phone?" or "Why would someone watch videos on their phone?". But... Then you try it and after a while, you realize: Wow, yeah... There are, of course, tons of reasons. Literally tons. So many that they sometimes eclipse the old ways of consuming.</p>
+<p>It was really the same with both points here for me. I mean, "Why would someone choose to watch a non-immersive movie with this headset on their face?" seemed like a pretty obvious question to me. I was incredibly dubious.</p>
+<p>But now that I've seen it - I can definitely see that there are plenty of use cases where this is really compelling. Watching a movie in a small, cluttered and overly bright room was... amazing. It made me see a massive theatrical sized screen, where I had the perfect seat, without challenges of ambient light, angle or glare. You could have a nearly perfect viewing experience, from a cramped airplane seat. You can also attend a watch party with friends you can't meet up with becase, for example, there is a global panemic or because they live thousands of miles away and share something <em>very much</em> like the movie theater experience.</p>
+<p>And, really, that's the case with lots of apps in that kind of OS. You can get all kinds of interesting new UI mechanisms too - heads up display features and so on. There's still a lot being sorted out, but you can easily see where this is going and the potential.</p>
 </section>
-
+<section class="sectioning">
+  <h3 class="h-" id="The-Web-in-XR">The Web, in XR</h3>
+<p>Even more amazing to me was how obvious, in retrospect, the need for the web is here - I mean, even the regular old 2d, non-immersive web. <em>Just think about how much you turn to the web</em> . I found myself using the the browser <em>constantly</em> while doing things like reporting bugs, checking out links, quickly replying to a message, looking something up - all without leaving the immersive OS.</p>
+<p>Of course that's just the start - because things get <em>even more interesting</em> when we mash these two superpowers together with WebXR. Suddenly we can have non-app store links <em>to</em> XR experiences and jump <em>into</em> immersive experiences from the web. Suddenly we have a way of getting to them and sharing them across platforms, without stores, and embedding them, or using them as enhancements. . Amazing, really.</p>
+<p>The basic usefulness of the web in XR seems to be lost on no one who makes such a device: Each one ships with a default browser. Stats seem to suggest that I'm not alone in that: People spend a lot of time in the browser here.</p>
+</section>
+<section class="sectioning">
+  <h3 class="h-" id="Enter-Wolvic1">Enter: Wolvic</h3>
+<p>The trouble is, there's just not a lot of choice. I'm not just talking about a a choice of rendering engines, it's even lack of a choice of open source browsers. In fact, for most of these standalone headsets, without Firefox Reality, there wouldn't any. We can't let that happen. Now feels like a critically important moment to make sure the Web has the same kinds of opportunities it does in other, similar ecocystems.</p>
+<p>We, at Igalia, been interested for a while in all of the problems and opportunies in the ecosystem. Last year we demoed a prototype browser for Android which merged our own WPE WebKit rendering engine with Firefox Reality, and provided some updates and fixes to Firefox Reality itself. When most of us think about Android, we primarily think about mobile devices - but the truth is that the open part of Android serves as the basis for the OS on most of these standalone devices too.</p>
+<p>Our initial focus with Wolvic is toward taking custody of, updating, and nurturing the Firefox Reality codebase. Our beta today launches with a large number of patches and improvements from Firefox Reality, and surely a few growing pains as well. Wherever we start, we're chosing a new name, in part to make it clear that this project will will follow its own evolutionary path, wherever that leads, to survive as a choice in bringing another quality browser to these devices. Looking forward to see where it leads.</p>
+</section>
+</section>
 </article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1078,5 +1276,4 @@ America (art for sale)</a></li>
 
     })
   </script>
-
-</body></html>
+</html>

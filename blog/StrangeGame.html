@@ -1,13 +1,15 @@
-<html lang="en" resource-type="blogpost"><head>  
+<!DOCTYPE html>
+<html lang="en" resource-type="blogpost">
+  <head>  
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="view-transition" content="same-origin"> 
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="view-transition" content="same-origin" /> 
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@briankardell">
     <meta name="twitter:creator" content="@briankardell">
     <meta name="twitter:title" content="Interactive Elements: A Strange Game">
-    <meta name="twitter:description" content="It can seem especially frustrating to a lot of developers that we don't have more elements &quot;out of the box&quot; as part of HTML. I mean: Where are the tabs? How do we not have tabs by ">
+    <meta name="twitter:description" content="It can seem especially frustrating to a lot of developers that we don&#39;t have more elements &quot;out of the box&quot; as part of HTML. I mean: Where are the tabs? How do we not have tabs by ">
     <meta name="twitter:image" content="https://bkardell.com/media/10-wargames-falken.png">
     <!-- meta name="monetization" content="$ilp.uphold.com/kKU4GXiRwhnf " -->
      
@@ -37,6 +39,36 @@
  *
  */
 
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
 @font-face {
     font-family: 'acherus_militant_1_-_light.otf';
     src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
@@ -48,7 +80,7 @@
 
 
 .captioned-image {
-    background-color: #eaeaea;
+    background-color: var(--panel);
     display: block;
     overflow: hidden;
     padding: 1rem;
@@ -100,47 +132,96 @@ body {
     font-size: 1.25rem;
     line-height: 1.625;
     margin: 0;
-    background-color: rgb(249, 246, 246);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 h1 { margin: 0.5rem; }
 code-format {
-    border-left: 0.5rem solid rgba(123,115,209,0.35);
+    border-left: 0.5rem solid var(--accent);
     display: block;
     padding: 0.5rem;
     margin-bottom: 1rem;
 }
 
-contextual-heading {
+h- {
     display: block;
     margin-top: 2rem;
 }
 
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
 h1, [aria-level="1"] {
-    color: black;
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 
-h2, [aria-level="2"] {
-    color: black;
-    font-size: 1.35rem;
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
 }
 
-h3, [aria-level="3"] {
-    color: black;
-    font-size: 1.25rem;
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
 }
 
-h4, [aria-level="4"] {
-    color: black;
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
     font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
 }
 
-h5, h6, [aria-level="5"], [aria-level="6"] {
-    color: black;
-    font-size: 1.2rem;
-    font-weight: bolder;
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
 }
-
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
 
 .posted-on {
     font-style: italic;
@@ -158,9 +239,9 @@ ul, li {
     height: 100%;
     padding-top: 1rem;
     padding-right: 0;
-    background-color: #fbf5e9; 
+    background-color: var(--sidebar-to);
     display: block;
-    background-image: linear-gradient(to right, #c7cccc, #dde0e8 );
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
     border-right-width: 1px;
     border-right-style: dotted;
 }
@@ -171,7 +252,7 @@ ul, li {
 }
  
 [tag-esc] {
-    color: maroon;
+    color: var(--tag-esc);
     font-family: Courier, "Lucida Console", monospace;
 }
 
@@ -189,7 +270,7 @@ main {
     padding: 1rem;
 }
 header .title {
-    background-color: rgba(123,115,209,0.35);
+    background-color: var(--accent);
     padding: 0.3rem;
     padding-left: 0.25rem;
     font-weight: bolder;
@@ -228,14 +309,21 @@ header .name {
   border: 0;
 }
 
-#aboutMeToggle {
-    display: none;
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
 }
 
 
 :where(pre:has(code[class*="language"])) {
     display: block;
     background-color: black; 
+    color: white;
     padding: 0.5rem;
 }
 
@@ -255,19 +343,19 @@ spicy-sections:not([affordance]) > h2 {
 
 main article { max-width: 100em; margin: auto; }
 /* this needs rethinking, it wants a selector like 'not flow content' */
-article>*:not(contextual-heading,a), section>*:not(contextual-heading,a) {
+article>*:not(h-,a), section>*:not(h-,a) {
     margin-left: 0.45rem;
 }
 
 blockquote {
   font-family: serif;
-  background: #f9f9f9;
-  border-left: 10px solid #ccc;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
   margin: 1.5em 10px;
   padding: 0.5em 10px;
 }
 blockquote:before {
-  color: #ccc;
+  color: var(--quote-mark);
   content: open-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -276,7 +364,7 @@ blockquote:before {
 }
 
 blockquote:after {
-  color: #ccc;
+  color: var(--quote-mark);
   content: close-quote;
   font-size: 2em;
   line-height: 0.1em;
@@ -308,7 +396,7 @@ blockquote:after {
     }
 
     #aboutMeToggle {
-        display: block;
+        cursor: pointer;
         background-color: #675e5e;
         color: white;
         padding: 0.25rem;
@@ -326,9 +414,46 @@ blockquote:after {
     header .title {
         width: 100%;
     }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
     main li .source { display: block; }
 
 } 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
 
 spicy-sections {
     --const-mq-affordances:
@@ -338,17 +463,26 @@ spicy-sections {
     display: block;
 }
 
-spicy-sections.authorinfo {
-    --const-mq-affordances:
-      [screen and (max-width: 801px) ] collapse
-    ;
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-
-spicy-sections.single {
-    --const-mq-affordances:
-      [screen ] collapse 
-;
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
 }
 
 [role="tab"] {
@@ -356,7 +490,7 @@ spicy-sections.single {
 }
 
 .note {
-    background-color: rgba(255,255,0,0.24);
+    background-color: var(--note-bg);
     padding: 1rem;
     font-style: italic;
 }
@@ -369,6 +503,110 @@ spicy-sections.single {
     margin-right: 0.5rem;
 }
 
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
     <style> 
       .captioned-image { font-size: 0.9rem; }
@@ -406,8 +644,11 @@ spicy-sections.single {
     </script>
   </head>
   <body>
-    <spicy-sections class="authorinfo">
-<h2 id="aboutMeToggle" defaults-on-match="">Author Information</h2>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
   
 <header>
     <div class="name">
@@ -445,7 +686,16 @@ America (art for sale)</a></li>
         </ul>
     </nav>
 </header> 
-</spicy-sections>
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
 <script>
   /*
     You're probably wondering "Do I need to write this?""
@@ -466,20 +716,15 @@ America (art for sale)</a></li>
     document.documentElement.classList.add("lldelay");
   }, 1000);
 </script>
-    <main><div class="posted-on">Posted on 04/29/2020</div><article posted-on="04/29/2020" class="sectioning">
-    <style>
-        section { clear: both; }
-        .captioned-image {
-          background-color: transparent;
-        }
-        .wargames {
-          font-family: monospace;
-          background: black;
-          color: lime;
-          padding: 0.5rem;
-        }
-  </style>
-    <style>
+    <main><div class="posted-on">Posted on 04/29/2020</div><article posted-on="04/29/2020" class="sectioning"><style>
+  .wargames {
+    font-family: monospace;
+    background: black;
+    color: lime;
+    padding: 0.5rem;
+  }
+</style>
+<style>
 		/*body:not(.preferences-set) > :not(main) { display: none; }
 		body:not(.preferences-set) {
 			background-color: #444;
@@ -490,7 +735,7 @@ America (art for sale)</a></li>
 
 		#downloadsPrefs {
 			font-size: 0.8rem;
-			background-color: #fcfcfc;
+			background-color: light-dark(#fcfcfc, #2a292e);
 			border: 1px dotted gray;
 			margin-bottom: 1rem;
 		}
@@ -549,255 +794,91 @@ America (art for sale)</a></li>
 			}
 		}())
 	</script>
-    <h1 class="contextual-heading">Interactive Elements: A Strange Game</h1>
-    <p class="segue">
-      It can seem especially frustrating to a lot of developers that we don't have more elements "out of the box" as part of HTML. I mean: <em>Where are the tabs? How do we not have tabs by now?</em> It seems like almost every week this comes up in some fashion or other. In this piece I'll talk a little about why, how to see this for what it is, how we're trying to move forward - and also present an interesting experiment for your consideration and feedback that may help inform some of these efforts.  If you want, you can <a href="#chess">skip right to the 'new idea/experiment'</a>, but I think this background is pretty helpful in understanding it, so please, come back and read it...</p>
-
-    <p>
-      Let's have a look at <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element" target="_blank">HTML so far</a>:  ~10 of the elements are the 'boilerplate stuff': &lt;html&gt;, &lt;body&gt;, &lt;head&gt; and metadata stuff - &lt;link&gt;, &lt;meta&gt;, &lt;base&gt;, &lt;style&gt;, &lt;script&gt;, &lt;title&gt;. There's a few elements for linking and embedding other content and multimedia, and a few with special powers like &lt;template&gt; and &lt;slot&gt;. And then the rest:  ~30 are "weak semantics about text" that aren't interactive and don't have signficant (any) special meaning necessarily and are primarily just things with default CSS stylesheet rules. About 15 are "weak semantics about text, but meaningfully weak" - stuff like lists.  ~15 are sectioning or landmarks.  11 more are about tables - a 2 dimensional relationship of text.  14 are about forms. And then two are... well... something else.  We'll come back to that. And ~30 are deprecated.
-    </p>
-
-    <p>The route to all of these elements was a little different - and they have different costs associated with them, and offer different value.  One thing that's interesting to note is that the majority of them are what Dave Rupert refers to as "Spicy Divs".  That is, there's not much to them - they aren't complex or interactive, and they don't bring a ton of real world value. That's not to say they are <em>without value</em>, but ultimately we spend a lot of time and bandwidth in standards debating what often amount to silly things because of it.  &lt;main&gt; is a kind of a good example.  Nothing wrong with it as an element, it's great, in fact - it just has a long and complex backstory that ultimately cost a lot relative to its real world value and proven use.  Tons of time defining and debating &lt;address&gt;, which isn't really that meaningful to browsers, and then lots of evangelism telling people they're using it wrong - only in the end to eventually have to admit that it ultimately means the thing people used it as.</p>
- 
-    <p>The second thing to notice is that there there are <em>very few</em> interactive elements.  Further, most of the ones we usually talk about are about <em>forms</em>.  And that lead us to this: Interactive, form-related elements on the web are... tricky.</p>
-
-    <section class="sectioning">
-      <h2 class="contextual-heading">The form-related game</h2>
-    <p>
-      On the one hand, there's a lot to like about native, interactive form controls. In theory, they can
-      bring a simple declarative form with all kinds of goodness in terms of platform integration, portability and centralized work on accessibility and UX.
-    </p>
- 
-    <p>
-      Unfortunately...
-    </p>
-
-    <pre class="wargames">...primary goal has not yet been achieved
+<h1 class="h-">Interactive Elements: A Strange Game</h1>
+<p class="segue">It can seem especially frustrating to a lot of developers that we don't have more elements "out of the box" as part of HTML. I mean: <em>Where are the tabs? How do we not have tabs by now?</em> It seems like almost every week this comes up in some fashion or other. In this piece I'll talk a little about why, how to see this for what it is, how we're trying to move forward - and also present an interesting experiment for your consideration and feedback that may help inform some of these efforts. If you want, you can <a href="#chess">skip right to the 'new idea/experiment'</a>, but I think this background is pretty helpful in understanding it, so please, come back and read it...</p>
+<p>Let's have a look at <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element" target="_blank">HTML so far</a>: ~10 of the elements are the 'boilerplate stuff': &lt;html&gt;, &lt;body&gt;, &lt;head&gt; and metadata stuff - &lt;link&gt;, &lt;meta&gt;, &lt;base&gt;, &lt;style&gt;, &lt;script&gt;, &lt;title&gt;. There's a few elements for linking and embedding other content and multimedia, and a few with special powers like &lt;template&gt; and &lt;slot&gt;. And then the rest: ~30 are "weak semantics about text" that aren't interactive and don't have signficant (any) special meaning necessarily and are primarily just things with default CSS stylesheet rules. About 15 are "weak semantics about text, but meaningfully weak" - stuff like lists. ~15 are sectioning or landmarks. 11 more are about tables - a 2 dimensional relationship of text. 14 are about forms. And then two are... well... something else. We'll come back to that. And ~30 are deprecated.</p>
+<p>The route to all of these elements was a little different - and they have different costs associated with them, and offer different value. One thing that's interesting to note is that the majority of them are what Dave Rupert refers to as "Spicy Divs". That is, there's not much to them - they aren't complex or interactive, and they don't bring a ton of real world value. That's not to say they are <em>without value</em>, but ultimately we spend a lot of time and bandwidth in standards debating what often amount to silly things because of it. &lt;main&gt; is a kind of a good example. Nothing wrong with it as an element, it's great, in fact - it just has a long and complex backstory that ultimately cost a lot relative to its real world value and proven use. Tons of time defining and debating &lt;address&gt;, which isn't really that meaningful to browsers, and then lots of evangelism telling people they're using it wrong - only in the end to eventually have to admit that it ultimately means the thing people used it as.</p>
+<p>The second thing to notice is that there there are <em>very few</em> interactive elements. Further, most of the ones we usually talk about are about <em>forms</em>. And that lead us to this: Interactive, form-related elements on the web are... tricky.</p>
+<section class="sectioning"><h2 class="h-">The form-related game</h2>
+<p>On the one hand, there's a lot to like about native, interactive form controls. In theory, they can bring a simple declarative form with all kinds of goodness in terms of platform integration, portability and centralized work on accessibility and UX.</p>
+<p>Unfortunately...</p>
+<pre class="wargames">...primary goal has not yet been achieved
 &gt; What is the primary goal?
 To win the game.</pre>
-
-    <p>More simply: Despite a lot of work, and huge investments, people still gravitate toward custom implementations. That's not good for anybody.</p>
-
-    <p><em>Why are native form controls hard?</em></p>
-    
-
-    <p>Well... So many reasons, but to start with, the one that they could really do without is that they got off to a tricky start by design.</p>
-      
-
-    <section class="sectioning">
-      <h3 class="contextual-heading"><pre>&lt;input type="WOPR"&gt;</pre></h3>
-
-    <p>
-      <em>Most</em> of the form-related controls are created based on
-      <code>&lt;input type-"..."&gt;</code>. You've probably heard someone suggest that
-      this is great because in cases where it isn't supported, simply
-      providing the text field is fine. However, this is incomplete and we've been paying the price for it for a long time.</p>
-
-    <pre class="wargames">&gt; People sometimes make... mistakes.</pre>
-
-    <p>Did you ever notice how the JavaScript API surface of input works differently based on the type?  If the type is number and you type gibberish that looks remotely 'potentially numbery' like '12312e314124', then <code>.value</code> will be '' (empty string).  Or, the checkbox type has a checked property, but that means that input type=number has that property too... What does it do? Anything!? Or, have you ever noticed how <code>.selectionStart</code> and <code>.selectionEnd</code> actually would initially  <em>throw</em> if you tried to use them on a numeric input type?! (<a href="https://github.com/whatwg/html/pull/1006">fixed by Simon Pieters</a>).  If not, go have a watch of <a href="https://vimeo.com/144980655">Monica Dinculescu's <code>&lt;input&gt;</code> I ♡ you, but you're
-        bringing me down</a> -- a 45 minute talk about <em>just this</em>.</p>
-
-    <p>  
-      Ultimately, many of these problems stem from us accepting the illusion presented that a date picker <em>is a</em> kind of text input.
-    </p>
-
-    <figure class="captioned-image optional">
-      <img data-src="/media/10-wargames-falken.png" alt="Faulken pointing to NORAD screens">
-      <figcaption>Stephen Falken: Uh, uh, General, what you see on these screens up here is a fantasy; a computer-enhanced hallucination. Those blips are not real missiles. They're phantoms.</figcaption>
-    </figure>
-
-    <p>
-      Realistically, a date picker <em>isn't</em> a text input.  Perhaps at an HTTP level, or even a database level, it's just a value - but controls are about how to <em>populate</em> values, and that's quite a different thing. It's not an <em>is-a</em> relationship:  A date picker is a
-      completely different complex control with potentially lots of complex interactions: Different things
-      it needs to communicate, lots of sub-iteractions to manage, and so on.
-    </p>
-
-    <p>All of this is why you might hear people suggest "LSP" or <a href="https://en.wikipedia.org/wiki/Composition_over_inheritance">"Favor composition over inheritance"</a> as a better alternative.</p>
-
-    <section class="sectioning">
-      <h4 class="contextual-heading">Acceptable Losses?</h4>
-      <p>This is exacerbated by the fact that at the end of the day, developers are left with some pretty unappealing choices: Something is going to be sacrificed.</p>
-
-      <p>
-        Color pickers provide a great example of how this plays out in practice: Will developers building the sorts of tools that use a color picker allow a simple input field as the fallback until <em>every browser</em> ships something acceptable?  Seems like not much of a choice really.
-      </p>
-
-      <p>
-        Sadly the story for 'polyfilling' an element also still isn't great: It's really just 'replacing it with something else entirely'.
-        So, at the end of the day, you've got to go and find something that is a good quality stand in anyway.  Finally, since literally <em>everything your code relies on understanding the DOM</em>, and that stand in will have entirely <em>different</em> DOM, you now have two entirely different interactive trees to worry about. Yikes.
-      </p>
-
-      <p>
-        Further, this situation isn't necessarily short lived, historically.  The reality is that lacking universal support can be the case for a long time: Native
-        support for
-        <code>&lt;input type="color"&gt;</code> was added to the last major
-        browser... <em>Checks notes...</em> <strong>last year</strong>.
-      </p>
-
-      <p>
-        Even after all of that... Guess what? It still isn't <em>acceptable</em>
-        for a lot of people because it isn't styleable -- and in fact, it has entirely different UI and features everywhere. While this <em>can</em> occasionally be very useful on some kinds of devices, it makes things like providing helpful documentation hard.  Worse, even the native ones weren't super keyboard accessible either.
-      </p>
-
-      <p>
-        So... That's a lot of barriers and disincentives.
-
-      </p>
-
-      <p>
-        Conversely, a custom solution can solve all of these problems <em>now</em>... So it shouldn't actually be surprising that developers often
-        choose a custom solution: There are no 'acceptable losses' for developers here - all of the choices are somehow bad.
-      </p>
-    </section>
-
-    <section class="sectioning">
-      <h4 class="contextual-heading">Learn, dammit.</h4>
-      <p>
-        Now, let's talk about how we get out of this mess. 
-      </p>
-      <p>
-        You'll be happy to know that there <em>are</em> efforts to both learn and
-        improve existing native interactive elements. If you haven't seen Greg
-        Whitworth and Nicole Sullivan's talk
-        <a href="https://www.youtube.com/watch?v=ZFvPLrKZywA">HTML Isn't Done</a> from
-        Chrome Dev Summit last year, I would highly recommend it (below).
-      </p>
-    <figure class="captioned-image optional">
-      <iframe width="560" height="315" src="https://www.youtube.com/embed/ZFvPLrKZywA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
-    </figure>
-
-    <p>
-      There's also been a heck of a lot of work to make it possible for authors to
-      define their own interactive elements that work just like the native ones. The
-      idea is to empower developers to explore the space and try to help
-      find the really sweet spots that strike all of the right balances.
-    </p>
-
-    <p>
-      It's worth pointing out <em>why</em> this is useful - it's not just an
-      academic exercise that is trying to push responsibility to developers. It's
-      important because the truth is: <em>We don't actually know how</em>. We
-      need to be able to throw lots of things at the wall and see what sticks.
-      The trouble is, currently (historically) failure is <em>really</em> slow and
-      <em>really</em> expensive -- and even our most educated 'guesses' at
-      improvement are still just that: Guesses. We haven't proved we have this
-      figured out yet.
-        </p>
-
-    <figure class="captioned-image optional">
-      <img data-src="/media/wopr.jpeg" alt="WOPR">
-      <figcaption>We need something like the WOPR for playing out possible answers without doing harm: failing, and learning - that's what the custom elements stuff is all about.</figcaption>
-    </figure>
- 
-
-    <section class="sectioning">
-      <h5 class="contextual-heading" id="different"><pre class="wargames">Shall we play a (different) game?</pre></h5>
-
-    <p>
-      Ok, but hold on.... Let's talk about <em>non-form related interactive controls</em> now.  Realistically, we've come up with really only 1 strictly generic non-form-related UI control in 30 years: <code>&lt;details&gt;</code>.  That "other" one in my intial list.  Wow... And we've had that done for like 10 years, right?  Let's see, it's been supported universally since... <em>checks notes...</em>
-      <strong>Jan 14, <em>2020</em></strong>. Waaaaat?</p>
-
-    <p>But... Again, it has most of the same kinds of general problems. In the most
-      recent HTTP Almanac data, it was the 102nd most used HTML element... Can you
-      even <em>name</em> 101 other HTML elements?  It has styling problems.  It's misunderstood.  It was hard to polyfill well without just creating other problems.
-    </p>
-
-    <p>So... This is terrible.</p>
- 
-    <p>
-      Our continued problems in this space are part of the reason there is hesitancy
-      to take up entirely <em>new</em> things... Like, tabs.
-    </p>
-
-    <p>
-      Back in 2015, I managed to get a number of people in Web standards (especially
-      a11y) interested in working on a possible new element proposal for HTML which
-      would have given not only the tabset but some other things as
-      well. Determined not to be doomed by the same sorts of stylability
-      problems, we set out to define things that would become shadow parts and
-      themes and custom properties and so on.
-    </p>
-
-    <p>
-      But, in many ways, it wasn't great. Recently, this has got me to thinking:
-      What if this isn't even the right game we're playing? What if for
-      <em>some</em> elements at least - non-form associated ones - the right lesson to take away is that this is an unnecessary exercise in futility?
-    </p>
-
-    <p>
-      Maybe we need a <em>different</em> kind of experiment: One that just says
-      "Strange game. The only winning move is not to play".
-    </p>
-    </section>
-
-    <section class="sectioning">
-      <h5 class="contextual-heading" id="chess"><pre class="wargames">How about a nice game of chess?</pre></h5>
-    <p>
-      So, here's the basic idea: What if we just created a resilient pattern
-      focused on mainly <em>function</em> and <em>meaning</em> -- and
-      <em>hardly at all on the UI aspect</em>. What if instead of inventing complex
-      new ways to strike the balance of preventing authors from styling too much, we
-      mostly just acknowledged the fact that they want to, and... let them.
-    </p>
-
-    <p>
-      What if, like with <code>&lt;video&gt;</code> you could kind of just take
-      control of the UI, but... maybe without throwing it away entirely.
-    </p>
-
-    <p>
-      I spoke with Greg Whitworth about this, who has been investigating how to improve the existing controls on the Web (see also <a href="https://gwhitworth.com/blog/2019/10/can-we-please-style-select/">Can we please style select?</a>.  
-    </p>
-
-    <p>
-      In fact, he completely agreed with the overall premise and went on to described how...</p>
-
-    <blockquote>
-      The core mission of Open UI, a new W3C community group, is to document the anatomies, behaviors and states of components and controls from across frameworks. By doing this, we can ensure that the key pieces that folks don't want to re-create, they don't have to. We've got a few different ideas that are beginning to take shape but changes like this are like peeling an onion. <em>If it's a new control/component then it would be a bit more straight forward but the most painful controls we've found have been on the web since the 90s.</em> So we'll be gathering telemetry and ensuring that any modifications we ultimately propose are web compatible.
-    </blockquote>
-
-    <p>
-      In our conversation we discussed how things like tabs seem like an interesting target where this kind of thing
-      might just work really well. The particular shape of the tabs problem lends
-      itself, I think, to easily trying something completely different and entirely without past baggage.</p>
-
-    <p> 
-      So, in that light 
-      <a href="https://panel-set.glitch.me/reciepe.html">here's a demo/link to just such an experiment</a> which gives us... <em>tabs!</em> - and which we think has some nice qualities:
-    </p> 
-
-    <ul>
-      <li>
-        It is a declarative <em>decorator</em> over otherwise good but
-        non-interactive semantics. That means there's no miss of differing
-        interaction issues here caused by complex inheritance. It's <em>composition</em>.
-      </li>
-      <li>
-        It doesn't change your light DOM, and it <em>barely</em> uses Shadow DOM.
-        There's no "two trees" problem, and there's not secrets or new
-        challenges. Go ahead, use CSS and JavaScript.
-      </li>
-      <li>
-        It adds the functionality: roving focus, keyboard handling, accessibility stuff and a simple container for you. That's it, really.
-      </li>
-      <li>
-        If you really <em>want</em> to opt in to some simple 'default styles' and like the 'minor tweaksonly' approach, it has an attribute that enables 'native' look and feel, with a bit less flexibility, but which might be enough for some people.  It just starts with the assumption that that's not the case.
-      </li> 
-    </ul>
-
-    <p>So... that's it. It could for sure use more work, but WDYT? Would you try it out?  Let us know your thoughts?  Such experiments will be useful in informing work and directions for efforts like Open-UI and possible future standards.</p>
-
-    <p>Will it help?  To be honest, I don't know, but maybe the right way to learn involves trying something really different, and I'm open to anything...</p>
-
-     <figure class="captioned-image optional">
-      <iframe width="560" height="315" src="https://www.youtube.com/embed/7FogV4Qv8p8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
-    </figure>
+<p>More simply: Despite a lot of work, and huge investments, people still gravitate toward custom implementations. That's not good for anybody.</p>
+<p><em>Why are native form controls hard?</em></p>
+<p>Well... So many reasons, but to start with, the one that they could really do without is that they got off to a tricky start by design.</p>
+<section class="sectioning"><h3 class="h-"><pre>&lt;input type="WOPR"&gt;</pre></h3>
+<p><em>Most</em> of the form-related controls are created based on <code>&lt;input type-"..."&gt;</code>. You've probably heard someone suggest that this is great because in cases where it isn't supported, simply providing the text field is fine. However, this is incomplete and we've been paying the price for it for a long time.</p>
+<pre class="wargames">&gt; People sometimes make... mistakes.</pre>
+<p>Did you ever notice how the JavaScript API surface of input works differently based on the type? If the type is number and you type gibberish that looks remotely 'potentially numbery' like '12312e314124', then <code>.value</code> will be '' (empty string). Or, the checkbox type has a checked property, but that means that input type=number has that property too... What does it do? Anything!? Or, have you ever noticed how <code>.selectionStart</code> and <code>.selectionEnd</code> actually would initially <em>throw</em> if you tried to use them on a numeric input type?! (<a href="https://github.com/whatwg/html/pull/1006">fixed by Simon Pieters</a>). If not, go have a watch of <a href="https://vimeo.com/144980655">Monica Dinculescu's <code>&lt;input&gt;</code> I ♡ you, but you're bringing me down</a> -- a 45 minute talk about <em>just this</em>.</p>
+<p>Ultimately, many of these problems stem from us accepting the illusion presented that a date picker <em>is a</em> kind of text input.</p>
+<figure class="captioned-image p-transparent optional">
+  <img data-src="/media/10-wargames-falken.png" alt="Faulken pointing to NORAD screens">
+  <figcaption>Stephen Falken: Uh, uh, General, what you see on these screens up here is a fantasy; a computer-enhanced hallucination. Those blips are not real missiles. They're phantoms.</figcaption>
+</figure>
+<p>Realistically, a date picker <em>isn't</em> a text input. Perhaps at an HTTP level, or even a database level, it's just a value - but controls are about how to <em>populate</em> values, and that's quite a different thing. It's not an <em>is-a</em> relationship: A date picker is a completely different complex control with potentially lots of complex interactions: Different things it needs to communicate, lots of sub-iteractions to manage, and so on.</p>
+<p>All of this is why you might hear people suggest "LSP" or <a href="https://en.wikipedia.org/wiki/Composition_over_inheritance">"Favor composition over inheritance"</a> as a better alternative.</p>
+<section class="sectioning"><h4 class="h-">Acceptable Losses?</h4>
+<p>This is exacerbated by the fact that at the end of the day, developers are left with some pretty unappealing choices: Something is going to be sacrificed.</p>
+<p>Color pickers provide a great example of how this plays out in practice: Will developers building the sorts of tools that use a color picker allow a simple input field as the fallback until <em>every browser</em> ships something acceptable? Seems like not much of a choice really.</p>
+<p>Sadly the story for 'polyfilling' an element also still isn't great: It's really just 'replacing it with something else entirely'. So, at the end of the day, you've got to go and find something that is a good quality stand in anyway. Finally, since literally <em>everything your code relies on understanding the DOM</em>, and that stand in will have entirely <em>different</em> DOM, you now have two entirely different interactive trees to worry about. Yikes.</p>
+<p>Further, this situation isn't necessarily short lived, historically. The reality is that lacking universal support can be the case for a long time: Native support for <code>&lt;input type="color"&gt;</code> was added to the last major browser... <em>Checks notes...</em> <strong>last year</strong>.</p>
+<p>Even after all of that... Guess what? It still isn't <em>acceptable</em> for a lot of people because it isn't styleable -- and in fact, it has entirely different UI and features everywhere. While this <em>can</em> occasionally be very useful on some kinds of devices, it makes things like providing helpful documentation hard. Worse, even the native ones weren't super keyboard accessible either.</p>
+<p>So... That's a lot of barriers and disincentives.</p>
+<p>Conversely, a custom solution can solve all of these problems <em>now</em>... So it shouldn't actually be surprising that developers often choose a custom solution: There are no 'acceptable losses' for developers here - all of the choices are somehow bad.</p>
+</section><section class="sectioning"><h4 class="h-">Learn, dammit.</h4>
+<p>Now, let's talk about how we get out of this mess.</p>
+<p>You'll be happy to know that there <em>are</em> efforts to both learn and improve existing native interactive elements. If you haven't seen Greg Whitworth and Nicole Sullivan's talk <a href="https://www.youtube.com/watch?v=ZFvPLrKZywA">HTML Isn't Done</a> from Chrome Dev Summit last year, I would highly recommend it (below).</p>
+<figure class="captioned-image p-transparent optional">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/ZFvPLrKZywA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+</figure>
+<p>There's also been a heck of a lot of work to make it possible for authors to define their own interactive elements that work just like the native ones. The idea is to empower developers to explore the space and try to help find the really sweet spots that strike all of the right balances.</p>
+<p>It's worth pointing out <em>why</em> this is useful - it's not just an academic exercise that is trying to push responsibility to developers. It's important because the truth is: <em>We don't actually know how</em>. We need to be able to throw lots of things at the wall and see what sticks. The trouble is, currently (historically) failure is <em>really</em> slow and <em>really</em> expensive -- and even our most educated 'guesses' at improvement are still just that: Guesses. We haven't proved we have this figured out yet.</p>
+<figure class="captioned-image p-transparent optional">
+  <img data-src="/media/wopr.jpeg" alt="WOPR">
+  <figcaption>We need something like the WOPR for playing out possible answers without doing harm: failing, and learning - that's what the custom elements stuff is all about.</figcaption>
+</figure>
+<section class="sectioning">
+  <h5 class="h-" id="different">
+    <pre class="wargames">Shall we play a (different) game?</pre>
+  </h5>
+<p>Ok, but hold on.... Let's talk about <em>non-form related interactive controls</em> now. Realistically, we've come up with really only 1 strictly generic non-form-related UI control in 30 years: <code>&lt;details&gt;</code>. That "other" one in my intial list. Wow... And we've had that done for like 10 years, right? Let's see, it's been supported universally since... <em>checks notes...</em> <strong>Jan 14, <em>2020</em></strong>. Waaaaat?</p>
+<p>But... Again, it has most of the same kinds of general problems. In the most recent HTTP Almanac data, it was the 102nd most used HTML element... Can you even <em>name</em> 101 other HTML elements? It has styling problems. It's misunderstood. It was hard to polyfill well without just creating other problems.</p>
+<p>So... This is terrible.</p>
+<p>Our continued problems in this space are part of the reason there is hesitancy to take up entirely <em>new</em> things... Like, tabs.</p>
+<p>Back in 2015, I managed to get a number of people in Web standards (especially a11y) interested in working on a possible new element proposal for HTML which would have given not only the tabset but some other things as well. Determined not to be doomed by the same sorts of stylability problems, we set out to define things that would become shadow parts and themes and custom properties and so on.</p>
+<p>But, in many ways, it wasn't great. Recently, this has got me to thinking: What if this isn't even the right game we're playing? What if for <em>some</em> elements at least - non-form associated ones - the right lesson to take away is that this is an unnecessary exercise in futility?</p>
+<p>Maybe we need a <em>different</em> kind of experiment: One that just says "Strange game. The only winning move is not to play".</p>
 </section>
-
+<section class="sectioning">
+  <h5 class="h-" id="chess">
+    <pre class="wargames">How about a nice game of chess?</pre>
+  </h5>
+<p>So, here's the basic idea: What if we just created a resilient pattern focused on mainly <em>function</em> and <em>meaning</em> -- and <em>hardly at all on the UI aspect</em>. What if instead of inventing complex new ways to strike the balance of preventing authors from styling too much, we mostly just acknowledged the fact that they want to, and... let them.</p>
+<p>What if, like with <code>&lt;video&gt;</code> you could kind of just take control of the UI, but... maybe without throwing it away entirely.</p>
+<p>I spoke with Greg Whitworth about this, who has been investigating how to improve the existing controls on the Web (see also <a href="https://gwhitworth.com/blog/2019/10/can-we-please-style-select/">Can we please style select?</a>.</p>
+<p>In fact, he completely agreed with the overall premise and went on to described how...</p>
+<blockquote>
+  The core mission of Open UI, a new W3C community group, is to document the anatomies, behaviors and states of components and controls from across frameworks. By doing this, we can ensure that the key pieces that folks don't want to re-create, they don't have to. We've got a few different ideas that are beginning to take shape but changes like this are like peeling an onion. <em>If it's a new control/component then it would be a bit more straight forward but the most painful controls we've found have been on the web since the 90s.</em> So we'll be gathering telemetry and ensuring that any modifications we ultimately propose are web compatible.
+</blockquote>
+<p>In our conversation we discussed how things like tabs seem like an interesting target where this kind of thing might just work really well. The particular shape of the tabs problem lends itself, I think, to easily trying something completely different and entirely without past baggage.</p>
+<p>So, in that light <a href="https://panel-set.glitch.me/reciepe.html">here's a demo/link to just such an experiment</a> which gives us... <em>tabs!</em> - and which we think has some nice qualities:</p>
+<ul>
+<li>It is a declarative <em>decorator</em> over otherwise good but non-interactive semantics. That means there's no miss of differing interaction issues here caused by complex inheritance. It's <em>composition</em>.</li>
+<li>It doesn't change your light DOM, and it <em>barely</em> uses Shadow DOM. There's no "two trees" problem, and there's not secrets or new challenges. Go ahead, use CSS and JavaScript.</li>
+<li>It adds the functionality: roving focus, keyboard handling, accessibility stuff and a simple container for you. That's it, really.</li>
+<li>If you really <em>want</em> to opt in to some simple 'default styles' and like the 'minor tweaksonly' approach, it has an attribute that enables 'native' look and feel, with a bit less flexibility, but which might be enough for some people. It just starts with the assumption that that's not the case.</li>
+</ul>
+<p>So... that's it. It could for sure use more work, but WDYT? Would you try it out? Let us know your thoughts? Such experiments will be useful in informing work and directions for efforts like Open-UI and possible future standards.</p>
+<p>Will it help? To be honest, I don't know, but maybe the right way to learn involves trying something really different, and I'm open to anything...</p>
+<figure class="captioned-image p-transparent optional">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/7FogV4Qv8p8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+</figure>
+</section>
 </section></section></section></article></main>
  
-   
+  </body> 
   <script>
     //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
     class MediaAffordancesElement extends HTMLElement {
@@ -1309,5 +1390,4 @@ To win the game.</pre>
 
     })
   </script>
-
-</body></html>
+</html>
