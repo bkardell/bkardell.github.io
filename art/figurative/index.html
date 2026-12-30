@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="view-transition" content="same-origin">
+    <title>Portraits and figures | Brian Kardell</title>
+    <style>/*!
+ * Web Fonts from Fontspring.com
+ *
+ * All OpenType features and all extended glyphs have been removed.
+ * Fully installable fonts can be purchased at https://www.fontspring.com
+ *
+ * The fonts included in this stylesheet are subject to the End User License you purchased
+ * from Fontspring. The fonts are protected under domestic and international trademark and 
+ * copyright law. You are prohibited from modifying, reverse engineering, duplicating, or
+ * distributing this font software.
+ *
+ * (c) 2010-2023 Fontspring
+ *
+ *
+ *
+ *
+ * The fonts included are copyrighted by the vendor listed below.
+ *
+ * Vendor:      Horizon Type
+ * License URL: https://www.fontspring.com/licenses/horizon-type/webfont
+ *
+ *
+ */
+
+/* Colors follow the reader's light or dark setting. A post with colors of its own stays
+   light (data-color-scheme="light" on <html>, see lib/posts.js). */
+:root {
+    color-scheme: light dark;
+    --page-bg: light-dark(rgb(249, 246, 246), #1d1c20);
+    --text: light-dark(black, #e6e3df);
+    --heading: light-dark(black, #f4f1ec);
+    --link: light-dark(#0000ee, #8fb3ff);
+    --link-visited: light-dark(#551a8b, #c9a2ff);
+    --sidebar-from: light-dark(#c7cccc, #2b2e33);
+    --sidebar-to: light-dark(#dde0e8, #34373f);
+    --panel: light-dark(#eaeaea, #2a292e);
+    --quote-bg: light-dark(#f9f9f9, #26252a);
+    --quote-mark: light-dark(#ccc, #5a5860);
+    --tag-esc: light-dark(maroon, #ff9a8f);
+    --note-bg: light-dark(rgba(255,255,0,0.24), rgba(255,225,0,0.13));
+    --accent: rgba(123,115,209,0.35);
+    --heading-accent: light-dark(#398486, #5fb3b5);
+    --heading-accent-text: light-dark(white, #10201f);
+    --table-rule: light-dark(#c4c8cf, #4a4d55);
+    --table-stripe: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04));
+    /* Behind images, so transparent diagrams stay readable in dark mode. */
+    --image-backing: light-dark(transparent, #f4f2ee);
+}
+:root[data-color-scheme="light"] { color-scheme: light; }
+
+a:link { color: var(--link); }
+a:visited { color: var(--link-visited); }
+main img:not(.profile) { background-color: var(--image-backing); }
+
+@font-face {
+    font-family: 'acherus_militant_1_-_light.otf';
+    src: url('/acherus_militant_1_-_light.otf-webfont.woff2') format('woff2'),
+         url('/acherus_militant_1_-_light.otf-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+
+.captioned-image {
+    background-color: var(--panel);
+    display: block;
+    overflow: hidden;
+    padding: 1rem;
+    text-align: center;
+    font-style: italic;
+}
+
+.captioned-image.p-attached {
+    width: 40%;
+    display: inline-block;
+    margin: 0 1rem 2rem 1rem;
+}
+
+section > .captioned-image.p-attached {
+    margin-top: 1.5rem; /* correct for heading size*/
+}
+
+ pre { overflow-x: auto }
+
+.captioned-image.p-attached.p-attached-left {
+    float: left;
+}
+
+.captioned-image.p-attached.p-attached-right {
+    float: right;
+}
+
+.captioned-image.p-attached + * + * {
+    clear: both;
+    margin-top: 2rem;
+}
+
+
+.captioned-image img, .captioned-image video {
+    display: block;
+    max-width: 100%;
+    
+    margin: 0 auto 1em auto;
+}
+.source {
+    font-style: italic;
+}
+body {
+    display: grid;
+    grid-template-columns: 25rem auto;
+    font-size: 1.1rem;
+    font-family: 'acherus_militant_1_-_light.otf';
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.625;
+    margin: 0;
+    background-color: var(--page-bg);
+    color: var(--text);
+}
+h1 { margin: 0.5rem; }
+code-format {
+    border-left: 0.5rem solid var(--accent);
+    display: block;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+h- {
+    display: block;
+    margin-top: 2rem;
+}
+
+/* Headings: each level gets its own treatment, not just a slightly smaller size, so
+   deep outlines stay easy to follow. Level 2 is underlined with a thick accent bar, level 3
+   is accent-colored, and levels 4 and 5 are underlined so the small ones still read as
+   headings. Tab labels on the home page are left alone. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
+h1, [aria-level="1"] {
+    font-size: 1.75rem;
+}
+
+main :is(h2, [aria-level="2"]):not(spicy-sections > *) {
+    font-size: 1.6rem;
+    width: fit-content;
+}
+main :is(h2, [aria-level="2"]):not(spicy-sections > *)::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+    border-radius: 1px;
+    background: var(--heading-accent);
+}
+
+main :is(h3, [aria-level="3"]):not(spicy-sections > *) {
+    font-size: 1.4rem;
+    color: var(--heading-accent);
+}
+
+main :is(h4, [aria-level="4"]) {
+    /* Capitals, not small caps: this font's small caps come out tiny. */
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px solid var(--heading-accent);
+}
+
+main :is(h5, h6, [aria-level="5"], [aria-level="6"]) {
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    width: fit-content;
+    border-bottom: 1px dashed var(--heading-accent);
+}
+
+/* Tables: accent header row, striped body, rounded box. */
+main table {
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--table-rule);
+}
+main th, main td {
+    padding: 0.35rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+main th {
+    background: var(--heading-accent);
+    color: var(--heading-accent-text);
+}
+main td {
+    border-top: 1px solid var(--table-rule);
+}
+main tbody tr:nth-child(even) {
+    background: var(--table-stripe);
+}
+
+.posted-on {
+    font-style: italic;
+    font-size: 1rem; 
+    text-align: right;
+    margin-bottom: 1rem;
+}
+
+ul, li {
+    margin: 0.5rem;
+    text-align: left;
+}
+
+.authorinfo {
+    height: 100%;
+    padding-top: 1rem;
+    padding-right: 0;
+    background-color: var(--sidebar-to);
+    display: block;
+    background-image: linear-gradient(to right, var(--sidebar-from), var(--sidebar-to));
+    border-right-width: 1px;
+    border-right-style: dotted;
+}
+
+.tagline {
+    font-style: italic;
+    text-align: center;
+}
+ 
+[tag-esc] {
+    color: var(--tag-esc);
+    font-family: Courier, "Lucida Console", monospace;
+}
+
+[tag-esc]::before {
+    content: '<';
+}
+
+[tag-esc]::after {
+    content: '>';
+}
+
+main {
+    min-width: 50%;
+    width: 80%;
+    padding: 1rem;
+}
+header .title {
+    background-color: var(--accent);
+    padding: 0.3rem;
+    padding-left: 0.25rem;
+    font-weight: bolder;
+    font-size: 1rem;
+    border-left: 1rem solid #999298;
+}
+
+header .profile {
+    width: 50%;
+    margin: 1rem 25%;
+}
+
+header .title + nav {
+    font-size: 0.9rem;
+}
+
+header .blurb {
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 1.5em;
+}
+header .name {
+    text-align: center;
+    font-size: xx-large;
+}
+.segue {
+    font-style: italic;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* Wide screens: the sidebar is always open, with no toggle. */
+@media (min-width: 801px) {
+    #aboutMeToggle {
+        display: none;
+    }
+    .authorinfo::details-content {
+        content-visibility: visible;
+    }
+}
+
+
+:where(pre:has(code[class*="language"])) {
+    display: block;
+    background-color: black; 
+    color: white;
+    padding: 0.5rem;
+}
+
+code[class*="language"] {
+    min-width: fit-content;
+}
+
+spicy-sections:not([affordance]) > h2 {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+main article { max-width: 100em; margin: auto; }
+/* this needs rethinking, it wants a selector like 'not flow content' */
+article>*:not(h-,a), section>*:not(h-,a) {
+    margin-left: 0.45rem;
+}
+
+blockquote {
+  font-family: serif;
+  background: var(--quote-bg);
+  border-left: 10px solid var(--quote-mark);
+  margin: 1.5em 10px;
+  padding: 0.5em 10px;
+}
+blockquote:before {
+  color: var(--quote-mark);
+  content: open-quote;
+  font-size: 2em;
+  line-height: 0.1em;
+  margin-right: 0.25em;
+  vertical-align: -0.4em;
+}
+
+blockquote:after {
+  color: var(--quote-mark);
+  content: close-quote;
+  font-size: 2em;
+  line-height: 0.1em;
+  margin-left: 0.25em;
+  vertical-align: -0.4em;
+}
+ 
+
+@media (max-width: 800px){
+    body {
+        grid-template-columns: 1fr;
+    }
+    .authorinfo {
+        height: auto;
+        border-bottom: 1px solid #afafff;
+        padding-top:  0;
+    } 
+
+    main { width: 95%; margin: 0 auto;}
+
+    .captioned-image.p-attached {
+        width: 100%;
+        margin: 1rem 0;
+    }
+
+    .captioned-image.p-attached.p-attached-left,
+    .captioned-image.p-attached.p-attached-right {
+        float: none;
+    }
+
+    #aboutMeToggle {
+        cursor: pointer;
+        background-color: #675e5e;
+        color: white;
+        padding: 0.25rem;
+        padding-left: 0.5rem;
+        border-left: 1rem solid black;
+    }
+
+    header li { display: inline; margin-left: -0.5em; }
+    header .blurb li::after { content: '; '; }
+    header  nav li {
+        display: inline-block;
+        margin-left: 0.35rem;
+        margin-right: 0.35rem;
+    }
+    header .title {
+        width: 100%;
+    }
+    /* Photo beside the name and tagline, so the open panel is shorter. */
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    header > :not(.name, .profile, .tagline) { grid-column: 1 / -1; }
+    header .profile {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin: 0.75rem 0 0 1rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    header .name, header .tagline { text-align: left; align-self: end; }
+    header .name { font-size: x-large; }
+    header .tagline { align-self: start; }
+    header .blurb { text-align: left; margin: 0.75rem 1rem; }
+    header .blurb ul { padding: 0; margin: 0; }
+    header .blurb li { margin: 0; }
+    header .blurb li::after { content: ';'; }
+    header .blurb li:last-child::after { content: none; }
+    header nav ul { padding-left: 0.65rem; }
+    main li .source { display: block; }
+
+} 
+
+/* Slide the author information open and closed on narrow screens. Browsers without
+   ::details-content or interpolate-size just open it instantly. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .authorinfo { interpolate-size: allow-keywords; }
+    .authorinfo::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .authorinfo[open]::details-content { block-size: auto; }
+}
+
+spicy-sections {
+    --const-mq-affordances:
+      [screen and (min-width: 600px) ] collapse |
+      [screen and (min-width: 801px) ] tab-bar
+    ;
+    display: block;
+}
+
+
+/* The script's own arrow is a black image, which disappears in dark mode. */
+spicy-sections > [affordance*="collapse"]::before {
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* Collapsible lists on the home page. */
+.disclosure {
+    margin: 1.5rem 0 1.5rem 2rem;
+}
+.disclosure > summary {
+    cursor: pointer;
+}
+.disclosure > summary::marker {
+    color: var(--heading-accent);
+    font-size: 1.4rem;
+}
+.disclosure > summary > :is(h2, h3) {
+    display: inline;
+}
+
+[role="tab"] {
+    margin-right:  1.5rem;
+}
+
+.note {
+    background-color: var(--note-bg);
+    padding: 1rem;
+    font-style: italic;
+}
+.note::before {
+    content: 'Note';
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+
+/* Shared by posts that used to carry their own copies. */
+
+/* Inline code that isn't highlighted. */
+:not(pre) > code:not([class*="language-"]) {
+    color: var(--tag-esc);
+    background-color: light-dark(#f7f3d5c2, rgba(255, 230, 150, 0.08));
+    padding: 0.1rem 0.4rem;
+    border: 1px dotted light-dark(#6b1c6d, #9a7a9c);
+    border-radius: 0.2rem;
+}
+
+/* Speech and voice posts: spoken output and quoted spec text. */
+.output {
+    margin-left: 1rem;
+    font-family: "Courier New", Courier, monospace;
+}
+pre code.output {
+    font-size: 0.7rem;
+    border-left: 1px dotted gray;
+    padding-left: 1rem;
+    display: block;
+}
+.spec-quote {
+    display: block;
+    margin: 1rem;
+}
+.terminal {
+    color: white;
+    background: #254525;
+    display: block;
+    padding: 1rem;
+    min-width: fit-content;
+}
+
+/* Figures: images never overflow, and a chart can have its data in a <details>. */
+figure:has(> details) > details {
+    margin-left: 2rem;
+}
+figure:has(> details) > details > div > * {
+    margin: auto;
+}
+figure > img {
+    max-width: 100%;
+    height: auto;
+}
+figure:has(> details) > img {
+    width: 100%;
+}
+
+dt {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.twitter-tweet {
+    margin: 1rem auto;
+}
+
+/* One caption style for every figure (was copied into 2019-Wrap, cars, OffscreenCanvas, 927) */
+figcaption { font-style: italic; font-size: 0.8em; } /* 0.8 of the body text, so 16px */
+
+/* Captioned images without the panel behind them (Crisis, Tao-Of-The-Extensible-Web, StrangeGame, Off-With-Their-Heads) */
+.captioned-image.p-transparent { background-color: transparent; }
+
+/* Tables whose headers and cells are centered (WPT-Dashboard) */
+main table.p-centered :is(th, td) { text-align: center; }
+
+/* Side notes (first used in TheWalrus) */
+.sidenote {
+    background-color: light-dark(rgba(153, 145, 209, 0.42), rgba(153, 145, 209, 0.25));
+    padding: 1rem;
+    font-style: italic;
+}
+.sidenote::before {
+    content: "Side Note";
+    font-size: 0.8rem;
+    background-color: black;
+    color: white;
+    padding: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Sections start below any floated captioned image (was in Tao, StrangeGame, Off-With-Their-Heads) */
+main section { clear: both; }
+
+/* Screenplay-style dialogue quotes (Math, Math-II) */
+blockquote.p-dialogue {
+    font-family: serif;
+    background: light-dark(white, #26252a);
+    border-left: none;
+    margin-block: 1.5em;
+    margin-right: 10%; /* the left margin comes from the article layout rule */
+    padding: 0.5em 10px;
+}
+
+/* Compact DOM tree lists (known-knowns) */
+.domTree { font-size: smaller; }
+.domTree li, .domTree ul { margin-left: 0; list-style: none; padding-left: 0.775rem; }
+
+/* Embedded videos: keep fixed-size embeds inside the column, and a 16:9 wrapper (OpenPrioritization) */
+main iframe { max-width: 100%; }
+.video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
+.video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+</style>
+    <style>
+      .gallery { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 1.5rem 0; padding: 0; }
+      /* Every picture keeps its own shape: width follows its proportions, so rows line up uncropped. */
+      .gallery li { flex: var(--ratio) 1 calc(var(--ratio) * 9rem); max-width: calc(var(--ratio) * 15rem); margin: 0; }
+      .gallery.sections { display: grid; grid-template-columns: 1fr 1fr; max-width: 40rem; }
+      .gallery.sections li { max-width: none; }
+      .gallery img { display: block; width: 100%; height: auto; }
+      .gallery a { display: block; }
+      .gallery .meta { font-size: 1rem; margin-top: 0.35rem; }
+      .piece > img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin: 1rem 0; }
+      .facts { font-size: 1rem; font-style: italic; }
+      .pager { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; }
+      @media (max-width: 800px) {
+        .gallery li { flex-basis: calc(var(--ratio) * 7rem); max-width: 100%; }
+      }
+
+      /* main.css makes main 95% wide plus padding, which is wider than a phone screen. */
+      @media (max-width: 800px) { main { box-sizing: border-box; width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <h2 class="sr-only">Author Information</h2>
+<!-- Collapsed on narrow screens. On wide ones main.css hides the summary and always shows the
+     contents; the script below does that in browsers without ::details-content. -->
+<details class="authorinfo">
+<summary id="aboutMeToggle">Author Information</summary>
+  
+<header>
+    <div class="name">
+        Brian Kardell
+    </div>
+    <img class="profile" src="/profile.jpg" alt="">
+    <div class="tagline"><a href="/">Betterifying the Web</a></div>
+    <div class="blurb">
+        <ul>
+            <li>Web standards &amp; advocacy at <a href="https://www.igalia.com/">Igalia</a></li>
+            <li>Host of <a href="https://www.igalia.com/chats/">Igalia Chats</a></li>
+            <li>W3C <a href="https://tag.w3.org/">TAG</a> member</li>
+            <li>Co-chair, <a href="https://www.w3.org/groups/wg/math/">Math Working Group</a></li>
+            <li><a href="https://extensiblewebmanifesto.org/">Extensible Web Manifesto</a> co-author</li>
+            <li><a href="/art/">Art</a>, Science &amp; History Lover</li>
+        </ul>
+    </div>
+    <div class="title">Follow Me On...</div>
+    <nav>
+        <ul>
+            <li><a rel="me" href="https://briankardell.wordpress.com">Wordpress</a></li>
+            <li><a rel="me" href="https://medium.com/@briankardell">Medium</a></li>
+            <li><a rel="me" href="https://twitter.com/briankardell">Twitter</a></li>
+            <li><a rel="me" href="https://github.com/bkardell/">Github</a></li>
+            <li><a rel="me" href="https://toot.cafe/@bkardell">Mastodon</a></li>
+            <li><a rel="me" href="https://bsky.app/profile/bkardell.com">Bluesky</a></li>
+            <li><a rel="me" href="https://codepen.io/bkardell">Codepen</a></li>
+            <li><a rel="me" href="https://www.linkedin.com/in/brian-kardell-08a4264">LinkedIn</a></li>
+            <li><a rel="me" href="https://www.instagram.com/kardellbrian">Instagram (for
+art)</a></li>
+            <li><a rel="me" href="http://fineartamerica.com/profiles/brian-kardell?">Fine Art
+America (art for sale)</a></li>
+        </ul>
+    </nav>
+</header> 
+</details>
+<script>
+  if (!CSS.supports("selector(::details-content)")) {
+    const authorInfo = document.querySelector("details.authorinfo");
+    const wide = matchMedia("(min-width: 801px)");
+    const sync = () => { if (wide.matches) authorInfo.open = true; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+</script>
+<script>
+  /*
+    You're probably wondering "Do I need to write this?""
+    "Is this part of it?"  No... If you're interested tho - 
+    Custom elements have a FOUC/PE gap 
+    (see https://github.com/whatwg/html/issues/6231).
+    This is a slightly better experience: It 
+    will be hidden _if JS is enabled_, and 
+    will be shown as it is defined, 
+    or after 1 sec, whichever is first.
+  */
+  let ss = document.createElement("style");
+
+  ss.innerHTML = `html:not(.lldelay) :not(:defined) { visibility: hidden; }`;
+  document.head.appendChild(ss);
+
+  setTimeout(() => {
+    document.documentElement.classList.add("lldelay");
+  }, 1000);
+</script>
+    <main>
+      <h1>Portraits and figures</h1>
+<p class="segue">Paintings of people, mostly in oils.</p><ul class="gallery">
+  <li style="--ratio: 0.9926470588235294">
+    <a href="/art/figurative/2018-07-04.html"><img src="/art/images/figurative/small/2018-07-04.webp" alt="Oil painting of a red-haired woman in a dark jacket against bright pink" width="1080" height="1088"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 1.2980769230769231">
+    <a href="/art/figurative/2021-03-25.html"><img src="/art/images/figurative/small/2021-03-25.webp" alt="Oil painting of a red-haired woman in a loose linen shirt, looking over her shoulder" width="1080" height="832"></a>
+    <div class="meta"><span>Oil, 2021</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2024-05-27.html"><img src="/art/images/figurative/small/2024-05-27.webp" alt="Oil painting of a woman in profile with orange hair pinned up, against green" width="1440" height="1440"></a>
+    <div class="meta"><span>Oil, 2024</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-09-07.html"><img src="/art/images/figurative/small/2017-09-07.webp" alt="Oil painting of a woman in a blue dress with her chin raised and a hand at her neck" width="1080" height="1350"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2024-02-12.html"><img src="/art/images/figurative/small/2024-02-12.webp" alt="Oil painting of a woman&#39;s face in brown and grey, on bare pine" width="1440" height="1440"></a>
+    <div class="meta"><span>Oil, 2024</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-09-12.html"><img src="/art/images/figurative/small/2017-09-12.webp" alt="Oil painting of a woman with piercing eyes in a black fur collar" width="1080" height="1350"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.7506944444444444">
+    <a href="/art/figurative/2026-02-25.html"><img src="/art/images/figurative/small/2026-02-25.webp" alt="Oil painting of a dark-haired woman looking back over her bare shoulder, against peach" width="1081" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2026</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2020-02-14.html"><img src="/art/images/figurative/small/2020-02-14.webp" alt="Oil painting of a fair-haired woman in profile with a hand behind her head, against pink" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2019-04-18.html"><img src="/art/images/figurative/small/2019-04-18.webp" alt="Oil painting of a woman in profile in a white blouse, against pale purple" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2018-06-16.html"><img src="/art/images/figurative/small/2018-06-16.webp" alt="Oil painting of a woman in a yellow top, against bands of blue and pink" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 1.2272727272727273">
+    <a href="/art/figurative/2017-09-08.html"><img src="/art/images/figurative/small/2017-09-08.webp" alt="Oil painting of a woman in profile wearing a dark headscarf" width="1080" height="880" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.7994078460399704">
+    <a href="/art/figurative/2018-03-08.html"><img src="/art/images/figurative/small/2018-03-08.webp" alt="Oil painting of a woman with bright red hair, looking to one side" width="1080" height="1351" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2020-02-16.html"><img src="/art/images/figurative/small/2020-02-16.webp" alt="Oil painting of a woman holding a pale cloth to her chest, a hand at her face" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 0.7923611111111111">
+    <a href="/art/figurative/2022-05-27.html"><img src="/art/images/figurative/small/2022-05-27.webp" alt="Oil painting of a woman in a pale dress standing in the dark" width="1141" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2022</span></div>
+  </li>
+  <li style="--ratio: 0.75">
+    <a href="/art/figurative/2026-12-05.html"><img src="/art/images/figurative/small/2026-12-05.webp" alt="Oil painting of a long-nosed older face in profile, against purple" width="1080" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2026</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2026-06-07.html"><img src="/art/images/figurative/small/2026-06-07.webp" alt="Oil painting of a woman with very long red hair, facing forward" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2026</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2024-11-20.html"><img src="/art/images/figurative/small/2024-11-20.webp" alt="Oil painting of a woman&#39;s face with streaks of pink and turquoise" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2024</span></div>
+  </li>
+  <li style="--ratio: 1.254355400696864">
+    <a href="/art/figurative/2024-05-03.html"><img src="/art/images/figurative/small/2024-05-03.webp" alt="Oil painting of a shadowed woman in a camisole, in dark browns" width="1440" height="1148" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2024</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2022-01-19.html"><img src="/art/images/figurative/small/2022-01-19.webp" alt="Oil painting of a woman in a blue shirt with her arms raised to her hair" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2022</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2026-12-01.html"><img src="/art/images/figurative/small/2026-12-01.webp" alt="Oil painting of a woman in profile in a white dress, her dark hair pinned up, against grey" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2026</span></div>
+  </li>
+  <li style="--ratio: 1.3300492610837438">
+    <a href="/art/figurative/2017-08-05.html"><img src="/art/images/figurative/small/2017-08-05.webp" alt="Painting of a woman&#39;s face turned away from the light, in loose amber strokes" width="1080" height="812" loading="lazy"></a>
+    <div class="meta"><span>Painting, 2017</span></div>
+  </li>
+  <li style="--ratio: 1.269090909090909">
+    <a href="/art/figurative/2018-01-08.html"><img src="/art/images/figurative/small/2018-01-08.webp" alt="Oil painting of a woman lying back on a bed in pale blue-green light" width="698" height="550" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2021-07-22.html"><img src="/art/images/figurative/small/2021-07-22.webp" alt="Oil painting of a woman leaning over her outstretched arm, her shoulder bare" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2021</span></div>
+  </li>
+  <li style="--ratio: 0.9294320137693631">
+    <a href="/art/figurative/2018-05-20.html"><img src="/art/images/figurative/small/2018-05-20.webp" alt="Oil painting of a dark-haired woman with her head bowed, against green" width="1080" height="1162" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 0.6568848758465011">
+    <a href="/art/figurative/2021-01-17.html"><img src="/art/images/figurative/small/2021-01-17.webp" alt="Oil painting of a seated woman hugging her knees, in dark turquoise" width="582" height="886" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2021</span></div>
+  </li>
+  <li style="--ratio: 0.9953917050691244">
+    <a href="/art/figurative/2018-07-01.html"><img src="/art/images/figurative/small/2018-07-01.webp" alt="Oil painting of a woman lying back on white fur under purple light" width="1080" height="1085" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 1.3705583756345177">
+    <a href="/art/figurative/2018-03-26.html"><img src="/art/images/figurative/small/2018-03-26.webp" alt="Oil painting of a red-haired woman resting her chin near her shoulder" width="1080" height="788" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2020-11-08.html"><img src="/art/images/figurative/small/2020-11-08.webp" alt="Oil painting of a woman in profile with her eyes closed, in front of dark leaves" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 0.7994078460399704">
+    <a href="/art/figurative/2017-08-26.html"><img src="/art/images/figurative/small/2017-08-26.webp" alt="Oil painting of a long-haired woman in a red dress, in blue night light" width="1080" height="1351" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2016-07-06.html"><img src="/art/images/figurative/small/2016-07-06.webp" alt="Oil painting of a red-haired woman in profile with a flower crown, against a starry blue" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2016</span></div>
+  </li>
+  <li style="--ratio: 0.9881061299176578">
+    <a href="/art/figurative/2022-09-10.html"><img src="/art/images/figurative/small/2022-09-10.webp" alt="Oil painting of a woman with short dark curls emerging from deep blue-green" width="1080" height="1093" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2022</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2018-11-27.html"><img src="/art/images/figurative/small/2018-11-27.webp" alt="Oil painting of a woman with pinned-up auburn hair and drop earrings, looking down" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 0.996309963099631">
+    <a href="/art/figurative/2018-05-19.html"><img src="/art/images/figurative/small/2018-05-19.webp" alt="Oil painting of a long-haired woman with a blue-tinted face" width="1080" height="1084" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 0.4677871148459384">
+    <a href="/art/figurative/2016-10-23.html"><img src="/art/images/figurative/small/2016-10-23.webp" alt="Oil painting of a blindfolded woman raising a set of scales and holding a sword" width="501" height="1071" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2016</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2024-02-12-2.html"><img src="/art/images/figurative/small/2024-02-12-2.webp" alt="Painting of a man in a straw hat, his face in shadow" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Painting, 2024</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2018-07-22.html"><img src="/art/images/figurative/small/2018-07-22.webp" alt="Oil painting of a silhouetted woman with outstretched arms and a hula hoop at sunset" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2016-10-24.html"><img src="/art/images/figurative/small/2016-10-24.webp" alt="Oil painting of a long-haired woman in front of autumn leaves" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2016</span></div>
+  </li>
+  <li style="--ratio: 0.8005930318754633">
+    <a href="/art/figurative/2016-10-27.html"><img src="/art/images/figurative/small/2016-10-27.webp" alt="Oil painting of a woman in a white dress fixing her hair beside a lily pond" width="1080" height="1349" loading="lazy"></a>
+    <div class="meta"><span>Oil, about 1999</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2020-06-27.html"><img src="/art/images/figurative/small/2020-06-27.webp" alt="Oil painting of a woman in a white dress looking back over her bare shoulder, against pale blue" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 0.7659722222222223">
+    <a href="/art/figurative/2026-10-17.html"><img src="/art/images/figurative/small/2026-10-17.webp" alt="Oil painting of a curly-haired woman in a patterned headscarf, looking down" width="1103" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2026</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2023-10-22.html"><img src="/art/images/figurative/small/2023-10-22.webp" alt="Oil painting of a woman with orange hair and shadowed eyes, against blue" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2023</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2023-01-28.html"><img src="/art/images/figurative/small/2023-01-28.webp" alt="Oil painting of a long-haired seated woman in black, against gold" width="1152" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2023</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2020-04-11.html"><img src="/art/images/figurative/small/2020-04-11.webp" alt="Oil painting of a woman in a yellow dress seated in the dark, looking over her shoulder" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 0.7493055555555556">
+    <a href="/art/figurative/2026-10-12.html"><img src="/art/images/figurative/small/2026-10-12.webp" alt="Oil painting of a woman in a blue dress with loosely tied hair" width="1079" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2026</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2026-12-29.html"><img src="/art/images/figurative/small/2026-12-29.webp" alt="Oil painting of a red-haired woman resting her cheek on her hand" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2026</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-09-14.html"><img src="/art/images/figurative/small/2017-09-14.webp" alt="Painting of a woman with a sweep of brown hair over one eye" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Painting, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.972972972972973">
+    <a href="/art/figurative/2016-11-04.html"><img src="/art/images/figurative/small/2016-11-04.webp" alt="Oil painting of a bearded man in warm side light" width="1080" height="1110" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2015</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2022-09-04.html"><img src="/art/images/figurative/small/2022-09-04.webp" alt="Oil painting of a red-haired woman with lowered eyes, against teal" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2022</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2020-01-02.html"><img src="/art/images/figurative/small/2020-01-02.webp" alt="Oil painting of a dark-haired woman in profile looking down, nearly black and white" width="1152" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2026-09-16.html"><img src="/art/images/figurative/small/2026-09-16.webp" alt="Oil painting of a woman in profile in pale lilac and gold" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2026</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2018-09-14.html"><img src="/art/images/figurative/small/2018-09-14.webp" alt="Oil painting of a woman tilting her head, in shades of green" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 0.8544303797468354">
+    <a href="/art/figurative/2019-12-16.html"><img src="/art/images/figurative/small/2019-12-16.webp" alt="Oil painting of a barely visible woman with her head bowed, in dark browns" width="1080" height="1264" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2016-11-24.html"><img src="/art/images/figurative/small/2016-11-24.webp" alt="Oil painting of a girl in a white dress casting a long blue shadow" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2016</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-07-20.html"><img src="/art/images/figurative/small/2017-07-20.webp" alt="Oil painting of a woman resting among a tangle of leaves" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 1990s</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2024-01-14.html"><img src="/art/images/figurative/small/2024-01-14.webp" alt="Oil painting of a dark-haired woman facing forward in a black dress with pale trim" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2024</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2018-02-21.html"><img src="/art/images/figurative/small/2018-02-21.webp" alt="Oil painting of a woman&#39;s face, half in shadow, on white" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2019-07-22.html"><img src="/art/images/figurative/small/2019-07-22.webp" alt="Oil painting of a woman with short red hair, against bright blue" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-09-05.html"><img src="/art/images/figurative/small/2017-09-05.webp" alt="Oil painting of a woman with green eyes and piled-up red hair" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2021-03-26.html"><img src="/art/images/figurative/small/2021-03-26.webp" alt="Oil painting of a woman in a yellow dress with her hands on her head" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2021</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2017-04-01.html"><img src="/art/images/figurative/small/2017-04-01.webp" alt="Oil painting of a woman in profile under a wide straw sunhat" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.8114199849737039">
+    <a href="/art/figurative/2017-07-30.html"><img src="/art/images/figurative/small/2017-07-30.webp" alt="Oil painting of a young woman with red hair and goggles pushed up on her head" width="1080" height="1331" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-07-20-2.html"><img src="/art/images/figurative/small/2017-07-20-2.webp" alt="Painting of a blonde woman in a long black coat, on a paint-stained shirt" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Painting, 1990s</span></div>
+  </li>
+  <li style="--ratio: 1.2529002320185614">
+    <a href="/art/figurative/2018-07-20.html"><img src="/art/images/figurative/small/2018-07-20.webp" alt="Oil painting of a sleeping toddler beside a bowl of flowers, in warm reds" width="1080" height="862" loading="lazy"></a>
+    <div class="meta"><span>Oil, undated early work</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2025-10-23.html"><img src="/art/images/figurative/small/2025-10-23.webp" alt="Oil painting of a red-haired woman in a yellow camisole, her chin raised" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2025</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2018-02-27.html"><img src="/art/images/figurative/small/2018-02-27.webp" alt="Oil painting of a woman with long red hair in a white shirt, against pink" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2026-05-27.html"><img src="/art/images/figurative/small/2026-05-27.webp" alt="Oil painting of a woman with dangling earrings and a black collar, chin raised" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2026</span></div>
+  </li>
+  <li style="--ratio: 0.7994078460399704">
+    <a href="/art/figurative/2017-02-23.html"><img src="/art/images/figurative/small/2017-02-23.webp" alt="Oil painting of a woman with pinned-up hair in front of a white fence" width="1080" height="1351" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2020-04-20.html"><img src="/art/images/figurative/small/2020-04-20.webp" alt="Oil painting of a young person in profile with pink hair, a daisy and a blue wrap" width="720" height="900" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2025-01-31.html"><img src="/art/images/figurative/small/2025-01-31.webp" alt="Painting of a woman seen from behind in a strappy top, holding out her skirt" width="1152" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Painting, 2025</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2019-12-15.html"><img src="/art/images/figurative/small/2019-12-15.webp" alt="Oil painting of a seated woman hugging her knees, in greys and turquoise" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2018-06-12.html"><img src="/art/images/figurative/small/2018-06-12.webp" alt="Oil painting of a woman with long black hair and a strongly lit face" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-12-29.html"><img src="/art/images/figurative/small/2017-12-29.webp" alt="Oil painting of a woman with long red hair, looking down" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 1.3559322033898304">
+    <a href="/art/figurative/2025-03-06.html"><img src="/art/images/figurative/small/2025-03-06.webp" alt="Oil painting of a reclining nude, in pinks and greens" width="1440" height="1062" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2025</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2020-02-23.html"><img src="/art/images/figurative/small/2020-02-23.webp" alt="Oil painting of a woman with a high bun and lowered eyes, against a pale glow" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2016-10-22.html"><img src="/art/images/figurative/small/2016-10-22.webp" alt="Painting of a woman with a flower crown bending to pick flowers" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Painting, about 1999</span></div>
+  </li>
+  <li style="--ratio: 0.7994078460399704">
+    <a href="/art/figurative/2021-03-28.html"><img src="/art/images/figurative/small/2021-03-28.webp" alt="Oil painting of a woman in a straw hat, cream blouse and gloves" width="1080" height="1351" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2016, reworked 2021</span></div>
+  </li>
+  <li style="--ratio: 1.3449564134495642">
+    <a href="/art/figurative/2017-12-12.html"><img src="/art/images/figurative/small/2017-12-12.webp" alt="Oil painting of Wonder Woman crouching behind her shield" width="1080" height="803" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2018-02-18.html"><img src="/art/images/figurative/small/2018-02-18.webp" alt="Oil painting of a dark-haired woman in an off-the-shoulder black top" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 0.9872029250457038">
+    <a href="/art/figurative/2018-05-25.html"><img src="/art/images/figurative/small/2018-05-25.webp" alt="Oil painting of a seated woman lifting her hair, in front of a round gold mirror" width="1080" height="1094" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2020-02-09.html"><img src="/art/images/figurative/small/2020-02-09.webp" alt="Oil painting of a woman in a lace dress with one arm raised, in deep pinks" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2025-02-05.html"><img src="/art/images/figurative/small/2025-02-05.webp" alt="Oil painting of a seated nude in profile with red hair and long legs" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2025</span></div>
+  </li>
+  <li style="--ratio: 0.5208728652751423">
+    <a href="/art/figurative/2021-08-18.html"><img src="/art/images/figurative/small/2021-08-18.webp" alt="Oil painting of a woman with short red hair in a dripping red shirt" width="549" height="1054" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2021</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2024-01-06.html"><img src="/art/images/figurative/small/2024-01-06.webp" alt="Painting of a woman in a black slip dress, looking down to one side" width="1152" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Painting, 2024</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2017-11-25.html"><img src="/art/images/figurative/small/2017-11-25.webp" alt="Oil painting of a woman with a cloud of deep blue hair" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2023-12-30.html"><img src="/art/images/figurative/small/2023-12-30.webp" alt="Oil painting of a cowboy in a hat and jacket at sunset" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2023</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2026-10-03.html"><img src="/art/images/figurative/small/2026-10-03.webp" alt="Oil painting of a red-haired woman wrapped in a white cloth" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2026</span></div>
+  </li>
+  <li style="--ratio: 1.1920529801324504">
+    <a href="/art/figurative/2019-12-23.html"><img src="/art/images/figurative/small/2019-12-23.webp" alt="Oil painting of a woman in profile with short fair hair, by a yellow window" width="1440" height="1208" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 1.245674740484429">
+    <a href="/art/figurative/2017-06-28.html"><img src="/art/images/figurative/small/2017-06-28.webp" alt="Oil painting of a young woman in a headscarf, against orange" width="1080" height="867" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2016-11-04-2.html"><img src="/art/images/figurative/small/2016-11-04-2.webp" alt="Oil painting of a woman in profile looking down, against blue-grey" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2016</span></div>
+  </li>
+  <li style="--ratio: 0.9782608695652174">
+    <a href="/art/figurative/2018-01-26.html"><img src="/art/images/figurative/small/2018-01-26.webp" alt="Oil painting of a red-haired woman in an off-the-shoulder top, in strong light" width="1080" height="1104" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2016-11-06.html"><img src="/art/images/figurative/small/2016-11-06.webp" alt="Oil painting of Death from The Sandman, in blue, with an ankh necklace" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2016</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2020-04-18.html"><img src="/art/images/figurative/small/2020-04-18.webp" alt="Oil painting of a ballet dancer bending to tie her shoe" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-12-16.html"><img src="/art/images/figurative/small/2017-12-16.webp" alt="Painting of a woman&#39;s face in palette knife strokes, against orange" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Painting, 2017</span></div>
+  </li>
+  <li style="--ratio: 1.2485549132947977">
+    <a href="/art/figurative/2017-09-22.html"><img src="/art/images/figurative/small/2017-09-22.webp" alt="Oil painting of a woman lying on her side with her arm framing her face" width="1080" height="865" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 1.3219094247246022">
+    <a href="/art/figurative/2018-01-01.html"><img src="/art/images/figurative/small/2018-01-01.webp" alt="Oil painting of a woman with her head thrown back in a burst of flame" width="1080" height="817" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 1.3122721749696233">
+    <a href="/art/figurative/2020-07-30.html"><img src="/art/images/figurative/small/2020-07-30.webp" alt="Oil painting of a winged figure in front of a tall blue window" width="1080" height="823" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2017-01-14.html"><img src="/art/images/figurative/small/2017-01-14.webp" alt="Oil painting of a white-bearded man in long robes" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-03-01.html"><img src="/art/images/figurative/small/2017-03-01.webp" alt="Oil painting of a dark-haired woman glancing to one side" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.817562452687358">
+    <a href="/art/figurative/2017-12-07.html"><img src="/art/images/figurative/small/2017-12-07.webp" alt="Acrylic painting of a young man with curly hair and light eyes" width="1080" height="1321" loading="lazy"></a>
+    <div class="meta"><span>Acrylic, 2017</span></div>
+  </li>
+  <li style="--ratio: 1.3653603034134008">
+    <a href="/art/figurative/2016-11-03.html"><img src="/art/images/figurative/small/2016-11-03.webp" alt="Oil painting of a rider on a brown horse at the edge of a wood" width="1080" height="791" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2015</span></div>
+  </li>
+  <li style="--ratio: 0.7994078460399704">
+    <a href="/art/figurative/2020-04-12.html"><img src="/art/images/figurative/small/2020-04-12.webp" alt="Oil painting of a woman in a white blouse with her head bowed, in soft pinks" width="1080" height="1351" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-12-19.html"><img src="/art/images/figurative/small/2017-12-19.webp" alt="Oil painting of a dark-haired woman facing forward" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.9391304347826087">
+    <a href="/art/figurative/2018-05-23.html"><img src="/art/images/figurative/small/2018-05-23.webp" alt="Oil painting of a long-haired woman with one side of her face in deep shadow" width="1080" height="1150" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2020-05-14.html"><img src="/art/images/figurative/small/2020-05-14.webp" alt="Oil painting of a seated woman with very long wind-blown hair" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 1.021759697256386">
+    <a href="/art/figurative/2018-04-24.html"><img src="/art/images/figurative/small/2018-04-24.webp" alt="Oil painting of a woman with long red hair and an intense look" width="1080" height="1057" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2018</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2019-09-07.html"><img src="/art/images/figurative/small/2019-09-07.webp" alt="Oil painting of a seated woman seen from behind, in dark turquoise" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-12-15.html"><img src="/art/images/figurative/small/2017-12-15.webp" alt="Oil painting of a woman with short dark hair and a raised eyebrow, against purple" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.8138658628485306">
+    <a href="/art/figurative/2017-02-08.html"><img src="/art/images/figurative/small/2017-02-08.webp" alt="Oil painting of a young woman with short auburn hair, in yellows and greens" width="1080" height="1327" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2020-03-29.html"><img src="/art/images/figurative/small/2020-03-29.webp" alt="Oil painting of a curly-haired woman half in shadow, against pale blue" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2020-02-20.html"><img src="/art/images/figurative/small/2020-02-20.webp" alt="Oil painting of a long-haired woman in deep purple" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 0.9490333919156415">
+    <a href="/art/figurative/2019-09-23.html"><img src="/art/images/figurative/small/2019-09-23.webp" alt="Oil painting of a person with short curly hair and closed eyes" width="1080" height="1138" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2019-02-21.html"><img src="/art/images/figurative/small/2019-02-21.webp" alt="Oil painting of a woman with long, strongly backlit hair, in orange and red" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 0.8524072612470402">
+    <a href="/art/figurative/2019-09-26.html"><img src="/art/images/figurative/small/2019-09-26.webp" alt="Oil painting of a woman in profile with pinned-up hair and bare shoulders" width="1080" height="1267" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2019-04-06.html"><img src="/art/images/figurative/small/2019-04-06.webp" alt="Oil painting of a woman looking over her shoulder, all in red" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 0.7994078460399704">
+    <a href="/art/figurative/2022-01-12.html"><img src="/art/images/figurative/small/2022-01-12.webp" alt="Oil painting of a dark-haired woman with pink flowers in her hair" width="1080" height="1351" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2022</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2019-04-02.html"><img src="/art/images/figurative/small/2019-04-02.webp" alt="Oil painting of a nude woman with her hands in her hair, in orange and violet" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2019</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2017-12-30.html"><img src="/art/images/figurative/small/2017-12-30.webp" alt="Oil painting of a woman seated in profile, in blues and rust" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.8006944444444445">
+    <a href="/art/figurative/2020-01-30.html"><img src="/art/images/figurative/small/2020-01-30.webp" alt="Oil painting of a woman&#39;s face emerging from dark, scraped paint" width="1153" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2019-07-11.html"><img src="/art/images/figurative/small/2019-07-11.webp" alt="Painting of a woman with long brown hair in a dark red top" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Painting, 2019</span></div>
+  </li>
+  <li style="--ratio: 1.5417558886509637">
+    <a href="/art/figurative/2018-10-05.html"><img src="/art/images/figurative/small/2018-10-05.webp" alt="Oil painting of a mother holding a sleeping newborn" width="720" height="467" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2015</span></div>
+  </li>
+  <li style="--ratio: 0.8005930318754633">
+    <a href="/art/figurative/2018-07-18.html"><img src="/art/images/figurative/small/2018-07-18.webp" alt="Mixed media painting of a seated woman in a full red skirt, against black and red" width="1080" height="1349" loading="lazy"></a>
+    <div class="meta"><span>Mixed media, 2018</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2017-12-01.html"><img src="/art/images/figurative/small/2017-12-01.webp" alt="Acrylic painting of a woman with long black hair and lowered eyes" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Acrylic, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.7994078460399704">
+    <a href="/art/figurative/2016-12-29.html"><img src="/art/images/figurative/small/2016-12-29.webp" alt="Oil painting of a woman in profile in violet, against orange" width="1080" height="1351" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2016</span></div>
+  </li>
+  <li style="--ratio: 0.8">
+    <a href="/art/figurative/2017-03-10.html"><img src="/art/images/figurative/small/2017-03-10.webp" alt="Oil painting of a woman in a hooded top, her face in strong light" width="1080" height="1350" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2022-01-02.html"><img src="/art/images/figurative/small/2022-01-02.webp" alt="Oil painting of a faint figure with flowers in her hair, on gold" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2022</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2020-04-22.html"><img src="/art/images/figurative/small/2020-04-22.webp" alt="Oil painting of a red-haired woman in a white bonnet, in an Art Nouveau frame" width="1080" height="1080" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2020</span></div>
+  </li>
+  <li style="--ratio: 1.2148481439820022">
+    <a href="/art/figurative/2017-12-08.html"><img src="/art/images/figurative/small/2017-12-08.webp" alt="Acrylic painting of a person with lowered eyes, in thin washes of paint" width="1080" height="889" loading="lazy"></a>
+    <div class="meta"><span>Acrylic, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.8544303797468354">
+    <a href="/art/figurative/2017-03-06.html"><img src="/art/images/figurative/small/2017-03-06.webp" alt="Oil painting of a man in a blue plaid shirt, looking down" width="1080" height="1264" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2017</span></div>
+  </li>
+  <li style="--ratio: 0.7992895204262878">
+    <a href="/art/figurative/2016-10-17.html"><img src="/art/images/figurative/small/2016-10-17.webp" alt="Charcoal and oil painting of a long-haired woman with a hard stare" width="900" height="1126" loading="lazy"></a>
+    <div class="meta"><span>Charcoal and oil, 2016</span></div>
+  </li>
+  <li style="--ratio: 1.255813953488372">
+    <a href="/art/figurative/2016-10-17-2.html"><img src="/art/images/figurative/small/2016-10-17-2.webp" alt="Oil painting of Harley Quinn with pigtails, looking up to one side" width="1080" height="860" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2016</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2025-02-26.html"><img src="/art/images/figurative/small/2025-02-26.webp" alt="Painting of a torso of a standing woman with raised arms" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Painting, 2025</span></div>
+  </li>
+  <li style="--ratio: 1">
+    <a href="/art/figurative/2025-02-26-2.html"><img src="/art/images/figurative/small/2025-02-26-2.webp" alt="Painting of a torso of a woman stretching to one side" width="1440" height="1440" loading="lazy"></a>
+    <div class="meta"><span>Painting, 2025</span></div>
+  </li>
+  <li style="--ratio: 1.3349814585908528">
+    <a href="/art/figurative/2021-01-09.html"><img src="/art/images/figurative/small/2021-01-09.webp" alt="Oil painting of a dark figure against thick strokes of orange and gold" width="1080" height="809" loading="lazy"></a>
+    <div class="meta"><span>Oil, 2021</span></div>
+  </li>
+</ul>
+
+<p><a href="/art/other-paintings/">Landscapes, still lifes and animals</a></p>
+<p><a href="/art/">All art</a></p>
+
+    </main>
+    <script>
+    //import { MediaAffordancesElement } from "./MediaAffordancesElement.js";
+    class MediaAffordancesElement extends HTMLElement {
+      constructor() {
+        super();
+        // todo: this should be a private field
+        this.__matching = new Set()
+        this.mqls = [];
+        this.observers = [];
+
+        this.supportedAffordances = new Set();
+      }
+
+      observeAffordanceChange(cb) {
+        this.observers.push(cb);
+      }
+
+      notifyChange() {
+        let intersection = new Set();
+        for (let elem of this.__matching) {
+          if (this.supportedAffordances.has(elem)) {
+            intersection.add(elem);
+          }
+        }
+
+        if (this.__matching.size > 0) {
+          this.setAttribute("mq-matched", [...this.__matching].join(" "));
+        } else {
+          this.removeAttribute("mq-matched");
+        }
+        let arr =  [...intersection]
+        let affordance = arr[arr.length - 1];
+        if (affordance) {
+          this.setAttribute("affordance", affordance);
+        } else {
+          this.removeAttribute("affordance");
+        }
+        this.observers.forEach(cb => {
+          cb(intersection, this.__matching);
+        });
+      }
+
+      static get observedAttributes() {
+        return ["mq-affordances"];
+      }
+
+      connectedCallback() {
+        let newValue = getComputedStyle(this).getPropertyValue(
+          "--const-mq-affordances"
+        );
+        this.connectListeners(newValue);
+      }
+
+      connectListeners(newValue = "") {
+        if (newValue.trim().length === 0) {
+          return;
+        }
+        
+        newValue.split("|").forEach(segment => {
+          let mq = segment.trim().match(/\[([^\]]*)/)[1];
+          let names = segment
+            .replace(`[${mq}]`, "")
+            .trim()
+            .split(" ");
+          let mql = window.matchMedia(mq);
+          let mqh = evt => {
+            names.forEach(name => {
+              this.__matching[mql.matches ? "add" : "delete"](name);
+            });
+
+            this.notifyChange();
+          };
+          mqh();
+          mql.addEventListener("change", mqh);
+          this.mqls.push(mql);
+        }, this);
+      }
+
+      attributeChangedCallback(name, oldValue, newValue) {
+        this.connectListeners(newValue);
+      }
+    }
+
+    //-----------------------------------------------------
+
+    (function() {
+      let lastUId = 0;
+      let nextUId = () => {
+        return `cp${++lastUId}`;
+      };
+
+      let getLabels = regionset => {
+        return [...regionset.children].filter(el => /^H\d$/.test(el.tagName));
+      };
+
+      let getContentEls = regionset => {
+        return [...regionset.children].filter(el => !/^H\d$/.test(el.tagName));
+      };
+
+      let ensureId = el => {
+        el.id = el.id || nextUId();
+        return el.id;
+      };
+
+      let getDisclosureButton = label => {
+        return label.shadowRoot.querySelector("button");
+      };
+
+     
+      let style = document.createElement('style')
+      style.innerHTML = `
+          
+        :where(spicy-sections > [affordance*="collapse"])::before { 
+          content: ' ';
+          display: inline-block;
+          width: 0.5em;
+          height: 0.75em;
+          margin: 0 0.4em 0 0;
+          transform: rotate(90deg);
+          background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' width='10px' height='10px' viewBox='0 0 270 240' enable-background='new 0 0 270 240' xml:space='preserve'%3e%3cpolygon fill='black' points='5,235 135,10 265,235 '/%3e%3c/svg%3e ");
+          background-size: 100% 100%;
+        } 
+
+        :where(spicy-sections > [affordance*="collapse"][aria-expanded="true"])::before, 
+        :where(spicy-sections > [affordance*="collapse"][aria-expanded="true"])::after {
+          transform: rotate(180deg);
+        }
+      `
+      document.head.prepend(style)
+      
+      const template = `
+            <style>
+              :root {
+                font-size: 1rem;
+              }
+
+              :host([hidden]),
+              ::slotted([hidden]) {
+                display: none;
+              }
+              
+              ::slotted(h1),
+              ::slotted(h2),
+              ::slotted(h3),
+              ::slotted(h4),
+              ::slotted(h5),
+              ::slotted(h6) {
+                 margin-right: 1rem;
+              }
+              
+              tab-bar ::slotted([tabindex="0"]) {
+                border-bottom: 1px solid blue;
+              }
+              
+              tab-list { 
+                display: flex; 
+                overflow: hidden;
+                white-space: nowrap;
+              }
+            </style>
+            <tab-bar part="tab-bar">
+              <!-- The region/tablist should have a  label -->
+              <tab-list part="tab-list" role="tablist"
+              ><slot name="tabListSlot"></slot></tab-list>
+            </tab-bar>
+            <content part="content-panels">
+              <slot default></slot>
+            </content>
+        `;
+
+      class RegionSet extends MediaAffordancesElement {
+        __defaults;
+        __tabListEl;
+
+        // tabs and exclusive collapses should have the same affordance object?
+        __affordanceConf = {
+          collapse: {
+            // can take a condition to force, check-like
+            toggle: (label, condition) => {
+              let state =
+                typeof condition === "boolean"
+                  ? condition
+                  : !label.affordanceState.expanded;
+              let contentEl = label.nextElementSibling;
+              label.affordanceState.expanded = state;
+              label.affordanceState.nonExclusiveExpanded = state;
+              label.setAttribute("aria-expanded", state);
+              if (state) {
+                label.setAttribute("expanded", "");
+                contentEl.style.display = "block";
+              } else {
+                label.removeAttribute("expanded");
+                contentEl.style.display = "none";
+              }
+            }
+          },
+          "exclusive-collapse": {
+            // ignores condition, radio-like
+            toggle: label => {
+              let labels = getLabels(label.parentElement);
+              let siblings = labels.filter(c => c !== label);
+              let index = labels.findIndex(c => c === label);
+
+              siblings.forEach((sibLabel, i) => {
+                let relatedContent = sibLabel.nextElementSibling;
+                sibLabel.tabIndex = -1;
+                relatedContent.style.display = "none";
+                label.setAttribute("aria-expanded", "false");
+                sibLabel.affordanceState.exclusiveExpanded = false;
+              });
+              label.tabIndex = 0;
+              //nope - todo, fix/remove this?
+              label.parentElement.affordanceState.exclusiveSelection.index = index;
+              label.nextElementSibling.style.display = "block";
+              label.setAttribute("aria-expanded", "true");
+              label.affordanceState.exclusiveExpanded = true;
+              label.focus();
+            }
+          },
+          "tab-bar": {
+            // ignores condition, radio-like
+            toggle: label => {
+              let labels = getLabels(label.parentElement);
+              let siblings = labels.filter(c => c !== label);
+              let index = labels.findIndex(c => c === label);
+
+              siblings.forEach((sibLabel, i) => {
+                let relatedContent = sibLabel.nextElementSibling;
+                sibLabel.tabIndex = -1;
+                relatedContent.style.display = "none";
+                sibLabel.setAttribute("aria-selected", "false");
+                sibLabel.affordanceState.exclusiveExpanded = false;
+              });
+              label.tabIndex = 0;
+              label.parentElement.affordanceState.exclusiveSelection.index = index;
+              label.nextElementSibling.style.display = "block";
+              label.setAttribute("aria-selected", "true");
+              label.affordanceState.exclusiveExpanded = true;
+              label.focus();
+            }
+          }
+        };
+        __setSize = (labelEls, contentEls) => {
+          this.__size = Math.min(labelEls.length, contentEls.length);
+
+          if (labelEls.length !== this.__size) {
+            console.warn("mismatch in tab-set label/content pairs...");
+          }
+
+          labelEls.forEach((labelEl, i) => {
+            let contentEl = contentEls[i];
+            if (!labelEl.initialized) {
+              labelEl.initialized = true; // todo: this used to be shadow, do i need it?
+              let defs = this.__defaults.defaultActive;
+
+              // this assumes it is about collapses
+              labelEl.affordanceState = {
+                expanded: defs.includes(labelEl),
+                active: false,
+                // activate in the current mode
+                activate: () => {
+                  if (this.affordanceState.current) {
+                    this.__affordanceConf[this.affordanceState.current].toggle(
+                      labelEl
+                    );
+                  }
+                }
+              };
+
+              let defaultExclusive =
+                defs.length === 0 ? labelEls[0] : defs[defs.length - 1];
+
+              this.affordanceState.exclusiveSelection.index = labelEls.indexOf(
+                defaultExclusive
+              );
+            }
+            labelEl.setMode = mode => {
+              if (mode === "non-exclusive") {
+                let isExpanded = labelEl.affordanceState.expanded;
+                labelEl.setAttribute("affordance", "collapse");
+                labelEl.setAttribute("tabindex", "0");
+                labelEl.setAttribute("aria-controls", contentEl.id);
+                labelEl.setAttribute("role", "button");
+                labelEl.setAttribute("aria-expanded", isExpanded);
+                labelEl.nextElementSibling.style.display = isExpanded
+                  ? "block"
+                  : "none";
+              } else if (mode === "exclusive") {
+                let isExpanded =
+                  labelEls.indexOf(labelEl) ===
+                  this.affordanceState.exclusiveSelection.index;
+                labelEl.setAttribute("affordance", "collapse");
+                labelEl.setAttribute("tabindex", isExpanded ? 0 : -1);
+                labelEl.setAttribute("role", "button");
+                labelEl.setAttribute("aria-expanded", isExpanded);
+                labelEl.setAttribute("aria-controls", contentEl.id);
+                labelEl.nextElementSibling.style.display = isExpanded
+                  ? "block"
+                  : "none";
+              } else {
+                labelEl.removeAttribute("tabIndex");
+                labelEl.removeAttribute("affordance");
+                labelEl.removeAttribute("aria-expanded");
+                labelEl.removeAttribute("role");
+              }
+            };
+          });
+        };
+
+        __projectTabBar = () => {
+          this.__removeProjections();
+          getLabels(this).forEach((tabSource, i) => {
+            let selected = false,
+              tabIndex = -1,
+              display = "none";
+
+            tabSource.setMode();
+            tabSource.slot = "tabListSlot";
+            tabSource.setAttribute("role", "tab");
+            let tabId = ensureId(tabSource);
+            let contentSource = tabSource.nextElementSibling;
+            contentSource.tabIndex = 0;
+            tabSource.setAttribute("aria-controls", ensureId(contentSource));
+            contentSource.setAttribute("role", "tabpanel");
+            contentSource.setAttribute("aria-labelledby", tabSource.id);
+            if (i === this.affordanceState.exclusiveSelection.index) {
+              tabIndex = 0;
+              selected = true;
+              display = "block";
+            }
+            tabSource.setAttribute("aria-selected", selected);
+            tabSource.tabIndex = tabIndex;
+            contentSource.style.display = display;
+
+            // TODO: aria-orientation :(
+          });
+        };
+
+        __projectCollapses = exclusive => {
+          // TODO - remove projections and... ??
+          this.__removeProjections();
+          getLabels(this).forEach(label => {
+            label.setMode(exclusive ? "exclusive" : "non-exclusive");
+          });
+        };
+
+        __removeProjections = () => {
+          [...this.children].forEach(child => {
+            child.removeAttribute("slot");
+            child.removeAttribute("affordance")
+            child.removeAttribute("role");
+            child.removeAttribute("aria-selected");
+            child.removeAttribute("aria-controls");
+            child.removeAttribute("tabindex");
+            child.removeAttribute("aria-expanded")
+            child.style.display = "block";
+          });
+        };
+
+        // matching pairs
+        __size = 0;
+
+        __configure = () => {
+          ///hmmm
+
+          this.__setSize(getLabels(this), getContentEls(this));
+
+          if (this.affordanceState.current === "tab-bar") {
+            this.affordanceState.currentMode = "exclusive";
+            this.__projectTabBar();
+          } else if (this.affordanceState.current === "collapse") {
+            this.affordanceState.currentMode = "non-exclusive";
+            this.__projectCollapses();
+          } else if (this.affordanceState.current === "exclusive-collapse") {
+            this.affordanceState.currentMode = "exclusive";
+            this.__projectCollapses(true);
+          } else {
+            this.affordanceState.currentMode = undefined;
+            this.__removeProjections();
+          }
+
+          let specifiedIndex = this.activeTabIndex || 0;
+          // TODO: hmm, these are DOM changes, we could cache them
+          let labelEls = getLabels(this);
+          let contentEls = getContentEls(this);
+
+          for (let i = 0; i < this.__size; i++) {
+            let label = labelEls[i];
+            // probably add one handler that decides
+            if (!label._inited) {
+              label.addEventListener("click", evt => {
+                evt.target.affordanceState.activate();
+              });
+              label._inited = true;
+            }
+          }
+        };
+        
+        __childListObserver = new MutationObserver(mutationList => {
+          // we have to wire up new elements
+          let labelEls = getLabels(this);
+          let contentEls = getContentEls(this);
+
+          // what if there is a mismatch?
+          this.__setSize(labelEls, contentEls);
+          this.__configure();
+        });
+
+        __tabset;
+
+        affordanceState = {
+          exclusiveSelection: { index: undefined },
+          current: undefined,
+          currentMode: undefined,
+          getLabels: () => {
+            return getLabels(this);
+          }
+        };
+
+        /*
+          Wires up suppored affordances...
+        */
+        constructor() {
+          super();
+          this.supportedAffordances.add("tab-bar");
+          this.supportedAffordances.add("collapse");
+          this.supportedAffordances.add("exclusive-collapse");
+
+          this.observeAffordanceChange((matching, all) => {
+            if (!this.__defaults) {
+              this.__defaults = {
+                onMatch: this.hasAttribute("defaults-on-match"),
+                defaultActive: getLabels(this).filter(l =>
+                  l.hasAttribute("default-activate")
+                )
+              };
+            }
+            this.affordanceState.current = this.getAttribute("affordance");
+            this.__configure();
+          });
+
+          this.attachShadow({ mode: "open" });
+          this.shadowRoot.innerHTML = template;
+     
+          this.__tabListEl = this.shadowRoot.querySelector("tab-list");
+          this.addEventListener(
+            "keydown",
+            evt => {
+              let labels = getLabels(this);
+              let size = labels.length;
+              let cur = this.affordanceState.exclusiveSelection.index;
+              let prev = cur === 0 ? size - 1 : cur - 1;
+              let next = cur === size - 1 ? 0 : cur + 1;
+
+              if (
+                this.affordanceState.current === "tab-bar" ||
+                this.affordanceState.current === "exclusive-collapse"
+              ) { 
+                if (evt.keyCode == 37 || evt.keyCode == 38) {
+                  labels[prev].affordanceState.activate();
+                } else if (evt.keyCode == 39 || evt.keyCode == 40) {
+                  labels[next].affordanceState.activate();
+                }
+              } else if (evt.keyCode == 32 && this.affordanceState.current === 'collapse') {
+                evt.preventDefault()
+              }
+            },
+            false
+          );
+          this.addEventListener(
+            "keyup", 
+            evt => {
+              if (evt.keyCode == 32 && this.affordanceState.current === 'collapse') {
+                evt.target.closest('[affordance]').affordanceState.activate()
+                evt.preventDefault()
+              }
+            })
+        }
+
+        connectedCallback() {
+          super.connectedCallback();
+
+          //TODO: check whether there is a hash/handle selection
+          
+          // If you append a fragment with a pair, it should work
+          this.__childListObserver.observe(this, { childList: true });
+        }
+      }
+      customElements.define("spicy-sections", RegionSet);
+    })();
+    </script>
+  </body>
+</html>

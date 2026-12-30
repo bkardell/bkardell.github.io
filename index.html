@@ -619,7 +619,7 @@ main iframe { max-width: 100%; }
             <li>W3C <a href="https://tag.w3.org/">TAG</a> member</li>
             <li>Co-chair, <a href="https://www.w3.org/groups/wg/math/">Math Working Group</a></li>
             <li><a href="https://extensiblewebmanifesto.org/">Extensible Web Manifesto</a> co-author</li>
-            <li>Art, Science &amp; History Lover</li>
+            <li><a href="/art/">Art</a>, Science &amp; History Lover</li>
         </ul>
     </div>
     <div class="title">Follow Me On...</div>
@@ -675,7 +675,22 @@ America (art for sale)</a></li>
     		section + section {
     			margin-top: 2rem;
     			margin-bottom: 2rem;
-    		} 
+    		}
+      .gallery { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 1.5rem 0; padding: 0; }
+      /* Every picture keeps its own shape: width follows its proportions, so rows line up uncropped. */
+      .gallery li { flex: var(--ratio) 1 calc(var(--ratio) * 9rem); max-width: calc(var(--ratio) * 15rem); margin: 0; }
+      .gallery.sections { display: grid; grid-template-columns: 1fr 1fr; max-width: 40rem; }
+      .gallery.sections li { max-width: none; }
+      .gallery img { display: block; width: 100%; height: auto; }
+      .gallery a { display: block; }
+      .gallery .meta { font-size: 1rem; margin-top: 0.35rem; }
+      .piece > img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin: 1rem 0; }
+      .facts { font-size: 1rem; font-style: italic; }
+      .pager { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; }
+      @media (max-width: 800px) {
+        .gallery li { flex-basis: calc(var(--ratio) * 7rem); max-width: 100%; }
+      }
+
     	</style>
         <h- role="heading" aria-level="1">Stuff about me...</h->
         <p>
@@ -685,7 +700,7 @@ America (art for sale)</a></li>
         <p style="background-color: rgba(123,115,209,0.35);padding: 1rem;">Are you looking for my <a href="/blog/">actual blog</a> where you can see all posts with a reverse chronologial list of posts, and subscribe to the <a href="/blog/feed.rss">rss feed</a> for updates?</p>.
 
         <spicy-sections>
-          <h2 default-activate>Writings</h2>
+          <h2>Writings</h2>
           <div> 
             <p>Here are a random collection of some of my writings...</p>
             <details class="disclosure" open>
@@ -828,6 +843,17 @@ America (art for sale)</a></li>
               </li>
             </ul>
             <p>There are many more in <a href="https://www.igalia.com/chats/">all of the Igalia Chats</a>.</p>
+          </div>
+
+          <h2 default-activate>Art</h2>
+          <div>
+            <p>I also draw and paint, mostly people. Here are a few. There are more in <a href="/art/">my art section</a>.</p>
+            <ul class="gallery">
+              <li style="--ratio: 0.9926470588235294"><a href="/art/figurative/2018-07-04.html"><img src="/art/images/figurative/small/2018-07-04.webp" alt="Oil painting of a red-haired woman in a dark jacket against bright pink" width="1080" height="1088" loading="lazy"></a></li>
+              <li style="--ratio: 1"><a href="/art/drawings/2020-10-06.html"><img src="/art/images/drawings/small/2020-10-06.webp" alt="Ink drawing of a woman in profile with her hair in a loose bun" width="1080" height="1080" loading="lazy"></a></li>
+              <li style="--ratio: 1"><a href="/art/figurative/2024-05-27.html"><img src="/art/images/figurative/small/2024-05-27.webp" alt="Oil painting of a woman in profile with orange hair pinned up, against green" width="1440" height="1440" loading="lazy"></a></li>
+              <li style="--ratio: 0.8"><a href="/art/figurative/2017-09-07.html"><img src="/art/images/figurative/small/2017-09-07.webp" alt="Oil painting of a woman in a blue dress with her chin raised and a hand at her neck" width="1080" height="1350" loading="lazy"></a></li>
+            </ul>
           </div>
         </spicy-sections>
     </main>
@@ -1061,13 +1087,13 @@ America (art for sale)</a></li>
                 let relatedContent = sibLabel.nextElementSibling;
                 sibLabel.tabIndex = -1;
                 relatedContent.style.display = "none";
-                sibLabel.setAttribute("aria-expanded", "false");
+                sibLabel.setAttribute("aria-selected", "false");
                 sibLabel.affordanceState.exclusiveExpanded = false;
               });
               label.tabIndex = 0;
               label.parentElement.affordanceState.exclusiveSelection.index = index;
               label.nextElementSibling.style.display = "block";
-              label.setAttribute("aria-expanded", "true");
+              label.setAttribute("aria-selected", "true");
               label.affordanceState.exclusiveExpanded = true;
               label.focus();
             }
