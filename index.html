@@ -598,6 +598,30 @@ main iframe { max-width: 100%; }
 .video-container { position: relative; padding-bottom: 56.25%; padding-top: 30px; height: 0; overflow: hidden; }
 .video-container :is(iframe, object, embed) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 </style>
+    <style>
+  /* Going between a grid and a picture's own page, the picture grows or shrinks into place.
+     Browsers without this just change page. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+  .piece > img { view-transition-name: picture; }
+
+  /* Only one grid picture takes part. Naming all of them makes the browser capture every one,
+     which delays the start a lot. */
+  /* Leaving: the link that was clicked (Chrome 156). */
+  .gallery a:navigation-source img { view-transition-name: picture; }
+  /* Leaving in other browsers, and the Back button: the clicked link still has the focus. */
+  .gallery a:focus img { view-transition-name: picture; }
+  /* "All drawings" and the like link to the picture you came from. Often :target is set too late
+     for this, and the page just fades. */
+  .gallery:not(:has(a:focus)) li:target img { view-transition-name: picture; }
+
+  /* The fades take their length from this too. */
+  ::view-transition-group(*) { animation-duration: 0.6s; }
+  /* Previous and Next can swap a tall picture for a wide one: fit each, rather than stretch. */
+  ::view-transition-old(picture), ::view-transition-new(picture) { width: 100%; height: 100%; object-fit: contain; }
+</style>
+
   </head>
   <body>
     <h2 class="sr-only">Author Information</h2>
@@ -679,12 +703,20 @@ America (art for sale)</a></li>
       .gallery { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 1.5rem 0; padding: 0; }
       /* Every picture keeps its own shape: width follows its proportions, so rows line up uncropped. */
       .gallery li { flex: var(--ratio) 1 calc(var(--ratio) * 9rem); max-width: calc(var(--ratio) * 15rem); margin: 0; }
+      /* "All drawings" and the like go back to the picture you came from; leave some room above it. */
+      .gallery li { scroll-margin-top: 25vh; }
       .gallery.sections { display: grid; grid-template-columns: 1fr 1fr; max-width: 40rem; }
       .gallery.sections li { max-width: none; }
       .gallery img { display: block; width: 100%; height: auto; }
       .gallery a { display: block; }
       .gallery .meta { font-size: 1rem; margin-top: 0.35rem; }
-      .piece > img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin: 1rem 0; }
+      /* The width is worked out up front, so the picture has its full size before it has loaded.
+         Until then the small copy, which the grid has usually loaded already, shows behind it. */
+      .piece > img {
+        display: block; margin: 1rem 0; height: auto;
+        width: min(100%, var(--width) * 1px, 80vh * var(--ratio));
+        background: var(--small) center / 100% 100% no-repeat;
+      }
       .facts { font-size: 1rem; font-style: italic; }
       .pager { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; }
       @media (max-width: 800px) {
@@ -704,10 +736,10 @@ America (art for sale)</a></li>
           <div>
             <p>I also draw and paint, mostly people. Here are a few. There are more in <a href="/art/">my art section</a>.</p>
             <ul class="gallery">
-              <li style="--ratio: 0.9926470588235294"><a href="/art/figurative/2018-07-04.html"><img src="/art/images/figurative/small/2018-07-04.webp" alt="Oil painting of a red-haired woman in a dark jacket against bright pink" width="1080" height="1088" loading="lazy"></a></li>
-              <li style="--ratio: 1"><a href="/art/drawings/2020-10-06.html"><img src="/art/images/drawings/small/2020-10-06.webp" alt="Ink drawing of a woman in profile with her hair in a loose bun" width="1080" height="1080" loading="lazy"></a></li>
-              <li style="--ratio: 1"><a href="/art/figurative/2024-05-27.html"><img src="/art/images/figurative/small/2024-05-27.webp" alt="Oil painting of a woman in profile with orange hair pinned up, against green" width="1440" height="1440" loading="lazy"></a></li>
-              <li style="--ratio: 0.8"><a href="/art/figurative/2017-09-07.html"><img src="/art/images/figurative/small/2017-09-07.webp" alt="Oil painting of a woman in a blue dress with her chin raised and a hand at her neck" width="1080" height="1350" loading="lazy"></a></li>
+              <li style="--ratio: 0.9926470588235294"><a tabindex="0" href="/art/figurative/2018-07-04.html"><img src="/art/images/figurative/small/2018-07-04.webp" alt="Oil painting of a red-haired woman in a dark jacket against bright pink" width="1080" height="1088" loading="lazy"></a></li>
+              <li style="--ratio: 1"><a tabindex="0" href="/art/drawings/2020-10-06.html"><img src="/art/images/drawings/small/2020-10-06.webp" alt="Ink drawing of a woman in profile with her hair in a loose bun" width="1080" height="1080" loading="lazy"></a></li>
+              <li style="--ratio: 1"><a tabindex="0" href="/art/figurative/2024-05-27.html"><img src="/art/images/figurative/small/2024-05-27.webp" alt="Oil painting of a woman in profile with orange hair pinned up, against green" width="1440" height="1440" loading="lazy"></a></li>
+              <li style="--ratio: 0.8"><a tabindex="0" href="/art/figurative/2017-09-07.html"><img src="/art/images/figurative/small/2017-09-07.webp" alt="Oil painting of a woman in a blue dress with her chin raised and a hand at her neck" width="1080" height="1350" loading="lazy"></a></li>
             </ul>
           </div>
 

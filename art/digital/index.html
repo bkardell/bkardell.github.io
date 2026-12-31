@@ -604,12 +604,20 @@ main iframe { max-width: 100%; }
       .gallery { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 1.5rem 0; padding: 0; }
       /* Every picture keeps its own shape: width follows its proportions, so rows line up uncropped. */
       .gallery li { flex: var(--ratio) 1 calc(var(--ratio) * 9rem); max-width: calc(var(--ratio) * 15rem); margin: 0; }
+      /* "All drawings" and the like go back to the picture you came from; leave some room above it. */
+      .gallery li { scroll-margin-top: 25vh; }
       .gallery.sections { display: grid; grid-template-columns: 1fr 1fr; max-width: 40rem; }
       .gallery.sections li { max-width: none; }
       .gallery img { display: block; width: 100%; height: auto; }
       .gallery a { display: block; }
       .gallery .meta { font-size: 1rem; margin-top: 0.35rem; }
-      .piece > img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin: 1rem 0; }
+      /* The width is worked out up front, so the picture has its full size before it has loaded.
+         Until then the small copy, which the grid has usually loaded already, shows behind it. */
+      .piece > img {
+        display: block; margin: 1rem 0; height: auto;
+        width: min(100%, var(--width) * 1px, 80vh * var(--ratio));
+        background: var(--small) center / 100% 100% no-repeat;
+      }
       .facts { font-size: 1rem; font-style: italic; }
       .pager { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; }
       @media (max-width: 800px) {
@@ -619,6 +627,30 @@ main iframe { max-width: 100%; }
       /* main.css makes main 95% wide plus padding, which is wider than a phone screen. */
       @media (max-width: 800px) { main { box-sizing: border-box; width: 100%; } }
     </style>
+    <style>
+  /* Going between a grid and a picture's own page, the picture grows or shrinks into place.
+     Browsers without this just change page. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+  .piece > img { view-transition-name: picture; }
+
+  /* Only one grid picture takes part. Naming all of them makes the browser capture every one,
+     which delays the start a lot. */
+  /* Leaving: the link that was clicked (Chrome 156). */
+  .gallery a:navigation-source img { view-transition-name: picture; }
+  /* Leaving in other browsers, and the Back button: the clicked link still has the focus. */
+  .gallery a:focus img { view-transition-name: picture; }
+  /* "All drawings" and the like link to the picture you came from. Often :target is set too late
+     for this, and the page just fades. */
+  .gallery:not(:has(a:focus)) li:target img { view-transition-name: picture; }
+
+  /* The fades take their length from this too. */
+  ::view-transition-group(*) { animation-duration: 0.6s; }
+  /* Previous and Next can swap a tall picture for a wide one: fit each, rather than stretch. */
+  ::view-transition-old(picture), ::view-transition-new(picture) { width: 100%; height: 100%; object-fit: contain; }
+</style>
+
   </head>
   <body>
     <h2 class="sr-only">Author Information</h2>
@@ -694,172 +726,172 @@ America (art for sale)</a></li>
     <main>
       <h1>Digital paintings</h1>
 <p class="segue">Painted on a tablet, and at least once on a phone.</p><ul class="gallery">
-  <li style="--ratio: 0.8591885441527446">
-    <a href="/art/digital/2016-07-17.html"><img src="/art/images/digital/small/2016-07-17.webp" alt="Digital painting of Malcolm X in glasses and a dark suit" width="1080" height="1257"></a>
+  <li id="p2016-07-17" style="--ratio: 0.8591885441527446">
+    <a tabindex="0" href="/art/digital/2016-07-17.html"><img src="/art/images/digital/small/2016-07-17.webp" alt="Digital painting of Malcolm X in glasses and a dark suit" width="1080" height="1257"></a>
     <div class="meta"><span>Digital, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-10-02.html"><img src="/art/images/digital/small/2018-10-02.webp" alt="Digital painting of a woman in profile with wind-blown hair and an earring" width="1003" height="1003"></a>
+  <li id="p2018-10-02" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-10-02.html"><img src="/art/images/digital/small/2018-10-02.webp" alt="Digital painting of a woman in profile with wind-blown hair and an earring" width="1003" height="1003"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2016-06-02.html"><img src="/art/images/digital/small/2016-06-02.webp" alt="Digital painting of a woman in profile with a loose strand of hair and a bare shoulder" width="1080" height="1080"></a>
+  <li id="p2016-06-02" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2016-06-02.html"><img src="/art/images/digital/small/2016-06-02.webp" alt="Digital painting of a woman in profile with a loose strand of hair and a bare shoulder" width="1080" height="1080"></a>
     <div class="meta"><span>Digital, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2016-04-10.html"><img src="/art/images/digital/small/2016-04-10.webp" alt="Digital painting of Black Widow, half her face hidden by dark red hair" width="800" height="800"></a>
+  <li id="p2016-04-10" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2016-04-10.html"><img src="/art/images/digital/small/2016-04-10.webp" alt="Digital painting of Black Widow, half her face hidden by dark red hair" width="800" height="800"></a>
     <div class="meta"><span>Digital, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2016-06-06.html"><img src="/art/images/digital/small/2016-06-06.webp" alt="Digital painting of a dark-haired young woman in a loose white shirt" width="558" height="558"></a>
+  <li id="p2016-06-06" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2016-06-06.html"><img src="/art/images/digital/small/2016-06-06.webp" alt="Digital painting of a dark-haired young woman in a loose white shirt" width="558" height="558"></a>
     <div class="meta"><span>Digital, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2017-04-11.html"><img src="/art/images/digital/small/2017-04-11.webp" alt="Digital painting of a young woman with short auburn hair and a steady look" width="1080" height="1080"></a>
+  <li id="p2017-04-11" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2017-04-11.html"><img src="/art/images/digital/small/2017-04-11.webp" alt="Digital painting of a young woman with short auburn hair and a steady look" width="1080" height="1080"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2016-09-28.html"><img src="/art/images/digital/small/2016-09-28.webp" alt="Digital painting of a smiling woman in dark-framed glasses" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2016-09-28" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2016-09-28.html"><img src="/art/images/digital/small/2016-09-28.webp" alt="Digital painting of a smiling woman in dark-framed glasses" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2016</span></div>
   </li>
-  <li style="--ratio: 0.7995735607675906">
-    <a href="/art/digital/2017-04-17.html"><img src="/art/images/digital/small/2017-04-17.webp" alt="Digital painting of a fair-haired woman turning away, with a purple flower in her hair" width="750" height="938" loading="lazy"></a>
+  <li id="p2017-04-17" style="--ratio: 0.7995735607675906">
+    <a tabindex="0" href="/art/digital/2017-04-17.html"><img src="/art/images/digital/small/2017-04-17.webp" alt="Digital painting of a fair-haired woman turning away, with a purple flower in her hair" width="750" height="938" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 0.7996164908916586">
-    <a href="/art/digital/2020-03-21.html"><img src="/art/images/digital/small/2020-03-21.webp" alt="Digital painting of a woman in a black dress sitting beside a window" width="834" height="1043" loading="lazy"></a>
+  <li id="p2020-03-21" style="--ratio: 0.7996164908916586">
+    <a tabindex="0" href="/art/digital/2020-03-21.html"><img src="/art/images/digital/small/2020-03-21.webp" alt="Digital painting of a woman in a black dress sitting beside a window" width="834" height="1043" loading="lazy"></a>
     <div class="meta"><span>Digital, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-07-05.html"><img src="/art/images/digital/small/2018-07-05.webp" alt="Digital painting of a seated woman in a full pale blue dress" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-05" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-07-05.html"><img src="/art/images/digital/small/2018-07-05.webp" alt="Digital painting of a seated woman in a full pale blue dress" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2017-02-02.html"><img src="/art/images/digital/small/2017-02-02.webp" alt="Digital painting of a woman in a pink headscarf" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2017-02-02" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2017-02-02.html"><img src="/art/images/digital/small/2017-02-02.webp" alt="Digital painting of a woman in a pink headscarf" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-10-05.html"><img src="/art/images/digital/small/2018-10-05.webp" alt="Digital painting of a woman with long auburn hair, looking to one side" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-10-05" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-10-05.html"><img src="/art/images/digital/small/2018-10-05.webp" alt="Digital painting of a woman with long auburn hair, looking to one side" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 0.7995735607675906">
-    <a href="/art/digital/2017-06-09.html"><img src="/art/images/digital/small/2017-06-09.webp" alt="Digital painting of a seated woman seen from the side, on deep purple" width="750" height="938" loading="lazy"></a>
+  <li id="p2017-06-09" style="--ratio: 0.7995735607675906">
+    <a tabindex="0" href="/art/digital/2017-06-09.html"><img src="/art/images/digital/small/2017-06-09.webp" alt="Digital painting of a seated woman seen from the side, on deep purple" width="750" height="938" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2019-03-16.html"><img src="/art/images/digital/small/2019-03-16.webp" alt="Digital painting of a woman with long dark red hair and a pink collar" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-03-16" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2019-03-16.html"><img src="/art/images/digital/small/2019-03-16.webp" alt="Digital painting of a woman with long dark red hair and a pink collar" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2019</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/digital/2016-11-02.html"><img src="/art/images/digital/small/2016-11-02.webp" alt="Digital painting of a woman in shades of violet, holding a wrap to her chest" width="960" height="1200" loading="lazy"></a>
+  <li id="p2016-11-02" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/digital/2016-11-02.html"><img src="/art/images/digital/small/2016-11-02.webp" alt="Digital painting of a woman in shades of violet, holding a wrap to her chest" width="960" height="1200" loading="lazy"></a>
     <div class="meta"><span>Digital, 2016</span></div>
   </li>
-  <li style="--ratio: 0.8163265306122449">
-    <a href="/art/digital/2019-04-05.html"><img src="/art/images/digital/small/2019-04-05.webp" alt="Digital painting of a woman looking down, her face lit in yellow and blue" width="600" height="735" loading="lazy"></a>
+  <li id="p2019-04-05" style="--ratio: 0.8163265306122449">
+    <a tabindex="0" href="/art/digital/2019-04-05.html"><img src="/art/images/digital/small/2019-04-05.webp" alt="Digital painting of a woman looking down, her face lit in yellow and blue" width="600" height="735" loading="lazy"></a>
     <div class="meta"><span>Digital, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-07-06.html"><img src="/art/images/digital/small/2018-07-06.webp" alt="Digital painting of a woman sitting at a bar, looking over her shoulder" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-06" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-07-06.html"><img src="/art/images/digital/small/2018-07-06.webp" alt="Digital painting of a woman sitting at a bar, looking over her shoulder" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/digital/2017-12-04.html"><img src="/art/images/digital/small/2017-12-04.webp" alt="Digital painting of a seated woman in a black dress, against green" width="720" height="900" loading="lazy"></a>
+  <li id="p2017-12-04" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/digital/2017-12-04.html"><img src="/art/images/digital/small/2017-12-04.webp" alt="Digital painting of a seated woman in a black dress, against green" width="720" height="900" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2019-05-04.html"><img src="/art/images/digital/small/2019-05-04.webp" alt="Digital painting of a woman with long dark hair, in browns and gold" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-05-04" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2019-05-04.html"><img src="/art/images/digital/small/2019-05-04.webp" alt="Digital painting of a woman with long dark hair, in browns and gold" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2020-02-15.html"><img src="/art/images/digital/small/2020-02-15.webp" alt="Digital painting of a woman with violet hair, looking over her shoulder, in blues" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-02-15" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2020-02-15.html"><img src="/art/images/digital/small/2020-02-15.webp" alt="Digital painting of a woman with violet hair, looking over her shoulder, in blues" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2020</span></div>
   </li>
-  <li style="--ratio: 0.7995735607675906">
-    <a href="/art/digital/2017-09-03.html"><img src="/art/images/digital/small/2017-09-03.webp" alt="Digital painting of a woman in profile with short dark hair and bare shoulders" width="750" height="938" loading="lazy"></a>
+  <li id="p2017-09-03" style="--ratio: 0.7995735607675906">
+    <a tabindex="0" href="/art/digital/2017-09-03.html"><img src="/art/images/digital/small/2017-09-03.webp" alt="Digital painting of a woman in profile with short dark hair and bare shoulders" width="750" height="938" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2017-02-04.html"><img src="/art/images/digital/small/2017-02-04.webp" alt="Digital painting of a park in autumn with a lamppost" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2017-02-04" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2017-02-04.html"><img src="/art/images/digital/small/2017-02-04.webp" alt="Digital painting of a park in autumn with a lamppost" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-09-21.html"><img src="/art/images/digital/small/2018-09-21.webp" alt="Digital painting of a long-haired woman holding a white flower, in blue-green" width="1024" height="1024" loading="lazy"></a>
+  <li id="p2018-09-21" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-09-21.html"><img src="/art/images/digital/small/2018-09-21.webp" alt="Digital painting of a long-haired woman holding a white flower, in blue-green" width="1024" height="1024" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-09-23.html"><img src="/art/images/digital/small/2018-09-23.webp" alt="Digital painting of a long-haired woman with her arms crossed, in grey-blue" width="999" height="999" loading="lazy"></a>
+  <li id="p2018-09-23" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-09-23.html"><img src="/art/images/digital/small/2018-09-23.webp" alt="Digital painting of a long-haired woman with her arms crossed, in grey-blue" width="999" height="999" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 1.4008207934336525">
-    <a href="/art/digital/2016-04-21.html"><img src="/art/images/digital/small/2016-04-21.webp" alt="Digital painting of a red-haired woman by candlelight" width="1024" height="731" loading="lazy"></a>
+  <li id="p2016-04-21" style="--ratio: 1.4008207934336525">
+    <a tabindex="0" href="/art/digital/2016-04-21.html"><img src="/art/images/digital/small/2016-04-21.webp" alt="Digital painting of a red-haired woman by candlelight" width="1024" height="731" loading="lazy"></a>
     <div class="meta"><span>Digital, 2016</span></div>
   </li>
-  <li style="--ratio: 0.8005930318754633">
-    <a href="/art/digital/2016-08-06.html"><img src="/art/images/digital/small/2016-08-06.webp" alt="Digital painting of a woman in a straw hat, cream blouse and gloves" width="1080" height="1349" loading="lazy"></a>
+  <li id="p2016-08-06" style="--ratio: 0.8005930318754633">
+    <a tabindex="0" href="/art/digital/2016-08-06.html"><img src="/art/images/digital/small/2016-08-06.webp" alt="Digital painting of a woman in a straw hat, cream blouse and gloves" width="1080" height="1349" loading="lazy"></a>
     <div class="meta"><span>Digital, 2016</span></div>
   </li>
-  <li style="--ratio: 0.7995735607675906">
-    <a href="/art/digital/2017-04-19.html"><img src="/art/images/digital/small/2017-04-19.webp" alt="Digital painting of a woman in profile with a long braid" width="750" height="938" loading="lazy"></a>
+  <li id="p2017-04-19" style="--ratio: 0.7995735607675906">
+    <a tabindex="0" href="/art/digital/2017-04-19.html"><img src="/art/images/digital/small/2017-04-19.webp" alt="Digital painting of a woman in profile with a long braid" width="750" height="938" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-07-08.html"><img src="/art/images/digital/small/2018-07-08.webp" alt="Digital painting of a fair-haired woman sitting on a bed, in muted purples" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-08" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-07-08.html"><img src="/art/images/digital/small/2018-07-08.webp" alt="Digital painting of a fair-haired woman sitting on a bed, in muted purples" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 1.3333333333333333">
-    <a href="/art/digital/2017-11-18.html"><img src="/art/images/digital/small/2017-11-18.webp" alt="Digital painting of Eleven from Stranger Things" width="1000" height="750" loading="lazy"></a>
+  <li id="p2017-11-18" style="--ratio: 1.3333333333333333">
+    <a tabindex="0" href="/art/digital/2017-11-18.html"><img src="/art/images/digital/small/2017-11-18.webp" alt="Digital painting of Eleven from Stranger Things" width="1000" height="750" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 0.7994269340974212">
-    <a href="/art/digital/2016-08-12.html"><img src="/art/images/digital/small/2016-08-12.webp" alt="Digital painting of a woman drawing a circle in the sand beside a smoking cauldron" width="558" height="698" loading="lazy"></a>
+  <li id="p2016-08-12" style="--ratio: 0.7994269340974212">
+    <a tabindex="0" href="/art/digital/2016-08-12.html"><img src="/art/images/digital/small/2016-08-12.webp" alt="Digital painting of a woman drawing a circle in the sand beside a smoking cauldron" width="558" height="698" loading="lazy"></a>
     <div class="meta"><span>Digital, 2016</span></div>
   </li>
-  <li style="--ratio: 0.7995735607675906">
-    <a href="/art/digital/2017-12-10.html"><img src="/art/images/digital/small/2017-12-10.webp" alt="Digital painting of a nude woman with one arm behind her head, in thick ridges of paint" width="750" height="938" loading="lazy"></a>
+  <li id="p2017-12-10" style="--ratio: 0.7995735607675906">
+    <a tabindex="0" href="/art/digital/2017-12-10.html"><img src="/art/images/digital/small/2017-12-10.webp" alt="Digital painting of a nude woman with one arm behind her head, in thick ridges of paint" width="750" height="938" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 0.6222222222222222">
-    <a href="/art/digital/2018-03-11.html"><img src="/art/images/digital/small/2018-03-11.webp" alt="Digital painting of a person with cropped dark hair and shadowed eyes" width="672" height="1080" loading="lazy"></a>
+  <li id="p2018-03-11" style="--ratio: 0.6222222222222222">
+    <a tabindex="0" href="/art/digital/2018-03-11.html"><img src="/art/images/digital/small/2018-03-11.webp" alt="Digital painting of a person with cropped dark hair and shadowed eyes" width="672" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2019-05-04-2.html"><img src="/art/images/digital/small/2019-05-04-2.webp" alt="Digital painting of a woman with short red hair, looking down, against yellow-green" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-05-04-2" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2019-05-04-2.html"><img src="/art/images/digital/small/2019-05-04-2.webp" alt="Digital painting of a woman with short red hair, looking down, against yellow-green" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-07-04.html"><img src="/art/images/digital/small/2018-07-04.webp" alt="Digital painting of Doc Holliday from Wynonna Earp" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-04" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-07-04.html"><img src="/art/images/digital/small/2018-07-04.webp" alt="Digital painting of Doc Holliday from Wynonna Earp" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-07-26.html"><img src="/art/images/digital/small/2018-07-26.webp" alt="Digital painting of a woman in blue leaning back in a white armchair" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-26" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-07-26.html"><img src="/art/images/digital/small/2018-07-26.webp" alt="Digital painting of a woman in blue leaning back in a white armchair" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-07-25.html"><img src="/art/images/digital/small/2018-07-25.webp" alt="Digital painting of a woman in a pale dress slumped in a chair, in blues" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-25" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-07-25.html"><img src="/art/images/digital/small/2018-07-25.webp" alt="Digital painting of a woman in a pale dress slumped in a chair, in blues" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-07-04-2.html"><img src="/art/images/digital/small/2018-07-04-2.webp" alt="Digital painting of the bare back of a person with short hair, on purple" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-04-2" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-07-04-2.html"><img src="/art/images/digital/small/2018-07-04-2.webp" alt="Digital painting of the bare back of a person with short hair, on purple" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2018-07-19.html"><img src="/art/images/digital/small/2018-07-19.webp" alt="Digital painting of a woman standing in the dark under violet light" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-19" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2018-07-19.html"><img src="/art/images/digital/small/2018-07-19.webp" alt="Digital painting of a woman standing in the dark under violet light" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2018</span></div>
   </li>
-  <li style="--ratio: 0.5962962962962963">
-    <a href="/art/digital/2017-12-12.html"><img src="/art/images/digital/small/2017-12-12.webp" alt="Digital painting of a person with brown hair looking down, in thick ridges of paint" width="644" height="1080" loading="lazy"></a>
+  <li id="p2017-12-12" style="--ratio: 0.5962962962962963">
+    <a tabindex="0" href="/art/digital/2017-12-12.html"><img src="/art/images/digital/small/2017-12-12.webp" alt="Digital painting of a person with brown hair looking down, in thick ridges of paint" width="644" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 0.7995735607675906">
-    <a href="/art/digital/2017-09-03-2.html"><img src="/art/images/digital/small/2017-09-03-2.webp" alt="Digital painting of red roses on blue and violet" width="750" height="938" loading="lazy"></a>
+  <li id="p2017-09-03-2" style="--ratio: 0.7995735607675906">
+    <a tabindex="0" href="/art/digital/2017-09-03-2.html"><img src="/art/images/digital/small/2017-09-03-2.webp" alt="Digital painting of red roses on blue and violet" width="750" height="938" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/digital/2017-02-01.html"><img src="/art/images/digital/small/2017-02-01.webp" alt="Digital painting of a woman boxer with yellow gloves, against green" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2017-02-01" style="--ratio: 1">
+    <a tabindex="0" href="/art/digital/2017-02-01.html"><img src="/art/images/digital/small/2017-02-01.webp" alt="Digital painting of a woman boxer with yellow gloves, against green" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Digital, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/digital/2016-06-28.html"><img src="/art/images/digital/small/2016-06-28.webp" alt="Digital painting of a man seen from behind in a white wrap" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2016-06-28" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/digital/2016-06-28.html"><img src="/art/images/digital/small/2016-06-28.webp" alt="Digital painting of a man seen from behind in a white wrap" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Digital, 2016</span></div>
   </li>
 </ul>

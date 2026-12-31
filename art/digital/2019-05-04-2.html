@@ -611,12 +611,20 @@ main iframe { max-width: 100%; }
       .gallery { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 1.5rem 0; padding: 0; }
       /* Every picture keeps its own shape: width follows its proportions, so rows line up uncropped. */
       .gallery li { flex: var(--ratio) 1 calc(var(--ratio) * 9rem); max-width: calc(var(--ratio) * 15rem); margin: 0; }
+      /* "All drawings" and the like go back to the picture you came from; leave some room above it. */
+      .gallery li { scroll-margin-top: 25vh; }
       .gallery.sections { display: grid; grid-template-columns: 1fr 1fr; max-width: 40rem; }
       .gallery.sections li { max-width: none; }
       .gallery img { display: block; width: 100%; height: auto; }
       .gallery a { display: block; }
       .gallery .meta { font-size: 1rem; margin-top: 0.35rem; }
-      .piece > img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin: 1rem 0; }
+      /* The width is worked out up front, so the picture has its full size before it has loaded.
+         Until then the small copy, which the grid has usually loaded already, shows behind it. */
+      .piece > img {
+        display: block; margin: 1rem 0; height: auto;
+        width: min(100%, var(--width) * 1px, 80vh * var(--ratio));
+        background: var(--small) center / 100% 100% no-repeat;
+      }
       .facts { font-size: 1rem; font-style: italic; }
       .pager { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; }
       @media (max-width: 800px) {
@@ -626,6 +634,32 @@ main iframe { max-width: 100%; }
       /* main.css makes main 95% wide plus padding, which is wider than a phone screen. */
       @media (max-width: 800px) { main { box-sizing: border-box; width: 100%; } }
     </style>
+    <style>
+  /* Going between a grid and a picture's own page, the picture grows or shrinks into place.
+     Browsers without this just change page. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+  .piece > img { view-transition-name: picture; }
+
+  /* Only one grid picture takes part. Naming all of them makes the browser capture every one,
+     which delays the start a lot. */
+  /* Leaving: the link that was clicked (Chrome 156). */
+  .gallery a:navigation-source img { view-transition-name: picture; }
+  /* Leaving in other browsers, and the Back button: the clicked link still has the focus. */
+  .gallery a:focus img { view-transition-name: picture; }
+  /* "All drawings" and the like link to the picture you came from. Often :target is set too late
+     for this, and the page just fades. */
+  .gallery:not(:has(a:focus)) li:target img { view-transition-name: picture; }
+
+  /* The fades take their length from this too. */
+  ::view-transition-group(*) { animation-duration: 0.6s; }
+  /* Previous and Next can swap a tall picture for a wide one: fit each, rather than stretch. */
+  ::view-transition-old(picture), ::view-transition-new(picture) { width: 100%; height: 100%; object-fit: contain; }
+</style>
+
+    <!-- Wait for the picture to be in the page before showing anything, so the transition can find it. -->
+    <link rel="expect" href="#picture" blocking="render">
   </head>
   <body>
     <h2 class="sr-only">Author Information</h2>
@@ -701,13 +735,13 @@ America (art for sale)</a></li>
     <main>
       <article class="piece">
   <h1>Woman with short red hair, looking down, against yellow-green</h1>
-  <img src="/art/images/digital/2019-05-04-2.webp" alt="Digital painting of a woman with short red hair, looking down, against yellow-green" width="1080" height="1080">
+  <img id="picture" src="/art/images/digital/2019-05-04-2.webp" alt="Digital painting of a woman with short red hair, looking down, against yellow-green" width="1080" height="1080" style="--ratio: 1; --width: 1080; --small: url(/art/images/digital/small/2019-05-04-2.webp)">
   <p class="facts">Digital, May 2019. After Malcolm Liepke</p>
   <p class="facts"><a href="https://www.instagram.com/p/BxD-FRKhYdW/">See the post on Instagram</a></p>
 </article>
 <nav class="pager" aria-label="Pictures">
   <span><a rel="prev" href="/art/digital/2018-03-11.html">Previous</a></span>
-  <a href="/art/digital/">All digital paintings</a>
+  <a href="/art/digital/#p2019-05-04-2">All digital paintings</a>
   <span><a rel="next" href="/art/digital/2018-07-04.html">Next</a></span>
 </nav>
 

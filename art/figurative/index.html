@@ -604,12 +604,20 @@ main iframe { max-width: 100%; }
       .gallery { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 1.5rem 0; padding: 0; }
       /* Every picture keeps its own shape: width follows its proportions, so rows line up uncropped. */
       .gallery li { flex: var(--ratio) 1 calc(var(--ratio) * 9rem); max-width: calc(var(--ratio) * 15rem); margin: 0; }
+      /* "All drawings" and the like go back to the picture you came from; leave some room above it. */
+      .gallery li { scroll-margin-top: 25vh; }
       .gallery.sections { display: grid; grid-template-columns: 1fr 1fr; max-width: 40rem; }
       .gallery.sections li { max-width: none; }
       .gallery img { display: block; width: 100%; height: auto; }
       .gallery a { display: block; }
       .gallery .meta { font-size: 1rem; margin-top: 0.35rem; }
-      .piece > img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin: 1rem 0; }
+      /* The width is worked out up front, so the picture has its full size before it has loaded.
+         Until then the small copy, which the grid has usually loaded already, shows behind it. */
+      .piece > img {
+        display: block; margin: 1rem 0; height: auto;
+        width: min(100%, var(--width) * 1px, 80vh * var(--ratio));
+        background: var(--small) center / 100% 100% no-repeat;
+      }
       .facts { font-size: 1rem; font-style: italic; }
       .pager { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; }
       @media (max-width: 800px) {
@@ -619,6 +627,30 @@ main iframe { max-width: 100%; }
       /* main.css makes main 95% wide plus padding, which is wider than a phone screen. */
       @media (max-width: 800px) { main { box-sizing: border-box; width: 100%; } }
     </style>
+    <style>
+  /* Going between a grid and a picture's own page, the picture grows or shrinks into place.
+     Browsers without this just change page. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+  .piece > img { view-transition-name: picture; }
+
+  /* Only one grid picture takes part. Naming all of them makes the browser capture every one,
+     which delays the start a lot. */
+  /* Leaving: the link that was clicked (Chrome 156). */
+  .gallery a:navigation-source img { view-transition-name: picture; }
+  /* Leaving in other browsers, and the Back button: the clicked link still has the focus. */
+  .gallery a:focus img { view-transition-name: picture; }
+  /* "All drawings" and the like link to the picture you came from. Often :target is set too late
+     for this, and the page just fades. */
+  .gallery:not(:has(a:focus)) li:target img { view-transition-name: picture; }
+
+  /* The fades take their length from this too. */
+  ::view-transition-group(*) { animation-duration: 0.6s; }
+  /* Previous and Next can swap a tall picture for a wide one: fit each, rather than stretch. */
+  ::view-transition-old(picture), ::view-transition-new(picture) { width: 100%; height: 100%; object-fit: contain; }
+</style>
+
   </head>
   <body>
     <h2 class="sr-only">Author Information</h2>
@@ -694,536 +726,536 @@ America (art for sale)</a></li>
     <main>
       <h1>Portraits and figures</h1>
 <p class="segue">Paintings of people, mostly in oils.</p><ul class="gallery">
-  <li style="--ratio: 0.9926470588235294">
-    <a href="/art/figurative/2018-07-04.html"><img src="/art/images/figurative/small/2018-07-04.webp" alt="Oil painting of a red-haired woman in a dark jacket against bright pink" width="1080" height="1088"></a>
+  <li id="p2018-07-04" style="--ratio: 0.9926470588235294">
+    <a tabindex="0" href="/art/figurative/2018-07-04.html"><img src="/art/images/figurative/small/2018-07-04.webp" alt="Oil painting of a red-haired woman in a dark jacket against bright pink" width="1080" height="1088"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 1.2980769230769231">
-    <a href="/art/figurative/2021-03-25.html"><img src="/art/images/figurative/small/2021-03-25.webp" alt="Oil painting of a red-haired woman in a loose linen shirt, looking over her shoulder" width="1080" height="832"></a>
+  <li id="p2021-03-25" style="--ratio: 1.2980769230769231">
+    <a tabindex="0" href="/art/figurative/2021-03-25.html"><img src="/art/images/figurative/small/2021-03-25.webp" alt="Oil painting of a red-haired woman in a loose linen shirt, looking over her shoulder" width="1080" height="832"></a>
     <div class="meta"><span>Oil, 2021</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2024-05-27.html"><img src="/art/images/figurative/small/2024-05-27.webp" alt="Oil painting of a woman in profile with orange hair pinned up, against green" width="1440" height="1440"></a>
+  <li id="p2024-05-27" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2024-05-27.html"><img src="/art/images/figurative/small/2024-05-27.webp" alt="Oil painting of a woman in profile with orange hair pinned up, against green" width="1440" height="1440"></a>
     <div class="meta"><span>Oil, 2024</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-09-07.html"><img src="/art/images/figurative/small/2017-09-07.webp" alt="Oil painting of a woman in a blue dress with her chin raised and a hand at her neck" width="1080" height="1350"></a>
+  <li id="p2017-09-07" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-09-07.html"><img src="/art/images/figurative/small/2017-09-07.webp" alt="Oil painting of a woman in a blue dress with her chin raised and a hand at her neck" width="1080" height="1350"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2024-02-12.html"><img src="/art/images/figurative/small/2024-02-12.webp" alt="Oil painting of a woman&#39;s face in brown and grey, on bare pine" width="1440" height="1440"></a>
+  <li id="p2024-02-12" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2024-02-12.html"><img src="/art/images/figurative/small/2024-02-12.webp" alt="Oil painting of a woman&#39;s face in brown and grey, on bare pine" width="1440" height="1440"></a>
     <div class="meta"><span>Oil, 2024</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-09-12.html"><img src="/art/images/figurative/small/2017-09-12.webp" alt="Oil painting of a woman with piercing eyes in a black fur collar" width="1080" height="1350"></a>
+  <li id="p2017-09-12" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-09-12.html"><img src="/art/images/figurative/small/2017-09-12.webp" alt="Oil painting of a woman with piercing eyes in a black fur collar" width="1080" height="1350"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.7506944444444444">
-    <a href="/art/figurative/2026-02-25.html"><img src="/art/images/figurative/small/2026-02-25.webp" alt="Oil painting of a dark-haired woman looking back over her bare shoulder, against peach" width="1081" height="1440" loading="lazy"></a>
+  <li id="p2026-02-25" style="--ratio: 0.7506944444444444">
+    <a tabindex="0" href="/art/figurative/2026-02-25.html"><img src="/art/images/figurative/small/2026-02-25.webp" alt="Oil painting of a dark-haired woman looking back over her bare shoulder, against peach" width="1081" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2026</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2020-02-14.html"><img src="/art/images/figurative/small/2020-02-14.webp" alt="Oil painting of a fair-haired woman in profile with a hand behind her head, against pink" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-02-14" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2020-02-14.html"><img src="/art/images/figurative/small/2020-02-14.webp" alt="Oil painting of a fair-haired woman in profile with a hand behind her head, against pink" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2019-04-18.html"><img src="/art/images/figurative/small/2019-04-18.webp" alt="Oil painting of a woman in profile in a white blouse, against pale purple" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-04-18" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2019-04-18.html"><img src="/art/images/figurative/small/2019-04-18.webp" alt="Oil painting of a woman in profile in a white blouse, against pale purple" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2018-06-16.html"><img src="/art/images/figurative/small/2018-06-16.webp" alt="Oil painting of a woman in a yellow top, against bands of blue and pink" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-06-16" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2018-06-16.html"><img src="/art/images/figurative/small/2018-06-16.webp" alt="Oil painting of a woman in a yellow top, against bands of blue and pink" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 1.2272727272727273">
-    <a href="/art/figurative/2017-09-08.html"><img src="/art/images/figurative/small/2017-09-08.webp" alt="Oil painting of a woman in profile wearing a dark headscarf" width="1080" height="880" loading="lazy"></a>
+  <li id="p2017-09-08" style="--ratio: 1.2272727272727273">
+    <a tabindex="0" href="/art/figurative/2017-09-08.html"><img src="/art/images/figurative/small/2017-09-08.webp" alt="Oil painting of a woman in profile wearing a dark headscarf" width="1080" height="880" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.7994078460399704">
-    <a href="/art/figurative/2018-03-08.html"><img src="/art/images/figurative/small/2018-03-08.webp" alt="Oil painting of a woman with bright red hair, looking to one side" width="1080" height="1351" loading="lazy"></a>
+  <li id="p2018-03-08" style="--ratio: 0.7994078460399704">
+    <a tabindex="0" href="/art/figurative/2018-03-08.html"><img src="/art/images/figurative/small/2018-03-08.webp" alt="Oil painting of a woman with bright red hair, looking to one side" width="1080" height="1351" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2020-02-16.html"><img src="/art/images/figurative/small/2020-02-16.webp" alt="Oil painting of a woman holding a pale cloth to her chest, a hand at her face" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2020-02-16" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2020-02-16.html"><img src="/art/images/figurative/small/2020-02-16.webp" alt="Oil painting of a woman holding a pale cloth to her chest, a hand at her face" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 0.7923611111111111">
-    <a href="/art/figurative/2022-05-27.html"><img src="/art/images/figurative/small/2022-05-27.webp" alt="Oil painting of a woman in a pale dress standing in the dark" width="1141" height="1440" loading="lazy"></a>
+  <li id="p2022-05-27" style="--ratio: 0.7923611111111111">
+    <a tabindex="0" href="/art/figurative/2022-05-27.html"><img src="/art/images/figurative/small/2022-05-27.webp" alt="Oil painting of a woman in a pale dress standing in the dark" width="1141" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2022</span></div>
   </li>
-  <li style="--ratio: 0.75">
-    <a href="/art/figurative/2026-12-05.html"><img src="/art/images/figurative/small/2026-12-05.webp" alt="Oil painting of a long-nosed older face in profile, against purple" width="1080" height="1440" loading="lazy"></a>
+  <li id="p2026-12-05" style="--ratio: 0.75">
+    <a tabindex="0" href="/art/figurative/2026-12-05.html"><img src="/art/images/figurative/small/2026-12-05.webp" alt="Oil painting of a long-nosed older face in profile, against purple" width="1080" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2026</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2026-06-07.html"><img src="/art/images/figurative/small/2026-06-07.webp" alt="Oil painting of a woman with very long red hair, facing forward" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2026-06-07" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2026-06-07.html"><img src="/art/images/figurative/small/2026-06-07.webp" alt="Oil painting of a woman with very long red hair, facing forward" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2026</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2024-11-20.html"><img src="/art/images/figurative/small/2024-11-20.webp" alt="Oil painting of a woman&#39;s face with streaks of pink and turquoise" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2024-11-20" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2024-11-20.html"><img src="/art/images/figurative/small/2024-11-20.webp" alt="Oil painting of a woman&#39;s face with streaks of pink and turquoise" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2024</span></div>
   </li>
-  <li style="--ratio: 1.254355400696864">
-    <a href="/art/figurative/2024-05-03.html"><img src="/art/images/figurative/small/2024-05-03.webp" alt="Oil painting of a shadowed woman in a camisole, in dark browns" width="1440" height="1148" loading="lazy"></a>
+  <li id="p2024-05-03" style="--ratio: 1.254355400696864">
+    <a tabindex="0" href="/art/figurative/2024-05-03.html"><img src="/art/images/figurative/small/2024-05-03.webp" alt="Oil painting of a shadowed woman in a camisole, in dark browns" width="1440" height="1148" loading="lazy"></a>
     <div class="meta"><span>Oil, 2024</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2022-01-19.html"><img src="/art/images/figurative/small/2022-01-19.webp" alt="Oil painting of a woman in a blue shirt with her arms raised to her hair" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2022-01-19" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2022-01-19.html"><img src="/art/images/figurative/small/2022-01-19.webp" alt="Oil painting of a woman in a blue shirt with her arms raised to her hair" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2022</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2026-12-01.html"><img src="/art/images/figurative/small/2026-12-01.webp" alt="Oil painting of a woman in profile in a white dress, her dark hair pinned up, against grey" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2026-12-01" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2026-12-01.html"><img src="/art/images/figurative/small/2026-12-01.webp" alt="Oil painting of a woman in profile in a white dress, her dark hair pinned up, against grey" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2026</span></div>
   </li>
-  <li style="--ratio: 1.3300492610837438">
-    <a href="/art/figurative/2017-08-05.html"><img src="/art/images/figurative/small/2017-08-05.webp" alt="Painting of a woman&#39;s face turned away from the light, in loose amber strokes" width="1080" height="812" loading="lazy"></a>
+  <li id="p2017-08-05" style="--ratio: 1.3300492610837438">
+    <a tabindex="0" href="/art/figurative/2017-08-05.html"><img src="/art/images/figurative/small/2017-08-05.webp" alt="Painting of a woman&#39;s face turned away from the light, in loose amber strokes" width="1080" height="812" loading="lazy"></a>
     <div class="meta"><span>Painting, 2017</span></div>
   </li>
-  <li style="--ratio: 1.269090909090909">
-    <a href="/art/figurative/2018-01-08.html"><img src="/art/images/figurative/small/2018-01-08.webp" alt="Oil painting of a woman lying back on a bed in pale blue-green light" width="698" height="550" loading="lazy"></a>
+  <li id="p2018-01-08" style="--ratio: 1.269090909090909">
+    <a tabindex="0" href="/art/figurative/2018-01-08.html"><img src="/art/images/figurative/small/2018-01-08.webp" alt="Oil painting of a woman lying back on a bed in pale blue-green light" width="698" height="550" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2021-07-22.html"><img src="/art/images/figurative/small/2021-07-22.webp" alt="Oil painting of a woman leaning over her outstretched arm, her shoulder bare" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2021-07-22" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2021-07-22.html"><img src="/art/images/figurative/small/2021-07-22.webp" alt="Oil painting of a woman leaning over her outstretched arm, her shoulder bare" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2021</span></div>
   </li>
-  <li style="--ratio: 0.9294320137693631">
-    <a href="/art/figurative/2018-05-20.html"><img src="/art/images/figurative/small/2018-05-20.webp" alt="Oil painting of a dark-haired woman with her head bowed, against green" width="1080" height="1162" loading="lazy"></a>
+  <li id="p2018-05-20" style="--ratio: 0.9294320137693631">
+    <a tabindex="0" href="/art/figurative/2018-05-20.html"><img src="/art/images/figurative/small/2018-05-20.webp" alt="Oil painting of a dark-haired woman with her head bowed, against green" width="1080" height="1162" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.6568848758465011">
-    <a href="/art/figurative/2021-01-17.html"><img src="/art/images/figurative/small/2021-01-17.webp" alt="Oil painting of a seated woman hugging her knees, in dark turquoise" width="582" height="886" loading="lazy"></a>
+  <li id="p2021-01-17" style="--ratio: 0.6568848758465011">
+    <a tabindex="0" href="/art/figurative/2021-01-17.html"><img src="/art/images/figurative/small/2021-01-17.webp" alt="Oil painting of a seated woman hugging her knees, in dark turquoise" width="582" height="886" loading="lazy"></a>
     <div class="meta"><span>Oil, 2021</span></div>
   </li>
-  <li style="--ratio: 0.9953917050691244">
-    <a href="/art/figurative/2018-07-01.html"><img src="/art/images/figurative/small/2018-07-01.webp" alt="Oil painting of a woman lying back on white fur under purple light" width="1080" height="1085" loading="lazy"></a>
+  <li id="p2018-07-01" style="--ratio: 0.9953917050691244">
+    <a tabindex="0" href="/art/figurative/2018-07-01.html"><img src="/art/images/figurative/small/2018-07-01.webp" alt="Oil painting of a woman lying back on white fur under purple light" width="1080" height="1085" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 1.3705583756345177">
-    <a href="/art/figurative/2018-03-26.html"><img src="/art/images/figurative/small/2018-03-26.webp" alt="Oil painting of a red-haired woman resting her chin near her shoulder" width="1080" height="788" loading="lazy"></a>
+  <li id="p2018-03-26" style="--ratio: 1.3705583756345177">
+    <a tabindex="0" href="/art/figurative/2018-03-26.html"><img src="/art/images/figurative/small/2018-03-26.webp" alt="Oil painting of a red-haired woman resting her chin near her shoulder" width="1080" height="788" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2020-11-08.html"><img src="/art/images/figurative/small/2020-11-08.webp" alt="Oil painting of a woman in profile with her eyes closed, in front of dark leaves" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-11-08" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2020-11-08.html"><img src="/art/images/figurative/small/2020-11-08.webp" alt="Oil painting of a woman in profile with her eyes closed, in front of dark leaves" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 0.7994078460399704">
-    <a href="/art/figurative/2017-08-26.html"><img src="/art/images/figurative/small/2017-08-26.webp" alt="Oil painting of a long-haired woman in a red dress, in blue night light" width="1080" height="1351" loading="lazy"></a>
+  <li id="p2017-08-26" style="--ratio: 0.7994078460399704">
+    <a tabindex="0" href="/art/figurative/2017-08-26.html"><img src="/art/images/figurative/small/2017-08-26.webp" alt="Oil painting of a long-haired woman in a red dress, in blue night light" width="1080" height="1351" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2016-07-06.html"><img src="/art/images/figurative/small/2016-07-06.webp" alt="Oil painting of a red-haired woman in profile with a flower crown, against a starry blue" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2016-07-06" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2016-07-06.html"><img src="/art/images/figurative/small/2016-07-06.webp" alt="Oil painting of a red-haired woman in profile with a flower crown, against a starry blue" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2016</span></div>
   </li>
-  <li style="--ratio: 0.9881061299176578">
-    <a href="/art/figurative/2022-09-10.html"><img src="/art/images/figurative/small/2022-09-10.webp" alt="Oil painting of a woman with short dark curls emerging from deep blue-green" width="1080" height="1093" loading="lazy"></a>
+  <li id="p2022-09-10" style="--ratio: 0.9881061299176578">
+    <a tabindex="0" href="/art/figurative/2022-09-10.html"><img src="/art/images/figurative/small/2022-09-10.webp" alt="Oil painting of a woman with short dark curls emerging from deep blue-green" width="1080" height="1093" loading="lazy"></a>
     <div class="meta"><span>Oil, 2022</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2018-11-27.html"><img src="/art/images/figurative/small/2018-11-27.webp" alt="Oil painting of a woman with pinned-up auburn hair and drop earrings, looking down" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-11-27" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2018-11-27.html"><img src="/art/images/figurative/small/2018-11-27.webp" alt="Oil painting of a woman with pinned-up auburn hair and drop earrings, looking down" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.996309963099631">
-    <a href="/art/figurative/2018-05-19.html"><img src="/art/images/figurative/small/2018-05-19.webp" alt="Oil painting of a long-haired woman with a blue-tinted face" width="1080" height="1084" loading="lazy"></a>
+  <li id="p2018-05-19" style="--ratio: 0.996309963099631">
+    <a tabindex="0" href="/art/figurative/2018-05-19.html"><img src="/art/images/figurative/small/2018-05-19.webp" alt="Oil painting of a long-haired woman with a blue-tinted face" width="1080" height="1084" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.4677871148459384">
-    <a href="/art/figurative/2016-10-23.html"><img src="/art/images/figurative/small/2016-10-23.webp" alt="Oil painting of a blindfolded woman raising a set of scales and holding a sword" width="501" height="1071" loading="lazy"></a>
+  <li id="p2016-10-23" style="--ratio: 0.4677871148459384">
+    <a tabindex="0" href="/art/figurative/2016-10-23.html"><img src="/art/images/figurative/small/2016-10-23.webp" alt="Oil painting of a blindfolded woman raising a set of scales and holding a sword" width="501" height="1071" loading="lazy"></a>
     <div class="meta"><span>Oil, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2024-02-12-2.html"><img src="/art/images/figurative/small/2024-02-12-2.webp" alt="Painting of a man in a straw hat, his face in shadow" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2024-02-12-2" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2024-02-12-2.html"><img src="/art/images/figurative/small/2024-02-12-2.webp" alt="Painting of a man in a straw hat, his face in shadow" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Painting, 2024</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2018-07-22.html"><img src="/art/images/figurative/small/2018-07-22.webp" alt="Oil painting of a silhouetted woman with outstretched arms and a hula hoop at sunset" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-22" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2018-07-22.html"><img src="/art/images/figurative/small/2018-07-22.webp" alt="Oil painting of a silhouetted woman with outstretched arms and a hula hoop at sunset" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2016-10-24.html"><img src="/art/images/figurative/small/2016-10-24.webp" alt="Oil painting of a long-haired woman in front of autumn leaves" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2016-10-24" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2016-10-24.html"><img src="/art/images/figurative/small/2016-10-24.webp" alt="Oil painting of a long-haired woman in front of autumn leaves" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2016</span></div>
   </li>
-  <li style="--ratio: 0.8005930318754633">
-    <a href="/art/figurative/2016-10-27.html"><img src="/art/images/figurative/small/2016-10-27.webp" alt="Oil painting of a woman in a white dress fixing her hair beside a lily pond" width="1080" height="1349" loading="lazy"></a>
+  <li id="p2016-10-27" style="--ratio: 0.8005930318754633">
+    <a tabindex="0" href="/art/figurative/2016-10-27.html"><img src="/art/images/figurative/small/2016-10-27.webp" alt="Oil painting of a woman in a white dress fixing her hair beside a lily pond" width="1080" height="1349" loading="lazy"></a>
     <div class="meta"><span>Oil, about 1999</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2020-06-27.html"><img src="/art/images/figurative/small/2020-06-27.webp" alt="Oil painting of a woman in a white dress looking back over her bare shoulder, against pale blue" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2020-06-27" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2020-06-27.html"><img src="/art/images/figurative/small/2020-06-27.webp" alt="Oil painting of a woman in a white dress looking back over her bare shoulder, against pale blue" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 0.7659722222222223">
-    <a href="/art/figurative/2026-10-17.html"><img src="/art/images/figurative/small/2026-10-17.webp" alt="Oil painting of a curly-haired woman in a patterned headscarf, looking down" width="1103" height="1440" loading="lazy"></a>
+  <li id="p2026-10-17" style="--ratio: 0.7659722222222223">
+    <a tabindex="0" href="/art/figurative/2026-10-17.html"><img src="/art/images/figurative/small/2026-10-17.webp" alt="Oil painting of a curly-haired woman in a patterned headscarf, looking down" width="1103" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2026</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2023-10-22.html"><img src="/art/images/figurative/small/2023-10-22.webp" alt="Oil painting of a woman with orange hair and shadowed eyes, against blue" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2023-10-22" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2023-10-22.html"><img src="/art/images/figurative/small/2023-10-22.webp" alt="Oil painting of a woman with orange hair and shadowed eyes, against blue" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2023</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2023-01-28.html"><img src="/art/images/figurative/small/2023-01-28.webp" alt="Oil painting of a long-haired seated woman in black, against gold" width="1152" height="1440" loading="lazy"></a>
+  <li id="p2023-01-28" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2023-01-28.html"><img src="/art/images/figurative/small/2023-01-28.webp" alt="Oil painting of a long-haired seated woman in black, against gold" width="1152" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2023</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2020-04-11.html"><img src="/art/images/figurative/small/2020-04-11.webp" alt="Oil painting of a woman in a yellow dress seated in the dark, looking over her shoulder" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-04-11" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2020-04-11.html"><img src="/art/images/figurative/small/2020-04-11.webp" alt="Oil painting of a woman in a yellow dress seated in the dark, looking over her shoulder" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 0.7493055555555556">
-    <a href="/art/figurative/2026-10-12.html"><img src="/art/images/figurative/small/2026-10-12.webp" alt="Oil painting of a woman in a blue dress with loosely tied hair" width="1079" height="1440" loading="lazy"></a>
+  <li id="p2026-10-12" style="--ratio: 0.7493055555555556">
+    <a tabindex="0" href="/art/figurative/2026-10-12.html"><img src="/art/images/figurative/small/2026-10-12.webp" alt="Oil painting of a woman in a blue dress with loosely tied hair" width="1079" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2026</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2026-12-29.html"><img src="/art/images/figurative/small/2026-12-29.webp" alt="Oil painting of a red-haired woman resting her cheek on her hand" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2026-12-29" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2026-12-29.html"><img src="/art/images/figurative/small/2026-12-29.webp" alt="Oil painting of a red-haired woman resting her cheek on her hand" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2026</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-09-14.html"><img src="/art/images/figurative/small/2017-09-14.webp" alt="Painting of a woman with a sweep of brown hair over one eye" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-09-14" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-09-14.html"><img src="/art/images/figurative/small/2017-09-14.webp" alt="Painting of a woman with a sweep of brown hair over one eye" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Painting, 2017</span></div>
   </li>
-  <li style="--ratio: 0.972972972972973">
-    <a href="/art/figurative/2016-11-04.html"><img src="/art/images/figurative/small/2016-11-04.webp" alt="Oil painting of a bearded man in warm side light" width="1080" height="1110" loading="lazy"></a>
+  <li id="p2016-11-04" style="--ratio: 0.972972972972973">
+    <a tabindex="0" href="/art/figurative/2016-11-04.html"><img src="/art/images/figurative/small/2016-11-04.webp" alt="Oil painting of a bearded man in warm side light" width="1080" height="1110" loading="lazy"></a>
     <div class="meta"><span>Oil, 2015</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2022-09-04.html"><img src="/art/images/figurative/small/2022-09-04.webp" alt="Oil painting of a red-haired woman with lowered eyes, against teal" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2022-09-04" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2022-09-04.html"><img src="/art/images/figurative/small/2022-09-04.webp" alt="Oil painting of a red-haired woman with lowered eyes, against teal" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2022</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2020-01-02.html"><img src="/art/images/figurative/small/2020-01-02.webp" alt="Oil painting of a dark-haired woman in profile looking down, nearly black and white" width="1152" height="1440" loading="lazy"></a>
+  <li id="p2020-01-02" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2020-01-02.html"><img src="/art/images/figurative/small/2020-01-02.webp" alt="Oil painting of a dark-haired woman in profile looking down, nearly black and white" width="1152" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2026-09-16.html"><img src="/art/images/figurative/small/2026-09-16.webp" alt="Oil painting of a woman in profile in pale lilac and gold" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2026-09-16" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2026-09-16.html"><img src="/art/images/figurative/small/2026-09-16.webp" alt="Oil painting of a woman in profile in pale lilac and gold" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2026</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2018-09-14.html"><img src="/art/images/figurative/small/2018-09-14.webp" alt="Oil painting of a woman tilting her head, in shades of green" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-09-14" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2018-09-14.html"><img src="/art/images/figurative/small/2018-09-14.webp" alt="Oil painting of a woman tilting her head, in shades of green" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8544303797468354">
-    <a href="/art/figurative/2019-12-16.html"><img src="/art/images/figurative/small/2019-12-16.webp" alt="Oil painting of a barely visible woman with her head bowed, in dark browns" width="1080" height="1264" loading="lazy"></a>
+  <li id="p2019-12-16" style="--ratio: 0.8544303797468354">
+    <a tabindex="0" href="/art/figurative/2019-12-16.html"><img src="/art/images/figurative/small/2019-12-16.webp" alt="Oil painting of a barely visible woman with her head bowed, in dark browns" width="1080" height="1264" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2016-11-24.html"><img src="/art/images/figurative/small/2016-11-24.webp" alt="Oil painting of a girl in a white dress casting a long blue shadow" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2016-11-24" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2016-11-24.html"><img src="/art/images/figurative/small/2016-11-24.webp" alt="Oil painting of a girl in a white dress casting a long blue shadow" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2016</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-07-20.html"><img src="/art/images/figurative/small/2017-07-20.webp" alt="Oil painting of a woman resting among a tangle of leaves" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-07-20" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-07-20.html"><img src="/art/images/figurative/small/2017-07-20.webp" alt="Oil painting of a woman resting among a tangle of leaves" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 1990s</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2024-01-14.html"><img src="/art/images/figurative/small/2024-01-14.webp" alt="Oil painting of a dark-haired woman facing forward in a black dress with pale trim" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2024-01-14" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2024-01-14.html"><img src="/art/images/figurative/small/2024-01-14.webp" alt="Oil painting of a dark-haired woman facing forward in a black dress with pale trim" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2024</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2018-02-21.html"><img src="/art/images/figurative/small/2018-02-21.webp" alt="Oil painting of a woman&#39;s face, half in shadow, on white" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-02-21" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2018-02-21.html"><img src="/art/images/figurative/small/2018-02-21.webp" alt="Oil painting of a woman&#39;s face, half in shadow, on white" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2019-07-22.html"><img src="/art/images/figurative/small/2019-07-22.webp" alt="Oil painting of a woman with short red hair, against bright blue" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-07-22" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2019-07-22.html"><img src="/art/images/figurative/small/2019-07-22.webp" alt="Oil painting of a woman with short red hair, against bright blue" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-09-05.html"><img src="/art/images/figurative/small/2017-09-05.webp" alt="Oil painting of a woman with green eyes and piled-up red hair" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-09-05" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-09-05.html"><img src="/art/images/figurative/small/2017-09-05.webp" alt="Oil painting of a woman with green eyes and piled-up red hair" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2021-03-26.html"><img src="/art/images/figurative/small/2021-03-26.webp" alt="Oil painting of a woman in a yellow dress with her hands on her head" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2021-03-26" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2021-03-26.html"><img src="/art/images/figurative/small/2021-03-26.webp" alt="Oil painting of a woman in a yellow dress with her hands on her head" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2021</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2017-04-01.html"><img src="/art/images/figurative/small/2017-04-01.webp" alt="Oil painting of a woman in profile under a wide straw sunhat" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2017-04-01" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2017-04-01.html"><img src="/art/images/figurative/small/2017-04-01.webp" alt="Oil painting of a woman in profile under a wide straw sunhat" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8114199849737039">
-    <a href="/art/figurative/2017-07-30.html"><img src="/art/images/figurative/small/2017-07-30.webp" alt="Oil painting of a young woman with red hair and goggles pushed up on her head" width="1080" height="1331" loading="lazy"></a>
+  <li id="p2017-07-30" style="--ratio: 0.8114199849737039">
+    <a tabindex="0" href="/art/figurative/2017-07-30.html"><img src="/art/images/figurative/small/2017-07-30.webp" alt="Oil painting of a young woman with red hair and goggles pushed up on her head" width="1080" height="1331" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-07-20-2.html"><img src="/art/images/figurative/small/2017-07-20-2.webp" alt="Painting of a blonde woman in a long black coat, on a paint-stained shirt" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-07-20-2" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-07-20-2.html"><img src="/art/images/figurative/small/2017-07-20-2.webp" alt="Painting of a blonde woman in a long black coat, on a paint-stained shirt" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Painting, 1990s</span></div>
   </li>
-  <li style="--ratio: 1.2529002320185614">
-    <a href="/art/figurative/2018-07-20.html"><img src="/art/images/figurative/small/2018-07-20.webp" alt="Oil painting of a sleeping toddler beside a bowl of flowers, in warm reds" width="1080" height="862" loading="lazy"></a>
+  <li id="p2018-07-20" style="--ratio: 1.2529002320185614">
+    <a tabindex="0" href="/art/figurative/2018-07-20.html"><img src="/art/images/figurative/small/2018-07-20.webp" alt="Oil painting of a sleeping toddler beside a bowl of flowers, in warm reds" width="1080" height="862" loading="lazy"></a>
     <div class="meta"><span>Oil, undated early work</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2025-10-23.html"><img src="/art/images/figurative/small/2025-10-23.webp" alt="Oil painting of a red-haired woman in a yellow camisole, her chin raised" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2025-10-23" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2025-10-23.html"><img src="/art/images/figurative/small/2025-10-23.webp" alt="Oil painting of a red-haired woman in a yellow camisole, her chin raised" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2025</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2018-02-27.html"><img src="/art/images/figurative/small/2018-02-27.webp" alt="Oil painting of a woman with long red hair in a white shirt, against pink" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-02-27" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2018-02-27.html"><img src="/art/images/figurative/small/2018-02-27.webp" alt="Oil painting of a woman with long red hair in a white shirt, against pink" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2026-05-27.html"><img src="/art/images/figurative/small/2026-05-27.webp" alt="Oil painting of a woman with dangling earrings and a black collar, chin raised" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2026-05-27" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2026-05-27.html"><img src="/art/images/figurative/small/2026-05-27.webp" alt="Oil painting of a woman with dangling earrings and a black collar, chin raised" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2026</span></div>
   </li>
-  <li style="--ratio: 0.7994078460399704">
-    <a href="/art/figurative/2017-02-23.html"><img src="/art/images/figurative/small/2017-02-23.webp" alt="Oil painting of a woman with pinned-up hair in front of a white fence" width="1080" height="1351" loading="lazy"></a>
+  <li id="p2017-02-23" style="--ratio: 0.7994078460399704">
+    <a tabindex="0" href="/art/figurative/2017-02-23.html"><img src="/art/images/figurative/small/2017-02-23.webp" alt="Oil painting of a woman with pinned-up hair in front of a white fence" width="1080" height="1351" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2020-04-20.html"><img src="/art/images/figurative/small/2020-04-20.webp" alt="Oil painting of a young person in profile with pink hair, a daisy and a blue wrap" width="720" height="900" loading="lazy"></a>
+  <li id="p2020-04-20" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2020-04-20.html"><img src="/art/images/figurative/small/2020-04-20.webp" alt="Oil painting of a young person in profile with pink hair, a daisy and a blue wrap" width="720" height="900" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2025-01-31.html"><img src="/art/images/figurative/small/2025-01-31.webp" alt="Painting of a woman seen from behind in a strappy top, holding out her skirt" width="1152" height="1440" loading="lazy"></a>
+  <li id="p2025-01-31" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2025-01-31.html"><img src="/art/images/figurative/small/2025-01-31.webp" alt="Painting of a woman seen from behind in a strappy top, holding out her skirt" width="1152" height="1440" loading="lazy"></a>
     <div class="meta"><span>Painting, 2025</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2019-12-15.html"><img src="/art/images/figurative/small/2019-12-15.webp" alt="Oil painting of a seated woman hugging her knees, in greys and turquoise" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-12-15" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2019-12-15.html"><img src="/art/images/figurative/small/2019-12-15.webp" alt="Oil painting of a seated woman hugging her knees, in greys and turquoise" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2018-06-12.html"><img src="/art/images/figurative/small/2018-06-12.webp" alt="Oil painting of a woman with long black hair and a strongly lit face" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-06-12" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2018-06-12.html"><img src="/art/images/figurative/small/2018-06-12.webp" alt="Oil painting of a woman with long black hair and a strongly lit face" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-12-29.html"><img src="/art/images/figurative/small/2017-12-29.webp" alt="Oil painting of a woman with long red hair, looking down" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-12-29" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-12-29.html"><img src="/art/images/figurative/small/2017-12-29.webp" alt="Oil painting of a woman with long red hair, looking down" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 1.3559322033898304">
-    <a href="/art/figurative/2025-03-06.html"><img src="/art/images/figurative/small/2025-03-06.webp" alt="Oil painting of a reclining nude, in pinks and greens" width="1440" height="1062" loading="lazy"></a>
+  <li id="p2025-03-06" style="--ratio: 1.3559322033898304">
+    <a tabindex="0" href="/art/figurative/2025-03-06.html"><img src="/art/images/figurative/small/2025-03-06.webp" alt="Oil painting of a reclining nude, in pinks and greens" width="1440" height="1062" loading="lazy"></a>
     <div class="meta"><span>Oil, 2025</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2020-02-23.html"><img src="/art/images/figurative/small/2020-02-23.webp" alt="Oil painting of a woman with a high bun and lowered eyes, against a pale glow" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-02-23" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2020-02-23.html"><img src="/art/images/figurative/small/2020-02-23.webp" alt="Oil painting of a woman with a high bun and lowered eyes, against a pale glow" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2016-10-22.html"><img src="/art/images/figurative/small/2016-10-22.webp" alt="Painting of a woman with a flower crown bending to pick flowers" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2016-10-22" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2016-10-22.html"><img src="/art/images/figurative/small/2016-10-22.webp" alt="Painting of a woman with a flower crown bending to pick flowers" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Painting, about 1999</span></div>
   </li>
-  <li style="--ratio: 0.7994078460399704">
-    <a href="/art/figurative/2021-03-28.html"><img src="/art/images/figurative/small/2021-03-28.webp" alt="Oil painting of a woman in a straw hat, cream blouse and gloves" width="1080" height="1351" loading="lazy"></a>
+  <li id="p2021-03-28" style="--ratio: 0.7994078460399704">
+    <a tabindex="0" href="/art/figurative/2021-03-28.html"><img src="/art/images/figurative/small/2021-03-28.webp" alt="Oil painting of a woman in a straw hat, cream blouse and gloves" width="1080" height="1351" loading="lazy"></a>
     <div class="meta"><span>Oil, 2016, reworked 2021</span></div>
   </li>
-  <li style="--ratio: 1.3449564134495642">
-    <a href="/art/figurative/2017-12-12.html"><img src="/art/images/figurative/small/2017-12-12.webp" alt="Oil painting of Wonder Woman crouching behind her shield" width="1080" height="803" loading="lazy"></a>
+  <li id="p2017-12-12" style="--ratio: 1.3449564134495642">
+    <a tabindex="0" href="/art/figurative/2017-12-12.html"><img src="/art/images/figurative/small/2017-12-12.webp" alt="Oil painting of Wonder Woman crouching behind her shield" width="1080" height="803" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2018-02-18.html"><img src="/art/images/figurative/small/2018-02-18.webp" alt="Oil painting of a dark-haired woman in an off-the-shoulder black top" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2018-02-18" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2018-02-18.html"><img src="/art/images/figurative/small/2018-02-18.webp" alt="Oil painting of a dark-haired woman in an off-the-shoulder black top" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.9872029250457038">
-    <a href="/art/figurative/2018-05-25.html"><img src="/art/images/figurative/small/2018-05-25.webp" alt="Oil painting of a seated woman lifting her hair, in front of a round gold mirror" width="1080" height="1094" loading="lazy"></a>
+  <li id="p2018-05-25" style="--ratio: 0.9872029250457038">
+    <a tabindex="0" href="/art/figurative/2018-05-25.html"><img src="/art/images/figurative/small/2018-05-25.webp" alt="Oil painting of a seated woman lifting her hair, in front of a round gold mirror" width="1080" height="1094" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2020-02-09.html"><img src="/art/images/figurative/small/2020-02-09.webp" alt="Oil painting of a woman in a lace dress with one arm raised, in deep pinks" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-02-09" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2020-02-09.html"><img src="/art/images/figurative/small/2020-02-09.webp" alt="Oil painting of a woman in a lace dress with one arm raised, in deep pinks" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2025-02-05.html"><img src="/art/images/figurative/small/2025-02-05.webp" alt="Oil painting of a seated nude in profile with red hair and long legs" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2025-02-05" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2025-02-05.html"><img src="/art/images/figurative/small/2025-02-05.webp" alt="Oil painting of a seated nude in profile with red hair and long legs" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2025</span></div>
   </li>
-  <li style="--ratio: 0.5208728652751423">
-    <a href="/art/figurative/2021-08-18.html"><img src="/art/images/figurative/small/2021-08-18.webp" alt="Oil painting of a woman with short red hair in a dripping red shirt" width="549" height="1054" loading="lazy"></a>
+  <li id="p2021-08-18" style="--ratio: 0.5208728652751423">
+    <a tabindex="0" href="/art/figurative/2021-08-18.html"><img src="/art/images/figurative/small/2021-08-18.webp" alt="Oil painting of a woman with short red hair in a dripping red shirt" width="549" height="1054" loading="lazy"></a>
     <div class="meta"><span>Oil, 2021</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2024-01-06.html"><img src="/art/images/figurative/small/2024-01-06.webp" alt="Painting of a woman in a black slip dress, looking down to one side" width="1152" height="1440" loading="lazy"></a>
+  <li id="p2024-01-06" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2024-01-06.html"><img src="/art/images/figurative/small/2024-01-06.webp" alt="Painting of a woman in a black slip dress, looking down to one side" width="1152" height="1440" loading="lazy"></a>
     <div class="meta"><span>Painting, 2024</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2017-11-25.html"><img src="/art/images/figurative/small/2017-11-25.webp" alt="Oil painting of a woman with a cloud of deep blue hair" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2017-11-25" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2017-11-25.html"><img src="/art/images/figurative/small/2017-11-25.webp" alt="Oil painting of a woman with a cloud of deep blue hair" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2023-12-30.html"><img src="/art/images/figurative/small/2023-12-30.webp" alt="Oil painting of a cowboy in a hat and jacket at sunset" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2023-12-30" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2023-12-30.html"><img src="/art/images/figurative/small/2023-12-30.webp" alt="Oil painting of a cowboy in a hat and jacket at sunset" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2023</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2026-10-03.html"><img src="/art/images/figurative/small/2026-10-03.webp" alt="Oil painting of a red-haired woman wrapped in a white cloth" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2026-10-03" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2026-10-03.html"><img src="/art/images/figurative/small/2026-10-03.webp" alt="Oil painting of a red-haired woman wrapped in a white cloth" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2026</span></div>
   </li>
-  <li style="--ratio: 1.1920529801324504">
-    <a href="/art/figurative/2019-12-23.html"><img src="/art/images/figurative/small/2019-12-23.webp" alt="Oil painting of a woman in profile with short fair hair, by a yellow window" width="1440" height="1208" loading="lazy"></a>
+  <li id="p2019-12-23" style="--ratio: 1.1920529801324504">
+    <a tabindex="0" href="/art/figurative/2019-12-23.html"><img src="/art/images/figurative/small/2019-12-23.webp" alt="Oil painting of a woman in profile with short fair hair, by a yellow window" width="1440" height="1208" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 1.245674740484429">
-    <a href="/art/figurative/2017-06-28.html"><img src="/art/images/figurative/small/2017-06-28.webp" alt="Oil painting of a young woman in a headscarf, against orange" width="1080" height="867" loading="lazy"></a>
+  <li id="p2017-06-28" style="--ratio: 1.245674740484429">
+    <a tabindex="0" href="/art/figurative/2017-06-28.html"><img src="/art/images/figurative/small/2017-06-28.webp" alt="Oil painting of a young woman in a headscarf, against orange" width="1080" height="867" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2016-11-04-2.html"><img src="/art/images/figurative/small/2016-11-04-2.webp" alt="Oil painting of a woman in profile looking down, against blue-grey" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2016-11-04-2" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2016-11-04-2.html"><img src="/art/images/figurative/small/2016-11-04-2.webp" alt="Oil painting of a woman in profile looking down, against blue-grey" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2016</span></div>
   </li>
-  <li style="--ratio: 0.9782608695652174">
-    <a href="/art/figurative/2018-01-26.html"><img src="/art/images/figurative/small/2018-01-26.webp" alt="Oil painting of a red-haired woman in an off-the-shoulder top, in strong light" width="1080" height="1104" loading="lazy"></a>
+  <li id="p2018-01-26" style="--ratio: 0.9782608695652174">
+    <a tabindex="0" href="/art/figurative/2018-01-26.html"><img src="/art/images/figurative/small/2018-01-26.webp" alt="Oil painting of a red-haired woman in an off-the-shoulder top, in strong light" width="1080" height="1104" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2016-11-06.html"><img src="/art/images/figurative/small/2016-11-06.webp" alt="Oil painting of Death from The Sandman, in blue, with an ankh necklace" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2016-11-06" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2016-11-06.html"><img src="/art/images/figurative/small/2016-11-06.webp" alt="Oil painting of Death from The Sandman, in blue, with an ankh necklace" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2020-04-18.html"><img src="/art/images/figurative/small/2020-04-18.webp" alt="Oil painting of a ballet dancer bending to tie her shoe" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-04-18" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2020-04-18.html"><img src="/art/images/figurative/small/2020-04-18.webp" alt="Oil painting of a ballet dancer bending to tie her shoe" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-12-16.html"><img src="/art/images/figurative/small/2017-12-16.webp" alt="Painting of a woman&#39;s face in palette knife strokes, against orange" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-12-16" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-12-16.html"><img src="/art/images/figurative/small/2017-12-16.webp" alt="Painting of a woman&#39;s face in palette knife strokes, against orange" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Painting, 2017</span></div>
   </li>
-  <li style="--ratio: 1.2485549132947977">
-    <a href="/art/figurative/2017-09-22.html"><img src="/art/images/figurative/small/2017-09-22.webp" alt="Oil painting of a woman lying on her side with her arm framing her face" width="1080" height="865" loading="lazy"></a>
+  <li id="p2017-09-22" style="--ratio: 1.2485549132947977">
+    <a tabindex="0" href="/art/figurative/2017-09-22.html"><img src="/art/images/figurative/small/2017-09-22.webp" alt="Oil painting of a woman lying on her side with her arm framing her face" width="1080" height="865" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 1.3219094247246022">
-    <a href="/art/figurative/2018-01-01.html"><img src="/art/images/figurative/small/2018-01-01.webp" alt="Oil painting of a woman with her head thrown back in a burst of flame" width="1080" height="817" loading="lazy"></a>
+  <li id="p2018-01-01" style="--ratio: 1.3219094247246022">
+    <a tabindex="0" href="/art/figurative/2018-01-01.html"><img src="/art/images/figurative/small/2018-01-01.webp" alt="Oil painting of a woman with her head thrown back in a burst of flame" width="1080" height="817" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 1.3122721749696233">
-    <a href="/art/figurative/2020-07-30.html"><img src="/art/images/figurative/small/2020-07-30.webp" alt="Oil painting of a winged figure in front of a tall blue window" width="1080" height="823" loading="lazy"></a>
+  <li id="p2020-07-30" style="--ratio: 1.3122721749696233">
+    <a tabindex="0" href="/art/figurative/2020-07-30.html"><img src="/art/images/figurative/small/2020-07-30.webp" alt="Oil painting of a winged figure in front of a tall blue window" width="1080" height="823" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2017-01-14.html"><img src="/art/images/figurative/small/2017-01-14.webp" alt="Oil painting of a white-bearded man in long robes" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2017-01-14" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2017-01-14.html"><img src="/art/images/figurative/small/2017-01-14.webp" alt="Oil painting of a white-bearded man in long robes" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-03-01.html"><img src="/art/images/figurative/small/2017-03-01.webp" alt="Oil painting of a dark-haired woman glancing to one side" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-03-01" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-03-01.html"><img src="/art/images/figurative/small/2017-03-01.webp" alt="Oil painting of a dark-haired woman glancing to one side" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.817562452687358">
-    <a href="/art/figurative/2017-12-07.html"><img src="/art/images/figurative/small/2017-12-07.webp" alt="Acrylic painting of a young man with curly hair and light eyes" width="1080" height="1321" loading="lazy"></a>
+  <li id="p2017-12-07" style="--ratio: 0.817562452687358">
+    <a tabindex="0" href="/art/figurative/2017-12-07.html"><img src="/art/images/figurative/small/2017-12-07.webp" alt="Acrylic painting of a young man with curly hair and light eyes" width="1080" height="1321" loading="lazy"></a>
     <div class="meta"><span>Acrylic, 2017</span></div>
   </li>
-  <li style="--ratio: 1.3653603034134008">
-    <a href="/art/figurative/2016-11-03.html"><img src="/art/images/figurative/small/2016-11-03.webp" alt="Oil painting of a rider on a brown horse at the edge of a wood" width="1080" height="791" loading="lazy"></a>
+  <li id="p2016-11-03" style="--ratio: 1.3653603034134008">
+    <a tabindex="0" href="/art/figurative/2016-11-03.html"><img src="/art/images/figurative/small/2016-11-03.webp" alt="Oil painting of a rider on a brown horse at the edge of a wood" width="1080" height="791" loading="lazy"></a>
     <div class="meta"><span>Oil, 2015</span></div>
   </li>
-  <li style="--ratio: 0.7994078460399704">
-    <a href="/art/figurative/2020-04-12.html"><img src="/art/images/figurative/small/2020-04-12.webp" alt="Oil painting of a woman in a white blouse with her head bowed, in soft pinks" width="1080" height="1351" loading="lazy"></a>
+  <li id="p2020-04-12" style="--ratio: 0.7994078460399704">
+    <a tabindex="0" href="/art/figurative/2020-04-12.html"><img src="/art/images/figurative/small/2020-04-12.webp" alt="Oil painting of a woman in a white blouse with her head bowed, in soft pinks" width="1080" height="1351" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-12-19.html"><img src="/art/images/figurative/small/2017-12-19.webp" alt="Oil painting of a dark-haired woman facing forward" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-12-19" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-12-19.html"><img src="/art/images/figurative/small/2017-12-19.webp" alt="Oil painting of a dark-haired woman facing forward" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.9391304347826087">
-    <a href="/art/figurative/2018-05-23.html"><img src="/art/images/figurative/small/2018-05-23.webp" alt="Oil painting of a long-haired woman with one side of her face in deep shadow" width="1080" height="1150" loading="lazy"></a>
+  <li id="p2018-05-23" style="--ratio: 0.9391304347826087">
+    <a tabindex="0" href="/art/figurative/2018-05-23.html"><img src="/art/images/figurative/small/2018-05-23.webp" alt="Oil painting of a long-haired woman with one side of her face in deep shadow" width="1080" height="1150" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2020-05-14.html"><img src="/art/images/figurative/small/2020-05-14.webp" alt="Oil painting of a seated woman with very long wind-blown hair" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-05-14" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2020-05-14.html"><img src="/art/images/figurative/small/2020-05-14.webp" alt="Oil painting of a seated woman with very long wind-blown hair" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 1.021759697256386">
-    <a href="/art/figurative/2018-04-24.html"><img src="/art/images/figurative/small/2018-04-24.webp" alt="Oil painting of a woman with long red hair and an intense look" width="1080" height="1057" loading="lazy"></a>
+  <li id="p2018-04-24" style="--ratio: 1.021759697256386">
+    <a tabindex="0" href="/art/figurative/2018-04-24.html"><img src="/art/images/figurative/small/2018-04-24.webp" alt="Oil painting of a woman with long red hair and an intense look" width="1080" height="1057" loading="lazy"></a>
     <div class="meta"><span>Oil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2019-09-07.html"><img src="/art/images/figurative/small/2019-09-07.webp" alt="Oil painting of a seated woman seen from behind, in dark turquoise" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2019-09-07" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2019-09-07.html"><img src="/art/images/figurative/small/2019-09-07.webp" alt="Oil painting of a seated woman seen from behind, in dark turquoise" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-12-15.html"><img src="/art/images/figurative/small/2017-12-15.webp" alt="Oil painting of a woman with short dark hair and a raised eyebrow, against purple" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-12-15" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-12-15.html"><img src="/art/images/figurative/small/2017-12-15.webp" alt="Oil painting of a woman with short dark hair and a raised eyebrow, against purple" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8138658628485306">
-    <a href="/art/figurative/2017-02-08.html"><img src="/art/images/figurative/small/2017-02-08.webp" alt="Oil painting of a young woman with short auburn hair, in yellows and greens" width="1080" height="1327" loading="lazy"></a>
+  <li id="p2017-02-08" style="--ratio: 0.8138658628485306">
+    <a tabindex="0" href="/art/figurative/2017-02-08.html"><img src="/art/images/figurative/small/2017-02-08.webp" alt="Oil painting of a young woman with short auburn hair, in yellows and greens" width="1080" height="1327" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2020-03-29.html"><img src="/art/images/figurative/small/2020-03-29.webp" alt="Oil painting of a curly-haired woman half in shadow, against pale blue" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-03-29" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2020-03-29.html"><img src="/art/images/figurative/small/2020-03-29.webp" alt="Oil painting of a curly-haired woman half in shadow, against pale blue" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2020-02-20.html"><img src="/art/images/figurative/small/2020-02-20.webp" alt="Oil painting of a long-haired woman in deep purple" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-02-20" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2020-02-20.html"><img src="/art/images/figurative/small/2020-02-20.webp" alt="Oil painting of a long-haired woman in deep purple" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 0.9490333919156415">
-    <a href="/art/figurative/2019-09-23.html"><img src="/art/images/figurative/small/2019-09-23.webp" alt="Oil painting of a person with short curly hair and closed eyes" width="1080" height="1138" loading="lazy"></a>
+  <li id="p2019-09-23" style="--ratio: 0.9490333919156415">
+    <a tabindex="0" href="/art/figurative/2019-09-23.html"><img src="/art/images/figurative/small/2019-09-23.webp" alt="Oil painting of a person with short curly hair and closed eyes" width="1080" height="1138" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2019-02-21.html"><img src="/art/images/figurative/small/2019-02-21.webp" alt="Oil painting of a woman with long, strongly backlit hair, in orange and red" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-02-21" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2019-02-21.html"><img src="/art/images/figurative/small/2019-02-21.webp" alt="Oil painting of a woman with long, strongly backlit hair, in orange and red" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 0.8524072612470402">
-    <a href="/art/figurative/2019-09-26.html"><img src="/art/images/figurative/small/2019-09-26.webp" alt="Oil painting of a woman in profile with pinned-up hair and bare shoulders" width="1080" height="1267" loading="lazy"></a>
+  <li id="p2019-09-26" style="--ratio: 0.8524072612470402">
+    <a tabindex="0" href="/art/figurative/2019-09-26.html"><img src="/art/images/figurative/small/2019-09-26.webp" alt="Oil painting of a woman in profile with pinned-up hair and bare shoulders" width="1080" height="1267" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2019-04-06.html"><img src="/art/images/figurative/small/2019-04-06.webp" alt="Oil painting of a woman looking over her shoulder, all in red" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-04-06" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2019-04-06.html"><img src="/art/images/figurative/small/2019-04-06.webp" alt="Oil painting of a woman looking over her shoulder, all in red" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 0.7994078460399704">
-    <a href="/art/figurative/2022-01-12.html"><img src="/art/images/figurative/small/2022-01-12.webp" alt="Oil painting of a dark-haired woman with pink flowers in her hair" width="1080" height="1351" loading="lazy"></a>
+  <li id="p2022-01-12" style="--ratio: 0.7994078460399704">
+    <a tabindex="0" href="/art/figurative/2022-01-12.html"><img src="/art/images/figurative/small/2022-01-12.webp" alt="Oil painting of a dark-haired woman with pink flowers in her hair" width="1080" height="1351" loading="lazy"></a>
     <div class="meta"><span>Oil, 2022</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2019-04-02.html"><img src="/art/images/figurative/small/2019-04-02.webp" alt="Oil painting of a nude woman with her hands in her hair, in orange and violet" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-04-02" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2019-04-02.html"><img src="/art/images/figurative/small/2019-04-02.webp" alt="Oil painting of a nude woman with her hands in her hair, in orange and violet" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2017-12-30.html"><img src="/art/images/figurative/small/2017-12-30.webp" alt="Oil painting of a woman seated in profile, in blues and rust" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2017-12-30" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2017-12-30.html"><img src="/art/images/figurative/small/2017-12-30.webp" alt="Oil painting of a woman seated in profile, in blues and rust" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8006944444444445">
-    <a href="/art/figurative/2020-01-30.html"><img src="/art/images/figurative/small/2020-01-30.webp" alt="Oil painting of a woman&#39;s face emerging from dark, scraped paint" width="1153" height="1440" loading="lazy"></a>
+  <li id="p2020-01-30" style="--ratio: 0.8006944444444445">
+    <a tabindex="0" href="/art/figurative/2020-01-30.html"><img src="/art/images/figurative/small/2020-01-30.webp" alt="Oil painting of a woman&#39;s face emerging from dark, scraped paint" width="1153" height="1440" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2019-07-11.html"><img src="/art/images/figurative/small/2019-07-11.webp" alt="Painting of a woman with long brown hair in a dark red top" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-07-11" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2019-07-11.html"><img src="/art/images/figurative/small/2019-07-11.webp" alt="Painting of a woman with long brown hair in a dark red top" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Painting, 2019</span></div>
   </li>
-  <li style="--ratio: 1.5417558886509637">
-    <a href="/art/figurative/2018-10-05.html"><img src="/art/images/figurative/small/2018-10-05.webp" alt="Oil painting of a mother holding a sleeping newborn" width="720" height="467" loading="lazy"></a>
+  <li id="p2018-10-05" style="--ratio: 1.5417558886509637">
+    <a tabindex="0" href="/art/figurative/2018-10-05.html"><img src="/art/images/figurative/small/2018-10-05.webp" alt="Oil painting of a mother holding a sleeping newborn" width="720" height="467" loading="lazy"></a>
     <div class="meta"><span>Oil, 2015</span></div>
   </li>
-  <li style="--ratio: 0.8005930318754633">
-    <a href="/art/figurative/2018-07-18.html"><img src="/art/images/figurative/small/2018-07-18.webp" alt="Mixed media painting of a seated woman in a full red skirt, against black and red" width="1080" height="1349" loading="lazy"></a>
+  <li id="p2018-07-18" style="--ratio: 0.8005930318754633">
+    <a tabindex="0" href="/art/figurative/2018-07-18.html"><img src="/art/images/figurative/small/2018-07-18.webp" alt="Mixed media painting of a seated woman in a full red skirt, against black and red" width="1080" height="1349" loading="lazy"></a>
     <div class="meta"><span>Mixed media, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2017-12-01.html"><img src="/art/images/figurative/small/2017-12-01.webp" alt="Acrylic painting of a woman with long black hair and lowered eyes" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2017-12-01" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2017-12-01.html"><img src="/art/images/figurative/small/2017-12-01.webp" alt="Acrylic painting of a woman with long black hair and lowered eyes" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Acrylic, 2017</span></div>
   </li>
-  <li style="--ratio: 0.7994078460399704">
-    <a href="/art/figurative/2016-12-29.html"><img src="/art/images/figurative/small/2016-12-29.webp" alt="Oil painting of a woman in profile in violet, against orange" width="1080" height="1351" loading="lazy"></a>
+  <li id="p2016-12-29" style="--ratio: 0.7994078460399704">
+    <a tabindex="0" href="/art/figurative/2016-12-29.html"><img src="/art/images/figurative/small/2016-12-29.webp" alt="Oil painting of a woman in profile in violet, against orange" width="1080" height="1351" loading="lazy"></a>
     <div class="meta"><span>Oil, 2016</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/figurative/2017-03-10.html"><img src="/art/images/figurative/small/2017-03-10.webp" alt="Oil painting of a woman in a hooded top, her face in strong light" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-03-10" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/figurative/2017-03-10.html"><img src="/art/images/figurative/small/2017-03-10.webp" alt="Oil painting of a woman in a hooded top, her face in strong light" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2022-01-02.html"><img src="/art/images/figurative/small/2022-01-02.webp" alt="Oil painting of a faint figure with flowers in her hair, on gold" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2022-01-02" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2022-01-02.html"><img src="/art/images/figurative/small/2022-01-02.webp" alt="Oil painting of a faint figure with flowers in her hair, on gold" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2022</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2020-04-22.html"><img src="/art/images/figurative/small/2020-04-22.webp" alt="Oil painting of a red-haired woman in a white bonnet, in an Art Nouveau frame" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-04-22" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2020-04-22.html"><img src="/art/images/figurative/small/2020-04-22.webp" alt="Oil painting of a red-haired woman in a white bonnet, in an Art Nouveau frame" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Oil, 2020</span></div>
   </li>
-  <li style="--ratio: 1.2148481439820022">
-    <a href="/art/figurative/2017-12-08.html"><img src="/art/images/figurative/small/2017-12-08.webp" alt="Acrylic painting of a person with lowered eyes, in thin washes of paint" width="1080" height="889" loading="lazy"></a>
+  <li id="p2017-12-08" style="--ratio: 1.2148481439820022">
+    <a tabindex="0" href="/art/figurative/2017-12-08.html"><img src="/art/images/figurative/small/2017-12-08.webp" alt="Acrylic painting of a person with lowered eyes, in thin washes of paint" width="1080" height="889" loading="lazy"></a>
     <div class="meta"><span>Acrylic, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8544303797468354">
-    <a href="/art/figurative/2017-03-06.html"><img src="/art/images/figurative/small/2017-03-06.webp" alt="Oil painting of a man in a blue plaid shirt, looking down" width="1080" height="1264" loading="lazy"></a>
+  <li id="p2017-03-06" style="--ratio: 0.8544303797468354">
+    <a tabindex="0" href="/art/figurative/2017-03-06.html"><img src="/art/images/figurative/small/2017-03-06.webp" alt="Oil painting of a man in a blue plaid shirt, looking down" width="1080" height="1264" loading="lazy"></a>
     <div class="meta"><span>Oil, 2017</span></div>
   </li>
-  <li style="--ratio: 0.7992895204262878">
-    <a href="/art/figurative/2016-10-17.html"><img src="/art/images/figurative/small/2016-10-17.webp" alt="Charcoal and oil painting of a long-haired woman with a hard stare" width="900" height="1126" loading="lazy"></a>
+  <li id="p2016-10-17" style="--ratio: 0.7992895204262878">
+    <a tabindex="0" href="/art/figurative/2016-10-17.html"><img src="/art/images/figurative/small/2016-10-17.webp" alt="Charcoal and oil painting of a long-haired woman with a hard stare" width="900" height="1126" loading="lazy"></a>
     <div class="meta"><span>Charcoal and oil, 2016</span></div>
   </li>
-  <li style="--ratio: 1.255813953488372">
-    <a href="/art/figurative/2016-10-17-2.html"><img src="/art/images/figurative/small/2016-10-17-2.webp" alt="Oil painting of Harley Quinn with pigtails, looking up to one side" width="1080" height="860" loading="lazy"></a>
+  <li id="p2016-10-17-2" style="--ratio: 1.255813953488372">
+    <a tabindex="0" href="/art/figurative/2016-10-17-2.html"><img src="/art/images/figurative/small/2016-10-17-2.webp" alt="Oil painting of Harley Quinn with pigtails, looking up to one side" width="1080" height="860" loading="lazy"></a>
     <div class="meta"><span>Oil, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2025-02-26.html"><img src="/art/images/figurative/small/2025-02-26.webp" alt="Painting of a torso of a standing woman with raised arms" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2025-02-26" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2025-02-26.html"><img src="/art/images/figurative/small/2025-02-26.webp" alt="Painting of a torso of a standing woman with raised arms" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Painting, 2025</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/figurative/2025-02-26-2.html"><img src="/art/images/figurative/small/2025-02-26-2.webp" alt="Painting of a torso of a woman stretching to one side" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2025-02-26-2" style="--ratio: 1">
+    <a tabindex="0" href="/art/figurative/2025-02-26-2.html"><img src="/art/images/figurative/small/2025-02-26-2.webp" alt="Painting of a torso of a woman stretching to one side" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Painting, 2025</span></div>
   </li>
-  <li style="--ratio: 1.3349814585908528">
-    <a href="/art/figurative/2021-01-09.html"><img src="/art/images/figurative/small/2021-01-09.webp" alt="Oil painting of a dark figure against thick strokes of orange and gold" width="1080" height="809" loading="lazy"></a>
+  <li id="p2021-01-09" style="--ratio: 1.3349814585908528">
+    <a tabindex="0" href="/art/figurative/2021-01-09.html"><img src="/art/images/figurative/small/2021-01-09.webp" alt="Oil painting of a dark figure against thick strokes of orange and gold" width="1080" height="809" loading="lazy"></a>
     <div class="meta"><span>Oil, 2021</span></div>
   </li>
 </ul>

@@ -604,12 +604,20 @@ main iframe { max-width: 100%; }
       .gallery { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 1.5rem 0; padding: 0; }
       /* Every picture keeps its own shape: width follows its proportions, so rows line up uncropped. */
       .gallery li { flex: var(--ratio) 1 calc(var(--ratio) * 9rem); max-width: calc(var(--ratio) * 15rem); margin: 0; }
+      /* "All drawings" and the like go back to the picture you came from; leave some room above it. */
+      .gallery li { scroll-margin-top: 25vh; }
       .gallery.sections { display: grid; grid-template-columns: 1fr 1fr; max-width: 40rem; }
       .gallery.sections li { max-width: none; }
       .gallery img { display: block; width: 100%; height: auto; }
       .gallery a { display: block; }
       .gallery .meta { font-size: 1rem; margin-top: 0.35rem; }
-      .piece > img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin: 1rem 0; }
+      /* The width is worked out up front, so the picture has its full size before it has loaded.
+         Until then the small copy, which the grid has usually loaded already, shows behind it. */
+      .piece > img {
+        display: block; margin: 1rem 0; height: auto;
+        width: min(100%, var(--width) * 1px, 80vh * var(--ratio));
+        background: var(--small) center / 100% 100% no-repeat;
+      }
       .facts { font-size: 1rem; font-style: italic; }
       .pager { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; }
       @media (max-width: 800px) {
@@ -619,6 +627,30 @@ main iframe { max-width: 100%; }
       /* main.css makes main 95% wide plus padding, which is wider than a phone screen. */
       @media (max-width: 800px) { main { box-sizing: border-box; width: 100%; } }
     </style>
+    <style>
+  /* Going between a grid and a picture's own page, the picture grows or shrinks into place.
+     Browsers without this just change page. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+  .piece > img { view-transition-name: picture; }
+
+  /* Only one grid picture takes part. Naming all of them makes the browser capture every one,
+     which delays the start a lot. */
+  /* Leaving: the link that was clicked (Chrome 156). */
+  .gallery a:navigation-source img { view-transition-name: picture; }
+  /* Leaving in other browsers, and the Back button: the clicked link still has the focus. */
+  .gallery a:focus img { view-transition-name: picture; }
+  /* "All drawings" and the like link to the picture you came from. Often :target is set too late
+     for this, and the page just fades. */
+  .gallery:not(:has(a:focus)) li:target img { view-transition-name: picture; }
+
+  /* The fades take their length from this too. */
+  ::view-transition-group(*) { animation-duration: 0.6s; }
+  /* Previous and Next can swap a tall picture for a wide one: fit each, rather than stretch. */
+  ::view-transition-old(picture), ::view-transition-new(picture) { width: 100%; height: 100%; object-fit: contain; }
+</style>
+
   </head>
   <body>
     <h2 class="sr-only">Author Information</h2>
@@ -694,444 +726,444 @@ America (art for sale)</a></li>
     <main>
       <h1>Drawings</h1>
 <p class="segue">Ink, charcoal and pencil, mostly of people.</p><ul class="gallery">
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-06.html"><img src="/art/images/drawings/small/2020-10-06.webp" alt="Ink drawing of a woman in profile with her hair in a loose bun" width="1080" height="1080"></a>
+  <li id="p2020-10-06" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-06.html"><img src="/art/images/drawings/small/2020-10-06.webp" alt="Ink drawing of a woman in profile with her hair in a loose bun" width="1080" height="1080"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-10.html"><img src="/art/images/drawings/small/2020-10-10.webp" alt="Ballpoint drawing of a woman in an open jacket, her eyes in deep shadow" width="1080" height="1080"></a>
+  <li id="p2020-10-10" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-10.html"><img src="/art/images/drawings/small/2020-10-10.webp" alt="Ballpoint drawing of a woman in an open jacket, her eyes in deep shadow" width="1080" height="1080"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 0.9230769230769231">
-    <a href="/art/drawings/2020-10-17.html"><img src="/art/images/drawings/small/2020-10-17.webp" alt="Ballpoint drawing of a nude woman looking down over her shoulder" width="1080" height="1170"></a>
+  <li id="p2020-10-17" style="--ratio: 0.9230769230769231">
+    <a tabindex="0" href="/art/drawings/2020-10-17.html"><img src="/art/images/drawings/small/2020-10-17.webp" alt="Ballpoint drawing of a nude woman looking down over her shoulder" width="1080" height="1170"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-31.html"><img src="/art/images/drawings/small/2020-10-31.webp" alt="Ink drawing: a sketchbook spread with a close-up face and a seated woman" width="1080" height="1080"></a>
+  <li id="p2020-10-31" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-31.html"><img src="/art/images/drawings/small/2020-10-31.webp" alt="Ink drawing: a sketchbook spread with a close-up face and a seated woman" width="1080" height="1080"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2020-10-24.html"><img src="/art/images/drawings/small/2020-10-24.webp" alt="Ballpoint drawing of a man&#39;s face with his eyes closed" width="1080" height="1350"></a>
+  <li id="p2020-10-24" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2020-10-24.html"><img src="/art/images/drawings/small/2020-10-24.webp" alt="Ballpoint drawing of a man&#39;s face with his eyes closed" width="1080" height="1350"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-07.html"><img src="/art/images/drawings/small/2020-10-07.webp" alt="Ballpoint drawing of a woman in profile wearing a large hoop earring and a dark turtleneck" width="1080" height="1080"></a>
+  <li id="p2020-10-07" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-07.html"><img src="/art/images/drawings/small/2020-10-07.webp" alt="Ballpoint drawing of a woman in profile wearing a large hoop earring and a dark turtleneck" width="1080" height="1080"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2022-11-13.html"><img src="/art/images/drawings/small/2022-11-13.webp" alt="Pencil drawing of a woman in a camisole looking over her shoulder" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2022-11-13" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2022-11-13.html"><img src="/art/images/drawings/small/2022-11-13.webp" alt="Pencil drawing of a woman in a camisole looking over her shoulder" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2022</span></div>
   </li>
-  <li style="--ratio: 0.8225437928408226">
-    <a href="/art/drawings/2020-10-04.html"><img src="/art/images/drawings/small/2020-10-04.webp" alt="Ink drawing of a long-haired woman surrounded by scribbled lines" width="1080" height="1313" loading="lazy"></a>
+  <li id="p2020-10-04" style="--ratio: 0.8225437928408226">
+    <a tabindex="0" href="/art/drawings/2020-10-04.html"><img src="/art/images/drawings/small/2020-10-04.webp" alt="Ink drawing of a long-haired woman surrounded by scribbled lines" width="1080" height="1313" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2019-03-12.html"><img src="/art/images/drawings/small/2019-03-12.webp" alt="Charcoal drawing of a dark-haired woman glancing to the side" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-03-12" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2019-03-12.html"><img src="/art/images/drawings/small/2019-03-12.webp" alt="Charcoal drawing of a dark-haired woman glancing to the side" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-18.html"><img src="/art/images/drawings/small/2020-10-18.webp" alt="Ballpoint drawing of a bald man in a dark turtleneck" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-10-18" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-18.html"><img src="/art/images/drawings/small/2020-10-18.webp" alt="Ballpoint drawing of a bald man in a dark turtleneck" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2026-07-01.html"><img src="/art/images/drawings/small/2026-07-01.webp" alt="Pencil drawing of a woman with long dark hair, her head tilted" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2026-07-01" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2026-07-01.html"><img src="/art/images/drawings/small/2026-07-01.webp" alt="Pencil drawing of a woman with long dark hair, her head tilted" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2026</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-05.html"><img src="/art/images/drawings/small/2020-10-05.webp" alt="Ballpoint drawing of a crouching nude woman with short hair" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-10-05" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-05.html"><img src="/art/images/drawings/small/2020-10-05.webp" alt="Ballpoint drawing of a crouching nude woman with short hair" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2022-04-25.html"><img src="/art/images/drawings/small/2022-04-25.webp" alt="Charcoal drawing of a seated woman in a backless dress, seen from behind" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2022-04-25" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2022-04-25.html"><img src="/art/images/drawings/small/2022-04-25.webp" alt="Charcoal drawing of a seated woman in a backless dress, seen from behind" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2022</span></div>
   </li>
-  <li style="--ratio: 0.8660785886126704">
-    <a href="/art/drawings/2020-10-11.html"><img src="/art/images/drawings/small/2020-10-11.webp" alt="Ink drawing of a woman with wild red hair against blue" width="1080" height="1247" loading="lazy"></a>
+  <li id="p2020-10-11" style="--ratio: 0.8660785886126704">
+    <a tabindex="0" href="/art/drawings/2020-10-11.html"><img src="/art/images/drawings/small/2020-10-11.webp" alt="Ink drawing of a woman with wild red hair against blue" width="1080" height="1247" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-09-18.html"><img src="/art/images/drawings/small/2020-09-18.webp" alt="Charcoal drawing of a long-haired woman emerging from grey shadow" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-09-18" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-09-18.html"><img src="/art/images/drawings/small/2020-09-18.webp" alt="Charcoal drawing of a long-haired woman emerging from grey shadow" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8237986270022883">
-    <a href="/art/drawings/2020-10-21.html"><img src="/art/images/drawings/small/2020-10-21.webp" alt="Ballpoint drawing of a man in a fedora resting his chin on his hand" width="1080" height="1311" loading="lazy"></a>
+  <li id="p2020-10-21" style="--ratio: 0.8237986270022883">
+    <a tabindex="0" href="/art/drawings/2020-10-21.html"><img src="/art/images/drawings/small/2020-10-21.webp" alt="Ballpoint drawing of a man in a fedora resting his chin on his hand" width="1080" height="1311" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2026-07-01-2.html"><img src="/art/images/drawings/small/2026-07-01-2.webp" alt="Pencil drawing of a woman with loose hair looking straight ahead" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2026-07-01-2" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2026-07-01-2.html"><img src="/art/images/drawings/small/2026-07-01-2.webp" alt="Pencil drawing of a woman with loose hair looking straight ahead" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2026</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2019-04-15.html"><img src="/art/images/drawings/small/2019-04-15.webp" alt="Drawing of a woman in profile with her hand to her mouth" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-04-15" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2019-04-15.html"><img src="/art/images/drawings/small/2019-04-15.webp" alt="Drawing of a woman in profile with her hand to her mouth" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Drawing, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-20.html"><img src="/art/images/drawings/small/2020-10-20.webp" alt="Ballpoint drawing of a bearded man in a bowler hat and dark jacket" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-10-20" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-20.html"><img src="/art/images/drawings/small/2020-10-20.webp" alt="Ballpoint drawing of a bearded man in a bowler hat and dark jacket" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2022-11-17.html"><img src="/art/images/drawings/small/2022-11-17.webp" alt="Drawing of a woman in a light blouse resting her face on her hand" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2022-11-17" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2022-11-17.html"><img src="/art/images/drawings/small/2022-11-17.webp" alt="Drawing of a woman in a light blouse resting her face on her hand" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Drawing, 2022</span></div>
   </li>
-  <li style="--ratio: 0.9625668449197861">
-    <a href="/art/drawings/2020-10-19.html"><img src="/art/images/drawings/small/2020-10-19.webp" alt="Ink drawing of a bearded man in a dark jacket, looking off to the side" width="1080" height="1122" loading="lazy"></a>
+  <li id="p2020-10-19" style="--ratio: 0.9625668449197861">
+    <a tabindex="0" href="/art/drawings/2020-10-19.html"><img src="/art/images/drawings/small/2020-10-19.webp" alt="Ink drawing of a bearded man in a dark jacket, looking off to the side" width="1080" height="1122" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8766233766233766">
-    <a href="/art/drawings/2020-10-28.html"><img src="/art/images/drawings/small/2020-10-28.webp" alt="Ballpoint drawing of a woman in profile with loose dark hair, her hand at her chin" width="1080" height="1232" loading="lazy"></a>
+  <li id="p2020-10-28" style="--ratio: 0.8766233766233766">
+    <a tabindex="0" href="/art/drawings/2020-10-28.html"><img src="/art/images/drawings/small/2020-10-28.webp" alt="Ballpoint drawing of a woman in profile with loose dark hair, her hand at her chin" width="1080" height="1232" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2023-07-28.html"><img src="/art/images/drawings/small/2023-07-28.webp" alt="Drawing of a woman with pinned-up hair in a dark, scribbled dress" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2023-07-28" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2023-07-28.html"><img src="/art/images/drawings/small/2023-07-28.webp" alt="Drawing of a woman with pinned-up hair in a dark, scribbled dress" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Drawing, 2023</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2020-10-26.html"><img src="/art/images/drawings/small/2020-10-26.webp" alt="Ballpoint drawing of a woman in three-quarter profile with dark, sweeping hair" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2020-10-26" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2020-10-26.html"><img src="/art/images/drawings/small/2020-10-26.webp" alt="Ballpoint drawing of a woman in three-quarter profile with dark, sweeping hair" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2021-10-14.html"><img src="/art/images/drawings/small/2021-10-14.webp" alt="Ballpoint drawing of a woman with long curly hair looking straight ahead" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2021-10-14" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2021-10-14.html"><img src="/art/images/drawings/small/2021-10-14.webp" alt="Ballpoint drawing of a woman with long curly hair looking straight ahead" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2021</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-27.html"><img src="/art/images/drawings/small/2020-10-27.webp" alt="Ink drawing of a long-haired woman, with white ink highlights" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-10-27" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-27.html"><img src="/art/images/drawings/small/2020-10-27.webp" alt="Ink drawing of a long-haired woman, with white ink highlights" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2017-07-19.html"><img src="/art/images/drawings/small/2017-07-19.webp" alt="Charcoal drawing of a dark-haired woman in a tank top" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2017-07-19" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2017-07-19.html"><img src="/art/images/drawings/small/2017-07-19.webp" alt="Charcoal drawing of a dark-haired woman in a tank top" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2018-07-29.html"><img src="/art/images/drawings/small/2018-07-29.webp" alt="Charcoal drawing of a seated woman with long hair and a tiered skirt" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-29" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2018-07-29.html"><img src="/art/images/drawings/small/2018-07-29.webp" alt="Charcoal drawing of a seated woman with long hair and a tiered skirt" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2020-10-12.html"><img src="/art/images/drawings/small/2020-10-12.webp" alt="Ink drawing of a woman with bobbed hair and lowered eyes, in ink and marker" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2020-10-12" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2020-10-12.html"><img src="/art/images/drawings/small/2020-10-12.webp" alt="Ink drawing of a woman with bobbed hair and lowered eyes, in ink and marker" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2019-04-16.html"><img src="/art/images/drawings/small/2019-04-16.webp" alt="Drawing of a woman wrapped in her own long hair, surrounded by scribbles" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-04-16" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2019-04-16.html"><img src="/art/images/drawings/small/2019-04-16.webp" alt="Drawing of a woman wrapped in her own long hair, surrounded by scribbles" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Drawing, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2026-06-25.html"><img src="/art/images/drawings/small/2026-06-25.webp" alt="Pencil drawing of a woman in profile wearing a headscarf and earring" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2026-06-25" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2026-06-25.html"><img src="/art/images/drawings/small/2026-06-25.webp" alt="Pencil drawing of a woman in profile wearing a headscarf and earring" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2026</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2026-06-25-2.html"><img src="/art/images/drawings/small/2026-06-25-2.webp" alt="Pencil drawing of a woman with full curly hair and lowered eyes" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2026-06-25-2" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2026-06-25-2.html"><img src="/art/images/drawings/small/2026-06-25-2.webp" alt="Pencil drawing of a woman with full curly hair and lowered eyes" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2026</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-25.html"><img src="/art/images/drawings/small/2020-10-25.webp" alt="Ink drawing: a close-up of a bearded man&#39;s face" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-10-25" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-25.html"><img src="/art/images/drawings/small/2020-10-25.webp" alt="Ink drawing: a close-up of a bearded man&#39;s face" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2023-09-19.html"><img src="/art/images/drawings/small/2023-09-19.webp" alt="Drawing of a woman with long hair, facing forward" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2023-09-19" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2023-09-19.html"><img src="/art/images/drawings/small/2023-09-19.webp" alt="Drawing of a woman with long hair, facing forward" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Drawing, 2023</span></div>
   </li>
-  <li style="--ratio: 0.8005930318754633">
-    <a href="/art/drawings/2018-07-14.html"><img src="/art/images/drawings/small/2018-07-14.webp" alt="Charcoal drawing of a woman hugging herself, her head bowed" width="1080" height="1349" loading="lazy"></a>
+  <li id="p2018-07-14" style="--ratio: 0.8005930318754633">
+    <a tabindex="0" href="/art/drawings/2018-07-14.html"><img src="/art/images/drawings/small/2018-07-14.webp" alt="Charcoal drawing of a woman hugging herself, her head bowed" width="1080" height="1349" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2019-12-24.html"><img src="/art/images/drawings/small/2019-12-24.webp" alt="Charcoal drawing of a woman with fair hair looking to one side" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2019-12-24" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2019-12-24.html"><img src="/art/images/drawings/small/2019-12-24.webp" alt="Charcoal drawing of a woman with fair hair looking to one side" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2018-07-17.html"><img src="/art/images/drawings/small/2018-07-17.webp" alt="Charcoal drawing of a seated woman in an off-the-shoulder blouse" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-17" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2018-07-17.html"><img src="/art/images/drawings/small/2018-07-17.webp" alt="Charcoal drawing of a seated woman in an off-the-shoulder blouse" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2018-07-15.html"><img src="/art/images/drawings/small/2018-07-15.webp" alt="Charcoal and chalk drawing of a seated woman in a dress with large puffed sleeves" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-15" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2018-07-15.html"><img src="/art/images/drawings/small/2018-07-15.webp" alt="Charcoal and chalk drawing of a seated woman in a dress with large puffed sleeves" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal and chalk, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2016-08-13.html"><img src="/art/images/drawings/small/2016-08-13.webp" alt="Charcoal and chalk drawing of a woman in a high-collared Victorian dress, lit against black" width="956" height="1195" loading="lazy"></a>
+  <li id="p2016-08-13" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2016-08-13.html"><img src="/art/images/drawings/small/2016-08-13.webp" alt="Charcoal and chalk drawing of a woman in a high-collared Victorian dress, lit against black" width="956" height="1195" loading="lazy"></a>
     <div class="meta"><span>Charcoal and chalk, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2019-04-15-2.html"><img src="/art/images/drawings/small/2019-04-15-2.webp" alt="Drawing of a woman with long dark hair, one hand raised, against dense scribbles" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-04-15-2" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2019-04-15-2.html"><img src="/art/images/drawings/small/2019-04-15-2.webp" alt="Drawing of a woman with long dark hair, one hand raised, against dense scribbles" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Drawing, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2022-11-16.html"><img src="/art/images/drawings/small/2022-11-16.webp" alt="Pencil drawing of a woman with long curly hair and lowered eyes" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2022-11-16" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2022-11-16.html"><img src="/art/images/drawings/small/2022-11-16.webp" alt="Pencil drawing of a woman with long curly hair and lowered eyes" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2022</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2018-07-28.html"><img src="/art/images/drawings/small/2018-07-28.webp" alt="Charcoal drawing of a seated woman with very long dark hair, turned to the side" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-28" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2018-07-28.html"><img src="/art/images/drawings/small/2018-07-28.webp" alt="Charcoal drawing of a seated woman with very long dark hair, turned to the side" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2018</span></div>
   </li>
-  <li style="--ratio: 1.5">
-    <a href="/art/drawings/2020-10-23.html"><img src="/art/images/drawings/small/2020-10-23.webp" alt="Ballpoint drawing of a woman in profile with her hair up, leaning forward" width="1080" height="720" loading="lazy"></a>
+  <li id="p2020-10-23" style="--ratio: 1.5">
+    <a tabindex="0" href="/art/drawings/2020-10-23.html"><img src="/art/images/drawings/small/2020-10-23.webp" alt="Ballpoint drawing of a woman in profile with her hair up, leaning forward" width="1080" height="720" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 1.254355400696864">
-    <a href="/art/drawings/2016-08-14.html"><img src="/art/images/drawings/small/2016-08-14.webp" alt="Charcoal and chalk drawing: Mary Poppins in her flowered hat" width="1080" height="861" loading="lazy"></a>
+  <li id="p2016-08-14" style="--ratio: 1.254355400696864">
+    <a tabindex="0" href="/art/drawings/2016-08-14.html"><img src="/art/images/drawings/small/2016-08-14.webp" alt="Charcoal and chalk drawing: Mary Poppins in her flowered hat" width="1080" height="861" loading="lazy"></a>
     <div class="meta"><span>Charcoal and chalk, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2023-07-28-2.html"><img src="/art/images/drawings/small/2023-07-28-2.webp" alt="Drawing of a woman in profile with voluminous pinned-up hair" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2023-07-28-2" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2023-07-28-2.html"><img src="/art/images/drawings/small/2023-07-28-2.webp" alt="Drawing of a woman in profile with voluminous pinned-up hair" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Drawing, 2023</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2017-07-20.html"><img src="/art/images/drawings/small/2017-07-20.webp" alt="Charcoal drawing of a woman looking back over her bare shoulder out of the dark" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-07-20" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2017-07-20.html"><img src="/art/images/drawings/small/2017-07-20.webp" alt="Charcoal drawing of a woman looking back over her bare shoulder out of the dark" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 1990s</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2019-03-14.html"><img src="/art/images/drawings/small/2019-03-14.webp" alt="Pencil drawing of a woman with folded arms looking back at the viewer" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-03-14" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2019-03-14.html"><img src="/art/images/drawings/small/2019-03-14.webp" alt="Pencil drawing of a woman with folded arms looking back at the viewer" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2018-07-09.html"><img src="/art/images/drawings/small/2018-07-09.webp" alt="Pencil drawing of a long-haired woman with a hand on her chest, among radiating lines" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-07-09" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2018-07-09.html"><img src="/art/images/drawings/small/2018-07-09.webp" alt="Pencil drawing of a long-haired woman with a hand on her chest, among radiating lines" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8723747980613893">
-    <a href="/art/drawings/2017-03-22.html"><img src="/art/images/drawings/small/2017-03-22.webp" alt="Charcoal drawing of a dark-haired woman looking back over her bare shoulder" width="1080" height="1238" loading="lazy"></a>
+  <li id="p2017-03-22" style="--ratio: 0.8723747980613893">
+    <a tabindex="0" href="/art/drawings/2017-03-22.html"><img src="/art/images/drawings/small/2017-03-22.webp" alt="Charcoal drawing of a dark-haired woman looking back over her bare shoulder" width="1080" height="1238" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2017</span></div>
   </li>
-  <li style="--ratio: 1.1416490486257929">
-    <a href="/art/drawings/2017-11-28.html"><img src="/art/images/drawings/small/2017-11-28.webp" alt="Charcoal drawing of a woman with an intense, lowered gaze" width="1080" height="946" loading="lazy"></a>
+  <li id="p2017-11-28" style="--ratio: 1.1416490486257929">
+    <a tabindex="0" href="/art/drawings/2017-11-28.html"><img src="/art/images/drawings/small/2017-11-28.webp" alt="Charcoal drawing of a woman with an intense, lowered gaze" width="1080" height="946" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2019-04-14.html"><img src="/art/images/drawings/small/2019-04-14.webp" alt="Drawing of a long-haired woman in a flat cap" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2019-04-14" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2019-04-14.html"><img src="/art/images/drawings/small/2019-04-14.webp" alt="Drawing of a long-haired woman in a flat cap" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Drawing, 2019</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2017-01-07.html"><img src="/art/images/drawings/small/2017-01-07.webp" alt="Charcoal drawing of a woman with cropped hair and earrings" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-01-07" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2017-01-07.html"><img src="/art/images/drawings/small/2017-01-07.webp" alt="Charcoal drawing of a woman with cropped hair and earrings" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2023-09-29.html"><img src="/art/images/drawings/small/2023-09-29.webp" alt="Charcoal drawing of a woman in an off-the-shoulder dress, looking down" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2023-09-29" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2023-09-29.html"><img src="/art/images/drawings/small/2023-09-29.webp" alt="Charcoal drawing of a woman in an off-the-shoulder dress, looking down" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2023</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2016-06-11.html"><img src="/art/images/drawings/small/2016-06-11.webp" alt="Charcoal drawing: Geri Halliwell crouching with her chin on her hand" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2016-06-11" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2016-06-11.html"><img src="/art/images/drawings/small/2016-06-11.webp" alt="Charcoal drawing: Geri Halliwell crouching with her chin on her hand" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 1997</span></div>
   </li>
-  <li style="--ratio: 0.8674698795180723">
-    <a href="/art/drawings/2016-11-16.html"><img src="/art/images/drawings/small/2016-11-16.webp" alt="Charcoal and chalk drawing of a woman in a wide-brimmed period hat" width="1080" height="1245" loading="lazy"></a>
+  <li id="p2016-11-16" style="--ratio: 0.8674698795180723">
+    <a tabindex="0" href="/art/drawings/2016-11-16.html"><img src="/art/images/drawings/small/2016-11-16.webp" alt="Charcoal and chalk drawing of a woman in a wide-brimmed period hat" width="1080" height="1245" loading="lazy"></a>
     <div class="meta"><span>Charcoal and chalk, 2016</span></div>
   </li>
-  <li style="--ratio: 0.7996289424860853">
-    <a href="/art/drawings/2016-08-18.html"><img src="/art/images/drawings/small/2016-08-18.webp" alt="Charcoal and chalk drawing: Robert De Niro" width="862" height="1078" loading="lazy"></a>
+  <li id="p2016-08-18" style="--ratio: 0.7996289424860853">
+    <a tabindex="0" href="/art/drawings/2016-08-18.html"><img src="/art/images/drawings/small/2016-08-18.webp" alt="Charcoal and chalk drawing: Robert De Niro" width="862" height="1078" loading="lazy"></a>
     <div class="meta"><span>Charcoal and chalk, 2016</span></div>
   </li>
-  <li style="--ratio: 0.8005930318754633">
-    <a href="/art/drawings/2021-11-03.html"><img src="/art/images/drawings/small/2021-11-03.webp" alt="Ballpoint drawing of a dark-haired woman in profile" width="1080" height="1349" loading="lazy"></a>
+  <li id="p2021-11-03" style="--ratio: 0.8005930318754633">
+    <a tabindex="0" href="/art/drawings/2021-11-03.html"><img src="/art/images/drawings/small/2021-11-03.webp" alt="Ballpoint drawing of a dark-haired woman in profile" width="1080" height="1349" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2021</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2017-07-20-2.html"><img src="/art/images/drawings/small/2017-07-20-2.webp" alt="Charcoal drawing of a woman holding her face in her hands, against black" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-07-20-2" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2017-07-20-2.html"><img src="/art/images/drawings/small/2017-07-20-2.webp" alt="Charcoal drawing of a woman holding her face in her hands, against black" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 1990s</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2016-12-27.html"><img src="/art/images/drawings/small/2016-12-27.webp" alt="Charcoal drawing: Carrie Fisher" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2016-12-27" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2016-12-27.html"><img src="/art/images/drawings/small/2016-12-27.webp" alt="Charcoal drawing: Carrie Fisher" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2016-08-16.html"><img src="/art/images/drawings/small/2016-08-16.webp" alt="Charcoal drawing: Dorothy from The Wizard of Oz" width="900" height="900" loading="lazy"></a>
+  <li id="p2016-08-16" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2016-08-16.html"><img src="/art/images/drawings/small/2016-08-16.webp" alt="Charcoal drawing: Dorothy from The Wizard of Oz" width="900" height="900" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2017-01-01.html"><img src="/art/images/drawings/small/2017-01-01.webp" alt="Charcoal and chalk drawing of a dark-haired woman smiling and looking down" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2017-01-01" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2017-01-01.html"><img src="/art/images/drawings/small/2017-01-01.webp" alt="Charcoal and chalk drawing of a dark-haired woman smiling and looking down" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal and chalk, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2022-11-22.html"><img src="/art/images/drawings/small/2022-11-22.webp" alt="Pencil drawing of a seated long-haired woman with crossed legs" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2022-11-22" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2022-11-22.html"><img src="/art/images/drawings/small/2022-11-22.webp" alt="Pencil drawing of a seated long-haired woman with crossed legs" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2022</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2019-08-26.html"><img src="/art/images/drawings/small/2019-08-26.webp" alt="Charcoal drawing of a standing woman in profile with her hands near her mouth" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2019-08-26" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2019-08-26.html"><img src="/art/images/drawings/small/2019-08-26.webp" alt="Charcoal drawing of a standing woman in profile with her hands near her mouth" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2019</span></div>
   </li>
-  <li style="--ratio: 0.8169440242057489">
-    <a href="/art/drawings/2017-07-23.html"><img src="/art/images/drawings/small/2017-07-23.webp" alt="Conté and charcoal drawing of a woman with long red hair looking back" width="1080" height="1322" loading="lazy"></a>
+  <li id="p2017-07-23" style="--ratio: 0.8169440242057489">
+    <a tabindex="0" href="/art/drawings/2017-07-23.html"><img src="/art/images/drawings/small/2017-07-23.webp" alt="Conté and charcoal drawing of a woman with long red hair looking back" width="1080" height="1322" loading="lazy"></a>
     <div class="meta"><span>Conté and charcoal, 2016</span></div>
   </li>
-  <li style="--ratio: 1.1501597444089458">
-    <a href="/art/drawings/2016-11-20.html"><img src="/art/images/drawings/small/2016-11-20.webp" alt="Charcoal drawing of a woman in profile with dark hair and a strong light on her face" width="1080" height="939" loading="lazy"></a>
+  <li id="p2016-11-20" style="--ratio: 1.1501597444089458">
+    <a tabindex="0" href="/art/drawings/2016-11-20.html"><img src="/art/images/drawings/small/2016-11-20.webp" alt="Charcoal drawing of a woman in profile with dark hair and a strong light on her face" width="1080" height="939" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2016</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2016-12-03.html"><img src="/art/images/drawings/small/2016-12-03.webp" alt="Charcoal drawing of a curly-haired woman tilting her head back" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2016-12-03" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2016-12-03.html"><img src="/art/images/drawings/small/2016-12-03.webp" alt="Charcoal drawing of a curly-haired woman tilting her head back" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-07-05.html"><img src="/art/images/drawings/small/2020-07-05.webp" alt="Charcoal drawing of a bearded man with shadowed eyes, on canvas" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-07-05" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-07-05.html"><img src="/art/images/drawings/small/2020-07-05.webp" alt="Charcoal drawing of a bearded man with shadowed eyes, on canvas" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2024-06-21.html"><img src="/art/images/drawings/small/2024-06-21.webp" alt="Drawing of a woman in a jacket with her hair pulled back" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2024-06-21" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2024-06-21.html"><img src="/art/images/drawings/small/2024-06-21.webp" alt="Drawing of a woman in a jacket with her hair pulled back" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Drawing, 2024</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2018-08-03.html"><img src="/art/images/drawings/small/2018-08-03.webp" alt="Charcoal drawing of a woman with hair over one eye and lightning behind her" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-08-03" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2018-08-03.html"><img src="/art/images/drawings/small/2018-08-03.webp" alt="Charcoal drawing of a woman with hair over one eye and lightning behind her" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2017-07-17.html"><img src="/art/images/drawings/small/2017-07-17.webp" alt="Pencil drawing of a woman with pinned-up hair looking down" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-07-17" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2017-07-17.html"><img src="/art/images/drawings/small/2017-07-17.webp" alt="Pencil drawing of a woman with pinned-up hair looking down" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2023-06-24.html"><img src="/art/images/drawings/small/2023-06-24.webp" alt="Pencil drawing of a woman in profile, softly drawn in a small sketchbook" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2023-06-24" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2023-06-24.html"><img src="/art/images/drawings/small/2023-06-24.webp" alt="Pencil drawing of a woman in profile, softly drawn in a small sketchbook" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2023</span></div>
   </li>
-  <li style="--ratio: 0.7994078460399704">
-    <a href="/art/drawings/2016-12-12.html"><img src="/art/images/drawings/small/2016-12-12.webp" alt="Pencil drawing of a woman with her hair up, looking off to the side" width="1080" height="1351" loading="lazy"></a>
+  <li id="p2016-12-12" style="--ratio: 0.7994078460399704">
+    <a tabindex="0" href="/art/drawings/2016-12-12.html"><img src="/art/images/drawings/small/2016-12-12.webp" alt="Pencil drawing of a woman with her hair up, looking off to the side" width="1080" height="1351" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2016</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2023-09-30.html"><img src="/art/images/drawings/small/2023-09-30.webp" alt="Charcoal drawing of a woman with a halo, looking back at the viewer" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2023-09-30" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2023-09-30.html"><img src="/art/images/drawings/small/2023-09-30.webp" alt="Charcoal drawing of a woman with a halo, looking back at the viewer" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2023</span></div>
   </li>
-  <li style="--ratio: 0.9993055555555556">
-    <a href="/art/drawings/2023-12-22.html"><img src="/art/images/drawings/small/2023-12-22.webp" alt="Pencil drawing of a curly-haired woman in a dark tank top" width="1439" height="1440" loading="lazy"></a>
+  <li id="p2023-12-22" style="--ratio: 0.9993055555555556">
+    <a tabindex="0" href="/art/drawings/2023-12-22.html"><img src="/art/images/drawings/small/2023-12-22.webp" alt="Pencil drawing of a curly-haired woman in a dark tank top" width="1439" height="1440" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2023</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2022-12-20.html"><img src="/art/images/drawings/small/2022-12-20.webp" alt="Charcoal drawing of a woman in profile with short hair and closed eyes" width="1152" height="1440" loading="lazy"></a>
+  <li id="p2022-12-20" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2022-12-20.html"><img src="/art/images/drawings/small/2022-12-20.webp" alt="Charcoal drawing of a woman in profile with short hair and closed eyes" width="1152" height="1440" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2022</span></div>
   </li>
-  <li style="--ratio: 0.8005930318754633">
-    <a href="/art/drawings/2017-07-16.html"><img src="/art/images/drawings/small/2017-07-16.webp" alt="Charcoal drawing of a woman with pinned-up dark hair looking down" width="1080" height="1349" loading="lazy"></a>
+  <li id="p2017-07-16" style="--ratio: 0.8005930318754633">
+    <a tabindex="0" href="/art/drawings/2017-07-16.html"><img src="/art/images/drawings/small/2017-07-16.webp" alt="Charcoal drawing of a woman with pinned-up dark hair looking down" width="1080" height="1349" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2017</span></div>
   </li>
-  <li style="--ratio: 0.825057295645531">
-    <a href="/art/drawings/2019-12-10.html"><img src="/art/images/drawings/small/2019-12-10.webp" alt="Charcoal drawing of a bald, bearded man in glasses, in profile" width="1080" height="1309" loading="lazy"></a>
+  <li id="p2019-12-10" style="--ratio: 0.825057295645531">
+    <a tabindex="0" href="/art/drawings/2019-12-10.html"><img src="/art/images/drawings/small/2019-12-10.webp" alt="Charcoal drawing of a bald, bearded man in glasses, in profile" width="1080" height="1309" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2019</span></div>
   </li>
-  <li style="--ratio: 0.845732184808144">
-    <a href="/art/drawings/2018-07-16.html"><img src="/art/images/drawings/small/2018-07-16.webp" alt="Charcoal and pastel drawing of a seated woman with long dark hair, hugging her knees" width="1080" height="1277" loading="lazy"></a>
+  <li id="p2018-07-16" style="--ratio: 0.845732184808144">
+    <a tabindex="0" href="/art/drawings/2018-07-16.html"><img src="/art/images/drawings/small/2018-07-16.webp" alt="Charcoal and pastel drawing of a seated woman with long dark hair, hugging her knees" width="1080" height="1277" loading="lazy"></a>
     <div class="meta"><span>Charcoal and pastel, 2018</span></div>
   </li>
-  <li style="--ratio: 1.1464968152866242">
-    <a href="/art/drawings/2020-10-29.html"><img src="/art/images/drawings/small/2020-10-29.webp" alt="Ink drawing of a city street at night" width="1080" height="942" loading="lazy"></a>
+  <li id="p2020-10-29" style="--ratio: 1.1464968152866242">
+    <a tabindex="0" href="/art/drawings/2020-10-29.html"><img src="/art/images/drawings/small/2020-10-29.webp" alt="Ink drawing of a city street at night" width="1080" height="942" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-09-19.html"><img src="/art/images/drawings/small/2020-09-19.webp" alt="Charcoal drawing: a close-up of a woman&#39;s face in blotted charcoal" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-09-19" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-09-19.html"><img src="/art/images/drawings/small/2020-09-19.webp" alt="Charcoal drawing: a close-up of a woman&#39;s face in blotted charcoal" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8417770849571318">
-    <a href="/art/drawings/2018-11-07.html"><img src="/art/images/drawings/small/2018-11-07.webp" alt="Drawing of a long-haired woman in round glasses" width="1080" height="1283" loading="lazy"></a>
+  <li id="p2018-11-07" style="--ratio: 0.8417770849571318">
+    <a tabindex="0" href="/art/drawings/2018-11-07.html"><img src="/art/images/drawings/small/2018-11-07.webp" alt="Drawing of a long-haired woman in round glasses" width="1080" height="1283" loading="lazy"></a>
     <div class="meta"><span>Drawing, 2018</span></div>
   </li>
-  <li style="--ratio: 1.6167664670658684">
-    <a href="/art/drawings/2021-11-27.html"><img src="/art/images/drawings/small/2021-11-27.webp" alt="Ballpoint drawing: Najee Harris" width="1080" height="668" loading="lazy"></a>
+  <li id="p2021-11-27" style="--ratio: 1.6167664670658684">
+    <a tabindex="0" href="/art/drawings/2021-11-27.html"><img src="/art/images/drawings/small/2021-11-27.webp" alt="Ballpoint drawing: Najee Harris" width="1080" height="668" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2021</span></div>
   </li>
-  <li style="--ratio: 0.8083832335329342">
-    <a href="/art/drawings/2018-07-23.html"><img src="/art/images/drawings/small/2018-07-23.webp" alt="Charcoal and chalk drawing of a woman in a dark dress sitting on a sofa" width="1080" height="1336" loading="lazy"></a>
+  <li id="p2018-07-23" style="--ratio: 0.8083832335329342">
+    <a tabindex="0" href="/art/drawings/2018-07-23.html"><img src="/art/images/drawings/small/2018-07-23.webp" alt="Charcoal and chalk drawing of a woman in a dark dress sitting on a sofa" width="1080" height="1336" loading="lazy"></a>
     <div class="meta"><span>Charcoal and chalk, 2018</span></div>
   </li>
-  <li style="--ratio: 1.4419225634178905">
-    <a href="/art/drawings/2019-02-09.html"><img src="/art/images/drawings/small/2019-02-09.webp" alt="Pencil drawing of a fair-haired woman looking over her shoulder" width="1080" height="749" loading="lazy"></a>
+  <li id="p2019-02-09" style="--ratio: 1.4419225634178905">
+    <a tabindex="0" href="/art/drawings/2019-02-09.html"><img src="/art/images/drawings/small/2019-02-09.webp" alt="Pencil drawing of a fair-haired woman looking over her shoulder" width="1080" height="749" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2019</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-16.html"><img src="/art/images/drawings/small/2020-10-16.webp" alt="Ink drawing of a woman with her hair pulled back, facing forward" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-10-16" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-16.html"><img src="/art/images/drawings/small/2020-10-16.webp" alt="Ink drawing of a woman with her hair pulled back, facing forward" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2020-04-13.html"><img src="/art/images/drawings/small/2020-04-13.webp" alt="Charcoal drawing of a standing woman in a long black gown, on canvas" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2020-04-13" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2020-04-13.html"><img src="/art/images/drawings/small/2020-04-13.webp" alt="Charcoal drawing of a standing woman in a long black gown, on canvas" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2016-12-25.html"><img src="/art/images/drawings/small/2016-12-25.webp" alt="Charcoal drawing of a woman with pinned-up hair looking down" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2016-12-25" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2016-12-25.html"><img src="/art/images/drawings/small/2016-12-25.webp" alt="Charcoal drawing of a woman with pinned-up hair looking down" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2016</span></div>
   </li>
-  <li style="--ratio: 1.0832497492477433">
-    <a href="/art/drawings/2020-10-30.html"><img src="/art/images/drawings/small/2020-10-30.webp" alt="Ink drawing: Simone Giertz with her arms over her head" width="1080" height="997" loading="lazy"></a>
+  <li id="p2020-10-30" style="--ratio: 1.0832497492477433">
+    <a tabindex="0" href="/art/drawings/2020-10-30.html"><img src="/art/images/drawings/small/2020-10-30.webp" alt="Ink drawing: Simone Giertz with her arms over her head" width="1080" height="997" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2024-03-20.html"><img src="/art/images/drawings/small/2024-03-20.webp" alt="Pencil drawing of a seated nude woman with long hair, resting on a chair arm" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2024-03-20" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2024-03-20.html"><img src="/art/images/drawings/small/2024-03-20.webp" alt="Pencil drawing of a seated nude woman with long hair, resting on a chair arm" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2024</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-15.html"><img src="/art/images/drawings/small/2020-10-15.webp" alt="Ink drawing of a woman with dark, smeared eye makeup" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-10-15" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-15.html"><img src="/art/images/drawings/small/2020-10-15.webp" alt="Ink drawing of a woman with dark, smeared eye makeup" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-22.html"><img src="/art/images/drawings/small/2020-10-22.webp" alt="Ink drawing of a man looking down, his back half turned" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-10-22" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-22.html"><img src="/art/images/drawings/small/2020-10-22.webp" alt="Ink drawing of a man looking down, his back half turned" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2017-11-21.html"><img src="/art/images/drawings/small/2017-11-21.webp" alt="Charcoal drawing of a long-haired woman facing forward" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-11-21" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2017-11-21.html"><img src="/art/images/drawings/small/2017-11-21.webp" alt="Charcoal drawing of a long-haired woman facing forward" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2017</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2020-11-03.html"><img src="/art/images/drawings/small/2020-11-03.webp" alt="Ink drawing of a woman in a dark top and full skirt by a window, on canvas" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2020-11-03" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2020-11-03.html"><img src="/art/images/drawings/small/2020-11-03.webp" alt="Ink drawing of a woman in a dark top and full skirt by a window, on canvas" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-14.html"><img src="/art/images/drawings/small/2020-10-14.webp" alt="Ink drawing of a person in a loose shirt with one arm over their head" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-10-14" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-14.html"><img src="/art/images/drawings/small/2020-10-14.webp" alt="Ink drawing of a person in a loose shirt with one arm over their head" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ink, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2020-10-13.html"><img src="/art/images/drawings/small/2020-10-13.webp" alt="Ballpoint drawing of a woman hugging one shoulder, in ink and marker" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2020-10-13" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2020-10-13.html"><img src="/art/images/drawings/small/2020-10-13.webp" alt="Ballpoint drawing of a woman hugging one shoulder, in ink and marker" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Ballpoint, 2020</span></div>
   </li>
-  <li style="--ratio: 1.5">
-    <a href="/art/drawings/2020-02-29.html"><img src="/art/images/drawings/small/2020-02-29.webp" alt="Charcoal drawing of a woman with one arm behind her head" width="1080" height="720" loading="lazy"></a>
+  <li id="p2020-02-29" style="--ratio: 1.5">
+    <a tabindex="0" href="/art/drawings/2020-02-29.html"><img src="/art/images/drawings/small/2020-02-29.webp" alt="Charcoal drawing of a woman with one arm behind her head" width="1080" height="720" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2020</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2018-02-22.html"><img src="/art/images/drawings/small/2018-02-22.webp" alt="Charcoal and chalk drawing of a dark-haired woman looking down" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-02-22" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2018-02-22.html"><img src="/art/images/drawings/small/2018-02-22.webp" alt="Charcoal and chalk drawing of a dark-haired woman looking down" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal and chalk, 2018</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2022-12-17.html"><img src="/art/images/drawings/small/2022-12-17.webp" alt="Charcoal drawing of a woman with long hair falling over her face" width="1440" height="1440" loading="lazy"></a>
+  <li id="p2022-12-17" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2022-12-17.html"><img src="/art/images/drawings/small/2022-12-17.webp" alt="Charcoal drawing of a woman with long hair falling over her face" width="1440" height="1440" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2022</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2022-11-25.html"><img src="/art/images/drawings/small/2022-11-25.webp" alt="Pencil drawing of a standing woman in a long dress" width="1152" height="1440" loading="lazy"></a>
+  <li id="p2022-11-25" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2022-11-25.html"><img src="/art/images/drawings/small/2022-11-25.webp" alt="Pencil drawing of a standing woman in a long dress" width="1152" height="1440" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2022</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2018-07-28-2.html"><img src="/art/images/drawings/small/2018-07-28-2.webp" alt="Charcoal and pastel drawing of a woman in a wide hat under red blossoms" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2018-07-28-2" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2018-07-28-2.html"><img src="/art/images/drawings/small/2018-07-28-2.webp" alt="Charcoal and pastel drawing of a woman in a wide hat under red blossoms" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal and pastel, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2019-12-08.html"><img src="/art/images/drawings/small/2019-12-08.webp" alt="Pencil drawing of a woman with a low bun, looking down" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2019-12-08" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2019-12-08.html"><img src="/art/images/drawings/small/2019-12-08.webp" alt="Pencil drawing of a woman with a low bun, looking down" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Pencil, 2019</span></div>
   </li>
-  <li style="--ratio: 0.8005930318754633">
-    <a href="/art/drawings/2018-04-22.html"><img src="/art/images/drawings/small/2018-04-22.webp" alt="Charcoal drawing of a long-haired woman with deeply shadowed eyes" width="1080" height="1349" loading="lazy"></a>
+  <li id="p2018-04-22" style="--ratio: 0.8005930318754633">
+    <a tabindex="0" href="/art/drawings/2018-04-22.html"><img src="/art/images/drawings/small/2018-04-22.webp" alt="Charcoal drawing of a long-haired woman with deeply shadowed eyes" width="1080" height="1349" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2018</span></div>
   </li>
-  <li style="--ratio: 1.3349814585908528">
-    <a href="/art/drawings/2020-04-06.html"><img src="/art/images/drawings/small/2020-04-06.webp" alt="Charcoal drawing: a page of small portrait sketches" width="1080" height="809" loading="lazy"></a>
+  <li id="p2020-04-06" style="--ratio: 1.3349814585908528">
+    <a tabindex="0" href="/art/drawings/2020-04-06.html"><img src="/art/images/drawings/small/2020-04-06.webp" alt="Charcoal drawing: a page of small portrait sketches" width="1080" height="809" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2020</span></div>
   </li>
-  <li style="--ratio: 1.1320754716981132">
-    <a href="/art/drawings/2017-11-15.html"><img src="/art/images/drawings/small/2017-11-15.webp" alt="Charcoal drawing of a woman in a horned headdress with outstretched arms, on canvas" width="1080" height="954" loading="lazy"></a>
+  <li id="p2017-11-15" style="--ratio: 1.1320754716981132">
+    <a tabindex="0" href="/art/drawings/2017-11-15.html"><img src="/art/images/drawings/small/2017-11-15.webp" alt="Charcoal drawing of a woman in a horned headdress with outstretched arms, on canvas" width="1080" height="954" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2017</span></div>
   </li>
-  <li style="--ratio: 1">
-    <a href="/art/drawings/2018-02-10.html"><img src="/art/images/drawings/small/2018-02-10.webp" alt="Charcoal drawing of a woman in a knit hat, in profile" width="1080" height="1080" loading="lazy"></a>
+  <li id="p2018-02-10" style="--ratio: 1">
+    <a tabindex="0" href="/art/drawings/2018-02-10.html"><img src="/art/images/drawings/small/2018-02-10.webp" alt="Charcoal drawing of a woman in a knit hat, in profile" width="1080" height="1080" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2018</span></div>
   </li>
-  <li style="--ratio: 0.8372093023255814">
-    <a href="/art/drawings/2016-08-15.html"><img src="/art/images/drawings/small/2016-08-15.webp" alt="Charcoal drawing of a woman in a headscarf, in profile" width="1080" height="1290" loading="lazy"></a>
+  <li id="p2016-08-15" style="--ratio: 0.8372093023255814">
+    <a tabindex="0" href="/art/drawings/2016-08-15.html"><img src="/art/images/drawings/small/2016-08-15.webp" alt="Charcoal drawing of a woman in a headscarf, in profile" width="1080" height="1290" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2016</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2018-02-13.html"><img src="/art/images/drawings/small/2018-02-13.webp" alt="Charcoal drawing of a woman with long hair looking down" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2018-02-13" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2018-02-13.html"><img src="/art/images/drawings/small/2018-02-13.webp" alt="Charcoal drawing of a woman with long hair looking down" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2018</span></div>
   </li>
-  <li style="--ratio: 0.7994078460399704">
-    <a href="/art/drawings/2020-04-07.html"><img src="/art/images/drawings/small/2020-04-07.webp" alt="Charcoal drawing: a page of small portrait sketches" width="1080" height="1351" loading="lazy"></a>
+  <li id="p2020-04-07" style="--ratio: 0.7994078460399704">
+    <a tabindex="0" href="/art/drawings/2020-04-07.html"><img src="/art/images/drawings/small/2020-04-07.webp" alt="Charcoal drawing: a page of small portrait sketches" width="1080" height="1351" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2020</span></div>
   </li>
-  <li style="--ratio: 1.2080536912751678">
-    <a href="/art/drawings/2020-03-31.html"><img src="/art/images/drawings/small/2020-03-31.webp" alt="Charcoal drawing: a sketchbook spread of small portrait sketches" width="1080" height="894" loading="lazy"></a>
+  <li id="p2020-03-31" style="--ratio: 1.2080536912751678">
+    <a tabindex="0" href="/art/drawings/2020-03-31.html"><img src="/art/images/drawings/small/2020-03-31.webp" alt="Charcoal drawing: a sketchbook spread of small portrait sketches" width="1080" height="894" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2020</span></div>
   </li>
-  <li style="--ratio: 0.8">
-    <a href="/art/drawings/2017-11-22.html"><img src="/art/images/drawings/small/2017-11-22.webp" alt="Charcoal drawing of a woman with hair blowing across her face" width="1080" height="1350" loading="lazy"></a>
+  <li id="p2017-11-22" style="--ratio: 0.8">
+    <a tabindex="0" href="/art/drawings/2017-11-22.html"><img src="/art/images/drawings/small/2017-11-22.webp" alt="Charcoal drawing of a woman with hair blowing across her face" width="1080" height="1350" loading="lazy"></a>
     <div class="meta"><span>Charcoal, 2017</span></div>
   </li>
 </ul>
